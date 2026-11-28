@@ -13,6 +13,20 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Tulliniemi',
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/uddskatanin-luonnonsuojelualue',
+    name: 'Uddskatan',
+    parkTypeSlug: 'nature-reserve-area',
+    postalCode: null,
+    postalOffice: 'Hanko',
+    responseShapeVersion: 'syke-protected-sites-boundary-v1',
+    slug: 'uddskatanin-luonnonsuojelualue',
+    sourceUrl: 'special://uddskatanin-luonnonsuojelualue',
+    syntheticLipasId: 9_002_415
+  },
+  {
+    displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Kotka',
     parkUrl: null,
     name: 'Langinkoski',
