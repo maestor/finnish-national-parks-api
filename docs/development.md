@@ -344,10 +344,11 @@ Park-area membership is created by catalog imports or an admin action. Use the p
 `/api/admin/parks/:slug/subareas` and `/subarea-candidates` reads and
 `PUT` or `DELETE /api/admin/parks/:slug/subareas/:areaId`. Active areas can
 belong to one main park and can occupy one role at a time. The API reports
-blocking draft and published visits in a private `409` response. Standalone
-visibility is independent of membership. Imports preserve visibility and existing membership. An admin unlink excludes that
-area from automatic linking until an admin links it again. Source retirement
-keeps historical assignments.
+blocking draft and published visits in a private `409` response. Membership
+suppresses standalone publication. On unlink, the saved visibility preference
+applies again. Imports preserve that preference and existing membership. An
+admin unlink excludes that area from automatic linking until an admin links
+it again. Source retirement keeps historical assignments.
 
 Visit writes accept optional `areaIds`. Omitting the field preserves existing
 assignments and sending an empty array clears them. New assignments require
@@ -359,8 +360,12 @@ references. Published review snapshots retain their saved references until
 refreshed or republished.
 
 The boundary-enabled park response includes `linkedAreas` polygons for active
-members and incorporates them in its ETag. Admin visibility includes active
-linked areas and their main park references. The visit choices request also
+members and incorporates them in its ETag. Linked subareas are excluded from
+standalone detail, weather, protected media, the catalog, map, search results,
+home counts, and trip-planner candidates. The combined search index lists
+active linked area names under the public parent. Admin detail returns the
+parent as `mainPark` in a private response, and the admin visibility response
+lists active linked areas under `linkedAreas`. The visit choices request also
 returns linked areas so saved inactive selections remain detachable. Deploy
 migrations 0054 and 0055 and the additive API before the UI. Expire the relevant parent,
 member, visit and trip caches through authenticated UI revalidation after

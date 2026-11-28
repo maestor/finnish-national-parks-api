@@ -1205,15 +1205,12 @@ describe('API routes', () => {
 
   it('filters manual cultural history areas by the normalized type slug', async () => {
     const { createSpecialParksSource } = await import('../fixtures/special-parks.js');
+    // The shared catalog fixtures overlap the manual source's test geometry.
+    await testDatabase.database.update(parks).set({ removed: true });
     await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
-      includeSlugs: [
-        'fiskarsin-ruukki',
-        'verla',
-        'kajaanin-linna',
-        'merenkurkun-maailmanperintoalue'
-      ],
+      includeSlugs: ['kajaanin-linna', 'merenkurkun-maailmanperintoalue'],
       now: () => '2026-05-01T10:00:00.000Z'
     });
 
@@ -1224,8 +1221,6 @@ describe('API routes', () => {
     };
 
     expect(response.status).toBe(200);
-    expect(body.parks.some((park) => park.slug === 'fiskarsin-ruukki')).toBe(true);
-    expect(body.parks.some((park) => park.slug === 'verla')).toBe(true);
     expect(body.parks.some((park) => park.slug === 'kajaanin-linna')).toBe(true);
     expect(
       body.parks.every(

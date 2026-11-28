@@ -1882,10 +1882,11 @@ export const createApp = ({
       const removedPark = adminSession
         ? await findParkRecordBySlugIncludingRemoved(database, slug)
         : null;
+      const mainPark = removedPark ? await findVisitMainPark(database, removedPark.id) : undefined;
       const canViewRemovedPark = Boolean(
         adminSession &&
           removedPark &&
-          (removedPark.removed || removedPark.trailPublicationRole !== 'independent')
+          (removedPark.removed || removedPark.trailPublicationRole !== 'independent' || mainPark)
       );
       const park = canViewRemovedPark
         ? await getParkBySlugIncludingRemoved(database, slug, logoPublicUrl, mapPrivateUrl)
@@ -1913,6 +1914,7 @@ export const createApp = ({
       const parkWithImage = {
         ...park,
         featuredImage: featuredImage?.image ?? null,
+        mainPark,
         linkedTrails,
         linkedAreas
       };

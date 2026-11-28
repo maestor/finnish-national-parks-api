@@ -3,7 +3,7 @@ import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp.js'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { createApp } from '../../src/app.js';
-import { visitSchema } from '../../src/contracts/parks.js';
+import { publicHomeSummaryResponseSchema, visitSchema } from '../../src/contracts/parks.js';
 import { createTrip, reassignParkVisits } from '../../src/db/repositories.js';
 import { parkAreaLinks, parks, parkVisits, visitAreas } from '../../src/db/schema.js';
 import { createSessionToken } from '../../src/http/session.js';
@@ -62,6 +62,48 @@ afterEach(async () => {
 
 const link = (slug: string, id: number, method = 'PUT') =>
   app.request(`${appUrl(slug)}/subareas/${id}`, { method, headers });
+
+it('publishes a linked area only through its parent and restores standalone visibility on unlink', async () => {
+  const detailPath = `/api/parks/${aulanko.slug}`;
+  const catalogs = ['/api/parks', '/api/parks/search', '/api/search', '/api/map-summary'] as const;
+  const home = async () =>
+    publicHomeSummaryResponseSchema.parse(await (await app.request('/api/home-summary')).json());
+  const countParks = (summary: { progressByType: { totalParks: number }[] }) =>
+    summary.progressByType.reduce((count, row) => count + row.totalParks, 0);
+  expect((await app.request(detailPath)).status).toBe(200);
+  const before = countParks(await home());
+  const catalogEtag = (await app.request(catalogs[0])).headers.get('etag')!;
+
+  expect((await link(main, aulanko.id)).status).toBe(200);
+  expect((await app.request(detailPath)).status).toBe(404);
+  expect((await app.request(`${detailPath}/weather`)).status).toBe(404);
+  expect((await app.request(`${detailPath}/visits`)).status).toBe(404);
+  const adminDetail = await app.request(detailPath, { headers });
+  expect(adminDetail.headers.get('cache-control')).toContain('private');
+  expect(await adminDetail.json()).toMatchObject({ mainPark: { slug: main } });
+  for (const path of catalogs) {
+    const response = await app.request(path);
+    expect(response.status).toBe(200);
+    const { parks } = (await response.json()) as { parks: { slug: string }[] };
+    expect(parks.map(({ slug }) => slug)).toEqual([main]);
+  }
+  expect(
+    (await app.request(catalogs[0], { headers: { 'If-None-Match': catalogEtag } })).status
+  ).toBe(200);
+  expect(await (await app.request('/api/search')).json()).toMatchObject({
+    parks: [{ slug: main, areaNames: [aulanko.name] }]
+  });
+  expect(countParks(await home())).toBe(before - 1);
+  expect(await (await app.request(`/api/parks/${main}?includeBoundary=true`)).json()).toMatchObject(
+    {
+      linkedAreas: [{ slug: aulanko.slug }]
+    }
+  );
+
+  expect((await link(main, aulanko.id, 'DELETE')).status).toBe(200);
+  expect((await app.request(detailPath)).status).toBe(200);
+  expect(countParks(await home())).toBe(before);
+});
 
 it('links active hidden and visible siblings and protects assignments without changing visibility', async () => {
   const list = `${appUrl(main)}/subareas`;
@@ -124,7 +166,7 @@ it('links active hidden and visible siblings and protects assignments without ch
   ).toMatchObject({
     linkedAreas: [{ slug: aulanko.slug, mainPark: { slug: main } }],
     removedParks: expect.arrayContaining([expect.objectContaining({ slug: reserve.slug })]),
-    visibleParks: expect.arrayContaining([expect.objectContaining({ slug: aulanko.slug })])
+    visibleParks: [expect.objectContaining({ slug: main })]
   });
 });
 
