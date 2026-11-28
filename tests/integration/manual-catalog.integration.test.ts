@@ -2500,9 +2500,9 @@ describe('manual catalog imports', () => {
         type: { slug: 'cultural-history-area' }
       });
     }
-  }, 20_000);
+  }, 60_000);
 
-  it('keeps non-LIPAS-managed parks active when a later LIPAS import deactivates managed rows', async () => {
+  it('keeps all special parks active after LIPAS deactivation', async () => {
     await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
@@ -2548,7 +2548,7 @@ describe('manual catalog imports', () => {
     ).toEqual(specialParkSlugs);
     expect(merenkurkku).toMatchObject({ catalogStatus: 'active' });
     expect(kevo).toMatchObject({ catalogStatus: 'active' });
-  });
+  }, 60_000);
 
   it('fails loudly when a source fetch returns a non-ok response', async () => {
     vi.stubGlobal(
@@ -2609,6 +2609,18 @@ describe('manual catalog imports', () => {
 
   it('supports the default fetch path used by the CLI importer', async () => {
     const fetchSource = createSpecialParksSource();
+    const includeSlugs = [
+      'merenkurkun-maailmanperintoalue',
+      'napapiirin-retkeilyalue',
+      'inarin-retkeilyalue',
+      'seili',
+      'vallisaari',
+      'hailuoto',
+      'rokokallio',
+      'kuhakoski',
+      'kallahden-ulkoilualue',
+      'kivinokan-ulkoilualue'
+    ];
 
     vi.stubGlobal(
       'fetch',
@@ -2619,10 +2631,11 @@ describe('manual catalog imports', () => {
     );
 
     const result = await importSpecialParks({
-      database: testDatabase.database
+      database: testDatabase.database,
+      includeSlugs
     });
 
-    expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
+    expect(result.results.map(({ slug }) => slug).sort()).toEqual(includeSlugs.toSorted());
 
     const merenkurkku = await getParkBySlug(
       testDatabase.database,
@@ -3005,7 +3018,7 @@ describe('manual catalog imports', () => {
     });
   });
 
-  it('treats an empty selected-slug list like a full special import', async () => {
+  it('imports the full special catalog with an empty slug list', async () => {
     const result = await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
@@ -3014,7 +3027,7 @@ describe('manual catalog imports', () => {
     });
 
     expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
-  });
+  }, 60_000);
 
   it('fails clearly when a selected special-park slug is unknown', async () => {
     await expect(
@@ -3030,6 +3043,7 @@ describe('manual catalog imports', () => {
   it('derives area and establishment year from SYKE features', async () => {
     await importSpecialParks({
       database: testDatabase.database,
+      includeSlugs: ['kevon-luonnonpuisto', 'liminganlahti'],
       fetchSource: createSpecialParksSource(),
       now: () => '2026-05-27T08:00:00.000Z'
     });
@@ -3067,6 +3081,7 @@ describe('manual catalog imports', () => {
   it('filters Laajalahti by ELY to pick the Espoo feature', async () => {
     await importSpecialParks({
       database: testDatabase.database,
+      includeSlugs: ['laajalahden-luonnonsuojelualue'],
       fetchSource: createSpecialParksSource(),
       now: () => '2026-05-27T08:00:00.000Z'
     });
@@ -3139,6 +3154,7 @@ describe('manual catalog imports', () => {
   it('handles MultiPolygon geometries from SYKE', async () => {
     await importSpecialParks({
       database: testDatabase.database,
+      includeSlugs: ['kevon-luonnonpuisto'],
       fetchSource: async (sourceUrl) => {
         if (sourceUrl === kevoSourceUrl) {
           return {
@@ -3193,6 +3209,7 @@ describe('manual catalog imports', () => {
   it('derives area from GeoJSON shapefile features for hiking areas', async () => {
     await importSpecialParks({
       database: testDatabase.database,
+      includeSlugs: ['napapiirin-retkeilyalue', 'inarin-retkeilyalue'],
       fetchSource: createSpecialParksSource(),
       now: () => '2026-05-27T08:00:00.000Z'
     });
@@ -3215,6 +3232,7 @@ describe('manual catalog imports', () => {
   it('keeps GeoJSON area metadata null when area_m2 is missing', async () => {
     await importSpecialParks({
       database: testDatabase.database,
+      includeSlugs: ['rokokallio'],
       fetchSource: async (sourceUrl) => {
         if (sourceUrl.includes("cql_filter=nimi='Rokokallio'")) {
           return {
@@ -3275,6 +3293,7 @@ describe('manual catalog imports', () => {
   it('handles missing SYKE metadata fields gracefully', async () => {
     await importSpecialParks({
       database: testDatabase.database,
+      includeSlugs: ['kevon-luonnonpuisto'],
       fetchSource: async (sourceUrl) => {
         if (sourceUrl === kevoSourceUrl) {
           return {

@@ -1169,6 +1169,7 @@ describe('API routes', () => {
     await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
+      includeSlugs: ['merenkurkun-maailmanperintoalue'],
       now: () => '2026-05-01T10:00:00.000Z'
     });
 
@@ -1207,6 +1208,12 @@ describe('API routes', () => {
     await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
+      includeSlugs: [
+        'fiskarsin-ruukki',
+        'verla',
+        'kajaanin-linna',
+        'merenkurkun-maailmanperintoalue'
+      ],
       now: () => '2026-05-01T10:00:00.000Z'
     });
 
@@ -1225,7 +1232,7 @@ describe('API routes', () => {
         (park) => park.type && (park.type as { slug: string }).slug === 'cultural-history-area'
       )
     ).toBe(true);
-  }, 15_000);
+  });
 
   it('filters the public park list by the derived category slug', async () => {
     await importPublishedParkFixtures({
