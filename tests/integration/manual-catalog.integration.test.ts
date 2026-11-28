@@ -1,7 +1,12 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { findParkForAreaLinks, listPublicParkAreas } from '../../src/db/park-areas.js';
+import {
+  changeParkAreaLink,
+  findParkForAreaLinks,
+  listParkAreas,
+  listPublicParkAreas
+} from '../../src/db/park-areas.js';
 import {
   createImportRun,
   getParkBySlug,
@@ -11,7 +16,13 @@ import {
   syncParkTypes,
   updateParkRemoved
 } from '../../src/db/repositories.js';
-import { parks, parkTypes, parkVisits, trailAreaLinks } from '../../src/db/schema.js';
+import {
+  parkAreaLinks,
+  parks,
+  parkTypes,
+  parkVisits,
+  trailAreaLinks
+} from '../../src/db/schema.js';
 import {
   listAreaTrailCandidates,
   listAreaTrails,
@@ -28,7 +39,7 @@ import langinkoski from '../../src/importer/special-parks/data/langinkoski.json'
 };
 import { specialParkConfigs } from '../../src/importer/special-parks/index.js';
 import { measureTrailAreaOverlap } from '../../src/importer/trail-area-geometry.js';
-import { createLipasPark, createLipasTrail } from '../fixtures/lipas.js';
+import { createLipasPark, createLipasTrail, parkTypeFixtures } from '../fixtures/lipas.js';
 import { createSpecialParksSource } from '../fixtures/special-parks.js';
 import { importPublishedParkFixtures } from '../helpers/import-published-park-fixtures.js';
 import { createTestDatabase } from '../helpers/test-db.js';
@@ -62,6 +73,60 @@ const kevoSourceUrl =
 
 describe('manual catalog imports', () => {
   let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
+
+  const importNationalUrbanParkParents = async () => {
+    const names = [
+      'Kotkan kansallinen kaupunkipuisto',
+      'Porin kansallinen kaupunkipuisto',
+      'Turun kansallinen kaupunkipuisto',
+      'Porvoon kansallinen kaupunkipuisto',
+      'Kuopion kansallinen kaupunkipuisto',
+      'Hämeenlinnan kansallinen kaupunkipuisto',
+      'Forssan kansallinen kaupunkipuisto',
+      'Savonlinnan kansallinen kaupunkipuisto'
+    ];
+    const coordinates = [
+      [20, 60],
+      [21, 60],
+      [21, 61],
+      [20, 61],
+      [20, 60]
+    ];
+
+    await importParks({
+      database: testDatabase.database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: names.map((name, index) =>
+          createLipasPark({
+            'lipas-id': 7_654_321 + index,
+            name,
+            type: { 'type-code': parkTypeFixtures.outdoorRecreationArea.typeCode },
+            location: {
+              geometries: {
+                type: 'FeatureCollection',
+                features: [
+                  {
+                    type: 'Feature',
+                    geometry: { type: 'Polygon', coordinates: [coordinates] }
+                  }
+                ]
+              }
+            }
+          })
+        )
+      })
+    });
+    for (const name of names) {
+      const parentSlug = name
+        .toLocaleLowerCase('fi-FI')
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/(^-|-$)/g, '');
+      await updateParkRemoved(testDatabase.database, parentSlug, false);
+    }
+  };
 
   beforeEach(async () => {
     testDatabase = await createTestDatabase();
@@ -250,6 +315,78 @@ describe('manual catalog imports', () => {
     expect(area).toMatchObject({ slug, name: 'Uddskatan' });
     expect(area?.boundaryGeoJson.features).toHaveLength(4);
     await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+  });
+
+  it('imports a curated city park area under its configured parent', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'kotkan-kansallinen-kaupunkipuisto';
+    await importParks({
+      database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: [
+          createLipasPark({
+            'lipas-id': 7654321,
+            name: 'Kotkan kansallinen kaupunkipuisto',
+            type: { 'type-code': parkTypeFixtures.outdoorRecreationArea.typeCode },
+            location: {
+              geometries: {
+                type: 'FeatureCollection',
+                features: [
+                  {
+                    type: 'Feature',
+                    geometry: {
+                      type: 'Polygon',
+                      coordinates: [
+                        [
+                          [20, 60],
+                          [21, 60],
+                          [21, 61],
+                          [20, 61],
+                          [20, 60]
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          })
+        ]
+      })
+    });
+    await updateParkRemoved(database, parentSlug, false);
+
+    const options = { database, includeSlugs: ['sapokka'] };
+    const result = await importSpecialParks(options);
+    const parent = await database.query.parks.findFirst({ where: eq(parks.slug, parentSlug) });
+    const area = await database.query.parks.findFirst({ where: eq(parks.slug, 'sapokka') });
+
+    expect(result.newParkAreaLinks).toContainEqual({
+      mainParkSlug: parentSlug,
+      areaSlug: 'sapokka'
+    });
+    await expect(database.select().from(parkAreaLinks)).resolves.toContainEqual({
+      mainParkId: parent!.id,
+      areaId: area!.id
+    });
+
+    await changeParkAreaLink(database, parentSlug, area!.id, 'unlink');
+    await importSpecialParks(options);
+    await expect(listParkAreas(database, parent!.id)).resolves.not.toContainEqual(
+      expect.objectContaining({ slug: 'sapokka' })
+    );
+  });
+
+  it('requires an active parent before importing a curated city park area', async () => {
+    await expect(
+      importSpecialParks({ database: testDatabase.database, includeSlugs: ['sapokka'] })
+    ).rejects.toThrow(
+      'Active parent area kotkan-kansallinen-kaupunkipuisto must exist before sapokka.'
+    );
+    await expect(
+      testDatabase.database.query.parks.findFirst({ where: eq(parks.slug, 'sapokka') })
+    ).resolves.toBeUndefined();
   });
 
   it('imports the four Kätkävaara parcels as one destination without interior outlines', async () => {
@@ -965,6 +1102,7 @@ describe('manual catalog imports', () => {
   });
 
   it('imports all special parks with correct metadata', async () => {
+    await importNationalUrbanParkParents();
     const result = await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
@@ -2532,6 +2670,7 @@ describe('manual catalog imports', () => {
   }, 60_000);
 
   it('keeps all special parks active after LIPAS deactivation', async () => {
+    await importNationalUrbanParkParents();
     await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
@@ -3041,6 +3180,7 @@ describe('manual catalog imports', () => {
   });
 
   it('imports the full special catalog with an empty slug list', async () => {
+    await importNationalUrbanParkParents();
     const result = await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),

@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/25937274",
+        "source_feature_ids": ["way/25937274"],
+        "source_retrieved_at": "2026-11-28",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "processing": "Retrieved from the OSM API full-object endpoint and converted to GeoJSON with osmtogeojson; selected the supplied area object geometry.",
+        "osm_tags": {
+          "name": "Polsanluoto",
+          "place": "islet"
+        }
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.7782881, 61.4909864],
+            [21.778606, 61.4912354],
+            [21.7783316, 61.4913921],
+            [21.7781675, 61.4914372],
+            [21.7780039, 61.4914822],
+            [21.7775264, 61.4914888],
+            [21.7771272, 61.491582],
+            [21.7764425, 61.4918251],
+            [21.7759526, 61.4921057],
+            [21.7759421, 61.4923874],
+            [21.7755853, 61.4926757],
+            [21.7746404, 61.4929551],
+            [21.7742478, 61.4931066],
+            [21.7735257, 61.4934706],
+            [21.7730064, 61.493802],
+            [21.7727788, 61.4935372],
+            [21.7726713, 61.4933496],
+            [21.7727252, 61.4930712],
+            [21.7731292, 61.4924652],
+            [21.773326, 61.49217],
+            [21.7740778, 61.4917989],
+            [21.7743851, 61.4916981],
+            [21.7751283, 61.4914544],
+            [21.7768081, 61.4911294],
+            [21.7782881, 61.4909864]
+          ]
+        ]
+      }
+    }
+  ]
+}

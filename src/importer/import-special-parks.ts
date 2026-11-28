@@ -12,7 +12,7 @@ import { z } from 'zod';
 
 import type { Database } from '../db/database.js';
 import { createImportRun, syncParkTypes, upsertCatalogPark } from '../db/repositories.js';
-import { curatedTrailSources, parks } from '../db/schema.js';
+import { curatedTrailSources, parkAreaLinks, parks } from '../db/schema.js';
 import { applyAreaTrailOverride } from '../db/trail-areas.js';
 import {
   getSupportedParkTypeBySlug,
@@ -270,7 +270,7 @@ export const importSpecialParks = async ({
 
   const publicTrailSlugs: string[] = [];
   const retiredParkSlugs: string[] = [];
-  let newParkAreaLinks: Awaited<ReturnType<typeof reconcileParkAreas>> = [];
+  const newParkAreaLinks: Awaited<ReturnType<typeof reconcileParkAreas>> = [];
   const trailAreaReports: Array<{
     areaSlug: string;
     report: Awaited<ReturnType<typeof reconcileTrailAreas>>;
@@ -372,6 +372,7 @@ export const importSpecialParks = async ({
   await database.transaction(async (tx) => {
     await syncParkTypes(tx);
     const newTrailLinks: { parentSlug: string; trailSlug: string; importRunId: number }[] = [];
+    const newAreaLinks: { areaLipasId: number; areaSlug: string; parentSlug: string }[] = [];
     for (const {
       config,
       featureCount,
@@ -387,18 +388,26 @@ export const importSpecialParks = async ({
         sourceUrl: config.sourceUrl
       });
 
-      if (
-        config.initialParentSlug &&
-        !(await tx.query.parks.findFirst({
+      if (config.initialParentSlug) {
+        const existingPark = await tx.query.parks.findFirst({
           columns: { id: true },
           where: eq(parks.lipasId, config.syntheticLipasId)
-        }))
-      ) {
-        newTrailLinks.push({
-          parentSlug: config.initialParentSlug,
-          trailSlug: config.slug,
-          importRunId
         });
+        if (!existingPark) {
+          if (isTrailTypeCode(parkType.code)) {
+            newTrailLinks.push({
+              parentSlug: config.initialParentSlug,
+              trailSlug: config.slug,
+              importRunId
+            });
+          } else {
+            newAreaLinks.push({
+              areaLipasId: config.syntheticLipasId,
+              areaSlug: config.slug,
+              parentSlug: config.initialParentSlug
+            });
+          }
+        }
       }
       await upsertCatalogPark(tx, {
         areaKm2: metadata.areaKm2,
@@ -469,6 +478,22 @@ export const importSpecialParks = async ({
       }
       results.push({ featureCount, importRunId, name: config.name, slug: config.slug });
     }
+    for (const { areaLipasId, areaSlug, parentSlug } of newAreaLinks) {
+      const parent = await tx.query.parks.findFirst({
+        columns: { id: true, catalogStatus: true, removed: true },
+        where: eq(parks.importedSlug, parentSlug)
+      });
+      if (parent?.catalogStatus !== 'active' || parent.removed) {
+        throw new Error(`Active parent area ${parentSlug} must exist before ${areaSlug}.`);
+      }
+      const area = await tx.query.parks.findFirst({
+        columns: { id: true },
+        where: eq(parks.lipasId, areaLipasId)
+      });
+      // The row was upserted in this transaction before it was queued for linking.
+      await tx.insert(parkAreaLinks).values({ mainParkId: parent.id, areaId: area!.id });
+      newParkAreaLinks.push({ mainParkSlug: parentSlug, areaSlug });
+    }
     for (const { parentSlug, trailSlug, importRunId } of newTrailLinks) {
       const parent = await tx.query.parks.findFirst({
         columns: { slug: true },
@@ -483,7 +508,7 @@ export const importSpecialParks = async ({
       await applyAreaTrailOverride(tx, parent.slug, trail!.id, 'include', importedAt);
     }
     const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
-    if (areas.length) newParkAreaLinks = await reconcileParkAreas(tx);
+    if (areas.length) newParkAreaLinks.push(...(await reconcileParkAreas(tx)));
     if (areas.length && !deferTrailLinks) {
       const report = await reconcileTrailAreas(tx, importedAt);
       publicTrailSlugs.push(...report.newlyHiddenPublicSlugs);

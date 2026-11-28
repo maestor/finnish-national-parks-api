@@ -1,0 +1,69 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/relation/17319541",
+        "source_feature_ids": ["relation/17319541"],
+        "source_retrieved_at": "2026-11-28",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "processing": "Retrieved from the OSM API full-object endpoint and converted to GeoJSON with osmtogeojson; selected the supplied area object geometry.",
+        "osm_tags": {
+          "leisure": "nature_reserve",
+          "name": "Linnamäki",
+          "name:fi": "Linnamäki",
+          "name:sv": "Borgbacken",
+          "note": "This is nature conservation area polygon, fort nodes are inside the areas",
+          "type": "multipolygon"
+        },
+        "source_designation": "leisure=nature_reserve"
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [25.6469422, 60.4004923],
+              [25.6467376, 60.4002555],
+              [25.6467259, 60.4001155],
+              [25.6468808, 60.3997343],
+              [25.6470211, 60.3996361],
+              [25.6472403, 60.3996087],
+              [25.6475384, 60.3996737],
+              [25.6480704, 60.4000664],
+              [25.6485527, 60.4003465],
+              [25.648202, 60.4004692],
+              [25.6480178, 60.4005341],
+              [25.6478103, 60.4005486],
+              [25.6474566, 60.4005313],
+              [25.6472023, 60.4004908],
+              [25.6469422, 60.4004923]
+            ]
+          ],
+          [
+            [
+              [25.6518001, 60.4003907],
+              [25.6515145, 60.4002023],
+              [25.6509871, 60.3998544],
+              [25.6510488, 60.3995468],
+              [25.6514142, 60.3991605],
+              [25.6520481, 60.3989689],
+              [25.6522633, 60.3989038],
+              [25.6527521, 60.3989241],
+              [25.6532204, 60.3990919],
+              [25.6535549, 60.399341],
+              [25.6537762, 60.3997502],
+              [25.6536269, 60.3999612],
+              [25.6526955, 60.400195],
+              [25.6521604, 60.4003704],
+              [25.6518001, 60.4003907]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

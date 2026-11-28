@@ -3,6 +3,19 @@ import type { MuseovirastoRkyAreaSeed } from '../types.js';
 export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   {
     displayTypeName: null,
+    initialParentSlug: 'forssan-kansallinen-kaupunkipuisto',
+    locationLabel: 'Forssa',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1881',
+    name: 'Forssan kehräämöalue',
+    parkTypeSlug: 'cultural-history-area',
+    postalOffice: 'Forssa',
+    slug: 'forssan-teollisuusyhdyskunta',
+    sourceObjectId: 914,
+    sourceName: 'Forssan teollisuusyhdyskunta',
+    syntheticLipasId: 9_002_521
+  },
+  {
+    displayTypeName: null,
     locationLabel: 'Lentosatamantie 60',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5176',
     name: 'Saksalaisten sotilaiden hautausmaa',

@@ -69,6 +69,7 @@ export type DestinationAreaSeed = {
 export type MuseovirastoRkyAreaSeed = {
   displayTypeName: string | null;
   excludedSourceNames?: string[];
+  initialParentSlug?: string;
   locationLabel?: string;
   markerPoint?: {
     lat: number;
@@ -81,6 +82,7 @@ export type MuseovirastoRkyAreaSeed = {
   postalOffice?: string | null;
   slug: string;
   sourceFeatureName?: string;
+  sourceObjectId?: number;
   sourceName: string;
   syntheticLipasId: number;
 };

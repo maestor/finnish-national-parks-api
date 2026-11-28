@@ -1,5 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
+import forssanRkyArea from './museovirasto-forssan-teollisuusyhdyskunta.json' with { type: 'json' };
 
 const merenkurkkuSourceUrl =
   'https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:maailmanperinto_alue&outputFormat=application/json&srsName=EPSG:4326';
@@ -757,6 +758,16 @@ export const createSpecialParksSource = () => {
       return JSON.parse(
         await readFile(new URL('./museovirasto-vihdin-kirkonkyla.json', import.meta.url), 'utf-8')
       );
+    }
+
+    if (sourceUrl.includes(encodeURIComponent("kohdenimi='Forssan teollisuusyhdyskunta'"))) {
+      if (!sourceUrl.includes(encodeURIComponent('OBJECTID=914'))) {
+        throw new Error('The Forssa area import must select the larger RKY feature.');
+      }
+      return {
+        ...forssanRkyArea,
+        features: forssanRkyArea.features.filter((feature) => feature.properties.OBJECTID === 914)
+      };
     }
 
     if (
