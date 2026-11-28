@@ -243,6 +243,7 @@ const extractSykeMetadata = (
 
 type ImportSpecialParksOptions = {
   database: Database;
+  reconciliationDatabase?: Database;
   fetchSource?: (sourceUrl: string) => Promise<unknown>;
   includeSlugs?: string[];
   deferTrailLinks?: boolean;
@@ -261,13 +262,13 @@ export class SpecialParkLinkReconciliationError extends Error {
     cause: unknown
   ) {
     super(
-      'Special parks and curated links were committed. Rerun the import to finish automatic links.',
+      'Special parks and curated links were committed. Run import:special-parks with --reconcile-only to finish automatic links.',
       { cause }
     );
   }
 }
 
-const reconcileSpecialParkLinks = async (
+export const reconcileSpecialParkLinks = async (
   database: Database,
   importedAt: string,
   deferTrailLinks: boolean
@@ -296,6 +297,7 @@ const reconcileSpecialParkLinks = async (
 
 export const importSpecialParks = async ({
   database,
+  reconciliationDatabase = database,
   fetchSource = defaultFetchSource,
   includeSlugs,
   deferTrailLinks = false,
@@ -602,7 +604,7 @@ export const importSpecialParks = async ({
   const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
   if (areas.length) {
     const { parkLinks, trailReport } = await reconcileSpecialParkLinks(
-      database,
+      reconciliationDatabase,
       importedAt,
       deferTrailLinks
     ).catch((cause: unknown) => {

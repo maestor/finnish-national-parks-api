@@ -1,19 +1,31 @@
 import { createDatabaseClient } from '../db/client.js';
 import { createDatabase } from '../db/database.js';
-import { migrateDatabase } from '../db/migrate.js';
+import { getPendingMigrationNames, migrateDatabase } from '../db/migrate.js';
 import {
   importSpecialParks,
+  reconcileSpecialParkLinks,
   SpecialParkLinkReconciliationError
 } from '../importer/import-special-parks.js';
 import { reportParkAreaLinks } from './report-park-area-links.js';
 
 const args = process.argv.slice(2);
+const reconcileOnly = args.includes('--reconcile-only');
 const deferTrailLinks = args.includes('--defer-trail-links');
 const includeSlugs = args.filter((arg) => arg !== '--defer-trail-links');
+if (reconcileOnly && args.length !== 1) {
+  throw new Error('--reconcile-only must be used without other arguments.');
+}
 if (deferTrailLinks && includeSlugs.length === 0) {
   throw new Error('--defer-trail-links requires explicit area slugs.');
 }
-const client = createDatabaseClient();
+
+// Geometry calculations can outlast the upstream HTTP connection's idle timeout.
+const reconciliationClient = createDatabaseClient({ reuseHttpConnections: false });
+const client =
+  !reconcileOnly && reconciliationClient.protocol === 'http'
+    ? createDatabaseClient()
+    : reconciliationClient;
+const reconciliationDatabase = createDatabase(reconciliationClient);
 
 type ImportResult = Awaited<ReturnType<typeof importSpecialParks>>;
 
@@ -29,32 +41,57 @@ const reportCacheExpiry = (slugs: string[]) => {
   if (slugs.length) console.log(`Expire these public park URLs immediately: ${slugs.join(', ')}`);
 };
 
+const reportTrailLinks = (
+  scope: string,
+  report: ImportResult['trailAreaReports'][number]['report']
+) => {
+  console.log(
+    `${scope}: ${report.automaticLinks} automatic trail links; ${report.manualExclusions} manual exclusions.`
+  );
+};
+
 try {
-  await migrateDatabase(client);
-  const result = await importSpecialParks({
-    database: createDatabase(client),
-    deferTrailLinks,
-    ...(includeSlugs.length > 0 ? { includeSlugs } : {})
-  });
-
-  reportImports(result);
-  if (deferTrailLinks) console.log('Trail link reconciliation deferred for this import.');
-  reportCacheExpiry([...result.publicTrailSlugs, ...result.retiredParkSlugs]);
-
-  for (const { areaSlug, report } of result.trailAreaReports) {
-    console.log(
-      `${areaSlug}: ${report.automaticLinks} automatic trail links; ${report.manualExclusions} manual exclusions.`
+  if (reconcileOnly) {
+    const pending = await getPendingMigrationNames(client);
+    if (pending.length) {
+      throw new Error(
+        `Apply pending database migrations before reconciliation: ${pending.join(', ')}`
+      );
+    }
+    const { parkLinks, trailReport } = await reconcileSpecialParkLinks(
+      reconciliationDatabase,
+      new Date().toISOString(),
+      false
     );
-  }
+    reportTrailLinks('Existing catalog', trailReport!);
+    reportCacheExpiry(trailReport!.newlyHiddenPublicSlugs);
+    reportParkAreaLinks(parkLinks);
+  } else {
+    await migrateDatabase(client);
+    const result = await importSpecialParks({
+      database: createDatabase(client),
+      reconciliationDatabase,
+      deferTrailLinks,
+      ...(includeSlugs.length > 0 ? { includeSlugs } : {})
+    });
 
-  reportParkAreaLinks(result.newParkAreaLinks);
-} catch (error) {
-  if (error instanceof SpecialParkLinkReconciliationError) {
-    reportImports(error.catalogResult);
-    reportCacheExpiry(error.catalogResult.retiredParkSlugs);
-    reportParkAreaLinks(error.catalogResult.newParkAreaLinks);
+    reportImports(result);
+    if (deferTrailLinks) console.log('Trail link reconciliation deferred for this import.');
+    reportCacheExpiry([...result.publicTrailSlugs, ...result.retiredParkSlugs]);
+
+    for (const { areaSlug, report } of result.trailAreaReports) reportTrailLinks(areaSlug, report);
+
+    reportParkAreaLinks(result.newParkAreaLinks);
   }
-  throw error;
+} catch (error) {
+  if (!(error instanceof SpecialParkLinkReconciliationError)) throw error;
+  reportImports(error.catalogResult);
+  reportCacheExpiry(error.catalogResult.retiredParkSlugs);
+  reportParkAreaLinks(error.catalogResult.newParkAreaLinks);
+  console.error(error.message);
+  console.error(error.cause);
+  process.exitCode = 1;
 } finally {
+  if (reconciliationClient !== client) reconciliationClient.close();
   client.close();
 }

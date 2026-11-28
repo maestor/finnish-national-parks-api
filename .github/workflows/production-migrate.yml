@@ -9,6 +9,10 @@ on:
       special_park_slugs:
         description: Reimport these special parks (space-separated slugs)
         type: string
+      reconcile_special_park_links:
+        description: Finish automatic links for already imported special parks
+        type: boolean
+        default: false
       refresh_osm:
         description: Refresh supplemental OpenStreetMap trails
         type: boolean
@@ -89,7 +93,7 @@ jobs:
   import-production-catalog:
     name: Import changed production catalog data
     needs: migrate-production-database
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.refresh_osm || inputs.special_park_slugs != '')
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.refresh_osm || inputs.special_park_slugs != '' || inputs.reconcile_special_park_links)
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -214,6 +218,13 @@ jobs:
           mapfile -t slugs < <(jq -r '.special.changed[]' <<< "$CATALOG_PLAN")
           (( ${#slugs[@]} > 0 ))
           npm run import:special-parks -- "${slugs[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Finish automatic links for existing parks
+        if: inputs.reconcile_special_park_links && fromJSON(steps.plan.outputs.json).special.changed[0] == null
+        env:
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: npm run import:special-parks -- --reconcile-only 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Import affected curated trails
         if: steps.plan.outputs.has_imports == 'true' && fromJSON(steps.plan.outputs.json).linked.changed[0] != null

@@ -1,3 +1,6 @@
+import { execFile } from 'node:child_process';
+import { dirname, resolve } from 'node:path';
+import { promisify } from 'node:util';
 import { eq } from 'drizzle-orm';
 import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
 import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp.js';
@@ -7,6 +10,7 @@ import { createApp } from '../../src/app.js';
 import { publicHomeSummaryResponseSchema, visitSchema } from '../../src/contracts/parks.js';
 import { createTrip, reassignParkVisits } from '../../src/db/repositories.js';
 import {
+  importRuns,
   parkAreaAutoLinkExclusions,
   parkAreaLinks,
   parks,
@@ -603,6 +607,38 @@ it('rejects stale automatic links after a concurrent exclusion and preserves the
   expect(await db.database.select().from(parkAreaLinks)).toEqual([]);
   expect((await importNestedSpecialPark()).newParkAreaLinks).toEqual([]);
   expect(await db.database.select().from(parkAreaAutoLinkExclusions)).toHaveLength(1);
+});
+
+it('resumes automatic linking after a partial special-park import without importing the park again', async () => {
+  const batch = vi.spyOn(db.client, 'batch').mockRejectedValueOnce(new Error('Connection closed'));
+  try {
+    await expect(importNestedSpecialPark()).rejects.toBeInstanceOf(
+      SpecialParkLinkReconciliationError
+    );
+  } finally {
+    batch.mockRestore();
+  }
+  expect(await db.database.select().from(parkAreaLinks)).toEqual([]);
+  const runs = await db.database.select().from(importRuns);
+  const file = String((await db.client.execute('PRAGMA database_list')).rows[0]!.file);
+
+  await promisify(execFile)(
+    process.execPath,
+    [
+      '--import',
+      resolve('node_modules/tsx/dist/esm/index.mjs'),
+      resolve('src/cli/import-special-parks.ts'),
+      '--reconcile-only'
+    ],
+    {
+      cwd: dirname(file),
+      env: { DATABASE_URL: `file:${file}`, NODE_ENV: 'test', PATH: process.env.PATH }
+    }
+  );
+
+  const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
+  expect(await detail.json()).toMatchObject({ linkedAreas: [{ slug: nestedSpecialParkSlug }] });
+  expect(await db.database.select().from(importRuns)).toEqual(runs);
 });
 
 it('skips unusable stored polygons without failing area reconciliation', async () => {
