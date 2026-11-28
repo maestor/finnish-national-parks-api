@@ -76,16 +76,21 @@ export const buildSykeGeologicalRockAreaSourceUrl = (sourceName: string) => {
 export const buildMuseovirastoRkyAreaSourceUrl = ({
   excludedSourceNames = [],
   sourceFeatureName,
+  sourceObjectId,
   sourceName
 }: {
   excludedSourceNames?: string[];
   sourceFeatureName?: string;
+  sourceObjectId?: number;
   sourceName: string;
 }) => {
   const filters = [`kohdenimi='${sourceName}'`];
 
   if (sourceFeatureName) {
     filters.push(`nimi='${sourceFeatureName}'`);
+  }
+  if (sourceObjectId !== undefined) {
+    filters.push(`OBJECTID=${sourceObjectId}`);
   }
 
   for (const excludedSourceName of excludedSourceNames) {
@@ -150,6 +155,7 @@ export const createMuseovirastoSpecialParkConfig = ({
 export const createMuseovirastoRkyAreaConfig = ({
   displayTypeName,
   excludedSourceNames,
+  initialParentSlug,
   locationLabel,
   markerPoint,
   parkUrl,
@@ -159,10 +165,12 @@ export const createMuseovirastoRkyAreaConfig = ({
   postalOffice,
   slug,
   sourceFeatureName,
+  sourceObjectId,
   sourceName,
   syntheticLipasId
 }: MuseovirastoRkyAreaSeed): SpecialParkConfig => ({
   displayTypeName: normalizeSpecialParkDisplayTypeName(name, displayTypeName),
+  ...(initialParentSlug ? { initialParentSlug } : {}),
   locationLabel: locationLabel ?? name,
   ...(markerPoint ? { markerPoint } : {}),
   parkUrl,
@@ -176,6 +184,7 @@ export const createMuseovirastoRkyAreaConfig = ({
   sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
     ...(excludedSourceNames ? { excludedSourceNames } : {}),
     ...(sourceFeatureName ? { sourceFeatureName } : {}),
+    ...(sourceObjectId !== undefined ? { sourceObjectId } : {}),
     sourceName
   }),
   syntheticLipasId

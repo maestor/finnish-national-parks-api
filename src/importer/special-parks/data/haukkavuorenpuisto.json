@@ -1,0 +1,54 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/1031964301",
+        "source_feature_ids": ["way/1031964301"],
+        "source_retrieved_at": "2026-11-28",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "processing": "Retrieved from the OSM API full-object endpoint and converted to GeoJSON with osmtogeojson; selected the supplied area object geometry.",
+        "osm_tags": {
+          "leisure": "park",
+          "name": "Haukkavuorenpuisto"
+        },
+        "source_designation": "leisure=park"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.9268859, 60.4606863],
+            [26.9277266, 60.4606278],
+            [26.9278949, 60.4606161],
+            [26.9282418, 60.460592],
+            [26.9283079, 60.4601314],
+            [26.92831, 60.4601165],
+            [26.9288014, 60.4598384],
+            [26.9291424, 60.4590304],
+            [26.9291517, 60.4590084],
+            [26.9304214, 60.4583752],
+            [26.9313207, 60.4587723],
+            [26.9314703, 60.4589032],
+            [26.9315007, 60.459212],
+            [26.9316817, 60.4594432],
+            [26.9307716, 60.4599849],
+            [26.9301497, 60.4603604],
+            [26.9306648, 60.460561],
+            [26.9302159, 60.4609326],
+            [26.9300665, 60.4612753],
+            [26.9294604, 60.4616602],
+            [26.9293514, 60.4616133],
+            [26.9280676, 60.4610611],
+            [26.9275818, 60.4613517],
+            [26.9270636, 60.461109],
+            [26.9268859, 60.4606863]
+          ]
+        ]
+      }
+    }
+  ]
+}

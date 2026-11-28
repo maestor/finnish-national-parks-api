@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/1075948778",
+        "source_feature_ids": ["way/1075948778"],
+        "source_retrieved_at": "2026-11-28",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "processing": "Retrieved from the OSM API full-object endpoint and converted to GeoJSON with osmtogeojson; selected the supplied area object geometry.",
+        "osm_tags": {
+          "leisure": "garden",
+          "name": "Pionipuisto",
+          "operator": "Suomen Pioniseura ry",
+          "operator:type": "association",
+          "website": "https://pioniseura.fi/"
+        },
+        "source_designation": "leisure=garden"
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.9368476, 60.4547892],
+            [26.936825, 60.4546815],
+            [26.9368102, 60.4545558],
+            [26.9368221, 60.4542898],
+            [26.937132, 60.4543022],
+            [26.9372646, 60.4543873],
+            [26.9373283, 60.4546198],
+            [26.9372004, 60.4547121],
+            [26.9370045, 60.4547632],
+            [26.9368476, 60.4547892]
+          ]
+        ]
+      }
+    }
+  ]
+}

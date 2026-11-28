@@ -621,6 +621,11 @@ as long as they are linked. Imports preserve the stored visibility setting,
 which applies again on unlink, and keep saved visit assignments. Retired
 areas stay in history.
 
+Curated special areas can set `initialParentSlug` to create a specific parent
+link on their first import, including when their boundary does not meet the
+automatic overlap threshold. Import the active parent first. Later special-area
+imports preserve admin link changes.
+
 Production Migration applies links to existing records when it installs the
 exclusion migration. To repeat this operation in production, run that workflow
 with **Link qualifying existing park areas** enabled. To preview or apply
