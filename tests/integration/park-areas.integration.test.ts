@@ -6,10 +6,19 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import { publicHomeSummaryResponseSchema, visitSchema } from '../../src/contracts/parks.js';
 import { createTrip, reassignParkVisits } from '../../src/db/repositories.js';
-import { parkAreaLinks, parks, parkVisits, visitAreas } from '../../src/db/schema.js';
+import {
+  parkAreaAutoLinkExclusions,
+  parkAreaLinks,
+  parks,
+  parkVisits,
+  visitAreas
+} from '../../src/db/schema.js';
 import { createSessionToken } from '../../src/http/session.js';
 import { importParks } from '../../src/importer/import-parks.js';
-import { importSpecialParks } from '../../src/importer/import-special-parks.js';
+import {
+  importSpecialParks,
+  SpecialParkLinkReconciliationError
+} from '../../src/importer/import-special-parks.js';
 import { reconcileParkAreas } from '../../src/importer/reconcile-park-areas.js';
 import { createLipasPark } from '../fixtures/lipas.js';
 import { createTestDatabase } from '../helpers/test-db.js';
@@ -494,7 +503,33 @@ it('links a special-park area against an existing LIPAS main park', async () => 
   expect((await importSpecialParks(options)).newParkAreaLinks).toEqual([]);
 });
 
-it('commits a special park and its area link before an idle database connection expires', async () => {
+const nestedSpecialParkSlug = 'arboretum-mustila';
+const importNestedSpecialPark = () =>
+  importSpecialParks({
+    database: db.database,
+    includeSlugs: [nestedSpecialParkSlug],
+    fetchSource: async () => ({
+      type: 'FeatureCollection',
+      features: [
+        {
+          type: 'Feature',
+          geometry: {
+            type: 'Polygon',
+            coordinates: [
+              [
+                [24.1, 60.1],
+                [24.2, 60.1],
+                [24.2, 60.2],
+                [24.1, 60.1]
+              ]
+            ]
+          }
+        }
+      ]
+    })
+  });
+
+it('imports a special park and its automatic link when one polygon exceeds the transaction deadline', async () => {
   let time = 0;
   const clock = vi.spyOn(Date, 'now').mockImplementation(() => time);
   const read = GeoJSONReader.prototype.read;
@@ -502,52 +537,38 @@ it('commits a special park and its area link before an idle database connection 
     this: GeoJSONReader,
     geometry
   ) {
-    time += 600;
+    time += 6000;
     return read.call(this, geometry);
   });
   const openTransaction = db.client.transaction.bind(db.client);
   const transaction = vi.spyOn(db.client, 'transaction').mockImplementation(async (...args) => {
     const tx = await openTransaction(...args);
     const execute = tx.execute.bind(tx);
-    let lastQuery = time;
-    vi.spyOn(tx, 'execute').mockImplementation(async (statement) => {
-      if (time - lastQuery >= 2000) {
+    const commit = tx.commit.bind(tx);
+    const startedAt = time;
+    const checkDeadline = () => {
+      if (time - startedAt >= 5000) {
         throw new TypeError('fetch failed', {
           cause: Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' })
         });
       }
-      lastQuery = time;
+    };
+    vi.spyOn(tx, 'execute').mockImplementation(async (statement) => {
+      checkDeadline();
       return execute(statement);
+    });
+    vi.spyOn(tx, 'commit').mockImplementation(async () => {
+      checkDeadline();
+      await commit();
     });
     return tx;
   });
 
-  const slug = 'arboretum-mustila';
   try {
-    const imported = await importSpecialParks({
-      database: db.database,
-      includeSlugs: [slug],
-      fetchSource: async () => ({
-        type: 'FeatureCollection',
-        features: [
-          {
-            type: 'Feature',
-            geometry: {
-              type: 'Polygon',
-              coordinates: [
-                [
-                  [24.1, 60.1],
-                  [24.2, 60.1],
-                  [24.2, 60.2],
-                  [24.1, 60.1]
-                ]
-              ]
-            }
-          }
-        ]
-      })
-    });
-    expect(imported.newParkAreaLinks).toEqual([{ mainParkSlug: main, areaSlug: slug }]);
+    const imported = await importNestedSpecialPark();
+    expect(imported.newParkAreaLinks).toEqual([
+      { mainParkSlug: main, areaSlug: nestedSpecialParkSlug }
+    ]);
   } finally {
     transaction.mockRestore();
     geometryReader.mockRestore();
@@ -555,7 +576,33 @@ it('commits a special park and its area link before an idle database connection 
   }
 
   const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
-  expect(await detail.json()).toMatchObject({ linkedAreas: [{ slug }] });
+  expect(await detail.json()).toMatchObject({ linkedAreas: [{ slug: nestedSpecialParkSlug }] });
+});
+
+it('rejects stale automatic links after a concurrent exclusion and preserves the imported park', async () => {
+  const executeBatch = db.client.batch.bind(db.client);
+  const batch = vi.spyOn(db.client, 'batch').mockImplementationOnce(async (...args) => {
+    const area = await db.database.query.parks.findFirst({
+      columns: { id: true },
+      where: eq(parks.slug, nestedSpecialParkSlug)
+    });
+    await db.database.insert(parkAreaAutoLinkExclusions).values({ areaId: area!.id });
+    return executeBatch(...args);
+  });
+  try {
+    const imported = importNestedSpecialPark();
+    await expect(imported).rejects.toBeInstanceOf(SpecialParkLinkReconciliationError);
+    await expect(imported).rejects.toMatchObject({
+      catalogResult: { results: [{ slug: nestedSpecialParkSlug }] },
+      cause: { message: expect.stringContaining('catalog_link_revision_matches') }
+    });
+  } finally {
+    batch.mockRestore();
+  }
+
+  expect(await db.database.select().from(parkAreaLinks)).toEqual([]);
+  expect((await importNestedSpecialPark()).newParkAreaLinks).toEqual([]);
+  expect(await db.database.select().from(parkAreaAutoLinkExclusions)).toHaveLength(1);
 });
 
 it('skips unusable stored polygons without failing area reconciliation', async () => {

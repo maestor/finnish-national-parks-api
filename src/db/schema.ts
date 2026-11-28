@@ -460,6 +460,11 @@ export const publicDataVersions = sqliteTable('public_data_versions', {
   updatedAt: text('updated_at').notNull()
 });
 
+export const catalogLinkRevision = sqliteTable('catalog_link_revision', {
+  id: integer('id').primaryKey(),
+  revision: integer('revision').notNull()
+});
+
 export const tripPlannerBudgetWindows = sqliteTable(
   'trip_planner_budget_windows',
   {

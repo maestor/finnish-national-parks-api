@@ -103,7 +103,8 @@ describe('migrateDatabase', () => {
       '0052_curated_trail_sources.sql',
       '0053_area_link_only_trails.sql',
       '0054_park_areas.sql',
-      '0055_park_area_auto_link_exclusions.sql'
+      '0055_park_area_auto_link_exclusions.sql',
+      '0056_catalog_link_revision.sql'
     ]);
     expect(parkTypes.rows.map((row) => String(row.slug))).toEqual([
       'outdoor-recreation-area',
@@ -346,7 +347,8 @@ describe('migrateDatabase', () => {
       '0052_curated_trail_sources.sql',
       '0053_area_link_only_trails.sql',
       '0054_park_areas.sql',
-      '0055_park_area_auto_link_exclusions.sql'
+      '0055_park_area_auto_link_exclusions.sql',
+      '0056_catalog_link_revision.sql'
     ]);
     expect(schemaMigrationTableBeforeApply.rows).toEqual([]);
     expect(pendingAfterApply).toEqual([]);
