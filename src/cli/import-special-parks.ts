@@ -1,7 +1,10 @@
 import { createDatabaseClient } from '../db/client.js';
 import { createDatabase } from '../db/database.js';
 import { migrateDatabase } from '../db/migrate.js';
-import { importSpecialParks } from '../importer/import-special-parks.js';
+import {
+  importSpecialParks,
+  SpecialParkLinkReconciliationError
+} from '../importer/import-special-parks.js';
 import { reportParkAreaLinks } from './report-park-area-links.js';
 
 const args = process.argv.slice(2);
@@ -12,32 +15,46 @@ if (deferTrailLinks && includeSlugs.length === 0) {
 }
 const client = createDatabaseClient();
 
-await migrateDatabase(client);
+type ImportResult = Awaited<ReturnType<typeof importSpecialParks>>;
 
-const result = await importSpecialParks({
-  database: createDatabase(client),
-  deferTrailLinks,
-  ...(includeSlugs.length > 0 ? { includeSlugs } : {})
-});
+const reportImports = ({ results }: Pick<ImportResult, 'results'>) => {
+  for (const park of results) {
+    console.log(
+      `Imported ${park.name} from ${park.featureCount} source features in run ${park.importRunId}.`
+    );
+  }
+};
 
-await client.close();
+const reportCacheExpiry = (slugs: string[]) => {
+  if (slugs.length) console.log(`Expire these public park URLs immediately: ${slugs.join(', ')}`);
+};
 
-for (const park of result.results) {
-  console.log(
-    `Imported ${park.name} from ${park.featureCount} source features in run ${park.importRunId}.`
-  );
+try {
+  await migrateDatabase(client);
+  const result = await importSpecialParks({
+    database: createDatabase(client),
+    deferTrailLinks,
+    ...(includeSlugs.length > 0 ? { includeSlugs } : {})
+  });
+
+  reportImports(result);
+  if (deferTrailLinks) console.log('Trail link reconciliation deferred for this import.');
+  reportCacheExpiry([...result.publicTrailSlugs, ...result.retiredParkSlugs]);
+
+  for (const { areaSlug, report } of result.trailAreaReports) {
+    console.log(
+      `${areaSlug}: ${report.automaticLinks} automatic trail links; ${report.manualExclusions} manual exclusions.`
+    );
+  }
+
+  reportParkAreaLinks(result.newParkAreaLinks);
+} catch (error) {
+  if (error instanceof SpecialParkLinkReconciliationError) {
+    reportImports(error.catalogResult);
+    reportCacheExpiry(error.catalogResult.retiredParkSlugs);
+    reportParkAreaLinks(error.catalogResult.newParkAreaLinks);
+  }
+  throw error;
+} finally {
+  client.close();
 }
-
-if (deferTrailLinks) console.log('Trail link reconciliation deferred for this import.');
-
-const affectedPublicSlugs = [...result.publicTrailSlugs, ...result.retiredParkSlugs];
-if (affectedPublicSlugs.length)
-  console.log(`Expire these public park URLs immediately: ${affectedPublicSlugs.join(', ')}`);
-
-for (const { areaSlug, report } of result.trailAreaReports) {
-  console.log(
-    `${areaSlug}: ${report.automaticLinks} automatic trail links; ${report.manualExclusions} manual exclusions.`
-  );
-}
-
-reportParkAreaLinks(result.newParkAreaLinks);

@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { eq } from 'drizzle-orm';
+import { eq, inArray, or, sql } from 'drizzle-orm';
 import type Geometry from 'jsts/org/locationtech/jts/geom/Geometry.js';
 import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
 import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
@@ -11,8 +11,13 @@ import IsValidOp from 'jsts/org/locationtech/jts/operation/valid/IsValidOp.js';
 import { z } from 'zod';
 
 import type { Database } from '../db/database.js';
-import { createImportRun, syncParkTypes, upsertCatalogPark } from '../db/repositories.js';
-import { curatedTrailSources, parkAreaLinks, parks } from '../db/schema.js';
+import {
+  createImportRun,
+  syncParkTypes,
+  type UpsertCatalogParkInput,
+  upsertCatalogParks
+} from '../db/repositories.js';
+import { catalogLinkRevision, curatedTrailSources, parkAreaLinks, parks } from '../db/schema.js';
 import { applyAreaTrailOverride } from '../db/trail-areas.js';
 import {
   getSupportedParkTypeBySlug,
@@ -21,11 +26,14 @@ import {
 } from '../parks/park-types.js';
 import type { GeoJsonFeatureCollection, LineStringGeometry, PolygonGeometry } from './geometry.js';
 import { deriveBoundingBox } from './geometry.js';
-import { reconcileParkAreas } from './reconcile-park-areas.js';
-import { reconcileTrailAreas } from './reconcile-trail-areas.js';
+import { planParkAreaLinks } from './reconcile-park-areas.js';
+import { planTrailAreaLinks } from './reconcile-trail-areas.js';
 import { extractHikingAreaMetadata } from './special-parks/builders.js';
 import { specialParkConfigs } from './special-parks/index.js';
 import type { BoundaryUnion } from './special-parks/types.js';
+
+const IMPORT_BATCH_SIZE = 10;
+const IMPORT_BATCH_GEOMETRY_BYTES = 1024 * 1024;
 
 const coordinateSchema = z.tuple([z.number(), z.number()]).rest(z.number());
 
@@ -241,6 +249,51 @@ type ImportSpecialParksOptions = {
   now?: () => string;
 };
 
+type SpecialParkCatalogResult = {
+  results: { featureCount: number; importRunId: number; name: string; slug: string }[];
+  retiredParkSlugs: string[];
+  newParkAreaLinks: { mainParkSlug: string; areaSlug: string }[];
+};
+
+export class SpecialParkLinkReconciliationError extends Error {
+  constructor(
+    readonly catalogResult: SpecialParkCatalogResult,
+    cause: unknown
+  ) {
+    super(
+      'Special parks and curated links were committed. Rerun the import to finish automatic links.',
+      { cause }
+    );
+  }
+}
+
+const reconcileSpecialParkLinks = async (
+  database: Database,
+  importedAt: string,
+  deferTrailLinks: boolean
+) => {
+  const [revision] = await database.select().from(catalogLinkRevision);
+  const parkPlan = await planParkAreaLinks(database);
+  const trailPlan = deferTrailLinks
+    ? null
+    : await planTrailAreaLinks(database, importedAt, 'catalog');
+
+  // A stale revision violates the named CHECK constraint and rolls back the batch.
+  const guard = database.update(catalogLinkRevision).set({
+    revision: sql`CASE WHEN ${catalogLinkRevision.revision} = ${revision!.revision} THEN ${catalogLinkRevision.revision} ELSE -1 END`
+  });
+  await database.batch([
+    guard,
+    ...parkPlan.map(({ values }) => database.insert(parkAreaLinks).values(values)),
+    ...(trailPlan?.statements ?? [])
+  ]);
+
+  return {
+    parkLinks: parkPlan.map(({ mainParkSlug, areaSlug }) => ({ mainParkSlug, areaSlug })),
+    trailReport: trailPlan?.report
+  };
+};
+
 export const importSpecialParks = async ({
   database,
   fetchSource = defaultFetchSource,
@@ -269,24 +322,19 @@ export const importSpecialParks = async ({
       : specialParkConfigs;
 
   const publicTrailSlugs: string[] = [];
-  const retiredParkSlugs: string[] = [];
-  const newParkAreaLinks: Awaited<ReturnType<typeof reconcileParkAreas>> = [];
+  const retiredParkSlugs: SpecialParkCatalogResult['retiredParkSlugs'] = [];
+  const newParkAreaLinks: SpecialParkCatalogResult['newParkAreaLinks'] = [];
   const trailAreaReports: Array<{
     areaSlug: string;
-    report: Awaited<ReturnType<typeof reconcileTrailAreas>>;
+    report: Awaited<ReturnType<typeof planTrailAreaLinks>>['report'];
   }> = [];
-  const results: Array<{
-    featureCount: number;
-    importRunId: number;
-    name: string;
-    slug: string;
-  }> = [];
+  const results: SpecialParkCatalogResult['results'] = [];
 
   const prepared: Array<{
     config: (typeof selectedConfigs)[number];
     featureCount: number;
     metadata: { areaKm2: number | null; establishmentYear: number | null };
-    boundaryGeoJson: GeoJsonFeatureCollection;
+    boundaryGeojson: string;
     boundingBox: ReturnType<typeof deriveBoundingBox>;
     parkType: ReturnType<typeof getSupportedParkTypeBySlug>;
   }> = [];
@@ -363,7 +411,7 @@ export const importSpecialParks = async ({
       config,
       featureCount: sourceFeatures.length,
       metadata,
-      boundaryGeoJson,
+      boundaryGeojson: JSON.stringify(boundaryGeoJson),
       boundingBox,
       parkType
     });
@@ -373,11 +421,31 @@ export const importSpecialParks = async ({
     await syncParkTypes(tx);
     const newTrailLinks: { parentSlug: string; trailSlug: string; importRunId: number }[] = [];
     const newAreaLinks: { areaLipasId: number; areaSlug: string; parentSlug: string }[] = [];
+    const existingLipasIds = new Set(
+      (
+        await tx
+          .select({ lipasId: parks.lipasId })
+          .from(parks)
+          .where(
+            inArray(
+              parks.lipasId,
+              prepared.map(({ config }) => config.syntheticLipasId)
+            )
+          )
+      ).map(({ lipasId }) => lipasId)
+    );
+    let parkBatch: UpsertCatalogParkInput[] = [];
+    let batchGeometryBytes = 0;
+    const flushParkBatch = async () => {
+      await upsertCatalogParks(tx, parkBatch);
+      parkBatch = [];
+      batchGeometryBytes = 0;
+    };
     for (const {
       config,
       featureCount,
       metadata,
-      boundaryGeoJson,
+      boundaryGeojson,
       boundingBox,
       parkType
     } of prepared) {
@@ -388,34 +456,35 @@ export const importSpecialParks = async ({
         sourceUrl: config.sourceUrl
       });
 
-      if (config.initialParentSlug) {
-        const existingPark = await tx.query.parks.findFirst({
-          columns: { id: true },
-          where: eq(parks.lipasId, config.syntheticLipasId)
-        });
-        if (!existingPark) {
-          if (isTrailTypeCode(parkType.code)) {
-            newTrailLinks.push({
-              parentSlug: config.initialParentSlug,
-              trailSlug: config.slug,
-              importRunId
-            });
-          } else {
-            newAreaLinks.push({
-              areaLipasId: config.syntheticLipasId,
-              areaSlug: config.slug,
-              parentSlug: config.initialParentSlug
-            });
-          }
+      if (config.initialParentSlug && !existingLipasIds.has(config.syntheticLipasId)) {
+        if (isTrailTypeCode(parkType.code)) {
+          newTrailLinks.push({
+            parentSlug: config.initialParentSlug,
+            trailSlug: config.slug,
+            importRunId
+          });
+        } else {
+          newAreaLinks.push({
+            areaLipasId: config.syntheticLipasId,
+            areaSlug: config.slug,
+            parentSlug: config.initialParentSlug
+          });
         }
       }
-      await upsertCatalogPark(tx, {
+      const geometryBytes = Buffer.byteLength(boundaryGeojson);
+      if (
+        parkBatch.length &&
+        (parkBatch.length === IMPORT_BATCH_SIZE ||
+          batchGeometryBytes + geometryBytes > IMPORT_BATCH_GEOMETRY_BYTES)
+      )
+        await flushParkBatch();
+      parkBatch.push({
         areaKm2: metadata.areaKm2,
         bboxMaxLat: boundingBox.maxLat,
         bboxMaxLon: boundingBox.maxLon,
         bboxMinLat: boundingBox.minLat,
         bboxMinLon: boundingBox.minLon,
-        boundaryGeojson: JSON.stringify(boundaryGeoJson),
+        boundaryGeojson,
         catalogStatus: 'active',
         createdAt: importedAt,
         displayTypeName: config.displayTypeName,
@@ -438,6 +507,9 @@ export const importSpecialParks = async ({
         typeId: parkType.id,
         updatedAt: importedAt
       });
+      batchGeometryBytes += geometryBytes;
+      if (config.retiredSyntheticLipasId !== undefined || config.curatedOsmWays)
+        await flushParkBatch();
       if (config.retiredSyntheticLipasId !== undefined) {
         const retired = await tx
           .update(parks)
@@ -460,7 +532,7 @@ export const importSpecialParks = async ({
           responseShapeVersion: config.responseShapeVersion
         });
         const source = {
-          geometryHash: createHash('sha256').update(JSON.stringify(boundaryGeoJson)).digest('hex'),
+          geometryHash: createHash('sha256').update(boundaryGeojson).digest('hex'),
           manifestHash: createHash('sha256').update(provenanceJson).digest('hex'),
           provenanceJson,
           sourceTimestamp: config.curatedOsmWays.retrievedAt,
@@ -478,21 +550,39 @@ export const importSpecialParks = async ({
       }
       results.push({ featureCount, importRunId, name: config.name, slug: config.slug });
     }
-    for (const { areaLipasId, areaSlug, parentSlug } of newAreaLinks) {
-      const parent = await tx.query.parks.findFirst({
-        columns: { id: true, catalogStatus: true, removed: true },
-        where: eq(parks.importedSlug, parentSlug)
+    if (parkBatch.length) await flushParkBatch();
+
+    if (newAreaLinks.length) {
+      const matchingParks = await tx.query.parks.findMany({
+        columns: {
+          id: true,
+          lipasId: true,
+          importedSlug: true,
+          catalogStatus: true,
+          removed: true
+        },
+        where: or(
+          inArray(parks.importedSlug, [
+            ...new Set(newAreaLinks.map(({ parentSlug }) => parentSlug))
+          ]),
+          inArray(
+            parks.lipasId,
+            newAreaLinks.map(({ areaLipasId }) => areaLipasId)
+          )
+        )
       });
-      if (parent?.catalogStatus !== 'active' || parent.removed) {
-        throw new Error(`Active parent area ${parentSlug} must exist before ${areaSlug}.`);
-      }
-      const area = await tx.query.parks.findFirst({
-        columns: { id: true },
-        where: eq(parks.lipasId, areaLipasId)
+      const memberships = newAreaLinks.map(({ areaLipasId, areaSlug, parentSlug }) => {
+        const parent = matchingParks.find(({ importedSlug }) => importedSlug === parentSlug);
+        if (parent?.catalogStatus !== 'active' || parent.removed) {
+          throw new Error(`Active parent area ${parentSlug} must exist before ${areaSlug}.`);
+        }
+        const area = matchingParks.find(({ lipasId }) => lipasId === areaLipasId)!;
+        return { mainParkId: parent.id, areaId: area.id };
       });
-      // The row was upserted in this transaction before it was queued for linking.
-      await tx.insert(parkAreaLinks).values({ mainParkId: parent.id, areaId: area!.id });
-      newParkAreaLinks.push({ mainParkSlug: parentSlug, areaSlug });
+      await tx.insert(parkAreaLinks).values(memberships);
+      newParkAreaLinks.push(
+        ...newAreaLinks.map(({ parentSlug, areaSlug }) => ({ mainParkSlug: parentSlug, areaSlug }))
+      );
     }
     for (const { parentSlug, trailSlug, importRunId } of newTrailLinks) {
       const parent = await tx.query.parks.findFirst({
@@ -507,17 +597,29 @@ export const importSpecialParks = async ({
         .where(eq(parks.lastImportRunId, importRunId));
       await applyAreaTrailOverride(tx, parent.slug, trail!.id, 'include', importedAt);
     }
-    const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
-    if (areas.length) newParkAreaLinks.push(...(await reconcileParkAreas(tx)));
-    if (areas.length && !deferTrailLinks) {
-      const report = await reconcileTrailAreas(tx, importedAt);
-      publicTrailSlugs.push(...report.newlyHiddenPublicSlugs);
+  });
+
+  const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
+  if (areas.length) {
+    const { parkLinks, trailReport } = await reconcileSpecialParkLinks(
+      database,
+      importedAt,
+      deferTrailLinks
+    ).catch((cause: unknown) => {
+      throw new SpecialParkLinkReconciliationError(
+        { results, retiredParkSlugs, newParkAreaLinks },
+        cause
+      );
+    });
+    newParkAreaLinks.push(...parkLinks);
+    if (trailReport) {
+      publicTrailSlugs.push(...trailReport.newlyHiddenPublicSlugs);
       trailAreaReports.push({
         areaSlug: areas.map(({ config }) => config.slug).join(', '),
-        report
+        report: trailReport
       });
     }
-  });
+  }
 
   return {
     importedAt,

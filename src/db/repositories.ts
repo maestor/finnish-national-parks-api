@@ -6645,9 +6645,6 @@ export const upsertCatalogParks = async (database: DbClient, inputs: UpsertCatal
     });
 };
 
-export const upsertCatalogPark = async (database: DbClient, values: UpsertCatalogParkInput) =>
-  upsertCatalogParks(database, [values]);
-
 export const markMissingParksInactive = async (
   database: DbClient,
   activeLipasIds: number[],

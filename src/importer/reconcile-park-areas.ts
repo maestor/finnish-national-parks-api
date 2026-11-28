@@ -56,7 +56,10 @@ const overlapQualifies = (
   }
 };
 
-export const reconcileParkAreas = async (database: DbClient) => {
+export const planParkAreaLinks = async (
+  database: DbClient,
+  keepTransactionActive?: () => Promise<void>
+) => {
   const rows = await database
     .select({
       id: parks.id,
@@ -96,11 +99,10 @@ export const reconcileParkAreas = async (database: DbClient) => {
     ...new Map([...candidates, ...parentCandidates].map((row) => [row.id, row])).values()
   ];
   const geometries = await loadParkGeometries(database, required);
-  const keepAlive = createTransactionKeepalive(database);
   const measured = new Map<number, ReturnType<typeof readArea>>();
   for (const { id } of required) {
     measured.set(id, readArea(geometries.get(id)!));
-    await keepAlive();
+    await keepTransactionActive?.();
   }
   const sortBySize = (entries: typeof rows) =>
     entries
@@ -111,9 +113,13 @@ export const reconcileParkAreas = async (database: DbClient) => {
       .sort((a, b) => b.size - a.size || a.id - b.id);
   const orderedParents = sortBySize(parentCandidates);
   const orderedChildren = sortBySize(candidates);
-  const added: { mainParkSlug: string; areaSlug: string }[] = [];
+  const added: {
+    mainParkSlug: string;
+    areaSlug: string;
+    values: typeof parkAreaLinks.$inferInsert;
+  }[] = [];
   for (const child of orderedChildren) {
-    await keepAlive();
+    await keepTransactionActive?.();
     const parent = orderedParents.find(
       (parent) =>
         parent.size > child.size * (1 + precisionTolerance) &&
@@ -122,9 +128,18 @@ export const reconcileParkAreas = async (database: DbClient) => {
         overlapQualifies(child, parent)
     );
     if (!parent) continue;
-    await database.insert(parkAreaLinks).values({ mainParkId: parent.id, areaId: child.id });
     linkedChildren.add(child.id);
-    added.push({ mainParkSlug: parent.slug, areaSlug: child.slug });
+    added.push({
+      mainParkSlug: parent.slug,
+      areaSlug: child.slug,
+      values: { mainParkId: parent.id, areaId: child.id }
+    });
   }
   return added;
+};
+
+export const reconcileParkAreas = async (database: DbClient) => {
+  const added = await planParkAreaLinks(database, createTransactionKeepalive(database));
+  for (const { values } of added) await database.insert(parkAreaLinks).values(values);
+  return added.map(({ mainParkSlug, areaSlug }) => ({ mainParkSlug, areaSlug }));
 };

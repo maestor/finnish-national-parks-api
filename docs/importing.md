@@ -327,8 +327,11 @@ importer along with the updated park URL.
 An older run skips changes superseded by a newer merge.
 Existing selected-trail drift protections still apply. Imports commit
 qualifying trail links and report affected URLs for cache expiry.
-Special-park imports also keep the database transaction active between polygon
-measurements during automatic park-area linking.
+Special-park imports commit park records, retirements and curated links together.
+The importer then calculates automatic park-area and trail links outside the
+write transaction and applies them in one database batch. If the catalog changes
+during calculation, the batch fails before writing links. The import reports
+committed changes even when automatic link reconciliation fails.
 
 Supplemental OSM discovery reads live OpenStreetMap data across all active
 areas. To request it in a PR, put a new nonempty value such as an issue number

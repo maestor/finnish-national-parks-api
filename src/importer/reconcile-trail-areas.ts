@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 
 import { and, eq, notInArray, or, sql } from 'drizzle-orm';
+import type { BatchItem } from 'drizzle-orm/batch';
 
 import type { DbClient } from '../db/database.js';
 import {
@@ -36,10 +37,11 @@ const fingerprint = (trail: string, area: string) =>
     .update(JSON.stringify([method, trail, area]))
     .digest('hex');
 
-export const reconcileTrailAreas = async (
+export const planTrailAreaLinks = async (
   database: DbClient,
   timestamp: string,
-  scope: 'catalog' | 'area-link-only' = 'catalog'
+  scope: 'catalog' | 'area-link-only',
+  keepTransactionActive?: () => Promise<void>
 ) => {
   const areaLinkOnly = scope === 'area-link-only';
   const metadata = await database
@@ -99,12 +101,12 @@ export const reconcileTrailAreas = async (
   let automaticLinks = 0;
   const newAreaOnlyLinks: { trailName: string; areaName: string }[] = [];
   let newlyHidden = 0;
-  const keepTransactionActive = createTransactionKeepalive(database);
+  const statements: (BatchItem<'sqlite'> & PromiseLike<unknown>)[] = [];
 
   for (const trail of trails) {
     if (trail.trailPublicationRole === 'independent' && visited.has(trail.id)) continue;
 
-    await keepTransactionActive();
+    await keepTransactionActive?.();
     let geometryQuality = 'valid';
     try {
       const geometry = JSON.parse(trail.boundaryGeojson) as GeoJsonFeatureCollection;
@@ -138,7 +140,7 @@ export const reconcileTrailAreas = async (
     for (const area of areas) {
       if (trail.areaLinkOnly && !isVisibleTrailParent(area)) continue;
       if (!intersectsBounds(trail, area)) continue;
-      await keepTransactionActive();
+      await keepTransactionActive?.();
       const key = `${trail.id}:${area.id}`;
       const prior = byPair.get(key);
       const hash = fingerprint(trail.boundaryGeojson, area.boundaryGeojson);
@@ -172,9 +174,11 @@ export const reconcileTrailAreas = async (
       const matches = qualifiesTrailAreaOverlap(measurement.ratio);
       if (!matches && !prior) continue;
       if (!matches && !prior!.override) {
-        await database
-          .delete(trailAreaLinks)
-          .where(and(eq(trailAreaLinks.trailId, trail.id), eq(trailAreaLinks.areaId, area.id)));
+        statements.push(
+          database
+            .delete(trailAreaLinks)
+            .where(and(eq(trailAreaLinks.trailId, trail.id), eq(trailAreaLinks.areaId, area.id)))
+        );
         seen.add(key);
         continue;
       }
@@ -185,33 +189,23 @@ export const reconcileTrailAreas = async (
       }
       const effective = prior?.override === 'include' || (matches && prior?.override !== 'exclude');
       if (effective && trail.trailPublicationRole === 'independent') {
-        await database
-          .update(parks)
-          .set({ trailPublicationRole: 'area_member', updatedAt: timestamp })
-          .where(eq(parks.id, trail.id));
+        statements.push(
+          database
+            .update(parks)
+            .set({ trailPublicationRole: 'area_member', updatedAt: timestamp })
+            .where(eq(parks.id, trail.id))
+        );
         trail.trailPublicationRole = 'area_member';
         if (!trail.removed) newlyHiddenPublicSlugs.push(trail.slug);
         newlyHidden += 1;
       }
       if (prior?.geometryFingerprint === hash && prior.automaticMatch === matches) continue;
-      await database
-        .insert(trailAreaLinks)
-        .values({
-          trailId: trail.id,
-          areaId: area.id,
-          automaticMatch: matches,
-          overlapMetres: measurement.overlapMetres,
-          routeMetres: measurement.routeMetres,
-          overlapRatio: measurement.ratio,
-          calculationMethod: method,
-          geometryFingerprint: hash,
-          geometryQuality,
-          createdAt: timestamp,
-          updatedAt: timestamp
-        })
-        .onConflictDoUpdate({
-          target: [trailAreaLinks.trailId, trailAreaLinks.areaId],
-          set: {
+      statements.push(
+        database
+          .insert(trailAreaLinks)
+          .values({
+            trailId: trail.id,
+            areaId: area.id,
             automaticMatch: matches,
             overlapMetres: measurement.overlapMetres,
             routeMetres: measurement.routeMetres,
@@ -219,9 +213,23 @@ export const reconcileTrailAreas = async (
             calculationMethod: method,
             geometryFingerprint: hash,
             geometryQuality,
+            createdAt: timestamp,
             updatedAt: timestamp
-          }
-        });
+          })
+          .onConflictDoUpdate({
+            target: [trailAreaLinks.trailId, trailAreaLinks.areaId],
+            set: {
+              automaticMatch: matches,
+              overlapMetres: measurement.overlapMetres,
+              routeMetres: measurement.routeMetres,
+              overlapRatio: measurement.ratio,
+              calculationMethod: method,
+              geometryFingerprint: hash,
+              geometryQuality,
+              updatedAt: timestamp
+            }
+          })
+      );
     }
   }
   const osmTrailIds = new Set(
@@ -240,21 +248,39 @@ export const reconcileTrailAreas = async (
       eq(trailAreaLinks.trailId, link.trailId),
       eq(trailAreaLinks.areaId, link.areaId)
     );
-    if (link.override) {
-      await database
-        .update(trailAreaLinks)
-        .set({ automaticMatch: false, updatedAt: timestamp })
-        .where(pair);
-    } else {
-      await database.delete(trailAreaLinks).where(pair);
-    }
+    statements.push(
+      link.override
+        ? database
+            .update(trailAreaLinks)
+            .set({ automaticMatch: false, updatedAt: timestamp })
+            .where(pair)
+        : database.delete(trailAreaLinks).where(pair)
+    );
   }
   return {
-    automaticLinks,
-    newAreaOnlyLinks,
-    manualExclusions: links.filter((link) => link.override === 'exclude').length,
-    newlyHidden,
-    newlyHiddenPublicSlugs,
-    unresolved
+    statements,
+    report: {
+      automaticLinks,
+      newAreaOnlyLinks,
+      manualExclusions: links.filter((link) => link.override === 'exclude').length,
+      newlyHidden,
+      newlyHiddenPublicSlugs,
+      unresolved
+    }
   };
+};
+
+export const reconcileTrailAreas = async (
+  database: DbClient,
+  timestamp: string,
+  scope: 'catalog' | 'area-link-only' = 'catalog'
+) => {
+  const { statements, report } = await planTrailAreaLinks(
+    database,
+    timestamp,
+    scope,
+    createTransactionKeepalive(database)
+  );
+  for (const statement of statements) await statement;
+  return report;
 };
