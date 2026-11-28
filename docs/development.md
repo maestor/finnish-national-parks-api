@@ -507,7 +507,7 @@ This is intentionally a narrow contract: `src/index.ts` is the one place that sh
 
 Vercel only serves the HTTP API. Production schema migrations belong in the GitHub Actions `Production Migration` workflow that runs on pushes to `main`. The `Weekly LIPAS Import` workflow refreshes the catalog on Mondays at 09:43 Finland time and opens a review issue mentioning `@maestor` only when new parks are found. Curated catalog imports run after relevant merges. See [production imports after merges](./importing.md#production-imports-after-merges) for triggers and cache refresh, and [weekly LIPAS automation](./importing.md#weekly-lipas-automation) for notification retries, permissions and setup requirements.
 
-The workflow runs `npm run db:migrate` when it finds unapplied SQL migration files. The production workflows skip replica backups to conserve Turso sync quota. See the [recovery drill](./recovery.md) for recovery options. Keep the manual commands below as the fallback path for recovery, first-time setup, or exceptional maintenance:
+When the workflow finds unapplied SQL migration files, it backs up production before running `npm run db:migrate`. Park data imports skip replica backups to conserve Turso sync quota. See the [recovery drill](./recovery.md) for recovery options. Keep the manual commands below as the fallback path for recovery, first-time setup, or exceptional maintenance:
 
 ```sh
 DATABASE_URL=libsql://... DATABASE_AUTH_TOKEN=... npm run db:migrate

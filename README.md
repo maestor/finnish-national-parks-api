@@ -92,7 +92,7 @@ Production notes:
 - `MEMORY_STORAGE=true` is for tests and local-only development, not Vercel.
 - Production merges to `main` should run the GitHub Actions `Production Migration` workflow against Turso before Vercel promotes the new production build.
 - Store production `DATABASE_URL` and `DATABASE_AUTH_TOKEN` in the GitHub `production` environment for that workflow, and configure Vercel Deployment Checks to require the GitHub check named `Migrate production database`.
-- The workflow runs `npm run db:migrate` when it finds unapplied SQL migration files. Production GitHub Actions workflows skip database backups to conserve Turso sync quota.
+- The workflow backs up production before running `npm run db:migrate` when it finds unapplied SQL migration files. Production park data imports skip replica backups to conserve Turso sync quota.
 - The optional manual command `npm run db:backup` reads the current remote `DATABASE_URL` and `DATABASE_AUTH_TOKEN`, then writes a timestamped SQLite backup under `data/backups/`. You can append an optional label with `npm run db:backup -- before-import`.
 - `npm run db:verify-backup -- <local-backup.db>` restores only a supplied local SQLite backup into a temporary directory, checks integrity and current migrations, then removes that copy. It never reads `DATABASE_URL` or connects to Turso/R2. See [the recovery drill](docs/recovery.md).
 - `npm run db:migrate` remains available as the manual fallback or recovery path if the production workflow is unavailable.
