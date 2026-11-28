@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { eq, inArray, or, sql } from 'drizzle-orm';
+import { and, eq, inArray, notExists, or, sql } from 'drizzle-orm';
 import type Geometry from 'jsts/org/locationtech/jts/geom/Geometry.js';
 import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
 import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
@@ -17,7 +17,13 @@ import {
   type UpsertCatalogParkInput,
   upsertCatalogParks
 } from '../db/repositories.js';
-import { catalogLinkRevision, curatedTrailSources, parkAreaLinks, parks } from '../db/schema.js';
+import {
+  catalogLinkRevision,
+  curatedTrailSources,
+  parkAreaLinks,
+  parks,
+  visitAreas
+} from '../db/schema.js';
 import { applyAreaTrailOverride } from '../db/trail-areas.js';
 import {
   getSupportedParkTypeBySlug,
@@ -517,7 +523,21 @@ export const importSpecialParks = async ({
           .update(parks)
           .set({ catalogStatus: 'inactive', removed: true, updatedAt: importedAt })
           .where(eq(parks.lipasId, config.retiredSyntheticLipasId))
-          .returning({ slug: parks.slug });
+          .returning({ id: parks.id, slug: parks.slug });
+        await tx.delete(parkAreaLinks).where(
+          and(
+            inArray(
+              parkAreaLinks.areaId,
+              retired.map(({ id }) => id)
+            ),
+            notExists(
+              tx
+                .select({ areaId: visitAreas.areaId })
+                .from(visitAreas)
+                .where(eq(visitAreas.areaId, parkAreaLinks.areaId))
+            )
+          )
+        );
         retiredParkSlugs.push(...retired.map(({ slug }) => slug));
       }
       if (config.curatedOsmWays) {

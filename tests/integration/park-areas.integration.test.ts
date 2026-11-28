@@ -2,12 +2,17 @@ import { execFile } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { promisify } from 'node:util';
 import { eq } from 'drizzle-orm';
+import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
 import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
 import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp.js';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { createApp } from '../../src/app.js';
-import { publicHomeSummaryResponseSchema, visitSchema } from '../../src/contracts/parks.js';
+import {
+  parkDetailSchema,
+  publicHomeSummaryResponseSchema,
+  visitSchema
+} from '../../src/contracts/parks.js';
 import { createTrip, reassignParkVisits } from '../../src/db/repositories.js';
 import {
   importRuns,
@@ -118,6 +123,118 @@ it('publishes a linked area only through its parent and restores standalone visi
   expect((await app.request(detailPath)).status).toBe(200);
   expect(countParks(await home())).toBe(before);
 });
+
+it('publishes linked area details and changes the parent ETag after edits', async () => {
+  await db.database.update(parks).set({ parkUrl: null }).where(eq(parks.id, aulanko.id));
+  expect((await link(main, aulanko.id)).status).toBe(200);
+  const path = `/api/parks/${main}?includeBoundary=true`;
+  const before = await app.request(path);
+  const etag = before.headers.get('etag')!;
+  expect(parkDetailSchema.parse(await before.json()).linkedAreas).toMatchObject([
+    { slug: aulanko.slug, areaKm2: aulanko.areaKm2, parkUrl: null }
+  ]);
+
+  const parkUrl = 'https://www.luontoon.fi/aulanko';
+  const update = await app.request(`/api/parks/${aulanko.slug}`, {
+    method: 'PATCH',
+    headers,
+    body: JSON.stringify({
+      areaKm2: 0.0125,
+      locationLabel: 'Aulangontie 1',
+      postalCode: '13220',
+      postalOffice: 'Hämeenlinna',
+      parkUrl
+    })
+  });
+  expect(update.status).toBe(200);
+  const after = await app.request(path, { headers: { 'If-None-Match': etag } });
+  expect(after.status).toBe(200);
+  expect(after.headers.get('etag')).not.toBe(etag);
+  expect(parkDetailSchema.parse(await after.json()).linkedAreas).toMatchObject([
+    { slug: aulanko.slug, address: 'Aulangontie 1, 13220 Hämeenlinna', areaKm2: 0.0125, parkUrl }
+  ]);
+});
+
+it.each([
+  {
+    parentName: 'Hämeenlinnan kansallinen kaupunkipuisto',
+    parentSlug: main,
+    castleName: 'Hämeen linna',
+    castleSlug: 'hameenlinna',
+    parkSlug: 'hameenlinnan-linnanpuisto',
+    parkLipasId: 9002519,
+    points: [
+      [24.458923, 61.003514],
+      [24.45988, 61.001702]
+    ]
+  },
+  {
+    parentName: 'Turun kansallinen kaupunkipuisto',
+    parentSlug: 'turun-kansallinen-kaupunkipuisto',
+    castleName: 'Turun linna',
+    castleSlug: 'turun-linna',
+    parkSlug: 'turun-linnanpuisto',
+    parkLipasId: 9002513,
+    points: [
+      [22.228624, 60.435344],
+      [22.227396, 60.435063]
+    ]
+  }
+])(
+  'combines $castleName with its park and retires the separate Linnanpuisto entry',
+  async ({ parentName, parentSlug, castleName, castleSlug, parkSlug, parkLipasId, points }) => {
+    await importParks({
+      database: db.database,
+      sourceUrl: 'https://example.test',
+      fetchSource: async () => ({ items: [createLipasPark({ 'lipas-id': 101, name: parentName })] })
+    });
+    await db.database
+      .update(parks)
+      .set({ importedSlug: parentSlug, slug: parentSlug, removed: false })
+      .where(eq(parks.lipasId, 101));
+    const options = { database: db.database, includeSlugs: [castleSlug], deferTrailLinks: true };
+    await importSpecialParks(options);
+    const castle = (await db.database.query.parks.findFirst({
+      where: eq(parks.slug, castleSlug)
+    }))!;
+    const { id, ...existingFields } = castle;
+    const [park] = await db.database
+      .insert(parks)
+      .values({
+        ...existingFields,
+        importedSlug: parkSlug,
+        lipasId: parkLipasId,
+        name: 'Linnanpuisto',
+        slug: parkSlug
+      })
+      .returning({ id: parks.id });
+    expect((await link(parentSlug, park!.id)).status).toBe(200);
+    const result = await importSpecialParks(options);
+    expect(result.retiredParkSlugs).toEqual([parkSlug]);
+    const areaChoices = await app.request(`${appUrl(parentSlug)}/visit-trails`, { headers });
+    expect(await areaChoices.json()).toMatchObject({ areas: [{ id, slug: castleSlug }] });
+    const detail = await app.request(`/api/parks/${parentSlug}?includeBoundary=true`);
+    const { linkedAreas } = parkDetailSchema.parse(await detail.json());
+    expect(linkedAreas).toMatchObject([{ id, name: castleName, slug: castleSlug }]);
+    const reader = new GeoJSONReader(new GeometryFactory());
+    const polygons = linkedAreas![0]!.boundaryGeoJson.features.map(({ geometry }) =>
+      reader.read(geometry)
+    );
+    for (const coordinates of points) {
+      const point = reader.read({ type: 'Point', coordinates });
+      expect(polygons.some((polygon) => !OverlayOp.intersection(polygon, point).isEmpty())).toBe(
+        true
+      );
+    }
+    expect(
+      await db.database.query.parks.findFirst({ where: eq(parks.id, park!.id) })
+    ).toMatchObject({
+      slug: parkSlug,
+      catalogStatus: 'inactive',
+      removed: true
+    });
+  }
+);
 
 it('links active hidden and visible siblings and protects assignments without changing visibility', async () => {
   const list = `${appUrl(main)}/subareas`;
