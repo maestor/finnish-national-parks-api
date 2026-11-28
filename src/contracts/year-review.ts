@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi';
 
+import { areaReferenceSchema } from './park-areas.js';
 import { visitDateSchema, visitTrailSchema } from './parks.js';
 
 const yearReviewSeasonSchema = z.enum(['autumn', 'spring', 'summer', 'winter']);
@@ -26,6 +27,7 @@ const yearReviewVisitReferenceSchema = z.object({
   }),
   route: z.string().nullable(),
   trip: yearReviewTripReferenceSchema.nullable(),
+  areas: z.array(areaReferenceSchema).optional(),
   trails: z.array(visitTrailSchema).optional(),
   visitedOn: visitDateSchema
 });
@@ -113,6 +115,7 @@ const yearReviewNewParkMomentSchema = z.object({
     name: z.string(),
     slug: z.string()
   }),
+  areas: z.array(areaReferenceSchema).optional(),
   trails: z.array(visitTrailSchema).optional(),
   visitedOn: visitDateSchema
 });

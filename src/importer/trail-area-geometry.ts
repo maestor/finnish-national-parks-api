@@ -28,7 +28,7 @@ const project = (coordinate: GeoJsonCoordinate) => {
 };
 const reader = new GeoJSONReader(new GeometryFactory());
 
-const projectedLength = (geometry: Geometry) => {
+const projectGeometry = (geometry: Geometry) => {
   const projected = geometry.copy() as Geometry & {
     apply: (filter: {
       interfaces_: (typeof CoordinateFilter)[];
@@ -44,8 +44,11 @@ const projectedLength = (geometry: Geometry) => {
     }
   });
   projected.geometryChanged();
-  return projected.getLength();
+  return projected;
 };
+
+const projectedLength = (geometry: Geometry) => projectGeometry(geometry).getLength();
+export const projectedArea = (geometry: Geometry) => projectGeometry(geometry).getArea();
 
 export const hasUsableLineLength = (line: LineStringGeometry) =>
   line.coordinates.some((point, index) => {

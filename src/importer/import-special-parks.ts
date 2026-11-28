@@ -21,6 +21,7 @@ import {
 } from '../parks/park-types.js';
 import type { GeoJsonFeatureCollection, LineStringGeometry, PolygonGeometry } from './geometry.js';
 import { deriveBoundingBox } from './geometry.js';
+import { reconcileParkAreas } from './reconcile-park-areas.js';
 import { reconcileTrailAreas } from './reconcile-trail-areas.js';
 import { extractHikingAreaMetadata } from './special-parks/builders.js';
 import { specialParkConfigs } from './special-parks/index.js';
@@ -269,6 +270,7 @@ export const importSpecialParks = async ({
 
   const publicTrailSlugs: string[] = [];
   const retiredParkSlugs: string[] = [];
+  let newParkAreaLinks: Awaited<ReturnType<typeof reconcileParkAreas>> = [];
   const trailAreaReports: Array<{
     areaSlug: string;
     report: Awaited<ReturnType<typeof reconcileTrailAreas>>;
@@ -481,6 +483,7 @@ export const importSpecialParks = async ({
       await applyAreaTrailOverride(tx, parent.slug, trail!.id, 'include', importedAt);
     }
     const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
+    if (areas.length) newParkAreaLinks = await reconcileParkAreas(tx);
     if (areas.length && !deferTrailLinks) {
       const report = await reconcileTrailAreas(tx, importedAt);
       publicTrailSlugs.push(...report.newlyHiddenPublicSlugs);
@@ -491,7 +494,14 @@ export const importSpecialParks = async ({
     }
   });
 
-  return { importedAt, results, publicTrailSlugs, retiredParkSlugs, trailAreaReports };
+  return {
+    importedAt,
+    results,
+    publicTrailSlugs,
+    retiredParkSlugs,
+    trailAreaReports,
+    newParkAreaLinks
+  };
 };
 
 export { extractHikingAreaMetadata };

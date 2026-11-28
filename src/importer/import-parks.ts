@@ -38,6 +38,7 @@ import {
   prepareLipasTrailMerge
 } from './merge-lipas-trail.js';
 import type { DuplicateTrailReview } from './park-review-notifications.js';
+import { reconcileParkAreas } from './reconcile-park-areas.js';
 import { reconcileTrailAreas } from './reconcile-trail-areas.js';
 import { seitsemansVeljestaTrail as mergedTrail } from './seitsemans-veljesta-trail.js';
 import { createTransactionKeepalive } from './transaction-keepalive.js';
@@ -263,6 +264,7 @@ export const importParks = async ({
     mergeWarnings.push(`${mergedTrail.slug}: ${mergePlan.error}`);
 
   let importRunId: number | null = null;
+  let newParkAreaLinks: Awaited<ReturnType<typeof reconcileParkAreas>> = [];
   const trailAreaResult: { value: Awaited<ReturnType<typeof reconcileTrailAreas>> | null } = {
     value: null
   };
@@ -557,6 +559,7 @@ export const importParks = async ({
       }
       await markMissingParksInactive(tx, [...activeIds], importRunId!, importedAt, scopedCatalog);
       trailAreaResult.value = await reconcileTrailAreas(tx, importedAt, scope);
+      if (!areaLinkOnlyImport) newParkAreaLinks = await reconcileParkAreas(tx);
       affectedAreaLinkOnlySlugs = [
         ...new Set([
           ...priorAreaLinkOnlySlugs,
@@ -611,6 +614,7 @@ export const importParks = async ({
     affectedAreaLinkOnlySlugs,
     affectedMergedTrailSlugs,
     mergeWarnings,
+    newParkAreaLinks,
     trailAreaResult: trailAreaResult.value,
     deactivatedParks,
     dryRun,

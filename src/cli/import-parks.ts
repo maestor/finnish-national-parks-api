@@ -6,6 +6,7 @@ import {
   fitnessTrailSourceUrl,
   importParks
 } from '../importer/import-parks.js';
+import { reportParkAreaLinks } from './report-park-area-links.js';
 
 type ParsedArgs = {
   dryRun: boolean;
@@ -108,3 +109,5 @@ if (result.affectedAreaLinkOnlySlugs.length)
   console.log(
     `${result.dryRun ? 'After applying, expire' : 'Expire'} these URLs affected by link-only trails: ${result.affectedAreaLinkOnlySlugs.join(', ')}`
   );
+
+reportParkAreaLinks(result.newParkAreaLinks, result.dryRun);

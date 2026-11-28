@@ -21,6 +21,10 @@ try {
 
   setGithubOutput('has_pending', hasPendingMigrations ? 'true' : 'false');
   setGithubOutput('pending_count', String(pendingMigrationNames.length));
+  setGithubOutput(
+    'park_area_import_pending',
+    String(pendingMigrationNames.includes('0055_park_area_auto_link_exclusions.sql'))
+  );
 
   if (!hasPendingMigrations) {
     console.log('No pending migrations.');

@@ -11,7 +11,14 @@ import {
   yearReviewPublishResponseSchema,
   yearReviewShareResponseSchema
 } from '../../src/contracts/year-review.js';
-import { parks, parkVisits, trips, visitTrails } from '../../src/db/schema.js';
+import {
+  parkAreaLinks,
+  parks,
+  parkVisits,
+  trips,
+  visitAreas,
+  visitTrails
+} from '../../src/db/schema.js';
 import { createSessionToken } from '../../src/http/session.js';
 import { createLipasPark, createLipasTrail } from '../fixtures/lipas.js';
 import { importPublishedParkFixtures } from '../helpers/import-published-park-fixtures.js';
@@ -21,13 +28,14 @@ let db: Awaited<ReturnType<typeof createTestDatabase>>;
 afterEach(async () => db?.dispose());
 
 it.each(['year', 'date-range'] as const)(
-  'includes assigned trails in %s previews and freezes them on publication',
+  'includes assigned trails and areas in %s previews and freezes them on publication',
   async (kind) => {
     db = await createTestDatabase();
+    const subarea = createLipasPark({ 'lipas-id': 54321, name: 'Leiriniemi' });
     await importPublishedParkFixtures({
       database: db.database,
       sourceUrl: 'https://example.test',
-      fetchSource: async () => ({ items: [createLipasPark(), createLipasTrail()] })
+      fetchSource: async () => ({ items: [createLipasPark(), createLipasTrail(), subarea] })
     });
     const [area] = await db.database
       .select()
@@ -37,6 +45,11 @@ it.each(['year', 'date-range'] as const)(
       .select()
       .from(parks)
       .where(eq(parks.lipasId, createLipasTrail()['lipas-id']));
+    const member = (await db.database.query.parks.findFirst({
+      where: eq(parks.lipasId, subarea['lipas-id'])
+    }))!;
+    const areaReferences = [{ id: member.id, name: member.name, slug: member.slug }];
+    await db.database.insert(parkAreaLinks).values({ mainParkId: area!.id, areaId: member.id });
     const timestamp = '2026-06-01T10:00:00.000Z';
     const visits = await db.database
       .insert(parkVisits)
@@ -54,6 +67,9 @@ it.each(['year', 'date-range'] as const)(
     await db.database
       .insert(visitTrails)
       .values(visits.map((visit) => ({ visitId: visit.id, trailId: trail!.id })));
+    await db.database
+      .insert(visitAreas)
+      .values(visits.map(({ id }) => ({ visitId: id, areaId: member.id })));
     const jwtSecret = 'test-jwt-secret-at-least-32-characters-long';
     const token = await createSessionToken(
       { email: 'admin@example.com', name: 'Admin', role: 'admin', sub: 'admin', picture: '' },
@@ -90,7 +106,8 @@ it.each(['year', 'date-range'] as const)(
         : dateRangeReviewPreviewSchema.parse(await preview.json());
     expect(body.story.cards.find((card) => card.kind === 'photo-highlight')?.visit).toMatchObject({
       route: 'Leiripaikka',
-      trails: expected
+      trails: expected,
+      areas: areaReferences
     });
     expect(body.story.cards.find((card) => card.kind === 'new-parks')?.parks[0]?.trails).toEqual(
       expected
@@ -147,6 +164,11 @@ it.each(['year', 'date-range'] as const)(
         ? yearReviewPublishResponseSchema.parse(await published.json())
         : dateRangeReviewPublishResponseSchema.parse(await published.json());
     await db.database.delete(visitTrails);
+    await db.database.delete(visitAreas);
+    await db.database
+      .update(parks)
+      .set({ name: 'Uusi alueen nimi' })
+      .where(eq(parks.id, member.id));
     await db.database.update(parks).set({ name: 'Uusi nimi' }).where(eq(parks.id, trail!.id));
     const shared = await app.request(
       `/api/${kind === 'year' ? 'year-review' : 'date-range-review'}/shares/${shareId}`
@@ -157,8 +179,9 @@ it.each(['year', 'date-range'] as const)(
       kind === 'year'
         ? yearReviewShareResponseSchema.parse(await shared.json())
         : dateRangeReviewShareResponseSchema.parse(await shared.json());
-    expect(
-      share.story.cards.find((card) => card.kind === 'photo-highlight')?.visit?.trails
-    ).toEqual(expected);
+    expect(share.story.cards.find((card) => card.kind === 'photo-highlight')?.visit).toMatchObject({
+      trails: expected,
+      areas: areaReferences
+    });
   }
 );

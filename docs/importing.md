@@ -606,6 +606,30 @@ Geometry normalization is also already built in:
 
 That means the source file does not need to be pre-flattened unless doing so makes the local `special://` snapshot easier to understand.
 
+## Linked park areas
+
+Full LIPAS imports and special-park area imports use stored polygons to add
+area links. An active area is eligible as a subarea when it has no direct
+visits, has no existing membership or children, and at least 50% of its
+polygon area overlaps a larger, active, visible main park. Hidden areas can
+become subareas. Overlap uses the stored polygon union clipped in WGS84 and
+measured in EPSG:3067. Where several parents qualify, the largest eligible
+parent wins. Existing links take precedence, so nested candidates can become
+siblings without forming a chain.
+
+Unlinking in admin excludes the subarea from automatic membership until it
+is manually linked again. Imports preserve the standalone visibility of both
+parks and keep saved visit assignments. Retired areas stay in history.
+
+Production Migration applies links to existing records when it installs the
+exclusion migration. To repeat this operation in production, run that workflow
+with **Link qualifying existing park areas** enabled. To preview or apply
+the links against a configured development database, run `npm run import:park-areas -- --dry-run`, review the proposed pairs,
+then run `npm run import:park-areas`. Both commands use the local catalog of
+the configured database. The preview rolls back membership writes and
+prints the slugs to expire after applying through the authenticated cache
+endpoint. No catalog source refresh is needed for this operation.
+
 ## Implementation Checklist
 
 When adding or changing one curated special park:

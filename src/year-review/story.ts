@@ -20,6 +20,7 @@ export type YearReviewTimelineVisit = {
     slug: string;
   } | null;
   tripStopOrder: number | null;
+  areas?: ReviewTrail[] | undefined;
   trails: ReviewTrail[];
   visitedOn: string;
 };
@@ -60,6 +61,7 @@ export type YearReviewVisitReference = {
     name: string;
     slug: string;
   } | null;
+  areas?: ReviewTrail[] | undefined;
   trails?: ReviewTrail[];
   visitedOn: string;
 };
@@ -130,6 +132,7 @@ export type YearReviewCard =
           name: string;
           slug: string;
         };
+        areas?: ReviewTrail[] | undefined;
         trails?: ReviewTrail[];
         visitedOn: string;
       }>;
@@ -204,6 +207,7 @@ const toVisitReference = (visit: YearReviewTimelineVisit): YearReviewVisitRefere
   },
   route: visit.route,
   trip: visit.trip,
+  areas: visit.areas,
   trails: visit.trails,
   visitedOn: visit.visitedOn
 });
@@ -474,6 +478,7 @@ export const buildYearReviewStory = ({
           name: visit.park.name,
           slug: visit.park.slug
         },
+        areas: visit.areas,
         trails: visit.trails,
         visitedOn: visit.visitedOn
       }

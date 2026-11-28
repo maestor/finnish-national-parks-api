@@ -1,5 +1,6 @@
 import { createRoute, z } from '@hono/zod-openapi';
 import { errorSchema } from '../contracts/common.js';
+import { areaReferenceSchema, linkedParkAreaSchema } from '../contracts/park-areas.js';
 import {
   trailAreaCandidateSchema,
   trailAreaLinkSchema,
@@ -55,9 +56,15 @@ export const listVisitTrailChoicesRoute = createRoute({
   request: { params },
   responses: {
     200: {
-      description: 'Park trail choices for visit editing; empty for standalone trails',
+      description: 'Park trail and area choices for visit editing',
       content: {
-        'application/json': { schema: z.object({ trails: z.array(trailAreaLinkSchema) }) }
+        'application/json': {
+          schema: z.object({
+            trails: z.array(trailAreaLinkSchema),
+            areas: z.array(linkedParkAreaSchema).optional(),
+            mainPark: areaReferenceSchema.optional()
+          })
+        }
       }
     },
     ...errors

@@ -2428,9 +2428,9 @@ describe('API routes', () => {
       }
     });
 
-    expect(firstEtag).toContain('public-summary:v4:timeline:');
+    expect(firstEtag).toContain('public-summary:v5:timeline:');
     const legacyResponse = await app.request('/api/visits-timeline', {
-      headers: { 'if-none-match': firstEtag?.replace(':v4:', ':v3:') ?? '' }
+      headers: { 'if-none-match': firstEtag?.replace(':v5:', ':v4:') ?? '' }
     });
     expect(legacyResponse.status).toBe(200);
     expect(firstEtag).toBeTruthy();

@@ -2,6 +2,7 @@ import { createDatabaseClient } from '../db/client.js';
 import { getEnv } from '../env.js';
 import { runScheduledParkImport } from '../importer/scheduled-park-import.js';
 import { fitnessTrailLipasTypeCode } from '../parks/park-types.js';
+import { reportParkAreaLinks } from './report-park-area-links.js';
 
 const env = getEnv();
 if (!env.GITHUB_REPOSITORY || !env.GITHUB_TOKEN) {
@@ -45,6 +46,7 @@ try {
       `Expire these pages affected by link-only trails: ${JSON.stringify({ parkSlugs: result.affectedAreaLinkOnlySlugs })}`
     );
   }
+  reportParkAreaLinks(result.newParkAreaLinks);
 } finally {
   await client.close();
 }

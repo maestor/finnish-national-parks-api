@@ -2,6 +2,7 @@ import { createDatabaseClient } from '../db/client.js';
 import { createDatabase } from '../db/database.js';
 import { migrateDatabase } from '../db/migrate.js';
 import { importSpecialParks } from '../importer/import-special-parks.js';
+import { reportParkAreaLinks } from './report-park-area-links.js';
 
 const args = process.argv.slice(2);
 const deferTrailLinks = args.includes('--defer-trail-links');
@@ -38,3 +39,5 @@ for (const { areaSlug, report } of result.trailAreaReports) {
     `${areaSlug}: ${report.automaticLinks} automatic trail links; ${report.manualExclusions} manual exclusions.`
   );
 }
+
+reportParkAreaLinks(result.newParkAreaLinks);

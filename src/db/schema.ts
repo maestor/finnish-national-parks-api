@@ -110,6 +110,29 @@ export const parks = sqliteTable(
   })
 );
 
+export const parkAreaLinks = sqliteTable(
+  'park_area_links',
+  {
+    areaId: integer('area_id')
+      .primaryKey()
+      .notNull()
+      .references(() => parks.id),
+    mainParkId: integer('main_park_id')
+      .notNull()
+      .references(() => parks.id)
+  },
+  (table) => ({
+    mainParkIndex: index('park_area_links_main_park_idx').on(table.mainParkId, table.areaId)
+  })
+);
+
+export const parkAreaAutoLinkExclusions = sqliteTable('park_area_auto_link_exclusions', {
+  areaId: integer('area_id')
+    .primaryKey()
+    .notNull()
+    .references(() => parks.id)
+});
+
 export const trailAreaLinks = sqliteTable(
   'trail_area_links',
   {
@@ -252,6 +275,22 @@ export const parkVisits = sqliteTable(
       table.tripStopOrder
     ),
     visitedOnIndex: index('park_visits_visited_on_idx').on(table.visitedOn)
+  })
+);
+
+export const visitAreas = sqliteTable(
+  'visit_areas',
+  {
+    visitId: integer('visit_id')
+      .notNull()
+      .references(() => parkVisits.id, { onDelete: 'cascade' }),
+    areaId: integer('area_id')
+      .notNull()
+      .references(() => parkAreaLinks.areaId)
+  },
+  (table) => ({
+    primaryKey: primaryKey({ columns: [table.visitId, table.areaId] }),
+    areaIndex: index('visit_areas_area_idx').on(table.areaId, table.visitId)
   })
 );
 

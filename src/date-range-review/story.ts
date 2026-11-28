@@ -18,6 +18,7 @@ export type DateRangeReviewTimelineVisit = {
     slug: string;
   } | null;
   tripStopOrder: number | null;
+  areas?: ReviewTrail[] | undefined;
   trails: ReviewTrail[];
   visitedOn: string;
 };
@@ -56,6 +57,7 @@ export type DateRangeReviewVisitReference = {
     name: string;
     slug: string;
   } | null;
+  areas?: ReviewTrail[] | undefined;
   trails?: ReviewTrail[];
   visitedOn: string;
 };
@@ -67,6 +69,7 @@ export type DateRangeReviewParkVisitSummary = {
     typeLabel: string;
     typeSlug: string;
   };
+  areas?: ReviewTrail[] | undefined;
   trails?: ReviewTrail[];
   visitedOn: string;
 };
@@ -99,6 +102,7 @@ export type DateRangeReviewCard =
           name: string;
           slug: string;
         };
+        areas?: ReviewTrail[] | undefined;
         trails?: ReviewTrail[];
         visitedOn: string;
       }>;
@@ -113,6 +117,7 @@ export type DateRangeReviewCard =
         };
         previousVisitDate: string;
         revisitCount: number;
+        areas?: ReviewTrail[] | undefined;
         trails?: ReviewTrail[];
         visitedOn: string;
       }>;
@@ -168,6 +173,7 @@ const toVisitReference = (visit: DateRangeReviewTimelineVisit): DateRangeReviewV
   },
   route: visit.route,
   trip: visit.trip,
+  areas: visit.areas,
   trails: visit.trails,
   visitedOn: visit.visitedOn
 });
@@ -181,6 +187,7 @@ const toParkVisitSummary = (
     typeLabel: visit.park.typeLabel,
     typeSlug: visit.park.typeSlug
   },
+  areas: visit.areas,
   trails: visit.trails,
   visitedOn: visit.visitedOn
 });
@@ -349,6 +356,7 @@ export const buildDateRangeReviewStory = ({
           slug: visit.park.slug
         },
         visitId: visit.id,
+        areas: visit.areas,
         trails: visit.trails,
         visitedOn: visit.visitedOn
       }
@@ -379,6 +387,7 @@ export const buildDateRangeReviewStory = ({
         previousVisitDate,
         revisitCount,
         visitId: visit.id,
+        areas: visit.areas,
         trails: visit.trails,
         visitedOn: visit.visitedOn
       }
