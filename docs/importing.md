@@ -331,7 +331,9 @@ Special-park imports commit park records, retirements and curated links together
 The importer then calculates automatic park-area and trail links outside the
 write transaction and applies them in one database batch. If the catalog changes
 during calculation, the batch fails before writing links. The import reports
-committed changes even when automatic link reconciliation fails.
+committed changes even when automatic link reconciliation fails. The linking
+phase uses nonpersistent HTTP connections because geometry calculations can
+outlast an idle connection.
 
 Supplemental OSM discovery reads live OpenStreetMap data across all active
 areas. To request it in a PR, put a new nonempty value such as an issue number
@@ -343,6 +345,13 @@ After a successful run, expire the affected park caches through the
 [authenticated cache workflow](#trailarea-reconciliation). The Actions summary
 reports the scoped special-park slugs and the trail import reports.
 For a failed run, review the error and which steps completed before retrying.
+If the run reports committed parks and curated links, finish automatic matching
+from the stored catalog. Open **Production Migration → Run workflow**, select
+`main`, enable **Finish automatic links for already imported special parks**,
+and leave the reimport field blank. The equivalent command is
+`npm run import:special-parks -- --reconcile-only`. It uses the configured
+database, requires an up-to-date schema, and leaves existing import runs intact.
+
 To retry a special-park batch using the current `main`, open
 **Actions → Production Migration → Run workflow**, select `main`, and enter
 the failed batch's space-separated slugs in **Reimport these special parks**.
