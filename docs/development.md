@@ -359,8 +359,11 @@ timeline, home, trip and newly generated reviews use lightweight `areas`
 references. Published review snapshots retain their saved references until
 refreshed or republished.
 
-The boundary-enabled park response includes `linkedAreas` polygons for active
-members and incorporates them in its ETag. Linked subareas are excluded from
+The boundary-enabled park response includes `linkedAreas` polygons, formatted
+addresses, sizes in square kilometres and official URLs for active members.
+These fields contribute to the parent ETag. Older cached responses can omit the
+address, size and URL. Admin edits to these fields revalidate the parent's park
+detail. Linked subareas are excluded from
 standalone detail, weather, protected media, the catalog, map, search results,
 home counts, and trip-planner candidates. The combined search index lists
 active linked area names under the public parent. Admin detail returns the

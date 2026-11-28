@@ -159,7 +159,14 @@ export const parkDetailSchema = parkListItemSchema.extend({
   featuredImage: visitImageSchema.nullable(),
   boundaryGeoJson: geoJsonFeatureCollectionSchema.optional(),
   linkedAreas: z
-    .array(areaReferenceSchema.extend({ boundaryGeoJson: geoJsonFeatureCollectionSchema }))
+    .array(
+      areaReferenceSchema.extend({
+        address: parkListItemSchema.shape.address.optional(),
+        areaKm2: parkListItemSchema.shape.areaKm2.optional(),
+        parkUrl: parkListItemSchema.shape.parkUrl.optional(),
+        boundaryGeoJson: geoJsonFeatureCollectionSchema
+      })
+    )
     .optional(),
   linkedTrails: z
     .array(

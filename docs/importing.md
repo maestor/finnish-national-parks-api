@@ -322,8 +322,9 @@ curated trails so matching uses the corrected boundaries and new parent areas. R
 steps. Removed definitions appear in the workflow summary for manual review.
 A special-park definition can explicitly retire a duplicate by synthetic LIPAS
 ID. The importer hides that row in the same transaction as the replacement
-and retains it for existing visits. Expire the retired URL printed by the
-importer along with the updated park URL.
+and retains it for existing visits. It also removes subarea memberships without
+visit assignments. Expire the retired and updated park URLs and the affected
+main park URL.
 An older run skips changes superseded by a newer merge.
 Existing selected-trail drift protections still apply. Imports commit
 qualifying trail links and report affected URLs for cache expiry.

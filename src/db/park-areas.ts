@@ -4,6 +4,7 @@ import type { z } from 'zod';
 import type { areaReferenceSchema, parkAreaBlockReasonSchema } from '../contracts/park-areas.js';
 import type { GeoJsonFeatureCollection } from '../importer/geometry.js';
 import { isTrailTypeCode, trailTypeCodes } from '../parks/park-types.js';
+import { toAddress } from './address.js';
 import type { Database, DbClient } from './database.js';
 import {
   parkAreaAutoLinkExclusions,
@@ -81,7 +82,15 @@ export const listParkAreas = async (database: DbClient, mainParkId: number) => {
 export const listPublicParkAreas = async (database: DbClient, mainParkId: number) => {
   const parent = alias(parks, 'main_area');
   const rows = await database
-    .select({ ...reference, boundary: parks.boundaryGeojson })
+    .select({
+      ...reference,
+      areaKm2: parks.areaKm2,
+      locationLabel: parks.locationLabel,
+      postalCode: parks.postalCode,
+      postalOffice: parks.postalOffice,
+      parkUrl: parks.parkUrl,
+      boundary: parks.boundaryGeojson
+    })
     .from(parkAreaLinks)
     .innerJoin(parks, eq(parks.id, parkAreaLinks.areaId))
     .innerJoin(parent, eq(parent.id, parkAreaLinks.mainParkId))
@@ -93,10 +102,18 @@ export const listPublicParkAreas = async (database: DbClient, mainParkId: number
       )
     )
     .orderBy(asc(parks.name), asc(parks.id));
-  return rows.flatMap(({ boundary, ...area }) => {
+  return rows.flatMap(({ boundary, locationLabel, postalCode, postalOffice, ...area }) => {
     const geometry = JSON.parse(boundary) as GeoJsonFeatureCollection;
     const features = geometry.features.filter(({ geometry }) => geometry.type === 'Polygon');
-    return features.length ? [{ ...area, boundaryGeoJson: { ...geometry, features } }] : [];
+    return features.length
+      ? [
+          {
+            ...area,
+            address: toAddress(locationLabel, postalCode, postalOffice),
+            boundaryGeoJson: { ...geometry, features }
+          }
+        ]
+      : [];
   });
 };
 
