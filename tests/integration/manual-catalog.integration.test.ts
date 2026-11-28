@@ -17,9 +17,13 @@ import {
   listTrailAreas,
   setAreaTrailOverride
 } from '../../src/db/trail-areas.js';
+import { applyLipasBoundaryCorrections } from '../../src/importer/apply-lipas-boundary-corrections.js';
 import { isFullyInsideArea } from '../../src/importer/geometry.js';
 import { importParks } from '../../src/importer/import-parks.js';
 import { importSpecialParks } from '../../src/importer/import-special-parks.js';
+import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
+  type: 'json'
+};
 import { specialParkConfigs } from '../../src/importer/special-parks/index.js';
 import { measureTrailAreaOverlap } from '../../src/importer/trail-area-geometry.js';
 import { createLipasPark, createLipasTrail } from '../fixtures/lipas.js';
@@ -64,6 +68,130 @@ describe('manual catalog imports', () => {
   afterEach(async () => {
     vi.unstubAllGlobals();
     await testDatabase.dispose();
+  });
+
+  it('corrects an existing LIPAS boundary in place and preserves its visit and custom fields', async () => {
+    const { database } = testDatabase;
+    const imported = '2026-11-20T08:00:00.000Z';
+    const typeId = createLipasPark().type['type-code'];
+    await syncParkTypes(database);
+    const lastImportRunId = await createImportRun(database, {
+      activeCount: 1,
+      importedAt: imported,
+      responseShapeVersion: 'fixture',
+      sourceUrl: 'https://example.com'
+    });
+    const slug = 'ruutinkosken-luonnonsuojelualue';
+    const [park] = await database
+      .insert(parks)
+      .values({
+        lipasId: 612863,
+        slug,
+        name: 'Oma nimi',
+        typeId,
+        areaKm2: 0.02,
+        boundaryGeojson: '{"type":"FeatureCollection","features":[]}',
+        bboxMinLon: 24,
+        bboxMaxLon: 25,
+        bboxMinLat: 60,
+        bboxMaxLat: 61,
+        markerLon: 24.95,
+        markerLat: 60.28,
+        importedMarkerLon: 24.5,
+        importedMarkerLat: 60.5,
+        catalogStatus: 'active',
+        removed: true,
+        locationLabel: 'Oma osoite',
+        lastImportRunId,
+        createdAt: imported,
+        updatedAt: imported
+      })
+      .returning();
+    const [visit] = await database
+      .insert(parkVisits)
+      .values({
+        parkId: park!.id,
+        visitedOn: '2026-11-22',
+        note: 'Ruutinkosken retki',
+        status: 'published',
+        createdAt: imported,
+        updatedAt: imported
+      })
+      .returning();
+
+    await expect(applyLipasBoundaryCorrections(database, [12345])).rejects.toThrow(
+      'No reviewed boundary for LIPAS ID 12345.'
+    );
+    const timestamp = '2026-11-28T08:00:00.000Z';
+    await expect(applyLipasBoundaryCorrections(database, [612863], timestamp)).resolves.toEqual({
+      changedSlugs: [slug],
+      publicTrailSlugs: []
+    });
+    const corrected = await database.query.parks.findFirst({ where: eq(parks.slug, slug) });
+    expect(corrected).toEqual({
+      ...park,
+      boundaryGeojson: corrected?.boundaryGeojson,
+      bboxMinLat: 60.2757789,
+      bboxMaxLat: 60.2785102,
+      bboxMinLon: 24.9369709,
+      bboxMaxLon: 24.9536162,
+      importedMarkerLat: 60.27714455,
+      importedMarkerLon: 24.94529355,
+      updatedAt: timestamp
+    });
+    expect(JSON.parse(corrected!.boundaryGeojson).features).toHaveLength(1);
+    await expect(database.query.parkVisits.findFirst()).resolves.toEqual(visit);
+    await expect(applyLipasBoundaryCorrections(database, [612863])).resolves.toEqual({
+      changedSlugs: [],
+      publicTrailSlugs: []
+    });
+    await expect(database.query.parks.findFirst({ where: eq(parks.slug, slug) })).resolves.toEqual(
+      corrected
+    );
+  });
+
+  it('imports both Langinkoski polygons and preserves an explicit hide on reimport', async () => {
+    const { database } = testDatabase;
+    const slug = 'langinkoski';
+    const options = { database, includeSlugs: [slug] };
+    const stored = () => database.query.parks.findFirst({ where: eq(parks.slug, slug) });
+
+    expect(langinkoski).toMatchObject({
+      source: { retrieved_at: '2026-11-28', license: 'ODbL 1.0' },
+      features: [
+        {
+          properties: {
+            source_url: 'https://www.openstreetmap.org/way/1035590592',
+            osm_way_version: 4
+          }
+        },
+        {
+          properties: {
+            source_url: 'https://www.openstreetmap.org/way/1035590191',
+            osm_way_version: 4
+          }
+        }
+      ]
+    });
+    const result = await importSpecialParks(options);
+    expect(result.results).toMatchObject([{ slug, featureCount: 2 }]);
+    const first = (await stored())!;
+    expect(first).toMatchObject({ name: 'Langinkoski', lipasId: 9002414, removed: false });
+    const detail = await getParkBySlug(database, slug);
+    expect(detail?.type.slug).toBe('nature-reserve-area');
+    expect(detail?.boundaryGeoJson?.features.map(({ geometry }) => geometry.type)).toEqual([
+      'Polygon',
+      'Polygon'
+    ]);
+
+    await updateParkRemoved(database, slug, true);
+    await importSpecialParks(options);
+    await expect(stored()).resolves.toMatchObject({
+      id: first.id,
+      removed: true,
+      boundaryGeojson: first.boundaryGeojson
+    });
+    await expect(getParkBySlug(database, slug)).resolves.toBeNull();
   });
 
   it('imports the four Kätkävaara parcels as one destination without interior outlines', async () => {

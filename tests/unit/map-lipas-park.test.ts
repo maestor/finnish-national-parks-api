@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
+import corrections from '../../src/importer/lipas-boundary-corrections.json' with { type: 'json' };
 import { mapLipasPark } from '../../src/importer/map-lipas-park.js';
 import { createLipasPark, createLipasTrail, parkTypeFixtures } from '../fixtures/lipas.js';
 
@@ -38,6 +39,38 @@ describe('mapLipasPark', () => {
     expect(mapped).not.toHaveProperty('email');
     expect(mapped).not.toHaveProperty('phoneNumber');
     expect(mapped).not.toHaveProperty('comment');
+  });
+
+  it('uses the reviewed Ruutinkoski boundary while keeping upstream metadata', () => {
+    const mapped = mapLipasPark({
+      ...createLipasPark(),
+      'lipas-id': 612863,
+      name: 'Ruutinkosken luonnonsuojelualue'
+    });
+
+    expect(mapped).toMatchObject({
+      name: 'Ruutinkosken luonnonsuojelualue',
+      areaKm2: 12.5,
+      boundingBox: {
+        minLon: 24.9369709,
+        minLat: 60.2757789,
+        maxLon: 24.9536162,
+        maxLat: 60.2785102
+      },
+      markerPoint: { lon: 24.94529355, lat: 60.27714455 }
+    });
+    expect(mapped.boundaryGeoJson.features).toHaveLength(1);
+    expect(corrections[612863]).toMatchObject({
+      source: { retrieved_at: '2026-11-28', license: 'ODbL 1.0' },
+      features: [
+        {
+          properties: {
+            source_url: 'https://www.openstreetmap.org/way/96810500',
+            osm_way_version: 9
+          }
+        }
+      ]
+    });
   });
 
   it('normalizes multipart LIPAS line and polygon geometry into stored features', () => {

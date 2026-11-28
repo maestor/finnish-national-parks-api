@@ -16,6 +16,7 @@
     "db:migrate:pending": "tsx src/cli/check-pending-migrations.ts",
     "import:parks": "tsx src/cli/import-parks.ts",
     "import:parks:scheduled": "tsx src/cli/import-parks-scheduled.ts",
+    "import:lipas-boundaries": "tsx src/cli/apply-lipas-boundary-corrections.ts",
     "import:special-parks": "tsx src/cli/import-special-parks.ts",
     "trails:merge": "tsx src/cli/merge-trails.ts",
     "media:cleanup-unused-images": "tsx src/cli/cleanup-unused-images.ts",

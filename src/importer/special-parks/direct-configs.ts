@@ -13,6 +13,20 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Kotka',
+    parkUrl: null,
+    name: 'Langinkoski',
+    parkTypeSlug: 'nature-reserve-area',
+    postalCode: null,
+    postalOffice: 'Kotka',
+    responseShapeVersion: 'osm-protected-area-polygon-v1',
+    slug: 'langinkoski',
+    sourceUrl: 'special://langinkoski',
+    syntheticLipasId: 9_002_414
+  },
+  {
+    displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Korouoma',
     markerPoint: { lat: 66.15708186, lon: 27.51445236 },
     parkUrl: 'https://www.luontoon.fi/fi/kohteet/korouoma',

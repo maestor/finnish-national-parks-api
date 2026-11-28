@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-11-28",
+    "attribution": "© OpenStreetMap contributors",
+    "attribution_url": "https://www.openstreetmap.org/copyright",
+    "license": "ODbL 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "processing": "Each closed way mapped to its own WGS84 polygon. Both parts retained without clipping or simplification. Areas measured in EPSG:3067."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source_url": "https://www.openstreetmap.org/way/1035590592",
+        "osm_way_version": 4,
+        "area_m2": 206989.945
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.8910731, 60.4883221],
+            [26.883255, 60.4873625],
+            [26.88265, 60.4877928],
+            [26.8816093, 60.4878033],
+            [26.8813733, 60.4878932],
+            [26.8811837, 60.4886587],
+            [26.8819004, 60.4888138],
+            [26.8821815, 60.4892644],
+            [26.8817675, 60.4908639],
+            [26.8832201, 60.4908429],
+            [26.8836692, 60.4917035],
+            [26.8857895, 60.493057],
+            [26.8878005, 60.4923234],
+            [26.8879698, 60.4922616],
+            [26.8910731, 60.4883221]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "source_url": "https://www.openstreetmap.org/way/1035590191",
+        "osm_way_version": 4,
+        "area_m2": 60491.237
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.8877563, 60.4876679],
+            [26.8905386, 60.4879961],
+            [26.892241, 60.4859833],
+            [26.892745, 60.4854727],
+            [26.8913587, 60.4850621],
+            [26.8916515, 60.484379],
+            [26.8938693, 60.4842229],
+            [26.8936763, 60.4838728],
+            [26.8924044, 60.4840585],
+            [26.8917426, 60.4840911],
+            [26.8910698, 60.4842922],
+            [26.8891946, 60.4858137],
+            [26.8888747, 60.4859931],
+            [26.888621, 60.4863191],
+            [26.888095, 60.4871355],
+            [26.8877563, 60.4876679]
+          ]
+        ]
+      }
+    }
+  ]
+}

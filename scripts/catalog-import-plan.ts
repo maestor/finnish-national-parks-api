@@ -6,6 +6,7 @@ import { parseSelectedTrails } from '../src/importer/import-selected-trails.js';
 import type { SpecialParkConfig } from '../src/importer/special-parks/types.js';
 
 const specialPath = 'src/importer/special-parks';
+const lipasBoundariesPath = 'src/importer/lipas-boundary-corrections.json';
 const linkedPath = 'src/importer/osm-linked-trails.geojson';
 const osmRequestPath = '.github/osm-trails-refresh';
 
@@ -50,12 +51,18 @@ const readLinkedTrails = async (root: string) => {
 };
 
 const readCatalogInputs = async (root: string) => {
-  const [special, linked, osm] = await Promise.all([
+  const [special, linked, osm, lipasBoundaries] = await Promise.all([
     readSpecialParks(root),
     readLinkedTrails(root),
-    readOptional(join(root, osmRequestPath))
+    readOptional(join(root, osmRequestPath)),
+    readOptional(join(root, lipasBoundariesPath))
   ]);
-  return { special, linked, osm };
+  return {
+    special,
+    linked,
+    osm,
+    lipasBoundaries: new Map(Object.entries(JSON.parse(lipasBoundaries ?? '{}')))
+  };
 };
 
 const compare = (
@@ -84,6 +91,11 @@ export const planCatalogImports = async (before: string, after: string, latest =
   return {
     special: compare(previous.special, merged.special, current.special),
     linked: compare(previous.linked, merged.linked, current.linked),
+    lipasBoundaries: compare(
+      previous.lipasBoundaries,
+      merged.lipasBoundaries,
+      current.lipasBoundaries
+    ),
     osm: Boolean(merged.osm?.trim() && merged.osm !== previous.osm && merged.osm === current.osm)
   };
 };

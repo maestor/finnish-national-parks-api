@@ -9,6 +9,7 @@ import {
 } from '../parks/park-types.js';
 import type { BoundingBox, GeoJsonFeatureCollection } from './geometry.js';
 import { deriveBoundingBox } from './geometry.js';
+import boundaryCorrections from './lipas-boundary-corrections.json' with { type: 'json' };
 
 const coordinateSchema = z.tuple([z.number(), z.number()]).rest(z.number());
 
@@ -30,6 +31,21 @@ const geometryMultiPolygonSchema = z.object({
   type: z.literal('MultiPolygon')
 });
 
+const lipasGeometrySchema = z.object({
+  features: z.array(
+    z.object({
+      geometry: z.union([
+        geometryPolygonSchema,
+        geometryLineStringSchema,
+        geometryMultiLineStringSchema,
+        geometryMultiPolygonSchema
+      ]),
+      type: z.literal('Feature')
+    })
+  ),
+  type: z.literal('FeatureCollection')
+});
+
 const lipasParkSchema = z.object({
   'construction-year': z.number().int().optional(),
   'event-date': z.string().datetime().optional(),
@@ -46,20 +62,7 @@ const lipasParkSchema = z.object({
         'city-code': z.number().int().optional()
       })
       .optional(),
-    geometries: z.object({
-      features: z.array(
-        z.object({
-          geometry: z.union([
-            geometryPolygonSchema,
-            geometryLineStringSchema,
-            geometryMultiLineStringSchema,
-            geometryMultiPolygonSchema
-          ]),
-          type: z.literal('Feature')
-        })
-      ),
-      type: z.literal('FeatureCollection')
-    })
+    geometries: lipasGeometrySchema
   }),
   name: z.string().min(1),
   owner: z.string(),
@@ -118,19 +121,7 @@ const shouldPromoteToHikingArea = (park: LipasPark) => {
   return normalizedName.endsWith('retkeilyalue') && (typeCode === 103 || typeCode === 112);
 };
 
-export const mapLipasPark = (source: unknown): MappedPark => {
-  const park = lipasParkSchema.parse(source);
-  const sourceTypeCode = park.type['type-code'];
-  const parkType = shouldPromoteToHikingArea(park)
-    ? getSupportedParkTypeBySlug('hiking-area')
-    : getSupportedParkTypeByCode(
-        sourceTypeCode === multiUseAreaLipasTypeCode
-          ? 103
-          : sourceTypeCode === fitnessTrailLipasTypeCode
-            ? walkingTrailTypeCode
-            : sourceTypeCode
-      );
-  const sourceGeometry = park.location.geometries;
+const deriveLipasBoundary = (sourceGeometry: z.infer<typeof lipasGeometrySchema>) => {
   const hasMultipart = sourceGeometry.features.some(
     ({ geometry }) => geometry.type === 'MultiLineString' || geometry.type === 'MultiPolygon'
   );
@@ -155,19 +146,48 @@ export const mapLipasPark = (source: unknown): MappedPark => {
   const boundingBox = deriveBoundingBox(boundaryGeoJson);
 
   return {
+    boundaryGeoJson,
+    boundingBox,
+    markerPoint: {
+      lat: (boundingBox.minLat + boundingBox.maxLat) / 2,
+      lon: (boundingBox.minLon + boundingBox.maxLon) / 2
+    }
+  };
+};
+
+const correctedBoundaries = new Map(
+  Object.entries(boundaryCorrections).map(([id, geometry]) => [
+    Number(id),
+    deriveLipasBoundary(lipasGeometrySchema.parse(geometry))
+  ])
+);
+
+export const getLipasBoundaryCorrection = (lipasId: number) => correctedBoundaries.get(lipasId);
+
+export const mapLipasPark = (source: unknown): MappedPark => {
+  const park = lipasParkSchema.parse(source);
+  const sourceTypeCode = park.type['type-code'];
+  const parkType = shouldPromoteToHikingArea(park)
+    ? getSupportedParkTypeBySlug('hiking-area')
+    : getSupportedParkTypeByCode(
+        sourceTypeCode === multiUseAreaLipasTypeCode
+          ? 103
+          : sourceTypeCode === fitnessTrailLipasTypeCode
+            ? walkingTrailTypeCode
+            : sourceTypeCode
+      );
+  const geometry =
+    getLipasBoundaryCorrection(park['lipas-id']) ?? deriveLipasBoundary(park.location.geometries);
+
+  return {
     areaKm2: park.properties?.['area-km2'] ?? null,
     lengthKm: park.properties?.['route-length-km'] ?? null,
-    boundingBox,
-    boundaryGeoJson,
+    ...geometry,
     establishmentYear: park['construction-year'] ?? null,
     hasMagnet: hasMagnetByDefaultForTypeSlug(parkType.slug),
     lipasId: park['lipas-id'],
     locationLabel: park.location.address ?? park.location['postal-office'] ?? park.name,
     parkUrl: normalizeParkUrl(park.www),
-    markerPoint: {
-      lat: (boundingBox.minLat + boundingBox.maxLat) / 2,
-      lon: (boundingBox.minLon + boundingBox.maxLon) / 2
-    },
     municipalityCode: park.location.city?.['city-code'] ?? null,
     name: park.name,
     postalCode: park.location['postal-code'] ?? null,

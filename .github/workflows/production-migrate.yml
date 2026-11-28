@@ -128,7 +128,7 @@ jobs:
           REFRESH_OSM: ${{ inputs.refresh_osm }}
         run: |
           if [[ "$REFRESH_OSM" == true ]]; then
-            plan='{"special":{"changed":[],"removed":[],"superseded":[]},"linked":{"changed":[],"removed":[],"superseded":[]},"osm":true}'
+            plan='{"special":{"changed":[],"removed":[],"superseded":[]},"linked":{"changed":[],"removed":[],"superseded":[]},"lipasBoundaries":{"changed":[],"removed":[],"superseded":[]},"osm":true}'
           else
             before_dir=$(mktemp -d .catalog-before.XXXXXX)
             latest_dir=$(mktemp -d .catalog-latest.XXXXXX)
@@ -138,6 +138,10 @@ jobs:
               local revision=$1 directory=$2
               git archive "$revision" src/importer/special-parks src/importer/osm-linked-trails.geojson |
                 tar -xf - -C "$directory"
+              local boundaries=src/importer/lipas-boundary-corrections.json
+              if git cat-file -e "$revision:$boundaries" 2>/dev/null; then
+                git show "$revision:$boundaries" > "$directory/$boundaries"
+              fi
               if git cat-file -e "$revision:.github/osm-trails-refresh" 2>/dev/null; then
                 mkdir -p "$directory/.github"
                 git show "$revision:.github/osm-trails-refresh" > "$directory/.github/osm-trails-refresh"
@@ -154,14 +158,15 @@ jobs:
             fi
           fi
           echo "json=$plan" >> "$GITHUB_OUTPUT"
-          echo "has_imports=$(jq -r '(.special.changed | length > 0) or (.linked.changed | length > 0) or .osm' <<< "$plan")" >> "$GITHUB_OUTPUT"
+          echo "has_imports=$(jq -r '(.special.changed | length > 0) or (.linked.changed | length > 0) or (.lipasBoundaries.changed | length > 0) or .osm' <<< "$plan")" >> "$GITHUB_OUTPUT"
           echo '### Catalog import plan' >> "$GITHUB_STEP_SUMMARY"
           jq -r '
             "* Special parks: " + (.special.changed | join(", ")),
+            "* LIPAS boundary corrections: " + (.lipasBoundaries.changed | join(", ")),
             "* Curated linked trails: " + (.linked.changed | join(", ")),
             "* Supplemental OSM refresh: " + (.osm | tostring),
-            "* Removed definitions for manual review: " + ((.special.removed + .linked.removed) | join(", ")),
-            "* Changes superseded by newer merges: " + ((.special.superseded + .linked.superseded) | join(", "))
+            "* Removed definitions for manual review: " + ((.special.removed + .linked.removed + .lipasBoundaries.removed) | join(", ")),
+            "* Changes superseded by newer merges: " + ((.special.superseded + .linked.superseded + .lipasBoundaries.superseded) | join(", "))
           ' <<< "$plan" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Back up production before catalog imports
@@ -179,6 +184,17 @@ jobs:
           path: data/backups/*.db
           if-no-files-found: error
           retention-days: 14
+
+      - name: Apply affected LIPAS boundary corrections
+        if: steps.plan.outputs.has_imports == 'true' && fromJSON(steps.plan.outputs.json).lipasBoundaries.changed[0] != null
+        env:
+          CATALOG_PLAN: ${{ steps.plan.outputs.json }}
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+        run: |
+          mapfile -t ids < <(jq -r '.lipasBoundaries.changed[]' <<< "$CATALOG_PLAN")
+          (( ${#ids[@]} > 0 ))
+          npm run import:lipas-boundaries -- "${ids[@]}" 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
       - name: Import affected special parks
         if: steps.plan.outputs.has_imports == 'true' && fromJSON(steps.plan.outputs.json).special.changed[0] != null
