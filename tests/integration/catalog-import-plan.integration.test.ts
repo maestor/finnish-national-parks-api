@@ -10,6 +10,7 @@ it('plans catalog writes by merge scope and reports removals without selecting t
   const after = join(workspace, 'after');
   const latest = join(workspace, 'latest');
   const special = 'src/importer/special-parks';
+  const boundaries = 'src/importer/lipas-boundary-corrections.json';
   const linked = 'src/importer/osm-linked-trails.geojson';
   const write = async (root: string, path: string, content: string) => {
     const target = join(root, path);
@@ -52,12 +53,15 @@ it('plans catalog writes by merge scope and reports removals without selecting t
     await write(after, linked, catalog([third, { ...first, name: 'Edited name' }]));
     await write(after, '.github/osm-trails-refresh', 'Merge request 123\n');
 
+    await write(after, boundaries, '{"612863":{"sourceVersion":9}}');
     expect(await planCatalogImports(before, after)).toEqual({
+      lipasBoundaries: { changed: ['612863'], removed: [], superseded: [] },
       special: { changed: ['geometry-edit', 'added'], removed: ['removed'], superseded: [] },
       linked: { changed: [first.selectionKey], removed: [second.selectionKey], superseded: [] },
       osm: true
     });
     expect(await planCatalogImports(after, after)).toEqual({
+      lipasBoundaries: { changed: [], removed: [], superseded: [] },
       special: { changed: [], removed: [], superseded: [] },
       linked: { changed: [], removed: [], superseded: [] },
       osm: false
@@ -73,7 +77,9 @@ it('plans catalog writes by merge scope and reports removals without selecting t
     await write(latest, `${special}/data/added.json`, '{}');
     await write(latest, linked, catalog([third, { ...first, name: 'Newer edit' }]));
     await write(latest, '.github/osm-trails-refresh', 'Merge request 124\n');
+    await write(latest, boundaries, '{"612863":{"sourceVersion":10}}');
     expect(await planCatalogImports(before, after, latest)).toEqual({
+      lipasBoundaries: { changed: [], removed: [], superseded: ['612863'] },
       special: {
         changed: ['added'],
         removed: ['removed'],

@@ -27,6 +27,8 @@ prefix each database command with `DATABASE_URL=file:./data/local.db DATABASE_AU
 
 - Import new special parks with `npm run import:special-parks -- <slug...>`.
   Import any new parent areas before their linked trails.
+- Apply reviewed [LIPAS boundary corrections](#reviewed-lipas-boundary-corrections) with
+  `npm run import:lipas-boundaries -- <lipas-id...>`.
 - For new [selected linked trails](#selected-linked-trails), follow the preview,
   backup and apply workflow. Pass `--selection <key>` for each new entry.
 - When the change calls for a supplemental OSM refresh, follow the [discovery
@@ -34,6 +36,20 @@ prefix each database command with `DATABASE_URL=file:./data/local.db DATABASE_AU
 
 Verify the stored standalone entries or their links to the intended parent areas
 before handing over for review. Report any import blockers in the handoff.
+
+### Reviewed LIPAS boundary corrections
+
+Use `src/importer/lipas-boundary-corrections.json` for a reviewed replacement
+boundary keyed by LIPAS ID. Record the source, version, retrieval date, license,
+attribution and geometry processing in the snapshot. Subsequent LIPAS imports
+use the replacement geometry with the current source metadata.
+
+Back up the target database and run `npm run import:lipas-boundaries -- <lipas-id...>`
+to apply the same geometry to the existing rows immediately. The command updates
+bounds and fallback markers, preserves custom markers, and reconciles existing
+trail links when geometry changes. Expire the printed slugs through the
+[authenticated cache endpoint](#long-trails). A repeat with the same geometry
+leaves the rows unchanged.
 
 ## Trail–area reconciliation
 
@@ -298,12 +314,13 @@ weekly LIPAS workflow.
 
 | Change merged to `main` | Import |
 | --- | --- |
+| A reviewed boundary changes in `lipas-boundary-corrections.json` | `npm run import:lipas-boundaries -- <affected-lipas-ids...>` |
 | A special-park definition or its `special://` geometry changes | `npm run import:special-parks -- <affected-slugs...>` |
 | A selection changes in `osm-linked-trails.geojson` | `npm run import:osm-linked-trails -- --selection <key>` for the affected keys in one batch |
 | A PR sets or changes the nonempty file `.github/osm-trails-refresh` | `npm run import:osm-trails` |
 
-Special parks run first so new parent areas exist when curated trails are
-linked. Routine merges with no catalog changes skip the import and backup
+LIPAS boundary corrections run before special parks. Both run before
+curated trails so matching uses the corrected boundaries and new parent areas. Routine merges with no catalog changes skip the import and backup
 steps. Removed definitions appear in the workflow summary for manual review.
 A special-park definition can explicitly retire a duplicate by synthetic LIPAS
 ID. The importer hides that row in the same transaction as the replacement
