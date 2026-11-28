@@ -29,8 +29,8 @@ prefix each database command with `DATABASE_URL=file:./data/local.db DATABASE_AU
   Import any new parent areas before their linked trails.
 - Apply reviewed [LIPAS boundary corrections](#reviewed-lipas-boundary-corrections) with
   `npm run import:lipas-boundaries -- <lipas-id...>`.
-- For new [selected linked trails](#selected-linked-trails), follow the preview,
-  backup and apply workflow. Pass `--selection <key>` for each new entry.
+- For new [selected linked trails](#selected-linked-trails), follow the preview
+  and apply workflow. Pass `--selection <key>` for each new entry.
 - When the change calls for a supplemental OSM refresh, follow the [discovery
   workflow](#supplemental-openstreetmap-trails) with the same local database target.
 
@@ -193,7 +193,7 @@ the source candidates and can exclude OSM relations with reviewed LIPAS
 counterparts before snapshot creation. Existing catalog rows and area links
 stay in the database.
 
-After review and backup, run `npm run import:osm-trails` to import and immediately
+After review, run `npm run import:osm-trails` to import and immediately
 use the UI's full cache clear to refresh the affected areas. An unchanged rerun does not
 write catalog records. The public linked-trail representation identifies its
 OSM relation and carries attribution and the ODbL licence URL. Source data is
@@ -212,11 +212,9 @@ the trail to its parent area. Luontoon URLs are visitor references.
 On production, merge and let the `Production Migration` workflow apply pending
 schema changes before API promotion. From the deployed API checkout, set
 `DATABASE_URL` and, for Turso, `DATABASE_AUTH_TOKEN` for the intended database.
-Take a fresh backup, preview the import, then apply the reviewed result from the
-same checkout:
+Preview the import, then apply the reviewed result from the same checkout:
 
 ```sh
-npm run db:backup -- before-osm-linked-trails
 npm run import:osm-linked-trails -- --dry-run
 npm run import:osm-linked-trails -- --json
 ```
@@ -273,7 +271,7 @@ The preview's hashes and the apply output identify the reviewed catalog version.
 
 4. Run `npm run import:osm-linked-trails -- --dry-run --json`. Check the source
    IDs, trail identity, parent and affected slugs against the intended change.
-   Use the backup, apply and cache refresh sequence above.
+   Apply the selection and refresh the affected caches.
 
 #### Correct a trail that has already been imported
 
@@ -308,9 +306,9 @@ New automatic area matches use combined geometry and are included in the affecte
 The API repository's **Production Migration** workflow compares the previous
 and current `main` commits after a merge, including squash merges. The
 catalog import job runs after the schema check and uses the existing
-`production` database secrets. It takes one backup before running the selected
-imports. The workflow queues production database jobs serially alongside the
-weekly LIPAS workflow.
+`production` database secrets. The workflow queues production database jobs
+serially alongside the weekly LIPAS workflow. For production recovery options,
+see the [recovery drill](./recovery.md).
 
 | Change merged to `main` | Import |
 | --- | --- |
@@ -320,7 +318,7 @@ weekly LIPAS workflow.
 | A PR sets or changes the nonempty file `.github/osm-trails-refresh` | `npm run import:osm-trails` |
 
 LIPAS boundary corrections run before special parks. Both run before
-curated trails so matching uses the corrected boundaries and new parent areas. Routine merges with no catalog changes skip the import and backup
+curated trails so matching uses the corrected boundaries and new parent areas. Routine merges with no catalog changes skip the import
 steps. Removed definitions appear in the workflow summary for manual review.
 A special-park definition can explicitly retire a duplicate by synthetic LIPAS
 ID. The importer hides that row in the same transaction as the replacement
@@ -339,7 +337,7 @@ enable **Refresh supplemental OpenStreetMap trails**.
 After a successful run, expire the affected park caches through the
 [authenticated cache workflow](#trailarea-reconciliation). The Actions summary
 reports the scoped special-park slugs and the trail import reports.
-For a failed run, review the error and the backup artifact before retrying.
+For a failed run, review the error and which steps completed before retrying.
 Existing catalog changes can be applied manually from `main` with the commands
 above. Repeat `--selection <key>` to include multiple curated trails, and add
 `--dry-run --json` to preview the selection.
@@ -349,12 +347,11 @@ above. Repeat `--selection <key>` to include multiple curated trails, and add
 The API repository's `Weekly LIPAS Import` workflow runs every Monday at 09:43
 in `Europe/Helsinki`, including daylight saving time. To run it manually against
 production, open **Actions → Weekly LIPAS Import → Run workflow**, select
-`main`, and start the run. Manual runs use the same backup, safeguards,
+`main`, and start the run. Manual runs use the same safeguards,
 notifications and concurrency as scheduled runs; other branches are skipped.
 Use `npm run import:parks` for imports from your computer.
 
-Each run backs up production to a GitHub Actions artifact retained for 14 days,
-then runs `npm run import:parks:scheduled` using the `production` environment's
+Each run executes `npm run import:parks:scheduled` using the `production` environment's
 existing `DATABASE_URL` and `DATABASE_AUTH_TOKEN` secrets. It shares the
 `production-database` concurrency group with production migrations and never
 applies migrations itself. Wait for Production Migration to apply pending

@@ -34,20 +34,6 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Backup production database
-        env:
-          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: npm run db:backup -- before-weekly-lipas-import
-
-      - name: Upload backup artifact
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: weekly-lipas-db-backup-${{ github.run_id }}
-          path: data/backups/*.db
-          if-no-files-found: error
-          retention-days: 14
-
       - name: Import parks and send review notifications
         env:
           DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}

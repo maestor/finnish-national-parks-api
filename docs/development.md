@@ -93,7 +93,7 @@ After applying, immediately use the UI's full cache clear or authenticated publi
 - Planner request limits count the actual request stream before OpenAPI JSON validation. Storage reads use explicit byte ceilings and finite deadlines; callers must pass an appropriate bound instead of reading unbounded object bodies.
 - Keep browser uploads staged and server-finalized: decode with a bounded pixel budget, normalize orientation and metadata, and publish distinct full/thumbnail objects. Do not treat browser preprocessing or a declared MIME type as a trust boundary.
 - Prefer owned data and cached verification over new live third-party request-path dependencies.
-- Before risky imports, migrations, or large manual catalog updates against Turso, take a fresh `npm run db:backup`.
+- For high-risk production changes, check available recovery points in Turso. A manual `npm run db:backup` downloads a fresh replica and uses the Turso sync quota.
 - Use `npm run db:verify-backup -- <local-backup.db>` to test that a downloaded backup restores into a temporary local database without reading production configuration. The complete drill and outstanding operator controls are in [docs/recovery.md](./recovery.md).
 - Keep the current hardening priorities in [docs/security.md](./security.md).
 
@@ -315,11 +315,11 @@ sqlite3 data/local.db "INSERT INTO admins (email, google_sub, super_admin, creat
 
 After migration `0032`, promote the first already-enrolled admin with `UPDATE admins SET super_admin = 1, updated_at = datetime('now') WHERE email = 'admin@example.com';`. Keep at least one independently controlled super admin account.
 
-For an existing admin, prefer the invitation flow so the account holder completes Google sign-in themselves. If manual enrollment is unavoidable, independently confirm the Google account and set only that account's stable `sub` in the database. Do not auto-enroll a subject from an email-only match, and do not copy the real identifier into tickets or logs. Take a backup before production enrollment.
+For an existing admin, prefer the invitation flow so the account holder completes Google sign-in themselves. If manual enrollment is unavoidable, independently confirm the Google account and set only that account's stable `sub` in the database. Do not auto-enroll a subject from an email-only match, and do not copy the real identifier into tickets or logs.
 
 Local development should use a file database. Production should target Turso with the same Drizzle schema and libSQL client path.
 
-### Turso Backup Workflow
+### Manual Turso Backup
 
 When `.env` points `DATABASE_URL` at a remote Turso/libSQL database and includes `DATABASE_AUTH_TOKEN`, you can pull a local backup into this workspace with:
 
@@ -505,9 +505,9 @@ This is intentionally a narrow contract: `src/index.ts` is the one place that sh
 
 ### Production Data Operations
 
-Vercel only serves the HTTP API. Production schema migrations belong in the GitHub Actions `Production Migration` workflow that runs on pushes to `main`. The `Weekly LIPAS Import` workflow refreshes the catalog on Mondays at 09:43 Finland time and opens a review issue mentioning `@maestor` only when new parks are found. Curated catalog imports run after relevant merges. See [production imports after merges](./importing.md#production-imports-after-merges) for triggers, backups and cache refresh, and [weekly LIPAS automation](./importing.md#weekly-lipas-automation) for notification retries, permissions and setup requirements.
+Vercel only serves the HTTP API. Production schema migrations belong in the GitHub Actions `Production Migration` workflow that runs on pushes to `main`. The `Weekly LIPAS Import` workflow refreshes the catalog on Mondays at 09:43 Finland time and opens a review issue mentioning `@maestor` only when new parks are found. Curated catalog imports run after relevant merges. See [production imports after merges](./importing.md#production-imports-after-merges) for triggers and cache refresh, and [weekly LIPAS automation](./importing.md#weekly-lipas-automation) for notification retries, permissions and setup requirements.
 
-The workflow first checks whether production has any unapplied SQL migration files. It only takes a fresh Turso backup artifact and runs `npm run db:migrate` when pending migrations exist. Keep the manual commands below as the fallback path for recovery, first-time setup, or exceptional maintenance:
+When the workflow finds unapplied SQL migration files, it backs up production before running `npm run db:migrate`. Park data imports skip replica backups to conserve Turso sync quota. See the [recovery drill](./recovery.md) for recovery options. Keep the manual commands below as the fallback path for recovery, first-time setup, or exceptional maintenance:
 
 ```sh
 DATABASE_URL=libsql://... DATABASE_AUTH_TOKEN=... npm run db:migrate

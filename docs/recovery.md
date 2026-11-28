@@ -4,9 +4,10 @@ This runbook separates what the repository can prove locally from the backup, re
 
 ## Backup sources
 
-- The production migration workflow creates a Turso SQLite backup only when a schema migration is pending. GitHub retains that workflow artifact for 14 days.
-- `npm run db:backup` can create a fresh local SQLite copy of the remote Turso database before a high-risk import, migration, or bulk administrative change.
-- The weekly LIPAS workflow also schedules a pre-import database backup, retained as a GitHub artifact for 14 days. Configuration alone does not prove successful recurring runs, Turso PITR retention, R2 object versioning, an independent media copy, or a completed production restore drill. Those remain operator checks; see [weekly LIPAS automation](./importing.md#weekly-lipas-automation).
+- Check available [point-in-time recovery](https://docs.turso.tech/features/point-in-time-recovery) points and retention for the production database in Turso.
+- The production migration workflow creates a SQLite backup before applying pending schema migrations. GitHub retains the backup artifact for 14 days.
+- Production park data imports skip replica backups to conserve the Turso sync quota.
+- The optional manual command `npm run db:backup` downloads a fresh SQLite replica to your machine and uses the same sync quota.
 
 ## Safe database drill
 
@@ -32,12 +33,12 @@ Record the date, backup timestamp, command output, duration, result, and any rec
 Before deleting retained media sources, record dated evidence for these controls:
 
 1. Turso: backup/PITR retention, access roles, and the restore target that is separate from the production database URL.
-2. GitHub: who can download the 14-day migration artifacts and whether their retention meets the chosen recovery target.
+2. GitHub: check access to the 14-day migration artifacts and whether their retention meets the recovery target.
 3. R2: bucket privacy, object versioning or an independent copy policy, retention, and restricted recovery access. The database drill validates keys, not object bytes.
 4. A disposable media recovery: copy a small approved media sample to a separate non-production bucket, compare the restored objects with the database references, and remove only that disposable copy afterward.
 5. Vercel: confirm the production migration check still runs before dependent deployment promotion.
 
-Document the approved recovery point and recovery time objectives and the backup-failure notification route in the operations log.
+Document the approved recovery point and recovery time objectives and the recovery contact in the operations log.
 
 ## Never do this in a drill
 

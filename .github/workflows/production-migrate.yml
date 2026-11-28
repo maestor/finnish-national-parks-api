@@ -49,14 +49,14 @@ jobs:
         run: npm run db:migrate:pending
 
       - name: Backup production database
-        if: steps.pending-migrations.outputs.has_pending == 'true' || (github.ref == 'refs/heads/main' && inputs.refresh_park_areas == true)
+        if: steps.pending-migrations.outputs.has_pending == 'true'
         env:
           DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
           DATABASE_URL: ${{ secrets.DATABASE_URL }}
         run: npm run db:backup -- before-production-migrate
 
       - name: Upload backup artifact
-        if: steps.pending-migrations.outputs.has_pending == 'true' || (github.ref == 'refs/heads/main' && inputs.refresh_park_areas == true)
+        if: steps.pending-migrations.outputs.has_pending == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: production-db-backup-${{ github.run_id }}
@@ -79,7 +79,7 @@ jobs:
         shell: bash
         run: npm run import:park-areas 2>&1 | tee -a "$GITHUB_STEP_SUMMARY"
 
-      - name: Skip backup and migrate when schema is current
+      - name: Report when schema is current
         if: steps.pending-migrations.outputs.has_pending != 'true'
         run: echo "Production database is already up to date."
 
@@ -180,22 +180,6 @@ jobs:
             "* Removed definitions for manual review: " + ((.special.removed + .linked.removed + .lipasBoundaries.removed) | join(", ")),
             "* Changes superseded by newer merges: " + ((.special.superseded + .linked.superseded + .lipasBoundaries.superseded) | join(", "))
           ' <<< "$plan" >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Back up production before catalog imports
-        if: steps.plan.outputs.has_imports == 'true'
-        env:
-          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
-          DATABASE_URL: ${{ secrets.DATABASE_URL }}
-        run: npm run db:backup -- before-production-catalog-import
-
-      - name: Upload catalog backup artifact
-        if: steps.plan.outputs.has_imports == 'true'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: production-catalog-backup-${{ github.run_id }}-${{ github.run_attempt }}
-          path: data/backups/*.db
-          if-no-files-found: error
-          retention-days: 14
 
       - name: Apply affected LIPAS boundary corrections
         if: steps.plan.outputs.has_imports == 'true' && fromJSON(steps.plan.outputs.json).lipasBoundaries.changed[0] != null
