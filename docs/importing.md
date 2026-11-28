@@ -327,6 +327,8 @@ importer along with the updated park URL.
 An older run skips changes superseded by a newer merge.
 Existing selected-trail drift protections still apply. Imports commit
 qualifying trail links and report affected URLs for cache expiry.
+Special-park imports also keep the database transaction active between polygon
+measurements during automatic park-area linking.
 
 Supplemental OSM discovery reads live OpenStreetMap data across all active
 areas. To request it in a PR, put a new nonempty value such as an issue number
@@ -338,6 +340,11 @@ After a successful run, expire the affected park caches through the
 [authenticated cache workflow](#trailarea-reconciliation). The Actions summary
 reports the scoped special-park slugs and the trail import reports.
 For a failed run, review the error and which steps completed before retrying.
+To retry a special-park batch using the current `main`, open
+**Actions → Production Migration → Run workflow**, select `main`, and enter
+the failed batch's space-separated slugs in **Reimport these special parks**.
+Copy the slugs from the failed run's catalog import plan. The dispatch imports
+those definitions from the selected `main` commit.
 Existing catalog changes can be applied manually from `main` with the commands
 above. Repeat `--selection <key>` to include multiple curated trails, and add
 `--dry-run --json` to preview the selection.

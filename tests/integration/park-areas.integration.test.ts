@@ -1,4 +1,5 @@
 import { eq } from 'drizzle-orm';
+import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
 import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp.js';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
@@ -491,6 +492,70 @@ it('links a special-park area against an existing LIPAS main park', async () => 
   const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
   expect(await detail.json()).toMatchObject({ linkedAreas: [{ slug: 'arboretum-mustila' }] });
   expect((await importSpecialParks(options)).newParkAreaLinks).toEqual([]);
+});
+
+it('commits a special park and its area link before an idle database connection expires', async () => {
+  let time = 0;
+  const clock = vi.spyOn(Date, 'now').mockImplementation(() => time);
+  const read = GeoJSONReader.prototype.read;
+  const geometryReader = vi.spyOn(GeoJSONReader.prototype, 'read').mockImplementation(function (
+    this: GeoJSONReader,
+    geometry
+  ) {
+    time += 600;
+    return read.call(this, geometry);
+  });
+  const openTransaction = db.client.transaction.bind(db.client);
+  const transaction = vi.spyOn(db.client, 'transaction').mockImplementation(async (...args) => {
+    const tx = await openTransaction(...args);
+    const execute = tx.execute.bind(tx);
+    let lastQuery = time;
+    vi.spyOn(tx, 'execute').mockImplementation(async (statement) => {
+      if (time - lastQuery >= 2000) {
+        throw new TypeError('fetch failed', {
+          cause: Object.assign(new Error('other side closed'), { code: 'UND_ERR_SOCKET' })
+        });
+      }
+      lastQuery = time;
+      return execute(statement);
+    });
+    return tx;
+  });
+
+  const slug = 'arboretum-mustila';
+  try {
+    const imported = await importSpecialParks({
+      database: db.database,
+      includeSlugs: [slug],
+      fetchSource: async () => ({
+        type: 'FeatureCollection',
+        features: [
+          {
+            type: 'Feature',
+            geometry: {
+              type: 'Polygon',
+              coordinates: [
+                [
+                  [24.1, 60.1],
+                  [24.2, 60.1],
+                  [24.2, 60.2],
+                  [24.1, 60.1]
+                ]
+              ]
+            }
+          }
+        ]
+      })
+    });
+    expect(imported.newParkAreaLinks).toEqual([{ mainParkSlug: main, areaSlug: slug }]);
+  } finally {
+    transaction.mockRestore();
+    geometryReader.mockRestore();
+    clock.mockRestore();
+  }
+
+  const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
+  expect(await detail.json()).toMatchObject({ linkedAreas: [{ slug }] });
 });
 
 it('skips unusable stored polygons without failing area reconciliation', async () => {

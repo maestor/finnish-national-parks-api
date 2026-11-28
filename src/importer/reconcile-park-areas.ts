@@ -96,7 +96,12 @@ export const reconcileParkAreas = async (database: DbClient) => {
     ...new Map([...candidates, ...parentCandidates].map((row) => [row.id, row])).values()
   ];
   const geometries = await loadParkGeometries(database, required);
-  const measured = new Map(required.map(({ id }) => [id, readArea(geometries.get(id)!)]));
+  const keepAlive = createTransactionKeepalive(database);
+  const measured = new Map<number, ReturnType<typeof readArea>>();
+  for (const { id } of required) {
+    measured.set(id, readArea(geometries.get(id)!));
+    await keepAlive();
+  }
   const sortBySize = (entries: typeof rows) =>
     entries
       .flatMap((row) => {
@@ -106,7 +111,6 @@ export const reconcileParkAreas = async (database: DbClient) => {
       .sort((a, b) => b.size - a.size || a.id - b.id);
   const orderedParents = sortBySize(parentCandidates);
   const orderedChildren = sortBySize(candidates);
-  const keepAlive = createTransactionKeepalive(database);
   const added: { mainParkSlug: string; areaSlug: string }[] = [];
   for (const child of orderedChildren) {
     await keepAlive();
