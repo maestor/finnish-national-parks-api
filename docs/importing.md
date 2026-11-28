@@ -615,8 +615,11 @@ parent wins. Existing links take precedence, so nested candidates can become
 siblings without forming a chain.
 
 Unlinking in admin excludes the subarea from automatic membership until it
-is manually linked again. Imports preserve the standalone visibility of both
-parks and keep saved visit assignments. Retired areas stay in history.
+is manually linked again. Linked areas appear on the main park's map and in
+its visit choices. Public catalog surfaces hide their standalone entries for
+as long as they are linked. Imports preserve the stored visibility setting,
+which applies again on unlink, and keep saved visit assignments. Retired
+areas stay in history.
 
 Production Migration applies links to existing records when it installs the
 exclusion migration. To repeat this operation in production, run that workflow

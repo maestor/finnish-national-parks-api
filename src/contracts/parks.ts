@@ -154,6 +154,7 @@ export const updateTripFeaturedImageRequestSchema = z.object({
 });
 
 export const parkDetailSchema = parkListItemSchema.extend({
+  mainPark: areaReferenceSchema.optional().describe('Parent of a linked area in an admin response'),
   description: z.string().nullable(),
   featuredImage: visitImageSchema.nullable(),
   boundaryGeoJson: geoJsonFeatureCollectionSchema.optional(),
@@ -640,7 +641,11 @@ export const parkSearchResponseSchema = z.object({
 
 export const combinedSearchResponseSchema = z.object({
   parks: z.array(
-    parkSearchItemSchema.extend({ trailNames: z.array(z.string()), visited: z.boolean() })
+    parkSearchItemSchema.extend({
+      areaNames: z.array(z.string()).optional(),
+      trailNames: z.array(z.string()),
+      visited: z.boolean()
+    })
   ),
   trips: z.array(
     z.object({

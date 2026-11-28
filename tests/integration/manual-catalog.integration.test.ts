@@ -4,12 +4,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   createImportRun,
   getParkBySlug,
+  getParkBySlugIncludingRemoved,
   listParks,
   reassignParkVisits,
   syncParkTypes,
   updateParkRemoved
 } from '../../src/db/repositories.js';
-import { parks, parkVisits, trailAreaLinks } from '../../src/db/schema.js';
+import { parks, parkTypes, parkVisits, trailAreaLinks } from '../../src/db/schema.js';
 import {
   listAreaTrailCandidates,
   listAreaTrails,
@@ -914,23 +915,27 @@ describe('manual catalog imports', () => {
     });
 
     expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
+    const readImportedPark = (slug: string) =>
+      getParkBySlugIncludingRemoved(testDatabase.database, slug);
     const storedParks = await testDatabase.database.select().from(parks);
     const parentAreas = storedParks.filter(
       ({ lipasId }) => lipasId >= 9_002_100 && lipasId <= 9_002_221
     );
     expect(parentAreas).toHaveLength(122);
-    const approvedParentAreas = (await listParks(testDatabase.database)).filter(
+    const approvedParentAreas = storedParks.filter(
       ({ lipasId }) => lipasId >= 9_002_300 && lipasId <= 9_002_413
     );
+    const types = await testDatabase.database.select().from(parkTypes);
+    const typeById = new Map(types.map(({ id, slug }) => [id, slug]));
     expect(approvedParentAreas).toHaveLength(113);
     expect(
-      approvedParentAreas.filter(({ type }) => type.slug === 'nature-reserve-area')
+      approvedParentAreas.filter(({ typeId }) => typeById.get(typeId) === 'nature-reserve-area')
     ).toHaveLength(107);
     expect(
-      approvedParentAreas.filter(({ type }) => type.slug === 'outdoor-recreation-area')
+      approvedParentAreas.filter(({ typeId }) => typeById.get(typeId) === 'outdoor-recreation-area')
     ).toHaveLength(5);
     expect(
-      approvedParentAreas.filter(({ type }) => type.slug === 'cultural-history-area')
+      approvedParentAreas.filter(({ typeId }) => typeById.get(typeId) === 'cultural-history-area')
     ).toHaveLength(1);
     expect(
       storedParks.filter(
@@ -1108,12 +1113,12 @@ describe('manual catalog imports', () => {
       ],
       ['viuhan-luonnonsuojelualue', 'Viuhan luonnonsuojelualue', 'nature-reserve-area']
     ] as const) {
-      const area = await getParkBySlug(testDatabase.database, slug);
+      const area = await readImportedPark(slug);
       expect(area).toMatchObject({ name, type: { slug: type } });
       expect(area?.boundaryGeoJson?.features.length).toBeGreaterThan(0);
     }
 
-    const arktinenPuutarha = await getParkBySlug(testDatabase.database, 'arktinen-puutarha');
+    const arktinenPuutarha = await readImportedPark('arktinen-puutarha');
     expect(arktinenPuutarha).toMatchObject({
       address: 'Pohjoisranta 4, 96200 Rovaniemi',
       areaKm2: 0.0553,
@@ -1129,10 +1134,7 @@ describe('manual catalog imports', () => {
       boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
     });
 
-    const norvajarviCemetery = await getParkBySlug(
-      testDatabase.database,
-      'saksalaisten-sotilaiden-hautausmaa'
-    );
+    const norvajarviCemetery = await readImportedPark('saksalaisten-sotilaiden-hautausmaa');
     expect(norvajarviCemetery).toMatchObject({
       address: 'Lentosatamantie 60, 96900 Rovaniemi',
       name: 'Saksalaisten sotilaiden hautausmaa',
@@ -1147,10 +1149,7 @@ describe('manual catalog imports', () => {
       boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
     });
 
-    const merenkurkku = await getParkBySlug(
-      testDatabase.database,
-      'merenkurkun-maailmanperintoalue'
-    );
+    const merenkurkku = await readImportedPark('merenkurkun-maailmanperintoalue');
     expect(merenkurkku).toMatchObject({
       displayTypeName: 'Maailmanperintökohde',
       lipasId: 9000898,
@@ -1166,7 +1165,7 @@ describe('manual catalog imports', () => {
       postalOffice: 'Raippaluoto'
     });
 
-    const sammallahdenmaki = await getParkBySlug(testDatabase.database, 'sammallahdenmaki');
+    const sammallahdenmaki = await readImportedPark('sammallahdenmaki');
     expect(sammallahdenmaki).toMatchObject({
       address: 'Sammallahdentie, 27230 Rauma',
       displayTypeName: 'Maailmanperintökohde',
@@ -1178,7 +1177,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const suomenlinna = await getParkBySlug(testDatabase.database, 'suomenlinna');
+    const suomenlinna = await readImportedPark('suomenlinna');
     expect(suomenlinna).toMatchObject({
       address: 'Suomenlinna, 00190 Helsinki',
       displayTypeName: 'Maailmanperintökohde',
@@ -1190,7 +1189,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const vanhaRauma = await getParkBySlug(testDatabase.database, 'vanha-rauma');
+    const vanhaRauma = await readImportedPark('vanha-rauma');
     expect(vanhaRauma).toMatchObject({
       address: 'Vanha Rauma, 26100 Rauma',
       displayTypeName: 'Maailmanperintökohde',
@@ -1202,7 +1201,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const kevo = await getParkBySlug(testDatabase.database, 'kevon-luonnonpuisto');
+    const kevo = await readImportedPark('kevon-luonnonpuisto');
     expect(kevo).toMatchObject({
       displayTypeName: 'Luonnonpuisto',
       lipasId: 9000915,
@@ -1211,14 +1210,14 @@ describe('manual catalog imports', () => {
     });
     expect(rawMerenkurkku).toMatchObject({ managedByLipasImport: false });
 
-    const laajalahti = await getParkBySlug(testDatabase.database, 'laajalahden-luonnonsuojelualue');
+    const laajalahti = await readImportedPark('laajalahden-luonnonsuojelualue');
     expect(laajalahti).toMatchObject({
       lipasId: 9000824,
       name: 'Laajalahden luonnonsuojelualue',
       type: { slug: 'nature-reserve-area' }
     });
 
-    const liminganlahti = await getParkBySlug(testDatabase.database, 'liminganlahti');
+    const liminganlahti = await readImportedPark('liminganlahti');
     expect(liminganlahti).toMatchObject({
       displayTypeName: 'Lintuvesi',
       lipasId: 900070433,
@@ -1226,7 +1225,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'nature-reserve-area' }
     });
 
-    const malla = await getParkBySlug(testDatabase.database, 'mallan-luonnonpuisto');
+    const malla = await readImportedPark('mallan-luonnonpuisto');
     expect(malla).toMatchObject({
       displayTypeName: 'Luonnonpuisto',
       lipasId: 900042160,
@@ -1234,14 +1233,14 @@ describe('manual catalog imports', () => {
       type: { slug: 'nature-reserve-area' }
     });
 
-    const siikalahti = await getParkBySlug(testDatabase.database, 'siikalahden-luonnonsuojelualue');
+    const siikalahti = await readImportedPark('siikalahden-luonnonsuojelualue');
     expect(siikalahti).toMatchObject({
       lipasId: 9000102829,
       name: 'Siikalahden luonnonsuojelualue',
       type: { slug: 'nature-reserve-area' }
     });
 
-    const napapiiri = await getParkBySlug(testDatabase.database, 'napapiirin-retkeilyalue');
+    const napapiiri = await readImportedPark('napapiirin-retkeilyalue');
     expect(napapiiri).toMatchObject({
       lipasId: 9000126313,
       name: 'Napapiirin retkeilyalue',
@@ -1258,7 +1257,7 @@ describe('manual catalog imports', () => {
       postalOffice: 'Rovaniemi'
     });
 
-    const inari = await getParkBySlug(testDatabase.database, 'inarin-retkeilyalue');
+    const inari = await readImportedPark('inarin-retkeilyalue');
     expect(inari).toMatchObject({
       lipasId: 606689,
       name: 'Inarin retkeilyalue',
@@ -1275,7 +1274,7 @@ describe('manual catalog imports', () => {
       postalOffice: 'Inari'
     });
 
-    const santalahti = await getParkBySlug(testDatabase.database, 'santalahden-luontopolku');
+    const santalahti = await readImportedPark('santalahden-luontopolku');
     expect(santalahti).toMatchObject({
       address: 'Kipparitie 4, 48310 Kotka',
       lipasId: 9004405,
@@ -1324,7 +1323,7 @@ describe('manual catalog imports', () => {
     expect(santalahti?.boundingBox.minLat).toBeCloseTo(60.4302727);
     expect(santalahti?.boundingBox.maxLat).toBeCloseTo(60.443672);
 
-    const torholan = await getParkBySlug(testDatabase.database, 'torholan-luola');
+    const torholan = await readImportedPark('torholan-luola');
     expect(torholan).toMatchObject({
       name: 'Torholan luola',
       lipasId: 9002058,
@@ -1332,7 +1331,7 @@ describe('manual catalog imports', () => {
       areaKm2: 0.03,
       boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
     });
-    expect(await getParkBySlug(testDatabase.database, 'torholan-luolan-polku')).toMatchObject({
+    expect(await readImportedPark('torholan-luolan-polku')).toMatchObject({
       name: 'Torholan luolan polku',
       lipasId: 9004406,
       type: { slug: 'nature-trail' },
@@ -1341,28 +1340,28 @@ describe('manual catalog imports', () => {
       }
     });
 
-    const seili = await getParkBySlug(testDatabase.database, 'seili');
+    const seili = await readImportedPark('seili');
     expect(seili).toMatchObject({
       lipasId: 9001034,
       name: 'Seili',
       type: { slug: 'cultural-history-area' }
     });
 
-    const vallisaari = await getParkBySlug(testDatabase.database, 'vallisaari');
+    const vallisaari = await readImportedPark('vallisaari');
     expect(vallisaari).toMatchObject({
       lipasId: 9001035,
       name: 'Vallisaari',
       type: { slug: 'outdoor-recreation-area' }
     });
 
-    const hailuoto = await getParkBySlug(testDatabase.database, 'hailuoto');
+    const hailuoto = await readImportedPark('hailuoto');
     expect(hailuoto).toMatchObject({
       lipasId: 9001036,
       name: 'Hailuoto',
       type: { slug: 'outdoor-recreation-area' }
     });
 
-    const rokovallio = await getParkBySlug(testDatabase.database, 'rokokallio');
+    const rokovallio = await readImportedPark('rokokallio');
     expect(rokovallio).toMatchObject({
       address: 'Rokokallio, 03790 Vihti',
       areaKm2: 0.89,
@@ -1379,14 +1378,14 @@ describe('manual catalog imports', () => {
       rokovallio?.boundaryGeoJson?.features.every((feature) => feature.geometry.type === 'Polygon')
     ).toBe(true);
 
-    const dagmarinPuisto = await getParkBySlug(testDatabase.database, 'dagmarin-puisto');
+    const dagmarinPuisto = await readImportedPark('dagmarin-puisto');
     expect(dagmarinPuisto).toMatchObject({
       lipasId: 9001028,
       name: 'Dagmarin puisto',
       type: { slug: 'nature-reserve-area' }
     });
 
-    const kuhakoski = await getParkBySlug(testDatabase.database, 'kuhakoski');
+    const kuhakoski = await readImportedPark('kuhakoski');
     expect(kuhakoski).toMatchObject({
       address: 'Valkjärventie 604, Nurmijärvi',
       lipasId: 9001076,
@@ -1401,7 +1400,7 @@ describe('manual catalog imports', () => {
     expect(kuhakoski?.boundaryGeoJson?.features).toHaveLength(1);
     expect(kuhakoski?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const paistjarvi = await getParkBySlug(testDatabase.database, 'paistjarvi');
+    const paistjarvi = await readImportedPark('paistjarvi');
     expect(paistjarvi).toMatchObject({
       address: 'Sonnasentie 948, 18300 Heinola',
       lipasId: 9001044,
@@ -1415,7 +1414,7 @@ describe('manual catalog imports', () => {
     expect(paistjarvi?.boundaryGeoJson?.features).toHaveLength(22);
     expect(paistjarvi?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const iivaara = await getParkBySlug(testDatabase.database, 'iivaara');
+    const iivaara = await readImportedPark('iivaara');
     expect(iivaara).toMatchObject({
       address: 'Iivaara, 93700 Kuusamo',
       areaKm2: 25.72,
@@ -1428,7 +1427,7 @@ describe('manual catalog imports', () => {
     });
     expect(iivaara?.boundaryGeoJson?.features.length).toBeGreaterThan(0);
 
-    const saanaJaKilpisjarvi = await getParkBySlug(testDatabase.database, 'saana-ja-kilpisjarvi');
+    const saanaJaKilpisjarvi = await readImportedPark('saana-ja-kilpisjarvi');
     expect(saanaJaKilpisjarvi).toMatchObject({
       address: 'Käsivarrentie 14145, 99490 Kilpisjärvi',
       lipasId: 9002052,
@@ -1447,10 +1446,7 @@ describe('manual catalog imports', () => {
     expect(saanaJaKilpisjarvi?.boundaryGeoJson?.features).toHaveLength(1);
     expect(saanaJaKilpisjarvi?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const kalajoenHiekkasarkat = await getParkBySlug(
-      testDatabase.database,
-      'kalajoen-hiekkasarkat'
-    );
+    const kalajoenHiekkasarkat = await readImportedPark('kalajoen-hiekkasarkat');
     expect(kalajoenHiekkasarkat).toMatchObject({
       address: 'Kalajoen hiekkasärkät, Kalajoki',
       lipasId: 9002032,
@@ -1468,7 +1464,7 @@ describe('manual catalog imports', () => {
     expect(kalajoenHiekkasarkat?.boundingBox.minLat).toBeCloseTo(64.2320993, 6);
     expect(kalajoenHiekkasarkat?.boundingBox.maxLat).toBeCloseTo(64.2464813, 6);
 
-    const uutela = await getParkBySlug(testDatabase.database, 'uutelan-ulkoilualue');
+    const uutela = await readImportedPark('uutelan-ulkoilualue');
     expect(uutela).toMatchObject({
       address: 'Uutelantie 1, 00990 Helsinki',
       lipasId: 9001070,
@@ -1483,7 +1479,7 @@ describe('manual catalog imports', () => {
     expect(uutela?.boundaryGeoJson?.features).toHaveLength(1);
     expect(uutela?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const kallahti = await getParkBySlug(testDatabase.database, 'kallahden-ulkoilualue');
+    const kallahti = await readImportedPark('kallahden-ulkoilualue');
     expect(kallahti).toMatchObject({
       address: 'Rantapaadentie 7, 00980 Helsinki',
       lipasId: 9001071,
@@ -1498,7 +1494,7 @@ describe('manual catalog imports', () => {
     expect(kallahti?.boundaryGeoJson?.features).toHaveLength(1);
     expect(kallahti?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const seurasaari = await getParkBySlug(testDatabase.database, 'seurasaari');
+    const seurasaari = await readImportedPark('seurasaari');
     expect(seurasaari).toMatchObject({
       address: 'Seurasaarentie 15, 00250 Helsinki',
       lipasId: 9001072,
@@ -1513,7 +1509,7 @@ describe('manual catalog imports', () => {
     expect(seurasaari?.boundaryGeoJson?.features).toHaveLength(1);
     expect(seurasaari?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const mustikkamaa = await getParkBySlug(testDatabase.database, 'mustikkamaa');
+    const mustikkamaa = await readImportedPark('mustikkamaa');
     expect(mustikkamaa).toMatchObject({
       address: 'Mustikkamaantie 10, 00570 Helsinki',
       lipasId: 9001073,
@@ -1528,7 +1524,7 @@ describe('manual catalog imports', () => {
     expect(mustikkamaa?.boundaryGeoJson?.features).toHaveLength(1);
     expect(mustikkamaa?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const tullisaari = await getParkBySlug(testDatabase.database, 'tullisaaren-kartanopuisto');
+    const tullisaari = await readImportedPark('tullisaaren-kartanopuisto');
     expect(tullisaari).toMatchObject({
       address: 'Henrik Borgströmin polku, Helsinki',
       lipasId: 9001084,
@@ -1543,7 +1539,7 @@ describe('manual catalog imports', () => {
     expect(tullisaari?.boundaryGeoJson?.features).toHaveLength(7);
     expect(tullisaari?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const vernissa = await getParkBySlug(testDatabase.database, 'vernissa');
+    const vernissa = await readImportedPark('vernissa');
     expect(vernissa).toMatchObject({
       address: 'Tikkurilantie 36, 01300 Vantaa',
       lipasId: 9002053,
@@ -1771,7 +1767,7 @@ describe('manual catalog imports', () => {
     ];
 
     for (const expectedPark of expectedNewManualImports) {
-      const park = await getParkBySlug(testDatabase.database, expectedPark.slug);
+      const park = await readImportedPark(expectedPark.slug);
 
       expect(park).toMatchObject({
         ...(expectedPark.locationLabel ? { locationLabel: expectedPark.locationLabel } : {}),
@@ -1792,7 +1788,7 @@ describe('manual catalog imports', () => {
       }
     }
 
-    const slattmossen = await getParkBySlug(testDatabase.database, 'slattmossen');
+    const slattmossen = await readImportedPark('slattmossen');
     expect(slattmossen).toMatchObject({
       address: 'Somerikkotie, Helsinki',
       areaKm2: 0.07,
@@ -1807,10 +1803,7 @@ describe('manual catalog imports', () => {
     expect(slattmossen?.boundaryGeoJson?.features).toHaveLength(1);
     expect(slattmossen?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const kruunuvuori = await getParkBySlug(
-      testDatabase.database,
-      'kruunuvuoren-lahivirkistysalue'
-    );
+    const kruunuvuori = await readImportedPark('kruunuvuoren-lahivirkistysalue');
     expect(kruunuvuori).toMatchObject({
       address: 'Hopeakaivoksentie 34, 00590 Helsinki',
       lipasId: 9002041,
@@ -1832,7 +1825,7 @@ describe('manual catalog imports', () => {
       expect(kruunuvuoriFeature.geometry.coordinates).toHaveLength(1);
     }
 
-    const stansviki = await getParkBySlug(testDatabase.database, 'stansvikin-lehto-ja-kaivosalue');
+    const stansviki = await readImportedPark('stansvikin-lehto-ja-kaivosalue');
     expect(stansviki).toMatchObject({
       address: 'Kaivoshuvilankuja 10, 00590 Helsinki',
       lipasId: 9002042,
@@ -1847,10 +1840,7 @@ describe('manual catalog imports', () => {
     expect(stansviki?.boundaryGeoJson?.features).toHaveLength(1);
     expect(stansviki?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const pornaistenniemi = await getParkBySlug(
-      testDatabase.database,
-      'pornaistenniemi-ja-lammassaari'
-    );
+    const pornaistenniemi = await readImportedPark('pornaistenniemi-ja-lammassaari');
     expect(pornaistenniemi).toMatchObject({
       address: 'Katariina Saksilaisen katu 11, 00560 Helsinki',
       lipasId: 9002043,
@@ -1884,7 +1874,7 @@ describe('manual catalog imports', () => {
       )
     ).toBe(true);
 
-    const kivinokka = await getParkBySlug(testDatabase.database, 'kivinokan-ulkoilualue');
+    const kivinokka = await readImportedPark('kivinokan-ulkoilualue');
     expect(kivinokka).toMatchObject({
       address: 'Kivinokantie 93, 00810 Helsinki',
       areaKm2: 0.49,
@@ -1902,7 +1892,7 @@ describe('manual catalog imports', () => {
       kivinokka?.boundaryGeoJson?.features.every((feature) => feature.geometry.type === 'Polygon')
     ).toBe(true);
 
-    const maunula = await getParkBySlug(testDatabase.database, 'maunulan-ulkoilualue');
+    const maunula = await readImportedPark('maunulan-ulkoilualue');
     expect(maunula).toMatchObject({
       address: 'Metsäläntie 9, 00620 Helsinki',
       areaKm2: 0.74,
@@ -1918,7 +1908,7 @@ describe('manual catalog imports', () => {
     expect(maunula?.boundaryGeoJson?.features).toHaveLength(1);
     expect(maunula?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const viikki = await getParkBySlug(testDatabase.database, 'viikin-luontoalue');
+    const viikki = await readImportedPark('viikin-luontoalue');
     expect(viikki).toMatchObject({
       address: 'Hakalantie 1, 00790 Helsinki',
       areaKm2: 0.5,
@@ -1936,10 +1926,7 @@ describe('manual catalog imports', () => {
       viikki?.boundaryGeoJson?.features.every((feature) => feature.geometry.type === 'Polygon')
     ).toBe(true);
 
-    const hallainvuori = await getParkBySlug(
-      testDatabase.database,
-      'hallainvuoren-luonnonsuojelualue'
-    );
+    const hallainvuori = await readImportedPark('hallainvuoren-luonnonsuojelualue');
     expect(hallainvuori).toMatchObject({
       address: 'Viikintie, 00920 Helsinki',
       areaKm2: 0.53,
@@ -1958,7 +1945,7 @@ describe('manual catalog imports', () => {
       )
     ).toBe(true);
 
-    const rosala = await getParkBySlug(testDatabase.database, 'rosalan-viikinkikeskus');
+    const rosala = await readImportedPark('rosalan-viikinkikeskus');
     expect(rosala).toMatchObject({
       address: 'Reimarintie 5, 25950 Rosala',
       lipasId: 9002051,
@@ -2049,7 +2036,7 @@ describe('manual catalog imports', () => {
     ] as const;
 
     for (const expectedPark of expectedDestinationImports) {
-      const park = await getParkBySlug(testDatabase.database, expectedPark.slug);
+      const park = await readImportedPark(expectedPark.slug);
 
       expect(park).toMatchObject({
         ...(expectedPark.displayTypeName ? { displayTypeName: expectedPark.displayTypeName } : {}),
@@ -2072,21 +2059,18 @@ describe('manual catalog imports', () => {
     ] as const;
 
     for (const slug of soidensuojelualueSlugs) {
-      const park = await getParkBySlug(testDatabase.database, slug);
+      const park = await readImportedPark(slug);
       expect(park).toMatchObject({ displayTypeName: 'Soidensuojelualue' });
     }
 
-    const liimanninkoski = await getParkBySlug(
-      testDatabase.database,
-      'liimanninkosken-lehtojensuojelualue'
-    );
+    const liimanninkoski = await readImportedPark('liimanninkosken-lehtojensuojelualue');
     expect(liimanninkoski).toMatchObject({
       lipasId: 9001027,
       name: 'Liimanninkosken lehtojensuojelualue',
       type: { slug: 'nature-reserve-area' }
     });
 
-    const olvassuo = await getParkBySlug(testDatabase.database, 'olvassuon-luonnonpuisto');
+    const olvassuo = await readImportedPark('olvassuon-luonnonpuisto');
     expect(olvassuo).toMatchObject({
       displayTypeName: 'Luonnonpuisto',
       lipasId: 9001029,
@@ -2094,7 +2078,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'nature-reserve-area' }
     });
 
-    const korouoma = await getParkBySlug(testDatabase.database, 'korouoma');
+    const korouoma = await readImportedPark('korouoma');
     expect(korouoma).toMatchObject({
       areaKm2: 50.91,
       lipasId: 9001037,
@@ -2106,14 +2090,14 @@ describe('manual catalog imports', () => {
       { type: 'Polygon', coordinates: [expect.any(Array), expect.any(Array), expect.any(Array)] }
     ]);
 
-    const lapakisto = await getParkBySlug(testDatabase.database, 'lapakisto');
+    const lapakisto = await readImportedPark('lapakisto');
     expect(lapakisto).toMatchObject({
       lipasId: 9001038,
       name: 'Lapakisto',
       type: { slug: 'nature-reserve-area' }
     });
 
-    const sanginjoki = await getParkBySlug(testDatabase.database, 'sanginjoki');
+    const sanginjoki = await readImportedPark('sanginjoki');
     expect(sanginjoki).toMatchObject({
       lipasId: 9001041,
       locationLabel: 'Loppula',
@@ -2128,7 +2112,7 @@ describe('manual catalog imports', () => {
     expect(sanginjoki.boundingBox.maxLon).toBeGreaterThan(25.9);
     expect(sanginjoki.boundingBox.maxLat).toBeGreaterThan(65.03);
 
-    const koivusuo = await getParkBySlug(testDatabase.database, 'koivusuon-luonnonpuisto');
+    const koivusuo = await readImportedPark('koivusuon-luonnonpuisto');
     expect(koivusuo).toMatchObject({
       displayTypeName: 'Luonnonpuisto',
       lipasId: 9001040,
@@ -2137,28 +2121,28 @@ describe('manual catalog imports', () => {
       type: { slug: 'nature-reserve-area' }
     });
 
-    const harola = await getParkBySlug(testDatabase.database, 'harola');
+    const harola = await readImportedPark('harola');
     expect(harola).toMatchObject({
       lipasId: 9001030,
       name: 'Harola',
       type: { slug: 'outdoor-recreation-area' }
     });
 
-    const kajaaninLinna = await getParkBySlug(testDatabase.database, 'kajaanin-linna');
+    const kajaaninLinna = await readImportedPark('kajaanin-linna');
     expect(kajaaninLinna).toMatchObject({
       lipasId: 9001031,
       name: 'Kajaanin linna',
       type: { slug: 'cultural-history-area' }
     });
 
-    const kuusistonLinna = await getParkBySlug(testDatabase.database, 'kuusiston-linna');
+    const kuusistonLinna = await readImportedPark('kuusiston-linna');
     expect(kuusistonLinna).toMatchObject({
       lipasId: 9001039,
       name: 'Kuusiston linna',
       type: { slug: 'cultural-history-area' }
     });
 
-    const latokartanonkoski = await getParkBySlug(testDatabase.database, 'latokartanonkoski');
+    const latokartanonkoski = await readImportedPark('latokartanonkoski');
     expect(latokartanonkoski).toMatchObject({
       lipasId: 9001042,
       parkUrl: 'https://www.luontoon.fi/fi/kohteet/latokartanonkoski',
@@ -2166,10 +2150,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const karnakoskenLinnoitus = await getParkBySlug(
-      testDatabase.database,
-      'karnakosken-linnoitus'
-    );
+    const karnakoskenLinnoitus = await readImportedPark('karnakosken-linnoitus');
     expect(karnakoskenLinnoitus).toMatchObject({
       lipasId: 9001043,
       parkUrl: 'https://www.luontoon.fi/fi/kohteet/karnakosken-linnoitus',
@@ -2177,7 +2158,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const finbynJatulintarha = await getParkBySlug(testDatabase.database, 'finbyn-jatulintarha');
+    const finbynJatulintarha = await readImportedPark('finbyn-jatulintarha');
     expect(finbynJatulintarha).toMatchObject({
       lipasId: 9001096,
       locationLabel: 'Nauvo, Parainen',
@@ -2252,7 +2233,7 @@ describe('manual catalog imports', () => {
     ] as const;
 
     for (const expectedPark of expectedMuseovirastoHistoryImports) {
-      const park = await getParkBySlug(testDatabase.database, expectedPark.slug);
+      const park = await readImportedPark(expectedPark.slug);
 
       expect(park).toMatchObject({
         lipasId: expectedPark.lipasId,
@@ -2262,7 +2243,7 @@ describe('manual catalog imports', () => {
       });
     }
 
-    const pyhamaa = await getParkBySlug(testDatabase.database, 'pyhamaa');
+    const pyhamaa = await readImportedPark('pyhamaa');
     expect(pyhamaa).toMatchObject({
       lipasId: 9001074,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1840',
@@ -2270,7 +2251,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const hollolanKirkonkyla = await getParkBySlug(testDatabase.database, 'hollolan-kirkonkyla');
+    const hollolanKirkonkyla = await readImportedPark('hollolan-kirkonkyla');
     expect(hollolanKirkonkyla).toMatchObject({
       lipasId: 9001075,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=284',
@@ -2278,7 +2259,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const tammerkoski = await getParkBySlug(testDatabase.database, 'tammerkoski');
+    const tammerkoski = await readImportedPark('tammerkoski');
     expect(tammerkoski).toMatchObject({
       lipasId: 9001077,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5021',
@@ -2286,7 +2267,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const loviisanAlakaupunki = await getParkBySlug(testDatabase.database, 'loviisan-alakaupunki');
+    const loviisanAlakaupunki = await readImportedPark('loviisan-alakaupunki');
     expect(loviisanAlakaupunki).toMatchObject({
       lipasId: 9001078,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1519',
@@ -2294,7 +2275,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const louhisaarenKartano = await getParkBySlug(testDatabase.database, 'louhisaaren-kartano');
+    const louhisaarenKartano = await readImportedPark('louhisaaren-kartano');
     expect(louhisaarenKartano).toMatchObject({
       lipasId: 9001081,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1750',
@@ -2302,7 +2283,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const sipoonlinna = await getParkBySlug(testDatabase.database, 'sipoonlinna');
+    const sipoonlinna = await readImportedPark('sipoonlinna');
     expect(sipoonlinna).toMatchObject({
       lipasId: 9001082,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=4142',
@@ -2310,7 +2291,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const inionKirkonkyla = await getParkBySlug(testDatabase.database, 'inion-kirkonkyla');
+    const inionKirkonkyla = await readImportedPark('inion-kirkonkyla');
     expect(inionKirkonkyla).toMatchObject({
       lipasId: 9001083,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5118',
@@ -2334,12 +2315,12 @@ describe('manual catalog imports', () => {
         parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1178'
       }
     ]) {
-      const park = await getParkBySlug(testDatabase.database, expected.slug);
+      const park = await readImportedPark(expected.slug);
       expect(park).toMatchObject({ ...expected, type: { slug: 'cultural-history-area' } });
       expect(park?.boundaryGeoJson?.features.length).toBeGreaterThan(0);
     }
 
-    const haminanLinnoitus = await getParkBySlug(testDatabase.database, 'haminan-linnoitus');
+    const haminanLinnoitus = await readImportedPark('haminan-linnoitus');
     expect(haminanLinnoitus).toMatchObject({
       lipasId: 9001088,
       parkUrl: 'https://www.hamina.fi/asuminen-ymparisto/linnoitus-ja-ympyrakeskusta/',
@@ -2347,7 +2328,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const tammionSaaristokyla = await getParkBySlug(testDatabase.database, 'tammion-saaristokyla');
+    const tammionSaaristokyla = await readImportedPark('tammion-saaristokyla');
     expect(tammionSaaristokyla).toMatchObject({
       lipasId: 9001089,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1164',
@@ -2366,10 +2347,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'outdoor-recreation-area' }
     });
 
-    const turunmaanKalkkilouhokset = await getParkBySlug(
-      testDatabase.database,
-      'turunmaan-kalkkilouhokset'
-    );
+    const turunmaanKalkkilouhokset = await readImportedPark('turunmaan-kalkkilouhokset');
     expect(turunmaanKalkkilouhokset).toMatchObject({
       lipasId: 9001079,
       parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1799',
@@ -2381,7 +2359,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const kastelholmanLinna = await getParkBySlug(testDatabase.database, 'kastelholman-linna');
+    const kastelholmanLinna = await readImportedPark('kastelholman-linna');
     expect(kastelholmanLinna).toMatchObject({
       lipasId: 9002048,
       locationLabel: 'Kastelholm',
@@ -2392,10 +2370,7 @@ describe('manual catalog imports', () => {
     });
     expect(kastelholmanLinna?.boundaryGeoJson?.features).toHaveLength(2);
 
-    const bomarsundinLinnoitusrauniot = await getParkBySlug(
-      testDatabase.database,
-      'bomarsundin-linnoitusrauniot'
-    );
+    const bomarsundinLinnoitusrauniot = await readImportedPark('bomarsundin-linnoitusrauniot');
     expect(bomarsundinLinnoitusrauniot).toMatchObject({
       lipasId: 9002049,
       locationLabel: 'Bomarsund',
@@ -2406,10 +2381,7 @@ describe('manual catalog imports', () => {
     });
     expect(bomarsundinLinnoitusrauniot?.boundaryGeoJson?.features).toHaveLength(1);
 
-    const maarianhaminanMerikortteli = await getParkBySlug(
-      testDatabase.database,
-      'maarianhaminan-merikortteli'
-    );
+    const maarianhaminanMerikortteli = await readImportedPark('maarianhaminan-merikortteli');
     expect(maarianhaminanMerikortteli).toMatchObject({
       address: 'Österleden 110, 22100 Mariehamn',
       lipasId: 9002050,
@@ -2422,7 +2394,7 @@ describe('manual catalog imports', () => {
     });
     expect(maarianhaminanMerikortteli?.boundaryGeoJson?.features).toHaveLength(1);
 
-    const fiskars = await getParkBySlug(testDatabase.database, 'fiskarsin-ruukki');
+    const fiskars = await readImportedPark('fiskarsin-ruukki');
     expect(fiskars).toMatchObject({
       address: 'Fiskarsintie 9, 10470 Fiskars',
       displayTypeName: 'Tehdaskylä',
@@ -2434,7 +2406,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const verla = await getParkBySlug(testDatabase.database, 'verla');
+    const verla = await readImportedPark('verla');
     expect(verla).toMatchObject({
       address: 'Verlantie 295, 47850 Verla',
       displayTypeName: 'Maailmanperintökohde',
@@ -2446,7 +2418,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const juankoski = await getParkBySlug(testDatabase.database, 'juankosken-ruukki');
+    const juankoski = await readImportedPark('juankosken-ruukki');
     expect(juankoski).toMatchObject({
       displayTypeName: 'Tehdaskylä',
       lipasId: 9002024,
@@ -2454,7 +2426,7 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
-    const nuutajarvi = await getParkBySlug(testDatabase.database, 'nuutajarven-lasikyla');
+    const nuutajarvi = await readImportedPark('nuutajarven-lasikyla');
     expect(nuutajarvi).toMatchObject({
       address: 'Pruukinraitti 15, 31160 Urjala',
       displayTypeName: 'Tehdaskylä',
@@ -2490,7 +2462,7 @@ describe('manual catalog imports', () => {
     ] as const;
 
     for (const expectedPark of expectedFactoryVillageImports) {
-      const park = await getParkBySlug(testDatabase.database, expectedPark.slug);
+      const park = await readImportedPark(expectedPark.slug);
 
       expect(park).toMatchObject({
         displayTypeName: 'Tehdaskylä',
@@ -2523,19 +2495,12 @@ describe('manual catalog imports', () => {
       })
     });
 
-    const allParks = await listParks(testDatabase.database);
     const merenkurkku = await getParkBySlug(
       testDatabase.database,
       'merenkurkun-maailmanperintoalue'
     );
     const kevo = await getParkBySlug(testDatabase.database, 'kevon-luonnonpuisto');
 
-    expect(allParks.map(({ slug }) => slug).sort()).toEqual(
-      specialParkConfigs
-        .filter(({ initialParentSlug }) => !initialParentSlug)
-        .map(({ slug }) => slug)
-        .sort()
-    );
     expect(
       (
         await testDatabase.database

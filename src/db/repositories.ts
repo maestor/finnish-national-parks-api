@@ -69,12 +69,16 @@ import {
 import { listAreaTrails } from './trail-areas.js';
 import { unabsorbedTrailWhere } from './trail-merges.js';
 
-const standalonePublicParkWhere = () =>
+const standaloneParkAreaWhere = () =>
+  sql`${parks.id} NOT IN (SELECT ${sql.identifier(parkAreaLinks.areaId.name)} FROM ${parkAreaLinks})`;
+
+const publishedCatalogParkWhere = () =>
   and(
     eq(parks.removed, false),
     eq(parks.trailPublicationRole, 'independent'),
     eq(parks.areaLinkOnly, false)
   );
+const standalonePublicParkWhere = () => and(publishedCatalogParkWhere(), standaloneParkAreaWhere());
 const effectiveTrailAreaLinkWhere = () =>
   or(
     eq(trailAreaLinks.override, 'include'),
@@ -83,9 +87,7 @@ const effectiveTrailAreaLinkWhere = () =>
 const administrativeHistoryParkWhere = () =>
   or(eq(parks.removed, false), eq(parks.trailPublicationRole, 'area_member'));
 const isStandaloneParkHidden = () =>
-  sql<boolean>`(${parks.removed} = 1 OR ${parks.trailPublicationRole} != 'independent' OR ${parks.areaLinkOnly} = 1)`.mapWith(
-    Boolean
-  );
+  sql<boolean>`NOT (${standalonePublicParkWhere()})`.mapWith(Boolean);
 
 export const MEDIA_CLEANUP_GRACE_PERIOD_MS = 8 * 24 * 60 * 60 * 1000;
 export const MEDIA_UPLOAD_PROCESSING_LEASE_MS = 2 * 60 * 1000;
@@ -1086,7 +1088,12 @@ const visibleCatalogWhere = (
 };
 
 const removedCatalogWhere = () =>
-  and(eq(parks.removed, true), eq(parks.areaLinkOnly, false), unabsorbedTrailWhere());
+  and(
+    eq(parks.removed, true),
+    eq(parks.areaLinkOnly, false),
+    unabsorbedTrailWhere(),
+    standaloneParkAreaWhere()
+  );
 
 const withOptionalDisplayTypeName = <T extends object>(
   park: { displayTypeName: string | null },
@@ -3362,7 +3369,8 @@ export const listParkSearchEntries = async (
 
 export const listCombinedSearchEntries = async (database: Database) => {
   const trail = alias(parks, 'trail');
-  const [parkRows, tripRows, visitRows, trailRows] = await Promise.all([
+  const area = alias(parks, 'area');
+  const [parkRows, tripRows, visitRows, trailRows, areaRows] = await Promise.all([
     listLightweightParkRows(database, visibleCatalogWhere()),
     database
       .select({
@@ -3402,7 +3410,21 @@ export const listCombinedSearchEntries = async (database: Database) => {
           effectiveTrailAreaLinkWhere()
         )
       )
-      .orderBy(asc(trail.name))
+      .orderBy(asc(trail.name)),
+    database
+      .selectDistinct({ parkSlug: parks.slug, areaName: area.name })
+      .from(parkAreaLinks)
+      .innerJoin(parks, eq(parks.id, parkAreaLinks.mainParkId))
+      .innerJoin(parkTypes, eq(parkTypes.id, parks.typeId))
+      .innerJoin(area, eq(area.id, parkAreaLinks.areaId))
+      .where(
+        and(
+          visibleCatalogWhere(),
+          eq(area.catalogStatus, 'active'),
+          notInArray(area.typeId, [...trailTypeCodes])
+        )
+      )
+      .orderBy(asc(area.name))
   ]);
 
   const visitedParkSlugs = new Set(visitRows.map((row) => row.parkSlug));
@@ -3410,6 +3432,13 @@ export const listCombinedSearchEntries = async (database: Database) => {
   const tripStopNames = new Map<number, Set<string>>();
   const publishedTrips = new Map<number, { name: string; slug: string }>();
   const trailNamesByParkSlug = new Map<string, string[]>();
+  const areaNamesByParkSlug = new Map<string, string[]>();
+
+  for (const { parkSlug, areaName } of areaRows) {
+    const areaNames = areaNamesByParkSlug.get(parkSlug) ?? [];
+    areaNames.push(areaName);
+    areaNamesByParkSlug.set(parkSlug, areaNames);
+  }
 
   for (const row of trailRows) {
     const trailNames = trailNamesByParkSlug.get(row.parkSlug) ?? [];
@@ -3442,6 +3471,7 @@ export const listCombinedSearchEntries = async (database: Database) => {
   return {
     parks: parkRows.map((row) => ({
       ...toSearchPark(row),
+      areaNames: areaNamesByParkSlug.get(row.slug),
       trailNames: trailNamesByParkSlug.get(row.slug) ?? [],
       visited: visitedParkSlugs.has(row.slug)
     })),
@@ -5126,7 +5156,9 @@ export const backfillVisitTrails = async (database: Database, dryRun: boolean) =
   });
 
 export const createVisit = async (database: Database, slug: string, input: PutVisitInput) => {
-  const park = await getParkRecordBySlug(database, slug);
+  const park = await database.query.parks.findFirst({
+    where: and(eq(parks.slug, slug), publishedCatalogParkWhere())
+  });
 
   if (!park) {
     throw new RepositoryNotFoundError(`Park not found for slug "${slug}".`);
