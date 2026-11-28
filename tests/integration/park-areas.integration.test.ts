@@ -1,0 +1,500 @@
+import { eq } from 'drizzle-orm';
+import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp.js';
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+import { createApp } from '../../src/app.js';
+import { visitSchema } from '../../src/contracts/parks.js';
+import { createTrip, reassignParkVisits } from '../../src/db/repositories.js';
+import { parkAreaLinks, parks, parkVisits, visitAreas } from '../../src/db/schema.js';
+import { createSessionToken } from '../../src/http/session.js';
+import { importParks } from '../../src/importer/import-parks.js';
+import { importSpecialParks } from '../../src/importer/import-special-parks.js';
+import { reconcileParkAreas } from '../../src/importer/reconcile-park-areas.js';
+import { createLipasPark } from '../fixtures/lipas.js';
+import { createTestDatabase } from '../helpers/test-db.js';
+
+const auth = {
+  cookieName: '__session',
+  frontendUrl: 'http://localhost:4300',
+  googleClientId: 'test',
+  googleClientSecret: 'test',
+  jwtSecret: 'test-jwt-secret-at-least-32-characters-long'
+};
+
+const main = 'hameenlinnan-kansallinen-kaupunkipuisto';
+const appUrl = (slug: string) => `/api/admin/parks/${slug}`;
+let db: Awaited<ReturnType<typeof createTestDatabase>>;
+let app: ReturnType<typeof createApp>;
+let headers: Record<string, string>;
+let aulanko: typeof parks.$inferSelect;
+let reserve: typeof parks.$inferSelect;
+
+beforeEach(async () => {
+  db = await createTestDatabase();
+  const cookie = await createSessionToken(
+    { email: 'admin@example.com', name: 'Admin', picture: '', role: 'admin', sub: 'admin' },
+    new TextEncoder().encode(auth.jwtSecret)
+  );
+  headers = { cookie: `__session=${cookie}`, 'content-type': 'application/json' };
+  await importParks({
+    database: db.database,
+    sourceUrl: 'https://example.test',
+    fetchSource: async () => ({
+      items: [
+        createLipasPark({ 'lipas-id': 101, name: 'Hämeenlinnan kansallinen kaupunkipuisto' }),
+        createLipasPark({ 'lipas-id': 102, name: 'Aulanko' }),
+        createLipasPark({ 'lipas-id': 103, name: 'Aulangon luonnonsuojelualue' })
+      ]
+    })
+  });
+  await db.database.update(parks).set({ removed: false }).where(eq(parks.lipasId, 101));
+  [aulanko] = (await db.database
+    .update(parks)
+    .set({ removed: false })
+    .where(eq(parks.lipasId, 102))
+    .returning()) as [typeof parks.$inferSelect];
+  reserve = (await db.database.query.parks.findFirst({ where: eq(parks.lipasId, 103) }))!;
+  app = createApp({ auth, database: db.database });
+});
+afterEach(async () => {
+  await db.dispose();
+});
+
+const link = (slug: string, id: number, method = 'PUT') =>
+  app.request(`${appUrl(slug)}/subareas/${id}`, { method, headers });
+
+it('links active hidden and visible siblings and protects assignments without changing visibility', async () => {
+  const list = `${appUrl(main)}/subareas`;
+  expect((await app.request(list)).status).toBe(401);
+  expect((await link(main, aulanko.id)).status).toBe(200);
+  expect((await link(main, reserve.id)).status).toBe(200);
+  expect((await link(main, reserve.id)).status).toBe(200);
+  expect((await link(aulanko.slug, reserve.id)).status).toBe(422);
+  const response = await app.request(list, { headers });
+  expect(await response.json()).toMatchObject({
+    areas: [
+      { id: reserve.id, removed: true, active: true },
+      { id: aulanko.id, removed: false, active: true }
+    ]
+  });
+  expect(response.headers.get('cache-control')).toContain('private');
+  const choices = await app.request(`${appUrl(main)}/visit-trails`, { headers });
+  expect(await choices.json()).toMatchObject({
+    areas: [
+      { id: reserve.id, active: true },
+      { id: aulanko.id, active: true }
+    ]
+  });
+  const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
+  expect(await detail.json()).toMatchObject({
+    linkedAreas: [
+      { id: reserve.id, boundaryGeoJson: { type: 'FeatureCollection' } },
+      { id: aulanko.id, boundaryGeoJson: { type: 'FeatureCollection' } }
+    ]
+  });
+  const create = await app.request(`/api/parks/${main}/visits`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ visitedOn: '2026-11-28', areaIds: [aulanko.id, reserve.id, reserve.id] })
+  });
+  expect(create.status).toBe(201);
+  const visit = visitSchema.parse(await create.json());
+  expect(visit.areas?.map(({ id }) => id)).toEqual([reserve.id, aulanko.id]);
+  const conflict = await link(main, reserve.id, 'DELETE');
+  expect(conflict.status).toBe(409);
+  expect(await conflict.json()).toMatchObject({
+    code: 'AREA_ASSIGNED_TO_VISITS',
+    visits: [{ id: visit.id, parkSlug: main, visitedOn: '2026-11-28' }]
+  });
+
+  const update = (data: object) =>
+    app.request(`/api/visits/${visit.id}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify(data)
+    });
+  expect(await (await update({ route: 'Oma kohde' })).json()).toMatchObject({
+    route: 'Oma kohde',
+    areas: visit.areas
+  });
+  expect(await (await update({ areaIds: [] })).json()).toMatchObject({ areas: [] });
+  expect((await link(main, reserve.id, 'DELETE')).status).toBe(200);
+  expect(
+    await (await app.request('/api/admin/parks/visibility', { headers })).json()
+  ).toMatchObject({
+    linkedAreas: [{ slug: aulanko.slug, mainPark: { slug: main } }],
+    removedParks: expect.arrayContaining([expect.objectContaining({ slug: reserve.slug })]),
+    visibleParks: expect.arrayContaining([expect.objectContaining({ slug: aulanko.slug })])
+  });
+});
+
+it('blocks direct visits, self-links, chains and competing parents while searching active areas', async () => {
+  const mainPark = (await db.database.query.parks.findFirst({ where: eq(parks.lipasId, 101) }))!;
+  const linkVersion = {
+    visitedOn: '2026-11-20',
+    createdAt: '2026-11-20T10:00:00Z',
+    updatedAt: '2026-11-20T10:00:00Z'
+  };
+  await db.database.insert(parkVisits).values([
+    { ...linkVersion, parkId: aulanko.id, status: 'published' },
+    { ...linkVersion, parkId: aulanko.id, status: 'draft' }
+  ]);
+  const doSearch = (slug: string, query: string) =>
+    app.request(`${appUrl(slug)}/subarea-candidates?${query}`, { headers });
+  expect(await (await doSearch(main, 'q=hämeenlinnan')).json()).toMatchObject({
+    areas: [{ id: mainPark.id, blockedBy: 'same_park' }]
+  });
+  expect((await app.request(`${appUrl('puuttuva')}/subareas`, { headers })).status).toBe(404);
+  const search = await doSearch(main, 'q=Aulan&limit=1');
+  expect(search.status).toBe(200);
+  expect(await search.json()).toMatchObject({
+    areas: [{ id: reserve.id, blockedBy: null, removed: true }],
+    nextOffset: 1
+  });
+  expect(await (await doSearch(main, 'q=Aulan&offset=1')).json()).toMatchObject({
+    areas: [{ id: aulanko.id, blockedBy: 'has_visits' }],
+    nextOffset: null
+  });
+  expect((await doSearch(main, 'limit=0')).status).toBe(400);
+  expect((await doSearch('puuttuva', '')).status).toBe(404);
+  const conflict = await link(main, aulanko.id);
+  expect(conflict.status).toBe(409);
+  expect(await conflict.json()).toMatchObject({
+    code: 'AREA_HAS_VISITS',
+    visits: [
+      { parkSlug: aulanko.slug, visitedOn: '2026-11-20' },
+      { parkSlug: aulanko.slug, visitedOn: '2026-11-20' }
+    ]
+  });
+  expect((await link(main, mainPark.id)).status).toBe(422);
+  expect((await link('puuttuva', reserve.id)).status).toBe(404);
+
+  expect((await link(aulanko.slug, reserve.id)).status).toBe(200);
+  expect((await link(main, reserve.id)).status).toBe(422);
+  const mainAsChild = await link(main, aulanko.id);
+  expect(mainAsChild.status).toBe(422);
+  expect(await mainAsChild.json()).toEqual({ error: 'has_subareas' });
+  await expect(
+    db.database.insert(parkAreaLinks).values({
+      mainParkId: mainPark.id,
+      areaId: aulanko.id
+    })
+  ).rejects.toThrow();
+  await expect(
+    db.database.insert(parkAreaLinks).values({
+      mainParkId: reserve.id,
+      areaId: mainPark.id
+    })
+  ).rejects.toThrow();
+
+  await db.database
+    .update(parks)
+    .set({ catalogStatus: 'inactive' })
+    .where(eq(parks.id, reserve.id));
+  expect((await doSearch(reserve.slug, '')).status).toBe(422);
+  expect(await (await doSearch(main, 'q=Aulangon')).json()).toEqual({
+    areas: [],
+    nextOffset: null
+  });
+  expect((await link(aulanko.slug, reserve.id, 'DELETE')).status).toBe(200);
+  expect((await link(main, reserve.id)).status).toBe(422);
+  expect((await link(main, reserve.id, 'DELETE')).status).toBe(404);
+});
+
+it('rolls back invalid assignments, rejects moving visits, and preserves retired area labels', async () => {
+  expect((await link(main, aulanko.id)).status).toBe(200);
+  expect((await link(main, reserve.id)).status).toBe(200);
+  const create = (slug: string, data: object) =>
+    app.request(`/api/parks/${slug}/visits`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({ visitedOn: '2026-11-20', ...data })
+    });
+  expect((await create(aulanko.slug, {})).status).toBe(422);
+  expect(
+    await (await app.request(`${appUrl(aulanko.slug)}/visit-trails`, { headers })).json()
+  ).toMatchObject({ mainPark: { slug: main } });
+  expect((await create(main, { areaIds: [reserve.id, 99999] })).status).toBe(422);
+  expect(await db.database.select().from(parkVisits)).toHaveLength(0);
+  const noAssignments = await create(main, { areaIds: [] });
+  const emptyVisit = visitSchema.parse(await noAssignments.json());
+  expect(emptyVisit.areas).toEqual([]);
+  await app.request(`/api/visits/${emptyVisit.id}`, { method: 'DELETE', headers });
+  const created = await create(main, { areaIds: [aulanko.id, reserve.id], status: 'published' });
+  const visit = visitSchema.parse(await created.json());
+  const patch = (data: object) =>
+    app.request(`/api/visits/${visit.id}`, {
+      method: 'PATCH',
+      headers,
+      body: JSON.stringify(data)
+    });
+  await db.database
+    .update(parks)
+    .set({ catalogStatus: 'inactive' })
+    .where(eq(parks.id, reserve.id));
+  expect((await create(main, { areaIds: [reserve.id] })).status).toBe(422);
+  expect((await patch({ areaIds: [aulanko.id, 99999], route: 'Virhe' })).status).toBe(422);
+  const current = await app.request(`/api/parks/${main}/visits`);
+  expect(await current.json()).toMatchObject({ visits: [{ areas: visit.areas, route: null }] });
+  const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
+  expect(await detail.json()).toMatchObject({ linkedAreas: [{ id: aulanko.id }] });
+  const home = await app.request('/api/home-summary');
+  expect(await home.json()).toMatchObject({ latestStandaloneVisit: { areas: visit.areas } });
+  const timeline = await app.request('/api/visits-timeline');
+  expect(await timeline.json()).toMatchObject({ visits: [{ areas: visit.areas }] });
+  await expect(
+    db.database.delete(parkAreaLinks).where(eq(parkAreaLinks.areaId, reserve.id))
+  ).rejects.toThrow();
+  await expect(
+    db.database.update(parkVisits).set({ parkId: reserve.id }).where(eq(parkVisits.id, visit.id))
+  ).rejects.toThrow();
+  expect((await patch({ areaIds: [reserve.id] })).status).toBe(200);
+  expect((await link(main, reserve.id, 'DELETE')).status).toBe(409);
+  await expect(
+    reassignParkVisits(db.database, {
+      visitId: visit.id,
+      toSlug: aulanko.slug
+    })
+  ).rejects.toThrow('Record visits under the main park.');
+  expect((await link(main, aulanko.id, 'DELETE')).status).toBe(200);
+  await expect(
+    reassignParkVisits(db.database, {
+      visitId: visit.id,
+      toSlug: aulanko.slug,
+      dryRun: true
+    })
+  ).rejects.toThrow('Remove visit area assignments');
+  await expect(
+    reassignParkVisits(db.database, {
+      visitId: visit.id,
+      toSlug: aulanko.slug
+    })
+  ).rejects.toThrow('Remove visit area assignments');
+  const removed = await app.request(`/api/visits/${visit.id}`, { method: 'DELETE', headers });
+  expect(removed.ok).toBe(true);
+  expect(await db.database.select().from(visitAreas)).toHaveLength(0);
+  expect((await link(main, reserve.id, 'DELETE')).status).toBe(200);
+});
+
+it('updates the parent map and trip visit labels when a hidden linked area is renamed', async () => {
+  expect((await link(main, reserve.id)).status).toBe(200);
+  const trip = await createTrip(db.database, { name: 'Syysretki', status: 'published' });
+  const created = await app.request(`/api/parks/${main}/visits`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      visitedOn: '2026-11-20',
+      areaIds: [reserve.id],
+      status: 'published',
+      tripId: trip.id
+    })
+  });
+  expect(created.status).toBe(201);
+
+  const timeline = await app.request('/api/visits-timeline');
+  const oldTag = timeline.headers.get('etag')!;
+  const rename = await app.request(`/api/parks/${reserve.slug}`, {
+    method: 'PATCH',
+    headers,
+    body: JSON.stringify({ name: 'Uusi Aulangon alue' })
+  });
+  expect(rename.status).toBe(200);
+  expect(await rename.json()).toMatchObject({ mainPark: { slug: main } });
+  const expected = [{ id: reserve.id, name: 'Uusi Aulangon alue', slug: 'uusi-aulangon-alue' }];
+  const freshTimeline = await app.request('/api/visits-timeline', {
+    headers: { 'if-none-match': oldTag }
+  });
+  expect(freshTimeline.status).toBe(200);
+  expect(await freshTimeline.json()).toMatchObject({ visits: [{ areas: expected }] });
+  const itinerary = await app.request(`/api/trips/slug/${trip.slug}`);
+  expect(itinerary.status).toBe(200);
+  expect(await itinerary.json()).toMatchObject({ itinerary: [{ visit: { areas: expected } }] });
+  const withoutBoundary = await (await app.request(`/api/parks/${main}`)).json();
+  expect(withoutBoundary).not.toHaveProperty('linkedAreas');
+  expect(await (await app.request(`/api/parks/${main}?includeBoundary=true`)).json()).toMatchObject(
+    { linkedAreas: [expected[0]] }
+  );
+});
+
+it('keeps a linked area available for visits when its catalog record has no polygon', async () => {
+  expect((await link(main, reserve.id)).status).toBe(200);
+  await db.database
+    .update(parks)
+    .set({
+      boundaryGeojson: '{"type":"FeatureCollection","features":[]}'
+    })
+    .where(eq(parks.id, reserve.id));
+  const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
+  expect(await detail.json()).toMatchObject({ linkedAreas: [] });
+  const choices = await app.request(`${appUrl(main)}/visit-trails`, { headers });
+  expect(await choices.json()).toMatchObject({ areas: [{ id: reserve.id, active: true }] });
+});
+
+it('keeps a missing membership migration distinct from eligibility and visit conflicts', async () => {
+  await db.client.execute('ALTER TABLE park_area_links RENAME TO unavailable_park_area_links');
+  const search = await app.request(`${appUrl(main)}/subarea-candidates`, { headers });
+  const mutation = await link(main, reserve.id);
+  expect(search.status).toBe(500);
+  expect(mutation.status).toBe(500);
+  expect(search.headers.get('cache-control')).toContain('private');
+});
+
+it('imports nested areas as siblings and remembers an admin unlink on reimport', async () => {
+  const items = [101, 102, 103].map((id, i) => {
+    const park = createLipasPark({
+      'lipas-id': id,
+      name: ['Hämeenlinnan kansallinen kaupunkipuisto', 'Aulanko', 'Aulangon luonnonsuojelualue'][
+        i
+      ]!
+    });
+    const edge = 3 - i;
+    return {
+      ...park,
+      location: {
+        ...park.location,
+        geometries: {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [24, 60],
+                    [24 + edge, 60],
+                    [24 + edge, 60 + edge],
+                    [24, 60 + edge],
+                    [24, 60]
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
+    };
+  });
+  const reimport = () =>
+    importParks({
+      database: db.database,
+      sourceUrl: 'https://example.test',
+      fetchSource: async () => ({ items })
+    });
+  const areas = async () =>
+    await (await app.request(`${appUrl(main)}/subareas`, { headers })).json();
+  await reimport();
+  expect(await areas()).toMatchObject({
+    areas: [
+      { id: reserve.id, removed: true },
+      { id: aulanko.id, removed: false }
+    ]
+  });
+  expect((await link(main, reserve.id, 'DELETE')).status).toBe(200);
+  await reimport();
+  expect(await areas()).toMatchObject({ areas: [{ id: aulanko.id }] });
+  expect((await link(main, reserve.id)).status).toBe(200);
+  await reimport();
+  expect(await areas()).toMatchObject({ areas: [{ id: reserve.id }, { id: aulanko.id }] });
+});
+
+it('links a special-park area against an existing LIPAS main park', async () => {
+  await importParks({
+    database: db.database,
+    sourceUrl: 'https://example.test',
+    fetchSource: async () => ({
+      items: [
+        createLipasPark({
+          'lipas-id': 101,
+          name: 'Hämeenlinnan kansallinen kaupunkipuisto',
+          location: {
+            geometries: {
+              type: 'FeatureCollection',
+              features: [
+                {
+                  type: 'Feature',
+                  geometry: {
+                    type: 'Polygon',
+                    coordinates: [
+                      [
+                        [26, 60],
+                        [27, 60],
+                        [27, 61],
+                        [26, 61],
+                        [26, 60]
+                      ]
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        })
+      ]
+    })
+  });
+  const options = { database: db.database, includeSlugs: ['arboretum-mustila'] };
+  const intersect = vi.spyOn(OverlayOp, 'intersection').mockImplementationOnce(() => {
+    throw new Error('Unable to clip the stored polygons');
+  });
+  try {
+    expect((await importSpecialParks(options)).newParkAreaLinks).toEqual([]);
+  } finally {
+    intersect.mockRestore();
+  }
+  const imported = await importSpecialParks(options);
+  expect(imported.newParkAreaLinks).toEqual([
+    { mainParkSlug: main, areaSlug: 'arboretum-mustila' }
+  ]);
+  const detail = await app.request(`/api/parks/${main}?includeBoundary=true`);
+  expect(await detail.json()).toMatchObject({ linkedAreas: [{ slug: 'arboretum-mustila' }] });
+  expect((await importSpecialParks(options)).newParkAreaLinks).toEqual([]);
+});
+
+it('skips unusable stored polygons without failing area reconciliation', async () => {
+  const boundaries = [
+    [],
+    [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [] } }],
+    [{ type: 'Feature', geometry: { type: 'Polygon', coordinates: [[]] } }],
+    [
+      {
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [24, 60],
+              [25, 60],
+              [24, 61]
+            ]
+          ]
+        }
+      }
+    ],
+    [
+      {
+        type: 'Feature',
+        geometry: {
+          type: 'Polygon',
+          coordinates: [
+            [
+              [24, 60],
+              [25, 61],
+              [24, 61],
+              [25, 60],
+              [24, 60]
+            ]
+          ]
+        }
+      }
+    ]
+  ];
+  for (const features of boundaries) {
+    await db.database
+      .update(parks)
+      .set({ boundaryGeojson: JSON.stringify({ type: 'FeatureCollection', features }) })
+      .where(eq(parks.id, reserve.id));
+    expect(await db.database.transaction(reconcileParkAreas)).toEqual([]);
+  }
+  expect(await db.database.select().from(parkAreaLinks)).toEqual([]);
+});

@@ -1,5 +1,6 @@
 import { z } from '@hono/zod-openapi';
 
+import { areaReferenceSchema } from './park-areas.js';
 import { visitDateSchema, visitTrailSchema } from './parks.js';
 
 const dateRangeReviewOverviewSchema = z.object({
@@ -24,6 +25,7 @@ const dateRangeReviewVisitReferenceSchema = z.object({
   }),
   route: z.string().nullable(),
   trip: dateRangeReviewTripReferenceSchema.nullable(),
+  areas: z.array(areaReferenceSchema).optional(),
   trails: z.array(visitTrailSchema).optional(),
   visitedOn: visitDateSchema
 });
@@ -47,6 +49,7 @@ const dateRangeReviewParkSummarySchema = z.object({
 
 const dateRangeReviewParkVisitSummarySchema = z.object({
   park: dateRangeReviewParkSummarySchema,
+  areas: z.array(areaReferenceSchema).optional(),
   trails: z.array(visitTrailSchema).optional(),
   visitedOn: visitDateSchema
 });
@@ -103,6 +106,7 @@ const dateRangeReviewNewParksCardSchema = z.object({
         name: z.string(),
         slug: z.string()
       }),
+      areas: z.array(areaReferenceSchema).optional(),
       trails: z.array(visitTrailSchema).optional(),
       visitedOn: visitDateSchema
     })
@@ -120,6 +124,7 @@ const dateRangeReviewRevisitedParksCardSchema = z.object({
       }),
       previousVisitDate: visitDateSchema,
       revisitCount: z.number().int().positive(),
+      areas: z.array(areaReferenceSchema).optional(),
       trails: z.array(visitTrailSchema).optional(),
       visitedOn: visitDateSchema
     })

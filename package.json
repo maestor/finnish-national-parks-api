@@ -35,6 +35,7 @@
     "lint": "node scripts/run-biome-check.mjs .",
     "lint:fix": "node scripts/run-biome-check.mjs --write .",
     "verify": "npm run typecheck && npm run lint && npm run test:coverage",
+    "import:park-areas": "tsx src/cli/import-park-areas.ts",
     "import:osm-trails": "tsx src/cli/import-osm-trails.ts",
     "import:osm-linked-trails": "tsx src/cli/import-selected-trails.ts"
   },

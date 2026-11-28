@@ -1,6 +1,6 @@
 import { createRoute, z } from '@hono/zod-openapi';
-
 import { errorSchema } from '../contracts/common.js';
+import { areaReferenceSchema } from '../contracts/park-areas.js';
 import {
   adminHomeFeaturedParkResponseSchema,
   adminHomeFeaturedVisitResponseSchema,
@@ -142,7 +142,7 @@ export const updateParkRoute = createRoute({
       description: 'Updated park detail',
       content: {
         'application/json': {
-          schema: parkDetailSchema
+          schema: parkDetailSchema.extend({ mainPark: areaReferenceSchema.optional() })
         }
       }
     },

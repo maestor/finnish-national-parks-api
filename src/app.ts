@@ -11,6 +11,16 @@ import {
 import { validateDateRangeReviewRequest } from './date-range-review/validation.js';
 import type { Database } from './db/database.js';
 import {
+  changeParkAreaLink,
+  findParkForAreaLinks,
+  findVisitMainPark,
+  listParkAreaCandidates,
+  listParkAreas,
+  listPublicParkAreas,
+  ParkAreaValidationError,
+  ParkAreaVisitConflictError
+} from './db/park-areas.js';
+import {
   AdminAlreadyEnrolledError,
   AdminSelfModificationError,
   acceptAdminInvitation,
@@ -198,6 +208,12 @@ import {
   updateAdminDateRangeReviewShareRoute
 } from './routes/date-range-review.js';
 import { healthRoute } from './routes/health.js';
+import {
+  addParkAreaRoute,
+  listParkAreaCandidatesRoute,
+  listParkAreasRoute,
+  removeParkAreaRoute
+} from './routes/park-areas.js';
 import {
   completeVisitImageUploadRoute,
   createVisitImageUploadUrlRoute,
@@ -1243,7 +1259,10 @@ export const createApp = ({
       '/api/admin/parks/:slug/trails',
       '/api/admin/parks/:slug/visit-trails',
       '/api/admin/parks/:slug/trails/:trailId',
-      '/api/admin/parks/:slug/trail-candidates'
+      '/api/admin/parks/:slug/trail-candidates',
+      '/api/admin/parks/:slug/subareas',
+      '/api/admin/parks/:slug/subareas/:areaId',
+      '/api/admin/parks/:slug/subarea-candidates'
     ]) {
       app.use(path, async (context, next) => {
         context.header('Cache-Control', PRIVATE_CACHE_CONTROL);
@@ -1676,13 +1695,62 @@ export const createApp = ({
       }
     });
 
+    app.openapi(listParkAreasRoute, async (context) => {
+      const park = await findParkForAreaLinks(database, context.req.valid('param').slug);
+      if (!park) return context.json(jsonNotFound('Park not found.'), 404);
+      return context.json({ areas: await listParkAreas(database, park.id) }, 200);
+    });
+    app.openapi(listParkAreaCandidatesRoute, async (context) => {
+      try {
+        const park = await findParkForAreaLinks(database, context.req.valid('param').slug);
+        if (!park) return context.json(jsonNotFound('Park not found.'), 404);
+        const { q, limit, offset } = context.req.valid('query');
+        return context.json(
+          await listParkAreaCandidates(database, park, q ?? '', limit, offset),
+          200
+        );
+      } catch (error) {
+        if (error instanceof ParkAreaValidationError)
+          return context.json({ error: error.message }, 422);
+        throw error;
+      }
+    });
+    for (const [route, action] of [
+      [addParkAreaRoute, 'link'],
+      [removeParkAreaRoute, 'unlink']
+    ] as const) {
+      app.openapi(route, async (context) => {
+        try {
+          const { slug, areaId } = context.req.valid('param');
+          const area = await changeParkAreaLink(database, slug, areaId, action);
+          if (!area) return context.json(jsonNotFound('Park or area not found.'), 404);
+          return context.json(area, 200);
+        } catch (error) {
+          if (error instanceof ParkAreaVisitConflictError) {
+            return context.json(
+              { error: error.message, code: error.code, visits: error.visits },
+              409
+            );
+          }
+          if (error instanceof ParkAreaValidationError)
+            return context.json({ error: error.message }, 422);
+          throw error;
+        }
+      });
+    }
+
     app.openapi(listVisitTrailChoicesRoute, async (context) => {
       const park = await findParkRecordBySlugIncludingRemoved(
         database,
         context.req.valid('param').slug
       );
       if (!park) return context.json(jsonNotFound('Park not found.'), 404);
-      return context.json({ trails: await listAreaTrails(database, park.id) }, 200);
+      const [trails, areas, mainPark] = await Promise.all([
+        listAreaTrails(database, park.id),
+        listParkAreas(database, park.id),
+        findVisitMainPark(database, park.id)
+      ]);
+      return context.json({ trails, ...(areas.length ? { areas } : {}), mainPark }, 200);
     });
     app.openapi(listAreaTrailsRoute, async (context) => {
       try {
@@ -1839,7 +1907,15 @@ export const createApp = ({
       const linkedTrails = includeBoundary
         ? await listPublicAreaTrails(database, record!.id)
         : undefined;
-      const parkWithImage = { ...park, featuredImage: featuredImage?.image ?? null, linkedTrails };
+      const linkedAreas = includeBoundary
+        ? await listPublicParkAreas(database, record!.id)
+        : undefined;
+      const parkWithImage = {
+        ...park,
+        featuredImage: featuredImage?.image ?? null,
+        linkedTrails,
+        linkedAreas
+      };
 
       if (canViewRemovedPark) {
         context.header('Cache-Control', PRIVATE_CACHE_CONTROL);
@@ -1859,7 +1935,7 @@ export const createApp = ({
         updatedAt: `${park.updatedAt}:description-v1:cover-v1:length-v1:${(await getPublicVisitDataVersion(database)).version}:${createHash(
           'sha256'
         )
-          .update(JSON.stringify(linkedTrails ?? null))
+          .update(JSON.stringify([linkedTrails ?? null, linkedAreas ?? null]))
           .digest('hex')}`
       });
       context.header('Cache-Control', CATALOG_CACHE_CONTROL);
@@ -1903,7 +1979,11 @@ export const createApp = ({
         const featuredImage = storage
           ? await getParkFeaturedImage(database, record!.id, getImagePublicUrl)
           : null;
-        return context.json({ ...park, featuredImage: featuredImage?.image ?? null }, 200);
+        const mainPark = await findVisitMainPark(database, record!.id);
+        return context.json(
+          { ...park, featuredImage: featuredImage?.image ?? null, mainPark },
+          200
+        );
       } catch (error) {
         const message = (error as Error).message;
 
@@ -1992,7 +2072,7 @@ export const createApp = ({
 
     app.openapi(getPublicHomeSummaryRoute, async (context) => {
       const seed = await getPublicVisitSummaryEtagSeed(database);
-      const etag = createPublicSummaryEtag({ ...seed, kind: 'home', responseVersion: 'v5' });
+      const etag = createPublicSummaryEtag({ ...seed, kind: 'home', responseVersion: 'v6' });
       context.header('Cache-Control', PUBLICATION_SUMMARY_CACHE_CONTROL);
       context.header('ETag', etag);
 
@@ -2043,7 +2123,7 @@ export const createApp = ({
       const etag = createPublicSummaryEtag({
         activeCount: catalogSeed.activeCount,
         kind: 'timeline',
-        responseVersion: 'v4',
+        responseVersion: 'v5',
         latestCatalogImportRunId: catalogSeed.latestImportRunId,
         latestCatalogUpdatedAt: catalogSeed.latestUpdatedAt,
         publicUpdatedAt: version.updatedAt,
@@ -2983,7 +3063,10 @@ export const createApp = ({
           return context.json(jsonNotFound(error.message), 404);
         }
 
-        if (error instanceof RepositoryValidationError) {
+        if (
+          error instanceof RepositoryValidationError ||
+          error instanceof ParkAreaValidationError
+        ) {
           return context.json({ error: error.message }, 422);
         }
 
@@ -3107,7 +3190,10 @@ export const createApp = ({
           return context.json(jsonNotFound(error.message), 404);
         }
 
-        if (error instanceof RepositoryValidationError) {
+        if (
+          error instanceof RepositoryValidationError ||
+          error instanceof ParkAreaValidationError
+        ) {
           return context.json({ error: error.message }, 422);
         }
 

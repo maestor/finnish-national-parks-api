@@ -1,6 +1,7 @@
 import { z } from '@hono/zod-openapi';
 
 import { supportedParkCategorySlugs, supportedParkTypeSlugs } from '../parks/park-types.js';
+import { areaReferenceSchema } from './park-areas.js';
 import { trailLinkedAreaSchema } from './trail-areas.js';
 
 export const parkTypeSchema = z.object({
@@ -156,6 +157,9 @@ export const parkDetailSchema = parkListItemSchema.extend({
   description: z.string().nullable(),
   featuredImage: visitImageSchema.nullable(),
   boundaryGeoJson: geoJsonFeatureCollectionSchema.optional(),
+  linkedAreas: z
+    .array(areaReferenceSchema.extend({ boundaryGeoJson: geoJsonFeatureCollectionSchema }))
+    .optional(),
   linkedTrails: z
     .array(
       z.object({
@@ -306,6 +310,7 @@ export const visitTrailSchema = z.object({
 });
 
 export const visitSchema = z.object({
+  areas: z.array(areaReferenceSchema).optional(),
   author: z.string().nullable(),
   createdAt: z.string(),
   excludeFromRoute: z.boolean(),
@@ -348,6 +353,7 @@ export const visitParkSchema = z.object({
 });
 
 export const tripItineraryVisitSchema = z.object({
+  areas: z.array(areaReferenceSchema).optional(),
   author: z.string().nullable(),
   createdAt: z.string().datetime(),
   excludeFromRoute: z.boolean(),
@@ -512,6 +518,7 @@ export const publicCategoryProgressSchema = z.object({
 });
 
 export const standaloneVisitPreviewSchema = z.object({
+  areas: z.array(areaReferenceSchema).optional(),
   id: z.number().int(),
   park: visitParkSchema,
   visitedOn: visitDateSchema,
@@ -592,6 +599,7 @@ export const visitTimelineParkSchema = visitParkSchema.extend({
 });
 
 export const visitTimelineEntrySchema = z.object({
+  areas: z.array(areaReferenceSchema).optional(),
   featuredImage: z.object({ url: z.string().url() }).nullable(),
   createdAt: z.string().datetime(),
   id: z.number().int(),
@@ -645,6 +653,9 @@ export const combinedSearchResponseSchema = z.object({
 });
 
 export const adminParkVisibilityResponseSchema = z.object({
+  linkedAreas: z
+    .array(adminParkVisibilityItemSchema.extend({ mainPark: areaReferenceSchema }))
+    .optional(),
   linkedTrails: z
     .array(adminParkVisibilityItemSchema.extend({ linkedAreas: z.array(trailLinkedAreaSchema) }))
     .optional(),
@@ -667,6 +678,7 @@ export const adminVisitListResponseSchema = z.object({
 export const adminParkVisitsResponseSchema = adminVisitListResponseSchema;
 
 export const createVisitRequestSchema = z.object({
+  areaIds: z.array(z.number().int().positive()).max(500).optional(),
   trailIds: z.array(z.number().int().positive()).max(500).optional(),
   author: z.string().max(50).nullable().optional(),
   excludeFromRoute: z.boolean().optional(),
@@ -744,6 +756,7 @@ export const updateVisitRequestSchema = createVisitRequestSchema
   .partial()
   .refine(
     (input) =>
+      input.areaIds !== undefined ||
       input.trailIds !== undefined ||
       input.author !== undefined ||
       input.excludeFromRoute !== undefined ||
