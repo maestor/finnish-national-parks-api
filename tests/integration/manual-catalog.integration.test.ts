@@ -1,6 +1,7 @@
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
+import { findParkForAreaLinks, listPublicParkAreas } from '../../src/db/park-areas.js';
 import {
   createImportRun,
   getParkBySlug,
@@ -192,6 +193,62 @@ describe('manual catalog imports', () => {
       removed: true,
       boundaryGeojson: first.boundaryGeojson
     });
+    await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+  });
+
+  it('imports Uddskatan as a nature reserve linked to the Hanko city park', async () => {
+    const { database } = testDatabase;
+    const mainParkSlug = 'hangon-kansallinen-kaupunkipuisto';
+    const slug = 'uddskatanin-luonnonsuojelualue';
+    await importPublishedParkFixtures({
+      database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: [
+          createLipasPark({
+            'lipas-id': 619878,
+            name: 'Hangon kansallinen kaupunkipuisto',
+            type: { 'type-code': 103 },
+            location: {
+              geometries: {
+                type: 'FeatureCollection',
+                features: [
+                  {
+                    type: 'Feature',
+                    geometry: {
+                      type: 'Polygon',
+                      coordinates: [
+                        [
+                          [22.78, 59.77],
+                          [23.03, 59.77],
+                          [23.03, 59.86],
+                          [22.78, 59.86],
+                          [22.78, 59.77]
+                        ]
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          })
+        ]
+      })
+    });
+
+    const result = await importSpecialParks({ database, includeSlugs: [slug] });
+
+    expect(result.newParkAreaLinks).toEqual([{ mainParkSlug, areaSlug: slug }]);
+    await expect(getParkBySlugIncludingRemoved(database, slug)).resolves.toMatchObject({
+      name: 'Uddskatan',
+      parkUrl: 'https://www.luontoon.fi/fi/kohteet/uddskatanin-luonnonsuojelualue',
+      areaKm2: 0.32,
+      type: { slug: 'nature-reserve-area' }
+    });
+    const mainPark = await findParkForAreaLinks(database, mainParkSlug);
+    const [area] = await listPublicParkAreas(database, mainPark!.id);
+    expect(area).toMatchObject({ slug, name: 'Uddskatan' });
+    expect(area?.boundaryGeoJson.features).toHaveLength(4);
     await expect(getParkBySlug(database, slug)).resolves.toBeNull();
   });
 
