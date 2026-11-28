@@ -6,6 +6,9 @@ on:
       - main
   workflow_dispatch:
     inputs:
+      special_park_slugs:
+        description: Reimport these special parks (space-separated slugs)
+        type: string
       refresh_osm:
         description: Refresh supplemental OpenStreetMap trails
         type: boolean
@@ -86,7 +89,7 @@ jobs:
   import-production-catalog:
     name: Import changed production catalog data
     needs: migrate-production-database
-    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.refresh_osm)
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'push' || inputs.refresh_osm || inputs.special_park_slugs != '')
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -108,9 +111,8 @@ jobs:
         id: changed
         env:
           BEFORE: ${{ github.event.before }}
-          REFRESH_OSM: ${{ inputs.refresh_osm }}
         run: |
-          if [[ "$REFRESH_OSM" == true ]]; then
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             echo 'has_changes=true' >> "$GITHUB_OUTPUT"
           else
             git cat-file -e "$BEFORE^{commit}"
@@ -138,9 +140,19 @@ jobs:
         env:
           BEFORE: ${{ github.event.before }}
           REFRESH_OSM: ${{ inputs.refresh_osm }}
+          SPECIAL_PARK_SLUGS: ${{ inputs.special_park_slugs }}
         run: |
-          if [[ "$REFRESH_OSM" == true ]]; then
-            plan='{"special":{"changed":[],"removed":[],"superseded":[]},"linked":{"changed":[],"removed":[],"superseded":[]},"lipasBoundaries":{"changed":[],"removed":[],"superseded":[]},"osm":true}'
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
+            plan=$(jq -cn --arg slugs "$SPECIAL_PARK_SLUGS" --arg refresh_osm "$REFRESH_OSM" '
+              [$slugs | splits("\\s+") | select(length > 0)] as $requested |
+              if all($requested[]; test("^[a-z0-9][a-z0-9_-]*$")) then
+                {changed: [], removed: [], superseded: []} as $empty |
+                {special: ($empty + {changed: ($requested | unique)}), linked: $empty,
+                 lipasBoundaries: $empty, osm: ($refresh_osm == "true")}
+              else
+                error("Enter space-separated special park slugs.")
+              end
+            ')
           else
             before_dir=$(mktemp -d .catalog-before.XXXXXX)
             latest_dir=$(mktemp -d .catalog-latest.XXXXXX)
