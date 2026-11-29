@@ -33,7 +33,10 @@ import {
 import { applyLipasBoundaryCorrections } from '../../src/importer/apply-lipas-boundary-corrections.js';
 import { hasAnyPointInsideArea, isFullyInsideArea } from '../../src/importer/geometry.js';
 import { importParks } from '../../src/importer/import-parks.js';
-import { importSpecialParks } from '../../src/importer/import-special-parks.js';
+import {
+  assertUniqueSyntheticLipasIds,
+  importSpecialParks
+} from '../../src/importer/import-special-parks.js';
 import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
   type: 'json'
 };
@@ -2762,6 +2765,23 @@ describe('manual catalog imports', () => {
     }
   }, 60_000);
 
+  it('keeps synthetic LIPAS IDs unique across special park configs', () => {
+    const ids = specialParkConfigs.map(({ syntheticLipasId }) => syntheticLipasId);
+
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+
+  it('rejects duplicate synthetic LIPAS IDs in special park configs', () => {
+    expect(() =>
+      assertUniqueSyntheticLipasIds([
+        { slug: 'first-park', syntheticLipasId: 9_009_999 },
+        { slug: 'second-park', syntheticLipasId: 9_009_999 }
+      ])
+    ).toThrow(
+      'Special park configs cannot share synthetic LIPAS ID 9009999: "first-park" and "second-park".'
+    );
+  });
+
   it('keeps all special parks active after LIPAS deactivation', async () => {
     await importNationalUrbanParkParents();
     await importSpecialParks({
@@ -3229,16 +3249,14 @@ describe('manual catalog imports', () => {
         importedName: 'Vanhentunut Viikki-kohde',
         description: '**Viikin polut**',
         importedParkUrl: 'https://example.invalid/vanhentunut-viikki-kohde',
-        importedSlug: 'vanhentunut-viikki-kohde',
         locationLabel: 'Viikintie',
         name: 'Vanhentunut Viikki-kohde',
         parkUrl: 'https://example.invalid/vanhentunut-viikki-kohde',
-        slug: 'vanhentunut-viikki-kohde',
         updatedAt: '2026-05-27T08:30:00.000Z'
       })
       .where(eq(parks.lipasId, 9002046));
 
-    expect(await getParkBySlug(testDatabase.database, 'vanhentunut-viikki-kohde')).toMatchObject({
+    expect(await getParkBySlug(testDatabase.database, 'viikin-luontoalue')).toMatchObject({
       lipasId: 9002046,
       name: 'Vanhentunut Viikki-kohde',
       type: { slug: 'outdoor-recreation-area' }
@@ -3253,7 +3271,6 @@ describe('manual catalog imports', () => {
 
     const allParks = await listParks(testDatabase.database);
     expect(allParks).toHaveLength(1);
-    expect(await getParkBySlug(testDatabase.database, 'vanhentunut-viikki-kohde')).toBeNull();
 
     const viikki = await getParkBySlug(testDatabase.database, 'viikin-luontoalue');
     expect(viikki).toMatchObject({
@@ -3289,17 +3306,17 @@ describe('manual catalog imports', () => {
         importedLocationLabel: 'Viikintie',
         importedName: 'Vanha Hallainvuori-kohde',
         importedParkUrl: 'https://example.invalid/vanha-hallainvuori-kohde',
-        importedSlug: 'vanha-hallainvuori-kohde',
         locationLabel: 'Viikintie',
         name: 'Vanha Hallainvuori-kohde',
         parkUrl: 'https://example.invalid/vanha-hallainvuori-kohde',
-        slug: 'vanha-hallainvuori-kohde',
         typeId: outdoorType.id,
         updatedAt: '2026-05-27T08:30:00.000Z'
       })
       .where(eq(parks.lipasId, 9002047));
 
-    expect(await getParkBySlug(testDatabase.database, 'vanha-hallainvuori-kohde')).toMatchObject({
+    expect(
+      await getParkBySlug(testDatabase.database, 'hallainvuoren-luonnonsuojelualue')
+    ).toMatchObject({
       lipasId: 9002047,
       name: 'Vanha Hallainvuori-kohde',
       type: { slug: 'outdoor-recreation-area' }
@@ -3314,7 +3331,6 @@ describe('manual catalog imports', () => {
 
     const allParks = await listParks(testDatabase.database);
     expect(allParks).toHaveLength(1);
-    expect(await getParkBySlug(testDatabase.database, 'vanha-hallainvuori-kohde')).toBeNull();
 
     const hallainvuori = await getParkBySlug(
       testDatabase.database,
@@ -3350,6 +3366,40 @@ describe('manual catalog imports', () => {
         now: () => '2026-05-27T08:00:00.000Z'
       })
     ).rejects.toThrow('Unknown special park slug(s): missing-special-park.');
+  });
+
+  it('refuses to replace a different park that already owns a special park ID', async () => {
+    const database = testDatabase.database;
+    const tikkurila = specialParkConfigs.find(
+      ({ slug }) => slug === 'tikkurilan-vanha-rautatieasema'
+    )!;
+    await importSpecialParks({
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: ['kalajoen-hiekkasarkat']
+    });
+    await database
+      .update(parks)
+      .set({ lipasId: tikkurila.syntheticLipasId })
+      .where(eq(parks.slug, 'kalajoen-hiekkasarkat'));
+    const fetchSource = vi.fn(createSpecialParksSource());
+
+    await expect(
+      importSpecialParks({
+        database,
+        fetchSource,
+        includeSlugs: [tikkurila.slug]
+      })
+    ).rejects.toThrow(
+      `Special park "${tikkurila.slug}" cannot use synthetic LIPAS ID ${tikkurila.syntheticLipasId}; it is already owned by "kalajoen-hiekkasarkat".`
+    );
+
+    expect(fetchSource).not.toHaveBeenCalled();
+    await expect(getParkBySlug(database, 'kalajoen-hiekkasarkat')).resolves.toMatchObject({
+      lipasId: tikkurila.syntheticLipasId,
+      name: 'Kalajoen hiekkasärkät',
+      slug: 'kalajoen-hiekkasarkat'
+    });
   });
 
   it('derives area and establishment year from SYKE features', async () => {
