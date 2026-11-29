@@ -67,6 +67,7 @@ export type DestinationAreaSeed = {
 };
 
 export type MuseovirastoRkyAreaSeed = {
+  areaKm2?: number;
   displayTypeName: string | null;
   excludedSourceNames?: string[];
   initialParentSlug?: string;

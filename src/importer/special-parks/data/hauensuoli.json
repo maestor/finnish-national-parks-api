@@ -1,0 +1,54 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "muinaisjaannos_alue.11721",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [22.90573511, 59.80765451],
+              [22.90380579, 59.80543521],
+              [22.90491356, 59.80441998],
+              [22.90646691, 59.80361657],
+              [22.90756367, 59.80365075],
+              [22.90828886, 59.80414879],
+              [22.91106725, 59.80425509],
+              [22.91097226, 59.80631221],
+              [22.90799735, 59.80780429],
+              [22.90573511, 59.80765451]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "Shape",
+      "properties": {
+        "OBJECTID": 11721,
+        "mjtunnus": 78010001,
+        "inspireID": "http://paikkatiedot.fi/so/1000272/ps/ProtectedSite/78010001_A11721",
+        "kohdenimi": "Hauensuoli (Gäddtarmen)                                                                             ",
+        "kunta": "Hanko",
+        "Laji": "kiinteä muinaisjäännös                                                                              ",
+        "tyyppi": "taide, muistomerkit",
+        "alatyyppi": "hakkaukset",
+        "ajoitus": "historiallinen, keskiaikainen",
+        "vedenalainen": "E",
+        "lähdetiedon_ajoitus": "2009",
+        "digipvm": "28.10.2009 10:05:38",
+        "digimk": "PerusCD",
+        "Muutospvm": " ",
+        "url": "https://www.kyppi.fi/to.aspx?id=112.78010001",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:muinaisjaannos_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=mjtunnus='78010001'",
+        "source_feature_ids": ["muinaisjaannos_alue.11721"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Filtered the official protected-site layer to mjtunnus=78010001; retained source geometry and rings.",
+        "area_m2": 134031.83654785156
+      }
+    }
+  ]
+}

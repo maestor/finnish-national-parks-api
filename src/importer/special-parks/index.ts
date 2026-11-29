@@ -15,6 +15,7 @@ import {
   sourceReadyHistoryRkyAreaSeeds
 } from './seeds/museovirasto-rky-areas.js';
 import { nationalUrbanParkAreaConfigs } from './seeds/national-urban-park-areas.js';
+import { nationalUrbanParkRkyAreaSeeds } from './seeds/national-urban-park-rky-areas.js';
 import { openDestinationAreaConfigs } from './seeds/open-destination-areas.js';
 import {
   sourceReadyDestinationAreaSeeds,
@@ -25,6 +26,7 @@ export const specialParkConfigs = [
   ...baseSpecialParkConfigs,
   ...missingTrailParentAreaConfigs,
   ...nationalUrbanParkAreaConfigs,
+  ...nationalUrbanParkRkyAreaSeeds.map(createMuseovirastoRkyAreaConfig),
   ...approvedMissingParentAreaConfigs,
   ...sourceReadyReserveParkSeeds.map(createSykeSpecialParkConfig),
   ...sourceReadyDestinationAreaSeeds.map(createSykeSpecialParkConfig),

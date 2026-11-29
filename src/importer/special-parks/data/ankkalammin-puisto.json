@@ -1,0 +1,38 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/98800515",
+        "source_feature_ids": ["way/98800515"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "source_version": 3,
+        "planned_source_version": 3,
+        "processing": "Downloaded complete closed OSM polygon way.",
+        "area_m2": 6605.5911865234375
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.6273072, 60.81523],
+            [23.6264908, 60.8146916],
+            [23.6264733, 60.8145877],
+            [23.6266513, 60.8145505],
+            [23.6289053, 60.8145298],
+            [23.6289423, 60.8145603],
+            [23.6289583, 60.8146754],
+            [23.6289271, 60.8147338],
+            [23.6285725, 60.8148665],
+            [23.6281522, 60.8150038],
+            [23.6273072, 60.81523]
+          ]
+        ]
+      }
+    }
+  ]
+}

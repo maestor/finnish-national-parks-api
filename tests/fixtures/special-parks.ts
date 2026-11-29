@@ -815,6 +815,25 @@ export const createSpecialParksSource = () => {
     }
 
     if (sourceUrl.includes('typeNames=rajapinta_suojellut:rky_alue')) {
+      const objectId = new URL(sourceUrl).searchParams
+        .get('cql_filter')
+        ?.match(/OBJECTID=(\d+)/)?.[1];
+      const rkySnapshots: Record<string, string> = {
+        '233': 'heinolan-kirkonkyla',
+        '460': 'neristan',
+        '707': 'varissaari',
+        '715': 'kukouri'
+      };
+      const snapshotSlug = objectId ? rkySnapshots[objectId] : undefined;
+      if (snapshotSlug) {
+        return JSON.parse(
+          await readFile(
+            new URL(`../../src/importer/special-parks/data/${snapshotSlug}.json`, import.meta.url),
+            'utf8'
+          )
+        );
+      }
+
       return {
         type: 'FeatureCollection',
         features: [

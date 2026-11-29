@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.707",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [26.95433188, 60.44434704],
+              [26.95597743, 60.4452313],
+              [26.95577657, 60.4468024],
+              [26.95293643, 60.44713187],
+              [26.95031886, 60.44672677],
+              [26.95007052, 60.44595877],
+              [26.95208179, 60.44426168],
+              [26.95433188, 60.44434704]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 707,
+        "ID": 1167,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1167_A707",
+        "kohdenimi": "Ruotsinsalmen merilinnoitus",
+        "nimi": "Fort Elisabeth",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1167",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID=707",
+        "source_feature_ids": ["rky_alue.707"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Filtered the official RKY layer to OBJECTID=707; retained the source polygon and rings.",
+        "area_m2": 78844.58862304688
+      }
+    }
+  ]
+}

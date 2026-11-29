@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.460",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [23.12506182, 63.84155554],
+              [23.12491602, 63.84154758],
+              [23.12516046, 63.84043952],
+              [23.12545468, 63.83933675],
+              [23.12565919, 63.83824407],
+              [23.12745452, 63.83831425],
+              [23.13064543, 63.83848211],
+              [23.13234792, 63.83855379],
+              [23.13198599, 63.83964928],
+              [23.13066507, 63.84180717],
+              [23.12978199, 63.84178548],
+              [23.12506182, 63.84155554]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 460,
+        "ID": 1645,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1645_A460",
+        "kohdenimi": "Kokkolan ruutukaava-alueen puutalokorttelit",
+        "nimi": "",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1645",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID=460",
+        "source_feature_ids": ["rky_alue.460"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Filtered the official RKY layer to OBJECTID=460; retained the source polygon and rings.",
+        "area_m2": 115737.84790039062
+      }
+    }
+  ]
+}

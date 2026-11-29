@@ -1,0 +1,68 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "muinaisjaannos_alue.513",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [24.47062156, 61.00230259],
+              [24.47121058, 61.00270812],
+              [24.47180797, 61.00306666],
+              [24.47263417, 61.00326382],
+              [24.47375489, 61.00367844],
+              [24.47422661, 61.00402034],
+              [24.4724637, 61.00462314],
+              [24.47124326, 61.00506956],
+              [24.46963351, 61.00570548],
+              [24.4680877, 61.00514659],
+              [24.46609681, 61.0046079],
+              [24.46554462, 61.00419046],
+              [24.46527727, 61.00372861],
+              [24.46550266, 61.00353945],
+              [24.46587406, 61.00322773],
+              [24.46632858, 61.00277898],
+              [24.46671667, 61.0023958],
+              [24.46736511, 61.00216166],
+              [24.46787239, 61.00197848],
+              [24.46847933, 61.00191093],
+              [24.46903635, 61.00184894],
+              [24.46971525, 61.00193738],
+              [24.47010794, 61.00209614],
+              [24.47062156, 61.00230259]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "Shape",
+      "properties": {
+        "OBJECTID": 513,
+        "mjtunnus": 109010023,
+        "inspireID": "http://paikkatiedot.fi/so/1000272/ps/ProtectedSite/109010023_A513",
+        "kohdenimi": "Varikonniemi                                                                                        ",
+        "kunta": "Hämeenlinna",
+        "Laji": "kiinteä muinaisjäännös                                                                              ",
+        "tyyppi": "asuinpaikat",
+        "alatyyppi": "ei määritelty",
+        "ajoitus": "rautakautinen, keskiaikainen",
+        "vedenalainen": "E",
+        "lähdetiedon_ajoitus": " ",
+        "digipvm": "17.1.2005 00:00:00",
+        "digimk": "PerusCD",
+        "Muutospvm": "17.8.2010 14:42:39",
+        "url": "https://www.kyppi.fi/to.aspx?id=112.109010023",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:muinaisjaannos_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=mjtunnus='109010023'",
+        "source_feature_ids": ["muinaisjaannos_alue.513"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Filtered the official protected-site layer to mjtunnus=109010023; retained source geometry and rings.",
+        "area_m2": 119700.81494140625
+      }
+    }
+  ]
+}
