@@ -31,7 +31,7 @@ import {
   setAreaTrailOverride
 } from '../../src/db/trail-areas.js';
 import { applyLipasBoundaryCorrections } from '../../src/importer/apply-lipas-boundary-corrections.js';
-import { isFullyInsideArea } from '../../src/importer/geometry.js';
+import { hasAnyPointInsideArea, isFullyInsideArea } from '../../src/importer/geometry.js';
 import { importParks } from '../../src/importer/import-parks.js';
 import { importSpecialParks } from '../../src/importer/import-special-parks.js';
 import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
@@ -3076,6 +3076,63 @@ describe('manual catalog imports', () => {
         park?.boundaryGeoJson ?? { type: 'FeatureCollection', features: [] }
       )
     ).toBe(true);
+  });
+
+  it('imports Nissbacka as a public cultural-history area covering the manor landscape', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: ['nissbacka'] });
+
+    const park = await getParkBySlug(database, 'nissbacka');
+    expect(park).toMatchObject({
+      address: 'Sotungintie 4, 01200 Vantaa',
+      lipasId: 9002416,
+      name: 'Nissbacka',
+      parkUrl: 'https://www.vantaa.fi/fi/laila-pullinen-veistospuisto-kotimuseo',
+      type: { slug: 'cultural-history-area' }
+    });
+    expect(
+      isFullyInsideArea(
+        {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: {
+                type: 'LineString',
+                coordinates: [
+                  [25.12313, 60.281625], // Manor ruins
+                  [25.1243, 60.28145], // Nature reserve
+                  [25.1256, 60.2814], // Sculpture park
+                  [25.1244, 60.283], // Northern woodland
+                  [25.12245, 60.28134] // Woodland west of the reserve
+                ]
+              }
+            }
+          ]
+        },
+        park!.boundaryGeoJson!
+      )
+    ).toBe(true);
+    expect(
+      hasAnyPointInsideArea(
+        {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: {
+                type: 'LineString',
+                coordinates: [
+                  [25.1271, 60.2816], // Farmland east of the sculpture park
+                  [25.1251, 60.2801] // Meadow south of the sculpture park
+                ]
+              }
+            }
+          ]
+        },
+        park!.boundaryGeoJson!
+      )
+    ).toBe(false);
   });
 
   it('imports Nummelanharju using the local LIPAS MOBO area snapshot', async () => {

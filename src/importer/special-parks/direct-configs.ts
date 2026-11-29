@@ -12,6 +12,20 @@ import type { SpecialParkConfig } from './types.js';
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
+    locationLabel: 'Sotungintie 4',
+    markerPoint: { lat: 60.2814, lon: 25.1256 },
+    parkUrl: 'https://www.vantaa.fi/fi/laila-pullinen-veistospuisto-kotimuseo',
+    name: 'Nissbacka',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '01200',
+    postalOffice: 'Vantaa',
+    responseShapeVersion: 'manual-osm-nissbacka-boundary-v1',
+    slug: 'nissbacka',
+    sourceUrl: 'special://nissbacka',
+    syntheticLipasId: 9_002_416
+  },
+  {
+    displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Tulliniemi',
     parkUrl: 'https://www.luontoon.fi/fi/kohteet/uddskatanin-luonnonsuojelualue',
