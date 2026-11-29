@@ -28,6 +28,7 @@ export type SpecialParkConfig = {
   parkTypeSlug: SupportedParkTypeSlug;
   postalCode: string | null;
   postalOffice: string | null;
+  replacesExistingSlug?: string;
   requiredSykeSiteIds?: string[];
   responseShapeVersion: string;
   retiredSyntheticLipasId?: number;

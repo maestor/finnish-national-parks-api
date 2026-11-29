@@ -10,7 +10,7 @@ import UnaryUnionOp from 'jsts/org/locationtech/jts/operation/union/UnaryUnionOp
 import IsValidOp from 'jsts/org/locationtech/jts/operation/valid/IsValidOp.js';
 import { z } from 'zod';
 
-import type { Database } from '../db/database.js';
+import type { Database, Transaction } from '../db/database.js';
 import {
   createImportRun,
   syncParkTypes,
@@ -36,10 +36,56 @@ import { planParkAreaLinks } from './reconcile-park-areas.js';
 import { planTrailAreaLinks } from './reconcile-trail-areas.js';
 import { extractHikingAreaMetadata } from './special-parks/builders.js';
 import { specialParkConfigs } from './special-parks/index.js';
-import type { BoundaryUnion } from './special-parks/types.js';
+import type { BoundaryUnion, SpecialParkConfig } from './special-parks/types.js';
 
 const IMPORT_BATCH_SIZE = 10;
 const IMPORT_BATCH_GEOMETRY_BYTES = 1024 * 1024;
+
+export const assertUniqueSyntheticLipasIds = (
+  configs: readonly Pick<SpecialParkConfig, 'slug' | 'syntheticLipasId'>[]
+) => {
+  const configByLipasId = new Map<number, string>();
+
+  for (const { slug, syntheticLipasId } of configs) {
+    const existingSlug = configByLipasId.get(syntheticLipasId);
+    if (existingSlug) {
+      throw new Error(
+        `Special park configs cannot share synthetic LIPAS ID ${syntheticLipasId}: "${existingSlug}" and "${slug}".`
+      );
+    }
+    configByLipasId.set(syntheticLipasId, slug);
+  }
+};
+
+const assertSyntheticLipasIdOwnership = async (
+  database: Database | Transaction,
+  configs: readonly SpecialParkConfig[]
+) => {
+  const configByLipasId = new Map(
+    configs.map(({ replacesExistingSlug, slug, syntheticLipasId }) => [
+      syntheticLipasId,
+      { replacesExistingSlug, slug }
+    ])
+  );
+  const existingParks = await database
+    .select({ importedSlug: parks.importedSlug, lipasId: parks.lipasId, slug: parks.slug })
+    .from(parks)
+    .where(inArray(parks.lipasId, [...configByLipasId.keys()]));
+
+  for (const park of existingParks) {
+    const config = configByLipasId.get(park.lipasId);
+    if (
+      config &&
+      park.slug !== config.slug &&
+      park.slug !== config.replacesExistingSlug &&
+      park.importedSlug !== config.slug
+    ) {
+      throw new Error(
+        `Special park "${config.slug}" cannot use synthetic LIPAS ID ${park.lipasId}; it is already owned by "${park.slug}".`
+      );
+    }
+  }
+};
 
 const coordinateSchema = z.tuple([z.number(), z.number()]).rest(z.number());
 
@@ -309,6 +355,7 @@ export const importSpecialParks = async ({
   deferTrailLinks = false,
   now = () => new Date().toISOString()
 }: ImportSpecialParksOptions) => {
+  assertUniqueSyntheticLipasIds(specialParkConfigs);
   const importedAt = now();
   const selectedConfigs =
     includeSlugs && includeSlugs.length > 0
@@ -328,6 +375,8 @@ export const importSpecialParks = async ({
           return matchingConfigs;
         })()
       : specialParkConfigs;
+
+  await assertSyntheticLipasIdOwnership(database, selectedConfigs);
 
   const publicTrailSlugs: string[] = [];
   const retiredParkSlugs: SpecialParkCatalogResult['retiredParkSlugs'] = [];
@@ -426,6 +475,7 @@ export const importSpecialParks = async ({
   }
 
   await database.transaction(async (tx) => {
+    await assertSyntheticLipasIdOwnership(tx, selectedConfigs);
     await syncParkTypes(tx);
     const newTrailLinks: { parentSlug: string; trailSlug: string; importRunId: number }[] = [];
     const newAreaLinks: { areaLipasId: number; areaSlug: string; parentSlug: string }[] = [];

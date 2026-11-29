@@ -100,6 +100,18 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   },
   {
     displayTypeName: null,
+    locationLabel: 'Hertaksentie 1',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5059',
+    name: 'Tikkurilan vanha rautatieasema',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '01300',
+    postalOffice: 'Vantaa',
+    slug: 'tikkurilan-vanha-rautatieasema',
+    sourceName: 'Tikkurilan rautatieasema',
+    syntheticLipasId: 9_002_548
+  },
+  {
+    displayTypeName: null,
     parkUrl: null,
     name: 'Kissakosken kanava',
     parkTypeSlug: 'cultural-history-area',

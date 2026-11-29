@@ -477,6 +477,7 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
       ids: [1375865890, 41109913]
     },
     responseShapeVersion: 'osm-torhola-way-selection-v1',
+    replacesExistingSlug: 'torholan-luola',
     slug: 'torholan-luolan-polku',
     sourceUrl: 'special://torholan-luolan-polku',
     syntheticLipasId: 9_004_406
