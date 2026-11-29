@@ -1,0 +1,34 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.339",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [23.40841875, 64.08748446],
+              [23.41306404, 64.08946344],
+              [23.41095588, 64.092412],
+              [23.39822785, 64.09413882],
+              [23.39496264, 64.09303766],
+              [23.39901877, 64.08870363],
+              [23.40841875, 64.08748446]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 339,
+        "ID": 1655,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1655_A339",
+        "kohdenimi": "Ohtakarin kalastajayhdyskunta ja luotsiasema",
+        "nimi": "",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1655"
+      }
+    }
+  ]
+}

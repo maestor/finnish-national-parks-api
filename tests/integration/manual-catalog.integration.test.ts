@@ -1234,6 +1234,20 @@ describe('manual catalog imports', () => {
       ({ lipasId }) => lipasId >= 9_002_100 && lipasId <= 9_002_221
     );
     expect(parentAreas).toHaveLength(122);
+    const ohtakari = await readImportedPark('ohtakari');
+    expect(ohtakari).toMatchObject({
+      name: 'Ohtakari',
+      parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1655',
+      type: { slug: 'cultural-history-area' }
+    });
+    expect(ohtakari?.boundaryGeoJson?.features).toMatchObject([
+      {
+        geometry: {
+          type: 'Polygon',
+          coordinates: [expect.arrayContaining([[23.41306404, 64.08946344]])]
+        }
+      }
+    ]);
     const approvedParentAreas = storedParks.filter(
       ({ lipasId }) => lipasId >= 9_002_300 && lipasId <= 9_002_413
     );
