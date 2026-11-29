@@ -77,7 +77,7 @@ const kevoSourceUrl =
 describe('manual catalog imports', () => {
   let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
 
-  const importNationalUrbanParkParents = async () => {
+  const importSpecialParkParents = async () => {
     const names = [
       'Kotkan kansallinen kaupunkipuisto',
       'Porin kansallinen kaupunkipuisto',
@@ -99,39 +99,33 @@ describe('manual catalog imports', () => {
       [20, 60]
     ];
 
-    await importParks({
+    await importPublishedParkFixtures({
       database: testDatabase.database,
       sourceUrl: 'https://example.test/lipas',
       fetchSource: async () => ({
-        items: names.map((name, index) =>
-          createLipasPark({
-            'lipas-id': 7_654_321 + index,
-            name,
-            type: { 'type-code': parkTypeFixtures.outdoorRecreationArea.typeCode },
-            location: {
-              geometries: {
-                type: 'FeatureCollection',
-                features: [
-                  {
-                    type: 'Feature',
-                    geometry: { type: 'Polygon', coordinates: [coordinates] }
-                  }
-                ]
+        items: [
+          createLipasPark({ 'lipas-id': 606228, name: 'Repoveden kansallispuisto' }),
+          ...names.map((name, index) =>
+            createLipasPark({
+              'lipas-id': 7_654_321 + index,
+              name,
+              type: { 'type-code': parkTypeFixtures.outdoorRecreationArea.typeCode },
+              location: {
+                geometries: {
+                  type: 'FeatureCollection',
+                  features: [
+                    {
+                      type: 'Feature',
+                      geometry: { type: 'Polygon', coordinates: [coordinates] }
+                    }
+                  ]
+                }
               }
-            }
-          })
-        )
+            })
+          )
+        ]
       })
     });
-    for (const name of names) {
-      const parentSlug = name
-        .toLocaleLowerCase('fi-FI')
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .replace(/[^a-z0-9]+/g, '-')
-        .replace(/(^-|-$)/g, '');
-      await updateParkRemoved(testDatabase.database, parentSlug, false);
-    }
   };
 
   beforeEach(async () => {
@@ -1109,7 +1103,7 @@ describe('manual catalog imports', () => {
 
   it('imports each planned RKY feature and keeps a manual unlink on reimport', async () => {
     const { database } = testDatabase;
-    await importNationalUrbanParkParents();
+    await importSpecialParkParents();
 
     const expectedRkyAreas = [
       {
@@ -1178,7 +1172,7 @@ describe('manual catalog imports', () => {
   });
 
   it('imports all special parks with correct metadata', async () => {
-    await importNationalUrbanParkParents();
+    await importSpecialParkParents();
     const result = await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
@@ -2783,7 +2777,7 @@ describe('manual catalog imports', () => {
   });
 
   it('keeps all special parks active after LIPAS deactivation', async () => {
-    await importNationalUrbanParkParents();
+    await importSpecialParkParents();
     await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
@@ -3346,7 +3340,7 @@ describe('manual catalog imports', () => {
   });
 
   it('imports the full special catalog with an empty slug list', async () => {
-    await importNationalUrbanParkParents();
+    await importSpecialParkParents();
     const result = await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),

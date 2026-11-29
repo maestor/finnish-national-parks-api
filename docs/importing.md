@@ -44,6 +44,12 @@ boundary keyed by LIPAS ID. Record the source, version, retrieval date, license,
 attribution and geometry processing in the snapshot. Subsequent LIPAS imports
 use the replacement geometry with the current source metadata.
 
+For a combined destination with separately mapped subareas, store the union
+in the parent snapshot and register each component as a curated linked park
+area. When the LIPAS area describes only one component, set `area_km2` in the
+parent snapshot to the measured union area. Imports preserve administrator
+edits to the displayed area.
+
 Back up the target database and run `npm run import:lipas-boundaries -- <lipas-id...>`
 to apply the same geometry to the existing rows immediately. The command updates
 bounds and fallback markers, preserves custom markers, and reconciles existing
