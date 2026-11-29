@@ -6,6 +6,7 @@ import {
   adminHomeFeaturedVisitResponseSchema,
   adminParkVisibilityResponseSchema,
   adminParkVisitsResponseSchema,
+  adminSingleParkVisibilityResponseSchema,
   adminVisitListResponseSchema,
   adminVisitWithParkSchema,
   combinedSearchResponseSchema,
@@ -261,6 +262,28 @@ export const listAdminParkVisibilityRoute = createRoute({
           schema: errorSchema
         }
       }
+    }
+  }
+});
+
+export const getAdminParkVisibilityRoute = createRoute({
+  method: 'get',
+  path: '/api/admin/parks/{slug}/visibility',
+  tags: ['Parks'],
+  security: [{ bearerAuth: [], sessionAuth: [] }],
+  request: { params: z.object({ slug: z.string() }) },
+  responses: {
+    200: {
+      description: 'Standalone visibility controls available for the requested park',
+      content: { 'application/json': { schema: adminSingleParkVisibilityResponseSchema } }
+    },
+    401: {
+      description: 'Admin session required',
+      content: { 'application/json': { schema: errorSchema } }
+    },
+    503: {
+      description: 'OAuth not configured',
+      content: { 'application/json': { schema: errorSchema } }
     }
   }
 });

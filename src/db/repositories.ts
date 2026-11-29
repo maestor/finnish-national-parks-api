@@ -10,6 +10,7 @@ import {
   isNull,
   lt,
   lte,
+  notExists,
   notInArray,
   or,
   sql
@@ -3483,38 +3484,66 @@ export const listCombinedSearchEntries = async (database: Database) => {
   };
 };
 
+const formerAreaMemberWhere = () =>
+  and(
+    eq(parks.catalogStatus, 'active'),
+    eq(parks.trailPublicationRole, 'area_member'),
+    eq(parks.areaLinkOnly, false),
+    unabsorbedTrailWhere()
+  );
+
+const linkedAdminTrailWhere = () =>
+  and(
+    eq(parks.catalogStatus, 'active'),
+    inArray(parks.typeId, trailTypeCodes),
+    unabsorbedTrailWhere(),
+    effectiveTrailAreaLinkWhere()
+  );
+
+export const getAdminParkVisibility = async (database: Database, slug: string) => {
+  const area = alias(parks, 'area');
+  const activeTrailLinks = database
+    .select({ trailId: trailAreaLinks.trailId })
+    .from(trailAreaLinks)
+    .innerJoin(area, eq(area.id, trailAreaLinks.areaId))
+    .where(
+      and(
+        eq(trailAreaLinks.trailId, parks.id),
+        eq(area.catalogStatus, 'active'),
+        linkedAdminTrailWhere()
+      )
+    );
+  const hidden = or(
+    removedCatalogWhere(),
+    and(formerAreaMemberWhere(), notExists(activeTrailLinks))
+  );
+  const [park] = await database
+    .select({
+      visibility: sql<'visible' | 'hidden' | null>`CASE
+        WHEN ${visibleCatalogWhere()} THEN 'visible'
+        WHEN ${hidden} THEN 'hidden'
+        ELSE NULL END`
+    })
+    .from(parks)
+    .where(eq(parks.slug, slug))
+    .limit(1);
+
+  return park ?? { visibility: null };
+};
+
 export const listAdminParkVisibility = async (database: Database) => {
   const area = alias(parks, 'area');
   const mainPark = alias(parks, 'main_park');
   const [visibleRows, removedRows, linkedRows, linkedAreas] = await Promise.all([
     listLightweightParkRows(database, visibleCatalogWhere()),
-    listLightweightParkRows(
-      database,
-      or(
-        removedCatalogWhere(),
-        and(
-          eq(parks.catalogStatus, 'active'),
-          eq(parks.trailPublicationRole, 'area_member'),
-          eq(parks.areaLinkOnly, false),
-          unabsorbedTrailWhere()
-        )
-      )
-    ),
+    listLightweightParkRows(database, or(removedCatalogWhere(), formerAreaMemberWhere())),
     database
       .select({ ...lightweightParkColumns, linkedArea: { name: area.name, slug: area.slug } })
       .from(trailAreaLinks)
       .innerJoin(parks, eq(parks.id, trailAreaLinks.trailId))
       .innerJoin(parkTypes, eq(parkTypes.id, parks.typeId))
       .innerJoin(area, eq(area.id, trailAreaLinks.areaId))
-      .where(
-        and(
-          eq(parks.catalogStatus, 'active'),
-          inArray(parks.typeId, trailTypeCodes),
-          unabsorbedTrailWhere(),
-          eq(area.catalogStatus, 'active'),
-          effectiveTrailAreaLinkWhere()
-        )
-      )
+      .where(and(linkedAdminTrailWhere(), eq(area.catalogStatus, 'active')))
       .orderBy(asc(area.name), asc(area.slug)),
     database
       .select({
