@@ -229,6 +229,21 @@ export const nationalUrbanParkAreaConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    initialParentSlug: 'porvoon-kansallinen-kaupunkipuisto',
+    locationLabel: 'Vanha Porvoo',
+    parkUrl: 'https://www.kyppi.fi/palveluikkuna/VARKL/asp/v_kohde_det.aspx?KOHDE_ID=1000006161',
+    name: 'Vanha Porvoo',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: null,
+    postalOffice: 'Porvoo',
+    responseShapeVersion: 'museovirasto-vark-area-v1',
+    slug: 'vanha-porvoo',
+    sourceUrl: 'special://vanha-porvoo',
+    syntheticLipasId: 9002549
+  },
+  {
+    displayTypeName: null,
     initialParentSlug: 'porvoon-kansallinen-kaupunkipuisto',
     locationLabel: 'Haikon kartano',
     parkUrl: null,

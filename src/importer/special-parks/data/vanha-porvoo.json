@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "vark_alueet.199",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [25.65929522, 60.39239053, 0],
+              [25.65751064, 60.39400384, 0],
+              [25.65644978, 60.39502135, 0],
+              [25.65647743, 60.39580266, 0],
+              [25.65603394, 60.39638142, 0],
+              [25.65525766, 60.39679871, 0],
+              [25.65409706, 60.39732084, 0],
+              [25.65345434, 60.3978878, 0],
+              [25.65408323, 60.39814133, 0],
+              [25.65442758, 60.39802611, 0],
+              [25.65572507, 60.39854345, 0],
+              [25.65842515, 60.39896619, 0],
+              [25.65897438, 60.39873442, 0],
+              [25.65929422, 60.39824329, 0],
+              [25.65974174, 60.39756562, 0],
+              [25.6605708, 60.39732688, 0],
+              [25.66166224, 60.39702145, 0],
+              [25.66157528, 60.39670427, 0],
+              [25.66084213, 60.39655845, 0],
+              [25.66107026, 60.39635317, 0],
+              [25.66115297, 60.39580029, 0],
+              [25.66394683, 60.39344576, 0],
+              [25.65929522, 60.39239053, 0]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "geom",
+      "properties": {
+        "name": "Vanha Porvoo",
+        "area_m2": 196237,
+        "vark_id": 100588,
+        "source_designation": "Valtakunnallisesti merkittävä arkeologinen kohde (VARK)",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Avark_alueet&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=VARK_ID%3D100588",
+        "source_feature_ids": ["vark_alueet.199"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Selected VARK_ID 100588 and retained the full published geometry, including the portion outside the national urban park."
+      }
+    }
+  ]
+}
