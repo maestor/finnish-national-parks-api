@@ -15,9 +15,9 @@ import { isTrailTypeCode, isVisibleTrailParent, trailTypeCodes } from '../parks/
 import { loadParkGeometries } from './area-link-only-trails.js';
 import type { GeoJsonFeatureCollection } from './geometry.js';
 import {
+  createTrailAreaOverlapMeasurer,
   hasUsableLineLength,
   isValidWgs84Coordinate,
-  measureTrailAreaOverlap,
   qualifiesTrailAreaOverlap
 } from './trail-area-geometry.js';
 import { createTransactionKeepalive } from './transaction-keepalive.js';
@@ -70,8 +70,6 @@ export const planTrailAreaLinks = async (
           : undefined
       )
     );
-  const geometries = await loadParkGeometries(database, metadata);
-  const records = metadata.map((park) => ({ ...park, boundaryGeojson: geometries.get(park.id)! }));
   const links = areaLinkOnly
     ? (
         await database
@@ -84,16 +82,31 @@ export const planTrailAreaLinks = async (
   const visited = new Set(
     (await database.selectDistinct({ id: parkVisits.parkId }).from(parkVisits)).map((row) => row.id)
   );
-  const areas = records.filter(
-    (park) => park.catalogStatus === 'active' && !isTrailTypeCode(park.typeId)
-  );
-  const trails = records.filter(
+  const areas = metadata.filter((park) => !isTrailTypeCode(park.typeId));
+  const trails = metadata.filter(
     (park) =>
-      park.catalogStatus === 'active' &&
       park.managedByLipasImport &&
       isTrailTypeCode(park.typeId) &&
-      (!areaLinkOnly || park.areaLinkOnly)
+      (!areaLinkOnly || park.areaLinkOnly) &&
+      !(park.trailPublicationRole === 'independent' && visited.has(park.id))
   );
+  const requiredAreas = new Set<(typeof areas)[number]>();
+  let candidatePairs = 0;
+  const candidates = trails.map((trail) => {
+    const nearbyAreas = areas.filter(
+      (area) => intersectsBounds(trail, area) && (!trail.areaLinkOnly || isVisibleTrailParent(area))
+    );
+    for (const area of nearbyAreas) requiredAreas.add(area);
+    candidatePairs += nearbyAreas.length;
+    return { trail, nearbyAreas };
+  });
+  // Even trails without nearby areas need validation for the reconciliation report.
+  const requiredGeometries = [...trails, ...requiredAreas];
+  const geometries = await loadParkGeometries(database, requiredGeometries);
+  const areaGeometries = new Map<number, GeoJsonFeatureCollection>();
+  const measureOverlap = createTrailAreaOverlapMeasurer();
+  let reusedMeasurements = 0;
+  let recalculatedOverlaps = 0;
   const byPair = new Map(links.map((link) => [`${link.trailId}:${link.areaId}`, link]));
   const seen = new Set<string>();
   const unresolved: { trailId: number; areaId: number | null; status: string }[] = [];
@@ -103,14 +116,14 @@ export const planTrailAreaLinks = async (
   let newlyHidden = 0;
   const statements: (BatchItem<'sqlite'> & PromiseLike<unknown>)[] = [];
 
-  for (const trail of trails) {
-    if (trail.trailPublicationRole === 'independent' && visited.has(trail.id)) continue;
-
+  for (const { trail, nearbyAreas } of candidates) {
     await keepTransactionActive?.();
+    const trailJson = geometries.get(trail.id)!;
     let geometryQuality = 'valid';
+    let trailGeometry: GeoJsonFeatureCollection;
     try {
-      const geometry = JSON.parse(trail.boundaryGeojson) as GeoJsonFeatureCollection;
-      const lineFeatures = geometry.features.flatMap(({ geometry: line }) =>
+      trailGeometry = JSON.parse(trailJson) as GeoJsonFeatureCollection;
+      const lineFeatures = trailGeometry.features.flatMap(({ geometry: line }) =>
         line.type === 'LineString' ? [line] : []
       );
       if (!lineFeatures.length) {
@@ -137,20 +150,21 @@ export const planTrailAreaLinks = async (
       unresolved.push({ trailId: trail.id, areaId: null, status: 'invalid-line' });
       continue;
     }
-    for (const area of areas) {
-      if (trail.areaLinkOnly && !isVisibleTrailParent(area)) continue;
-      if (!intersectsBounds(trail, area)) continue;
+    for (const area of nearbyAreas) {
       await keepTransactionActive?.();
       const key = `${trail.id}:${area.id}`;
       const prior = byPair.get(key);
-      const hash = fingerprint(trail.boundaryGeojson, area.boundaryGeojson);
-      let measurement: ReturnType<typeof measureTrailAreaOverlap>;
+      const areaJson = geometries.get(area.id)!;
+      const existingPairHash = prior ? fingerprint(trailJson, areaJson) : undefined;
+      let measurement: ReturnType<typeof measureOverlap>;
       if (
-        prior?.geometryFingerprint === hash &&
+        prior &&
+        prior.geometryFingerprint === existingPairHash &&
         prior.overlapRatio !== null &&
         prior.routeMetres !== null &&
         prior.overlapMetres !== null
       ) {
+        reusedMeasurements += 1;
         measurement = {
           status: 'ok',
           ratio: prior.overlapRatio,
@@ -158,11 +172,14 @@ export const planTrailAreaLinks = async (
           overlapMetres: prior.overlapMetres
         };
       } else {
+        recalculatedOverlaps += 1;
         try {
-          measurement = measureTrailAreaOverlap(
-            JSON.parse(trail.boundaryGeojson) as GeoJsonFeatureCollection,
-            JSON.parse(area.boundaryGeojson) as GeoJsonFeatureCollection
-          );
+          let areaGeometry = areaGeometries.get(area.id);
+          if (areaGeometry === undefined) {
+            areaGeometry = JSON.parse(areaJson) as GeoJsonFeatureCollection;
+            areaGeometries.set(area.id, areaGeometry);
+          }
+          measurement = measureOverlap(trailGeometry, areaGeometry);
         } catch {
           measurement = { status: 'invalid-area' };
         }
@@ -199,7 +216,14 @@ export const planTrailAreaLinks = async (
         if (!trail.removed) newlyHiddenPublicSlugs.push(trail.slug);
         newlyHidden += 1;
       }
-      if (prior?.geometryFingerprint === hash && prior.automaticMatch === matches) continue;
+      if (
+        prior &&
+        prior.geometryFingerprint === existingPairHash &&
+        prior.automaticMatch === matches
+      )
+        continue;
+
+      const hash = existingPairHash ?? fingerprint(trailJson, areaJson);
       statements.push(
         database
           .insert(trailAreaLinks)
@@ -265,7 +289,14 @@ export const planTrailAreaLinks = async (
       manualExclusions: links.filter((link) => link.override === 'exclude').length,
       newlyHidden,
       newlyHiddenPublicSlugs,
-      unresolved
+      unresolved,
+      workload: {
+        geometryRows: geometries.size,
+        geometryBytes: requiredGeometries.reduce((bytes, park) => bytes + park.geometryBytes, 0),
+        candidatePairs,
+        reusedMeasurements,
+        recalculatedOverlaps
+      }
     }
   };
 };
@@ -275,12 +306,20 @@ export const reconcileTrailAreas = async (
   timestamp: string,
   scope: 'catalog' | 'area-link-only' = 'catalog'
 ) => {
+  const planningStartedAt = performance.now();
   const { statements, report } = await planTrailAreaLinks(
     database,
     timestamp,
     scope,
     createTransactionKeepalive(database)
   );
+  const writingStartedAt = performance.now();
   for (const statement of statements) await statement;
-  return report;
+  return {
+    ...report,
+    timings: {
+      trailPlanningMs: writingStartedAt - planningStartedAt,
+      linkWriteMs: performance.now() - writingStartedAt
+    }
+  };
 };

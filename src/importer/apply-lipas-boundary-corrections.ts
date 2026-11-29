@@ -17,6 +17,7 @@ export const applyLipasBoundaryCorrections = async (
   });
 
   return database.transaction(async (tx) => {
+    const catalogWritingStartedAt = performance.now();
     const changedSlugs: string[] = [];
     for (const { lipasId, boundaryGeoJson, boundingBox, markerPoint, areaKm2 } of corrections) {
       const boundaryGeojson = JSON.stringify(boundaryGeoJson);
@@ -55,8 +56,13 @@ export const applyLipasBoundaryCorrections = async (
       changedSlugs.push(...updated.map(({ slug }) => slug));
     }
 
-    if (!changedSlugs.length) return { changedSlugs, publicTrailSlugs: [] };
-    const report = await reconcileTrailAreas(tx, timestamp);
-    return { changedSlugs, publicTrailSlugs: report.newlyHiddenPublicSlugs };
+    const catalogWriteMs = performance.now() - catalogWritingStartedAt;
+    const trailReport = changedSlugs.length ? await reconcileTrailAreas(tx, timestamp) : null;
+    return {
+      changedSlugs,
+      publicTrailSlugs: trailReport?.newlyHiddenPublicSlugs ?? [],
+      timings: { catalogWriteMs, ...trailReport?.timings },
+      trailWorkload: trailReport?.workload
+    };
   });
 };

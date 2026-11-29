@@ -11,10 +11,11 @@ import proj4 from 'proj4';
 import type {
   GeoJsonCoordinate,
   GeoJsonFeatureCollection,
-  LineStringGeometry
+  LineStringGeometry,
+  PolygonGeometry
 } from './geometry.js';
 
-const projection = '+proj=utm +zone=35 +ellps=GRS80 +units=m +no_defs';
+const wgs84ToTm35fin = proj4('WGS84', '+proj=utm +zone=35 +ellps=GRS80 +units=m +no_defs');
 export const isValidWgs84Coordinate = (coordinate: GeoJsonCoordinate) =>
   Number.isFinite(coordinate[0]) &&
   Number.isFinite(coordinate[1]) &&
@@ -24,7 +25,7 @@ export const isValidWgs84Coordinate = (coordinate: GeoJsonCoordinate) =>
   coordinate[1] <= 90;
 const project = (coordinate: GeoJsonCoordinate) => {
   if (!isValidWgs84Coordinate(coordinate)) throw new Error('Invalid WGS84 coordinate.');
-  return proj4('WGS84', projection, coordinate.slice(0, 2));
+  return wgs84ToTm35fin.forward(coordinate.slice(0, 2));
 };
 const reader = new GeoJSONReader(new GeometryFactory());
 
@@ -90,51 +91,67 @@ type Measurement =
   | { status: 'ok'; overlapMetres: number; routeMetres: number; ratio: number }
   | { status: 'missing-line' | 'invalid-line' | 'invalid-area' };
 
-export const measureTrailAreaOverlap = (
-  trail: GeoJsonFeatureCollection,
-  area: GeoJsonFeatureCollection
-): Measurement => {
-  const lineParts = trail.features.flatMap(({ geometry }) =>
-    geometry.type === 'LineString' ? [geometry] : []
-  );
-  if (!lineParts.length) return { status: 'missing-line' };
-  const lines = lineParts.filter(hasUsableLineLength);
-  if (!lines.length) return { status: 'invalid-line' };
-  const polygons = area.features.filter((feature) => feature.geometry.type === 'Polygon');
-  if (!polygons.length) return { status: 'invalid-area' };
-
-  const measurement = measureLines(lines);
-  if (measurement.status !== 'ok') return measurement;
-  const { route, routeMetres } = measurement;
-
-  try {
-    if (
-      polygons.some(
-        ({ geometry }) =>
-          geometry.type === 'Polygon' &&
-          geometry.coordinates.some((ring) =>
-            ring.some((coordinate) => !isValidWgs84Coordinate(coordinate))
-          )
-      )
+const unionAreaPolygons = (polygons: PolygonGeometry[]): Geometry | null => {
+  if (
+    polygons.some(({ coordinates }) =>
+      coordinates.some((ring) => ring.some((coordinate) => !isValidWgs84Coordinate(coordinate)))
     )
-      return { status: 'invalid-area' };
-    const areaGeometry = reader.read({
-      type: 'GeometryCollection',
-      geometries: polygons.map(({ geometry }) => ({
-        type: 'Polygon',
-        coordinates: geometry.coordinates
-      }))
-    });
-    for (let index = 0; index < areaGeometry.getNumGeometries(); index += 1) {
-      if (!IsValidOp.isValid(areaGeometry.getGeometryN(index))) return { status: 'invalid-area' };
-    }
-    const areaUnion = UnaryUnionOp.union(areaGeometry);
-    if (areaUnion.getArea() <= 0) return { status: 'invalid-area' };
-    const clipped = OverlayOp.intersection(route, areaUnion);
-    const interior = OverlayOp.difference(clipped, BoundaryOp.getBoundary(areaUnion));
-    const overlapMetres = Math.min(routeMetres, projectedLength(interior as Geometry));
-    return { status: 'ok', overlapMetres, routeMetres, ratio: overlapMetres / routeMetres };
-  } catch {
-    return { status: 'invalid-area' };
+  )
+    return null;
+
+  const areaGeometry = reader.read({
+    type: 'GeometryCollection',
+    geometries: polygons
+  });
+  for (let index = 0; index < areaGeometry.getNumGeometries(); index += 1) {
+    if (!IsValidOp.isValid(areaGeometry.getGeometryN(index))) return null;
   }
+  const areaUnion = UnaryUnionOp.union(areaGeometry);
+  return areaUnion.getArea() <= 0 ? null : areaUnion;
+};
+
+const measureTrailAreaOverlapUsing =
+  (readArea: (area: GeoJsonFeatureCollection, polygons: PolygonGeometry[]) => Geometry | null) =>
+  (trail: GeoJsonFeatureCollection, area: GeoJsonFeatureCollection): Measurement => {
+    const lineParts = trail.features.flatMap(({ geometry }) =>
+      geometry.type === 'LineString' ? [geometry] : []
+    );
+    if (!lineParts.length) return { status: 'missing-line' };
+    const lines = lineParts.filter(hasUsableLineLength);
+    if (!lines.length) return { status: 'invalid-line' };
+    const polygons = area.features.flatMap(({ geometry }) =>
+      geometry.type === 'Polygon' ? [geometry] : []
+    );
+    if (!polygons.length) return { status: 'invalid-area' };
+
+    const measurement = measureLines(lines);
+    if (measurement.status !== 'ok') return measurement;
+    const { route, routeMetres } = measurement;
+
+    try {
+      const areaUnion = readArea(area, polygons);
+      if (!areaUnion) return { status: 'invalid-area' };
+      const clipped = OverlayOp.intersection(route, areaUnion);
+      const interior = OverlayOp.difference(clipped, BoundaryOp.getBoundary(areaUnion));
+      const overlapMetres = Math.min(routeMetres, projectedLength(interior as Geometry));
+      return { status: 'ok', overlapMetres, routeMetres, ratio: overlapMetres / routeMetres };
+    } catch {
+      return { status: 'invalid-area' };
+    }
+  };
+
+export const measureTrailAreaOverlap = measureTrailAreaOverlapUsing((_, polygons) =>
+  unionAreaPolygons(polygons)
+);
+
+export const createTrailAreaOverlapMeasurer = () => {
+  const areaUnions = new WeakMap<GeoJsonFeatureCollection, Geometry | null>();
+
+  return measureTrailAreaOverlapUsing((area, polygons) => {
+    const cached = areaUnions.get(area);
+    if (cached !== undefined) return cached;
+    const areaUnion = unionAreaPolygons(polygons);
+    areaUnions.set(area, areaUnion);
+    return areaUnion;
+  });
 };

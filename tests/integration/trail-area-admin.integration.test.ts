@@ -689,15 +689,61 @@ describe('admin trail relationships', () => {
     expect(link.overlapRatio).toBeLessThan(0.1);
   });
 
-  it('reports malformed stored trail and area geometry for review', async () => {
-    const source = [createLipasPark(), createLipasTrail()];
-    await importParks({
-      database: db.database,
-      sourceUrl: 'https://example.test',
-      fetchSource: async () => ({ items: source })
+  it('skips distant area geometry and still reports malformed geometry', async () => {
+    const distantPark = createLipasPark({
+      'lipas-id': 12346,
+      name: 'Distant park',
+      location: {
+        geometries: {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: {
+                type: 'Polygon',
+                coordinates: [
+                  [
+                    [35, 66],
+                    [36, 66],
+                    [36, 67],
+                    [35, 67],
+                    [35, 66]
+                  ]
+                ]
+              }
+            }
+          ]
+        }
+      }
     });
+    const importWithPark = (park = createLipasPark()) =>
+      importParks({
+        database: db.database,
+        sourceUrl: 'https://example.test',
+        fetchSource: async () => ({ items: [park, distantPark, createLipasTrail()] })
+      });
+
+    await importWithPark();
     const trail = (await db.database.select().from(parks).where(eq(parks.lipasId, 440401)))[0]!;
     const area = (await db.database.select().from(parks).where(eq(parks.lipasId, 12345)))[0]!;
+    const repeated = await reconcileTrailAreas(db.database, '2026-11-10T00:00:00Z');
+    expect(repeated.workload).toEqual({
+      geometryRows: 2,
+      geometryBytes:
+        Buffer.byteLength(trail.boundaryGeojson) + Buffer.byteLength(area.boundaryGeojson),
+      candidatePairs: 1,
+      reusedMeasurements: 1,
+      recalculatedOverlaps: 0
+    });
+    expect(await db.database.select().from(trailAreaLinks)).toMatchObject([
+      { areaId: area.id, trailId: trail.id, automaticMatch: true }
+    ]);
+
+    const moved = await importWithPark(createLipasPark({ location: distantPark.location }));
+    expect(moved.trailAreaResult?.workload).toMatchObject({ geometryRows: 1, candidatePairs: 0 });
+    expect(await db.database.select().from(trailAreaLinks)).toEqual([]);
+    await importWithPark();
+
     const original = trail.boundaryGeojson;
     await db.database.update(parks).set({ boundaryGeojson: '{' }).where(eq(parks.id, trail.id));
     const invalidTrail = await db.database.transaction((tx) =>
@@ -721,6 +767,18 @@ describe('admin trail relationships', () => {
       areaId: area.id,
       status: 'invalid-area'
     });
+
+    await db.database
+      .update(parks)
+      .set({ bboxMinLon: 37, bboxMaxLon: 38, boundaryGeojson: '{' })
+      .where(eq(parks.id, trail.id));
+    const invalidWithoutCandidates = await reconcileTrailAreas(db.database, '2026-11-10T00:00:00Z');
+    expect(invalidWithoutCandidates.unresolved).toContainEqual({
+      trailId: trail.id,
+      areaId: null,
+      status: 'invalid-line'
+    });
+    expect(invalidWithoutCandidates.workload.geometryRows).toBe(1);
   });
 
   it('keeps a manual override when a parent geometry becomes invalid', async () => {

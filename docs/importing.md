@@ -350,7 +350,14 @@ enable **Refresh supplemental OpenStreetMap trails**.
 
 After a successful run, expire the affected park caches through the
 [authenticated cache workflow](#trailarea-reconciliation). The Actions summary
-reports the scoped special-park slugs and the trail import reports.
+reports the scoped special-park slugs and the trail import reports. For
+boundary corrections, special-park imports, and reconciliation-only runs, it
+also shows completed phase timings in milliseconds. The trail workload reports
+geometry rows and bytes fetched, candidate pairs, reused overlap measurements,
+and attempted recalculations. Trail matching fetches eligible trails and only
+areas with a candidate pair. Recalculations within a run share prepared area
+geometry. Use the phase timings to distinguish source preparation, matching,
+and database writes.
 For a failed run, review the error and which steps completed before retrying.
 If the run reports committed parks and curated links, finish automatic matching
 from the stored catalog. Open **Production Migration → Run workflow**, select
