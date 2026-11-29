@@ -814,6 +814,16 @@ export const createSpecialParksSource = () => {
       };
     }
 
+    if (
+      sourceUrl.includes(
+        encodeURIComponent("kohdenimi='Ohtakarin kalastajayhdyskunta ja luotsiasema'")
+      )
+    ) {
+      return JSON.parse(
+        await readFile(new URL('./museovirasto-ohtakari.json', import.meta.url), 'utf-8')
+      );
+    }
+
     if (sourceUrl.includes('typeNames=rajapinta_suojellut:rky_alue')) {
       const objectId = new URL(sourceUrl).searchParams
         .get('cql_filter')

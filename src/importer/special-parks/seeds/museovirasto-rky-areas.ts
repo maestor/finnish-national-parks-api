@@ -3,6 +3,19 @@ import type { MuseovirastoRkyAreaSeed } from '../types.js';
 export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   {
     displayTypeName: null,
+    locationLabel: 'Ohtakarintie',
+    markerPoint: { lat: 64.0913314208895, lon: 23.40476724411995 },
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1655',
+    name: 'Ohtakari',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '68230',
+    postalOffice: 'Lohtaja',
+    slug: 'ohtakari',
+    sourceName: 'Ohtakarin kalastajayhdyskunta ja luotsiasema',
+    syntheticLipasId: 9_002_199
+  },
+  {
+    displayTypeName: null,
     initialParentSlug: 'forssan-kansallinen-kaupunkipuisto',
     locationLabel: 'Forssa',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1881',

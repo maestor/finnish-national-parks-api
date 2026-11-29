@@ -1398,21 +1398,6 @@ export const missingTrailParentAreaConfigs: SpecialParkConfig[] = [
   {
     extractMetadata: extractGeoJsonAreaM2Metadata,
     displayTypeName: null,
-    locationLabel: 'Ohtakarintie',
-    markerPoint: { lat: 64.0913314208895, lon: 23.40476724411995 },
-    parkUrl: 'https://www.kokkola.fi/vapaa-aika/ulkoilu-ja-retkeily/ulkoilukartat/',
-    name: 'Ohtakari',
-    parkTypeSlug: 'outdoor-recreation-area',
-    postalCode: '68230',
-    postalOffice: 'Lohtaja',
-    responseShapeVersion: 'osm-parent-area-v1',
-    slug: 'ohtakari',
-    sourceUrl: 'special://ohtakari',
-    syntheticLipasId: 9002199
-  },
-  {
-    extractMetadata: extractGeoJsonAreaM2Metadata,
-    displayTypeName: null,
     locationLabel: 'Pielavedentie 945',
     markerPoint: { lat: 63.2314413248556, lon: 27.17955489842825 },
     parkUrl: 'https://www.kuopio.fi/kohteet/patalahden-lintutornipolku/',
