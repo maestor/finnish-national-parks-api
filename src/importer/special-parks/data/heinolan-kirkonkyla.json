@@ -1,0 +1,53 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.233",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [26.06644596, 61.24963284],
+              [26.06514113, 61.24949504],
+              [26.0635789, 61.24925859],
+              [26.06304488, 61.24831845],
+              [26.06478323, 61.24764768],
+              [26.06884777, 61.24849388],
+              [26.06928406, 61.24879023],
+              [26.07239987, 61.24875512],
+              [26.07211941, 61.24953175],
+              [26.07331784, 61.25019434],
+              [26.07241206, 61.25072971],
+              [26.07006367, 61.25172906],
+              [26.06958072, 61.25165762],
+              [26.06882491, 61.25231015],
+              [26.06744973, 61.25205797],
+              [26.06590464, 61.25192292],
+              [26.06591572, 61.25107327],
+              [26.06644596, 61.24963284]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 233,
+        "ID": 4072,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/4072_A233",
+        "kohdenimi": "Heinolan maaseurakunnan kirkkoympäristö",
+        "nimi": "",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=4072",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID=233",
+        "source_feature_ids": ["rky_alue.233"],
+        "source_retrieved_at": "2026-11-29",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Filtered the official RKY layer to OBJECTID=233; retained the source polygon and rings.",
+        "area_m2": 149416.39770507812
+      }
+    }
+  ]
+}

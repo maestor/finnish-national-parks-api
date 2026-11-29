@@ -153,6 +153,7 @@ export const createMuseovirastoSpecialParkConfig = ({
 });
 
 export const createMuseovirastoRkyAreaConfig = ({
+  areaKm2,
   displayTypeName,
   excludedSourceNames,
   initialParentSlug,
@@ -170,6 +171,9 @@ export const createMuseovirastoRkyAreaConfig = ({
   syntheticLipasId
 }: MuseovirastoRkyAreaSeed): SpecialParkConfig => ({
   displayTypeName: normalizeSpecialParkDisplayTypeName(name, displayTypeName),
+  ...(areaKm2 !== undefined
+    ? { extractMetadata: () => ({ areaKm2, establishmentYear: null }) }
+    : {}),
   ...(initialParentSlug ? { initialParentSlug } : {}),
   locationLabel: locationLabel ?? name,
   ...(markerPoint ? { markerPoint } : {}),

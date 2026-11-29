@@ -83,7 +83,10 @@ describe('manual catalog imports', () => {
       'Kuopion kansallinen kaupunkipuisto',
       'Hämeenlinnan kansallinen kaupunkipuisto',
       'Forssan kansallinen kaupunkipuisto',
-      'Savonlinnan kansallinen kaupunkipuisto'
+      'Savonlinnan kansallinen kaupunkipuisto',
+      'Hangon kansallinen kaupunkipuisto',
+      'Heinolan kansallinen kaupunkipuisto',
+      'Kokkolan kansallinen kaupunkipuisto'
     ];
     const coordinates = [
       [20, 60],
@@ -1101,6 +1104,76 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('imports each planned RKY feature and keeps a manual unlink on reimport', async () => {
+    const { database } = testDatabase;
+    await importNationalUrbanParkParents();
+
+    const expectedRkyAreas = [
+      {
+        areaKm2: 0.1494,
+        objectId: 233,
+        parentSlug: 'heinolan-kansallinen-kaupunkipuisto',
+        slug: 'heinolan-kirkonkyla'
+      },
+      {
+        areaKm2: 0.1157,
+        objectId: 460,
+        parentSlug: 'kokkolan-kansallinen-kaupunkipuisto',
+        slug: 'neristan'
+      },
+      {
+        areaKm2: 0.0788,
+        objectId: 707,
+        parentSlug: 'kotkan-kansallinen-kaupunkipuisto',
+        slug: 'varissaari'
+      },
+      {
+        areaKm2: 0.0232,
+        objectId: 715,
+        parentSlug: 'kotkan-kansallinen-kaupunkipuisto',
+        slug: 'kukouri'
+      }
+    ] as const;
+    const configs = expectedRkyAreas.map(({ slug }) =>
+      specialParkConfigs.find((config) => config.slug === slug)
+    );
+
+    expect(configs.every((config) => config?.sourceUrl.includes('OBJECTID%3D'))).toBe(true);
+    for (const [index, { objectId }] of expectedRkyAreas.entries()) {
+      expect(configs[index]?.sourceUrl).toContain(encodeURIComponent(`OBJECTID=${objectId}`));
+    }
+
+    const options = {
+      database,
+      includeSlugs: expectedRkyAreas.map(({ slug }) => slug),
+      fetchSource: createSpecialParksSource()
+    };
+    await importSpecialParks(options);
+
+    for (const { areaKm2, parentSlug, slug } of expectedRkyAreas) {
+      const parent = await database.query.parks.findFirst({ where: eq(parks.slug, parentSlug) });
+      const area = await database.query.parks.findFirst({ where: eq(parks.slug, slug) });
+      expect(parent).not.toBeNull();
+      expect(area).toMatchObject({ areaKm2, slug });
+      expect(await database.select().from(parkAreaLinks)).toContainEqual({
+        areaId: area!.id,
+        mainParkId: parent!.id
+      });
+    }
+
+    const neristan = await database.query.parks.findFirst({ where: eq(parks.slug, 'neristan') });
+    await changeParkAreaLink(
+      database,
+      'kokkolan-kansallinen-kaupunkipuisto',
+      neristan!.id,
+      'unlink'
+    );
+    await importSpecialParks(options);
+    expect(
+      await database.select().from(parkAreaLinks).where(eq(parkAreaLinks.areaId, neristan!.id))
+    ).toEqual([]);
+  });
+
   it('imports all special parks with correct metadata', async () => {
     await importNationalUrbanParkParents();
     const result = await importSpecialParks({
@@ -1110,6 +1183,26 @@ describe('manual catalog imports', () => {
     });
 
     expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
+    const urbanParkAreas = specialParkConfigs.filter(
+      ({ syntheticLipasId }) => syntheticLipasId >= 9_002_524 && syntheticLipasId <= 9_002_547
+    );
+    expect(urbanParkAreas).toHaveLength(24);
+    for (const { initialParentSlug, slug, syntheticLipasId } of urbanParkAreas) {
+      const area = await testDatabase.database.query.parks.findFirst({
+        where: eq(parks.lipasId, syntheticLipasId)
+      });
+      const parent = initialParentSlug
+        ? await testDatabase.database.query.parks.findFirst({
+            where: eq(parks.slug, initialParentSlug)
+          })
+        : null;
+      expect(area).toMatchObject({ slug, catalogStatus: 'active', removed: false });
+      expect(parent).not.toBeNull();
+      expect(await testDatabase.database.select().from(parkAreaLinks)).toContainEqual({
+        areaId: area!.id,
+        mainParkId: parent!.id
+      });
+    }
     const readImportedPark = (slug: string) =>
       getParkBySlugIncludingRemoved(testDatabase.database, slug);
     const storedParks = await testDatabase.database.select().from(parks);
