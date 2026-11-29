@@ -46,6 +46,10 @@ const lipasGeometrySchema = z.object({
   type: z.literal('FeatureCollection')
 });
 
+const boundaryCorrectionSchema = lipasGeometrySchema.extend({
+  area_km2: z.number().positive().optional()
+});
+
 const lipasParkSchema = z.object({
   'construction-year': z.number().int().optional(),
   'event-date': z.string().datetime().optional(),
@@ -156,10 +160,10 @@ const deriveLipasBoundary = (sourceGeometry: z.infer<typeof lipasGeometrySchema>
 };
 
 const correctedBoundaries = new Map(
-  Object.entries(boundaryCorrections).map(([id, geometry]) => [
-    Number(id),
-    deriveLipasBoundary(lipasGeometrySchema.parse(geometry))
-  ])
+  Object.entries(boundaryCorrections).map(([id, snapshot]) => {
+    const { area_km2: areaKm2, ...geometry } = boundaryCorrectionSchema.parse(snapshot);
+    return [Number(id), { ...deriveLipasBoundary(geometry), areaKm2 }] as const;
+  })
 );
 
 export const getLipasBoundaryCorrection = (lipasId: number) => correctedBoundaries.get(lipasId);
@@ -176,13 +180,16 @@ export const mapLipasPark = (source: unknown): MappedPark => {
             ? walkingTrailTypeCode
             : sourceTypeCode
       );
-  const geometry =
-    getLipasBoundaryCorrection(park['lipas-id']) ?? deriveLipasBoundary(park.location.geometries);
+  const correction = getLipasBoundaryCorrection(park['lipas-id']);
+  const { boundaryGeoJson, boundingBox, markerPoint } =
+    correction ?? deriveLipasBoundary(park.location.geometries);
 
   return {
-    areaKm2: park.properties?.['area-km2'] ?? null,
+    areaKm2: correction?.areaKm2 ?? park.properties?.['area-km2'] ?? null,
     lengthKm: park.properties?.['route-length-km'] ?? null,
-    ...geometry,
+    boundaryGeoJson,
+    boundingBox,
+    markerPoint,
     establishmentYear: park['construction-year'] ?? null,
     hasMagnet: hasMagnetByDefaultForTypeSlug(parkType.slug),
     lipasId: park['lipas-id'],

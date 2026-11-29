@@ -5,6 +5,7 @@ import { eq } from 'drizzle-orm';
 import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
 import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
 import OverlayOp from 'jsts/org/locationtech/jts/operation/overlay/OverlayOp.js';
+import UnaryUnionOp from 'jsts/org/locationtech/jts/operation/union/UnaryUnionOp.js';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
 import { createApp } from '../../src/app.js';
@@ -23,6 +24,7 @@ import {
   visitAreas
 } from '../../src/db/schema.js';
 import { createSessionToken } from '../../src/http/session.js';
+import { applyLipasBoundaryCorrections } from '../../src/importer/apply-lipas-boundary-corrections.js';
 import { importParks } from '../../src/importer/import-parks.js';
 import {
   importSpecialParks,
@@ -30,6 +32,7 @@ import {
 } from '../../src/importer/import-special-parks.js';
 import { reconcileParkAreas } from '../../src/importer/reconcile-park-areas.js';
 import { createLipasPark } from '../fixtures/lipas.js';
+import { importPublishedParkFixtures } from '../helpers/import-published-park-fixtures.js';
 import { createTestDatabase } from '../helpers/test-db.js';
 
 const auth = {
@@ -81,6 +84,105 @@ afterEach(async () => {
 
 const link = (slug: string, id: number, method = 'PUT') =>
   app.request(`${appUrl(slug)}/subareas/${id}`, { method, headers });
+
+it('publishes Repovesi as one destination with three mapped subareas after reimport', async () => {
+  const lipasId = 606228;
+  const slug = 'repoveden-kansallispuisto';
+  const areas = {
+    'aarnikotkan-metsan-luonnonsuojelualue': 'Aarnikotkan metsä',
+    'repoveden-kansallispuistoalue': 'Kansallispuistoalue',
+    'tri-bertil-palmbergin-luonnonsuojelualue': 'B. Palmbergin LS-alue'
+  };
+  const upstream = createLipasPark({
+    'lipas-id': lipasId,
+    name: 'Repoveden kansallispuisto',
+    properties: { 'area-km2': 16 }
+  });
+  const options = {
+    database: db.database,
+    sourceUrl: 'https://example.test/lipas',
+    fetchSource: async () => ({ items: [upstream] })
+  };
+  await importPublishedParkFixtures(options);
+  const parent = (await db.database.query.parks.findFirst({ where: eq(parks.slug, slug) }))!;
+  await db.database
+    .update(parks)
+    .set({
+      areaKm2: 16,
+      importedAreaKm2: 16,
+      boundaryGeojson: JSON.stringify(upstream.location.geometries)
+    })
+    .where(eq(parks.id, parent.id));
+  const timestamp = '2026-11-25T12:00:00.000Z';
+  const [visit] = await db.database
+    .insert(parkVisits)
+    .values({
+      parkId: parent.id,
+      visitedOn: '2026-11-25',
+      note: 'Retki Repovedelle',
+      status: 'published',
+      createdAt: timestamp,
+      updatedAt: timestamp
+    })
+    .returning();
+
+  const specialParks = { database: db.database, includeSlugs: Object.keys(areas) };
+  await expect(applyLipasBoundaryCorrections(db.database, [lipasId])).resolves.toMatchObject({
+    changedSlugs: [slug]
+  });
+  const path = `/api/parks/${slug}?includeBoundary=true`;
+  const corrected = parkDetailSchema.parse(await (await app.request(path)).json());
+  expect(corrected.areaKm2).toBe(30.08);
+  await importSpecialParks(specialParks);
+  await importParks(options);
+  await importSpecialParks(specialParks);
+
+  const response = await app.request(path);
+  expect(response.status).toBe(200);
+  const detail = parkDetailSchema.parse(await response.json());
+  expect(detail).toMatchObject({
+    lipasId,
+    slug,
+    name: 'Repoveden kansallispuisto',
+    areaKm2: 30.08
+  });
+  expect(Object.fromEntries(detail.linkedAreas!.map((area) => [area.slug, area.name]))).toEqual(
+    areas
+  );
+  const factory = new GeometryFactory();
+  const reader = new GeoJSONReader(factory);
+  const parentBoundary = UnaryUnionOp.union(
+    factory.createGeometryCollection(
+      detail.boundaryGeoJson!.features.map(({ geometry }) => reader.read(geometry))
+    )
+  );
+  for (const area of detail.linkedAreas!) {
+    expect(area.boundaryGeoJson.features.length).toBeGreaterThan(0);
+    for (const { geometry } of area.boundaryGeoJson.features) {
+      expect(OverlayOp.difference(reader.read(geometry), parentBoundary).getArea()).toBeCloseTo(
+        0,
+        10
+      );
+    }
+    expect((await app.request(`/api/parks/${area.slug}`)).status).toBe(404);
+  }
+  expect(await db.database.query.parkVisits.findFirst()).toEqual(visit);
+  expect(await (await app.request('/api/search')).json()).toMatchObject({
+    parks: [{ slug, areaNames: expect.arrayContaining(Object.values(areas)) }]
+  });
+  await db.database
+    .update(parks)
+    .set({
+      areaKm2: 30,
+      importedAreaKm2: 16
+    })
+    .where(eq(parks.id, parent.id));
+  await applyLipasBoundaryCorrections(db.database, [lipasId]);
+  expect(parkDetailSchema.parse(await (await app.request(path)).json()).areaKm2).toBe(30);
+  await expect(applyLipasBoundaryCorrections(db.database, [lipasId])).resolves.toMatchObject({
+    changedSlugs: []
+  });
+});
 
 it('publishes a linked area only through its parent and restores standalone visibility on unlink', async () => {
   const detailPath = `/api/parks/${aulanko.slug}`;

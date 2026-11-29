@@ -1,4 +1,4 @@
-import { and, eq, ne, sql } from 'drizzle-orm';
+import { and, eq, ne, or, sql } from 'drizzle-orm';
 
 import type { Database } from '../db/database.js';
 import { parks } from '../db/schema.js';
@@ -18,13 +18,17 @@ export const applyLipasBoundaryCorrections = async (
 
   return database.transaction(async (tx) => {
     const changedSlugs: string[] = [];
-    for (const { lipasId, boundaryGeoJson, boundingBox, markerPoint } of corrections) {
+    for (const { lipasId, boundaryGeoJson, boundingBox, markerPoint, areaKm2 } of corrections) {
       const boundaryGeojson = JSON.stringify(boundaryGeoJson);
+      const importedArea = sql`coalesce(${areaKm2 ?? null}, ${parks.importedAreaKm2})`;
       const replaceMarker = sql`${parks.markerLat} IS ${parks.importedMarkerLat}
         AND ${parks.markerLon} IS ${parks.importedMarkerLon}`;
       const updated = await tx
         .update(parks)
         .set({
+          areaKm2: sql`CASE WHEN ${parks.areaKm2} IS ${parks.importedAreaKm2}
+            THEN ${importedArea} ELSE ${parks.areaKm2} END`,
+          importedAreaKm2: importedArea,
           boundaryGeojson,
           bboxMaxLat: boundingBox.maxLat,
           bboxMaxLon: boundingBox.maxLon,
@@ -40,7 +44,10 @@ export const applyLipasBoundaryCorrections = async (
           and(
             eq(parks.lipasId, lipasId),
             eq(parks.managedByLipasImport, true),
-            ne(parks.boundaryGeojson, boundaryGeojson)
+            or(
+              ne(parks.boundaryGeojson, boundaryGeojson),
+              sql`${parks.importedAreaKm2} IS NOT ${importedArea}`
+            )
           )
         )
         .returning({ slug: parks.slug });
