@@ -1,8 +1,10 @@
+import GeoJSONReader from 'jsts/org/locationtech/jts/io/GeoJSONReader.js';
 import proj4 from 'proj4';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import type { GeoJsonFeatureCollection } from '../../src/importer/geometry.js';
 import {
+  createTrailAreaOverlapMeasurer,
   measureTrailAreaOverlap,
   measureTrailLengthKm,
   qualifiesTrailAreaOverlap
@@ -44,6 +46,30 @@ describe('trail–area length measurement', () => {
     expect(boundary.status === 'ok' && boundary.overlapMetres).toBe(0);
     const partialBoundary = measureTrailAreaOverlap(line([24.002, 60.01], [24.008, 60.01]), area);
     expect(partialBoundary.status === 'ok' && partialBoundary.overlapMetres).toBe(0);
+  });
+
+  it('prepares one polygon union for several trails with independent overlap results', () => {
+    const area = polygon(square(24, 24.01));
+    const measure = createTrailAreaOverlapMeasurer();
+    const read = vi.spyOn(GeoJSONReader.prototype, 'read');
+    try {
+      expect(measure(line([24.001, 60.005], [24.009, 60.005]), area)).toMatchObject({
+        status: 'ok',
+        ratio: 1
+      });
+      expect(measure(line([24.001, 60], [24.009, 60]), area)).toMatchObject({
+        status: 'ok',
+        ratio: 0
+      });
+      const polygons = JSON.stringify({
+        type: 'GeometryCollection',
+        geometries: area.features.map(({ geometry }) => geometry)
+      });
+      const polygonReads = read.mock.calls.filter(([input]) => JSON.stringify(input) === polygons);
+      expect(polygonReads).toHaveLength(1);
+    } finally {
+      read.mockRestore();
+    }
   });
 
   it('excludes holes and unions repeated route segments', () => {

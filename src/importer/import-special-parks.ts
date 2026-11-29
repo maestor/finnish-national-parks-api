@@ -303,6 +303,7 @@ type ImportSpecialParksOptions = {
 };
 
 type SpecialParkCatalogResult = {
+  timings: { sourcePreparationMs: number; catalogWriteMs: number };
   results: { featureCount: number; importRunId: number; name: string; slug: string }[];
   retiredParkSlugs: string[];
   newParkAreaLinks: { mainParkSlug: string; areaSlug: string }[];
@@ -326,15 +327,20 @@ export const reconcileSpecialParkLinks = async (
   deferTrailLinks: boolean
 ) => {
   const [revision] = await database.select().from(catalogLinkRevision);
+  const parkPlanningStartedAt = performance.now();
   const parkPlan = await planParkAreaLinks(database);
+  const parkPlanningMs = performance.now() - parkPlanningStartedAt;
+  const trailPlanningStartedAt = performance.now();
   const trailPlan = deferTrailLinks
     ? null
     : await planTrailAreaLinks(database, importedAt, 'catalog');
+  const trailPlanningMs = performance.now() - trailPlanningStartedAt;
 
   // A stale revision violates the named CHECK constraint and rolls back the batch.
   const guard = database.update(catalogLinkRevision).set({
     revision: sql`CASE WHEN ${catalogLinkRevision.revision} = ${revision!.revision} THEN ${catalogLinkRevision.revision} ELSE -1 END`
   });
+  const linkWritingStartedAt = performance.now();
   await database.batch([
     guard,
     ...parkPlan.map(({ values }) => database.insert(parkAreaLinks).values(values)),
@@ -342,9 +348,28 @@ export const reconcileSpecialParkLinks = async (
   ]);
 
   return {
+    timings: {
+      parkPlanningMs,
+      ...(!deferTrailLinks && { trailPlanningMs }),
+      linkWriteMs: performance.now() - linkWritingStartedAt
+    },
     parkLinks: parkPlan.map(({ mainParkSlug, areaSlug }) => ({ mainParkSlug, areaSlug })),
     trailReport: trailPlan?.report
   };
+};
+
+export const selectSpecialParkConfigs = (includeSlugs?: string[]) => {
+  if (!includeSlugs?.length) return specialParkConfigs;
+
+  const requestedSlugs = new Set(includeSlugs);
+  const matchingConfigs = specialParkConfigs.filter(({ slug }) => requestedSlugs.has(slug));
+  const missingSlugs = includeSlugs.filter(
+    (slug) => !matchingConfigs.some((config) => config.slug === slug)
+  );
+  if (missingSlugs.length) {
+    throw new Error(`Unknown special park slug(s): ${missingSlugs.join(', ')}.`);
+  }
+  return matchingConfigs;
 };
 
 export const importSpecialParks = async ({
@@ -357,24 +382,7 @@ export const importSpecialParks = async ({
 }: ImportSpecialParksOptions) => {
   assertUniqueSyntheticLipasIds(specialParkConfigs);
   const importedAt = now();
-  const selectedConfigs =
-    includeSlugs && includeSlugs.length > 0
-      ? (() => {
-          const requestedSlugs = new Set(includeSlugs);
-          const matchingConfigs = specialParkConfigs.filter((config) =>
-            requestedSlugs.has(config.slug)
-          );
-          const missingSlugs = includeSlugs.filter(
-            (slug) => !matchingConfigs.some((config) => config.slug === slug)
-          );
-
-          if (missingSlugs.length > 0) {
-            throw new Error(`Unknown special park slug(s): ${missingSlugs.join(', ')}.`);
-          }
-
-          return matchingConfigs;
-        })()
-      : specialParkConfigs;
+  const selectedConfigs = selectSpecialParkConfigs(includeSlugs);
 
   await assertSyntheticLipasIdOwnership(database, selectedConfigs);
 
@@ -387,6 +395,7 @@ export const importSpecialParks = async ({
   }> = [];
   const results: SpecialParkCatalogResult['results'] = [];
 
+  const sourcePreparationStartedAt = performance.now();
   const prepared: Array<{
     config: (typeof selectedConfigs)[number];
     featureCount: number;
@@ -474,6 +483,8 @@ export const importSpecialParks = async ({
     });
   }
 
+  const sourcePreparationMs = performance.now() - sourcePreparationStartedAt;
+  const catalogWritingStartedAt = performance.now();
   await database.transaction(async (tx) => {
     await assertSyntheticLipasIdOwnership(tx, selectedConfigs);
     await syncParkTypes(tx);
@@ -671,18 +682,23 @@ export const importSpecialParks = async ({
     }
   });
 
+  const timings = {
+    sourcePreparationMs,
+    catalogWriteMs: performance.now() - catalogWritingStartedAt
+  };
   const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
-  if (areas.length) {
-    const { parkLinks, trailReport } = await reconcileSpecialParkLinks(
-      reconciliationDatabase,
-      importedAt,
-      deferTrailLinks
-    ).catch((cause: unknown) => {
-      throw new SpecialParkLinkReconciliationError(
-        { results, retiredParkSlugs, newParkAreaLinks },
-        cause
-      );
-    });
+  const reconciliation = areas.length
+    ? await reconcileSpecialParkLinks(reconciliationDatabase, importedAt, deferTrailLinks).catch(
+        (cause: unknown) => {
+          throw new SpecialParkLinkReconciliationError(
+            { timings, results, retiredParkSlugs, newParkAreaLinks },
+            cause
+          );
+        }
+      )
+    : null;
+  if (reconciliation) {
+    const { parkLinks, trailReport } = reconciliation;
     newParkAreaLinks.push(...parkLinks);
     if (trailReport) {
       publicTrailSlugs.push(...trailReport.newlyHiddenPublicSlugs);
@@ -695,6 +711,7 @@ export const importSpecialParks = async ({
 
   return {
     importedAt,
+    timings: { ...timings, ...reconciliation?.timings },
     results,
     publicTrailSlugs,
     retiredParkSlugs,

@@ -1,9 +1,12 @@
 import { defineConfig } from 'vitest/config';
+import { slowTestReporter } from './scripts/slow-test-reporter.js';
+
+const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 
 export default defineConfig({
   test: {
-    // Full-catalog importer integration tests insert 163 fixture records per
-    // test; constrained CI runners need more headroom than the 5s default.
+    ...(summaryPath && { reporters: ['default', slowTestReporter(summaryPath)] }),
+    // The full-catalog importer fixture needs more headroom on CI than the 5s default.
     testTimeout: 20000,
     coverage: {
       provider: 'v8',

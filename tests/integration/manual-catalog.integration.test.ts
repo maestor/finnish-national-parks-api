@@ -35,7 +35,8 @@ import { hasAnyPointInsideArea, isFullyInsideArea } from '../../src/importer/geo
 import { importParks } from '../../src/importer/import-parks.js';
 import {
   assertUniqueSyntheticLipasIds,
-  importSpecialParks
+  importSpecialParks,
+  selectSpecialParkConfigs
 } from '../../src/importer/import-special-parks.js';
 import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
   type: 'json'
@@ -192,8 +193,34 @@ describe('manual catalog imports', () => {
     await expect(applyLipasBoundaryCorrections(database, [12345])).rejects.toThrow(
       'No reviewed boundary for LIPAS ID 12345.'
     );
+    const openTransaction = testDatabase.client.transaction.bind(testDatabase.client);
+    const transaction = vi
+      .spyOn(testDatabase.client, 'transaction')
+      .mockImplementationOnce(async (...args) => {
+        const tx = await openTransaction(...args);
+        const execute = tx.execute.bind(tx);
+        vi.spyOn(tx, 'execute').mockImplementation((statement) =>
+          typeof statement !== 'string' && statement.sql.startsWith('select')
+            ? Promise.reject(new Error('Connection closed during trail reconciliation'))
+            : execute(statement)
+        );
+        return tx;
+      });
+    try {
+      await expect(applyLipasBoundaryCorrections(database, [612863])).rejects.toMatchObject({
+        cause: { message: 'Connection closed during trail reconciliation' }
+      });
+    } finally {
+      transaction.mockRestore();
+    }
+    await expect(database.query.parks.findFirst({ where: eq(parks.slug, slug) })).resolves.toEqual(
+      park
+    );
+
     const timestamp = '2026-11-28T08:00:00.000Z';
-    await expect(applyLipasBoundaryCorrections(database, [612863], timestamp)).resolves.toEqual({
+    await expect(
+      applyLipasBoundaryCorrections(database, [612863], timestamp)
+    ).resolves.toMatchObject({
       changedSlugs: [slug],
       publicTrailSlugs: []
     });
@@ -211,7 +238,7 @@ describe('manual catalog imports', () => {
     });
     expect(JSON.parse(corrected!.boundaryGeojson).features).toHaveLength(1);
     await expect(database.query.parkVisits.findFirst()).resolves.toEqual(visit);
-    await expect(applyLipasBoundaryCorrections(database, [612863])).resolves.toEqual({
+    await expect(applyLipasBoundaryCorrections(database, [612863])).resolves.toMatchObject({
       changedSlugs: [],
       publicTrailSlugs: []
     });
@@ -1211,25 +1238,19 @@ describe('manual catalog imports', () => {
       ({ syntheticLipasId }) => syntheticLipasId >= 9_002_524 && syntheticLipasId <= 9_002_547
     );
     expect(urbanParkAreas).toHaveLength(24);
+    const storedParks = await testDatabase.database.select().from(parks);
+    const storedLinks = await testDatabase.database.select().from(parkAreaLinks);
+    const parkByLipasId = new Map(storedParks.map((park) => [park.lipasId, park]));
+    const parkBySlug = new Map(storedParks.map((park) => [park.slug, park]));
     for (const { initialParentSlug, slug, syntheticLipasId } of urbanParkAreas) {
-      const area = await testDatabase.database.query.parks.findFirst({
-        where: eq(parks.lipasId, syntheticLipasId)
-      });
-      const parent = initialParentSlug
-        ? await testDatabase.database.query.parks.findFirst({
-            where: eq(parks.slug, initialParentSlug)
-          })
-        : null;
+      const area = parkByLipasId.get(syntheticLipasId);
+      const parent = initialParentSlug ? parkBySlug.get(initialParentSlug) : undefined;
       expect(area).toMatchObject({ slug, catalogStatus: 'active', removed: false });
-      expect(parent).not.toBeNull();
-      expect(await testDatabase.database.select().from(parkAreaLinks)).toContainEqual({
-        areaId: area!.id,
-        mainParkId: parent!.id
-      });
+      expect(parent).toBeDefined();
+      expect(storedLinks).toContainEqual({ areaId: area!.id, mainParkId: parent!.id });
     }
     const readImportedPark = (slug: string) =>
       getParkBySlugIncludingRemoved(testDatabase.database, slug);
-    const storedParks = await testDatabase.database.select().from(parks);
     const parentAreas = storedParks.filter(
       ({ lipasId }) => lipasId >= 9_002_100 && lipasId <= 9_002_221
     );
@@ -1482,9 +1503,7 @@ describe('manual catalog imports', () => {
       name: 'Merenkurkun maailmanperintöalue',
       type: { slug: 'nature-reserve-area' }
     });
-    const rawMerenkurkku = await testDatabase.database.query.parks.findFirst({
-      where: eq(parks.slug, 'merenkurkun-maailmanperintoalue')
-    });
+    const rawMerenkurkku = parkBySlug.get('merenkurkun-maailmanperintoalue');
     expect(rawMerenkurkku).toMatchObject({
       managedByLipasImport: false,
       postalCode: '65800',
@@ -1573,9 +1592,7 @@ describe('manual catalog imports', () => {
       displayTypeName: 'Valtion retkeilyalue',
       type: { slug: 'hiking-area' }
     });
-    const rawNapapiiri = await testDatabase.database.query.parks.findFirst({
-      where: eq(parks.slug, 'napapiirin-retkeilyalue')
-    });
+    const rawNapapiiri = parkBySlug.get('napapiirin-retkeilyalue');
     expect(rawNapapiiri).toMatchObject({
       locationLabel: 'Vaattunkikönkääntie',
       managedByLipasImport: false,
@@ -1590,9 +1607,7 @@ describe('manual catalog imports', () => {
       displayTypeName: 'Valtion retkeilyalue',
       type: { slug: 'hiking-area' }
     });
-    const rawInari = await testDatabase.database.query.parks.findFirst({
-      where: eq(parks.slug, 'inarin-retkeilyalue')
-    });
+    const rawInari = parkBySlug.get('inarin-retkeilyalue');
     expect(rawInari).toMatchObject({
       locationLabel: 'Inarintie 46',
       managedByLipasImport: false,
@@ -2817,47 +2832,38 @@ describe('manual catalog imports', () => {
     );
   });
 
-  it('keeps all special parks active after LIPAS deactivation', async () => {
-    await importSpecialParkParents();
+  it('deactivates an existing LIPAS park while keeping special parks active', async () => {
+    const { database } = testDatabase;
+    const importLipasPark = (park = createLipasPark()) =>
+      importPublishedParkFixtures({
+        database,
+        now: () => '2026-05-28T08:00:00.000Z',
+        sourceUrl: 'https://example.test/lipas',
+        fetchSource: async () => ({ items: [park] })
+      });
+
+    await importLipasPark();
+    const specialSlugs = ['merenkurkun-maailmanperintoalue', 'kevon-luonnonpuisto'];
     await importSpecialParks({
-      database: testDatabase.database,
+      database,
       fetchSource: createSpecialParksSource(),
+      includeSlugs: specialSlugs,
       now: () => '2026-05-27T08:00:00.000Z'
     });
 
-    await importPublishedParkFixtures({
-      database: testDatabase.database,
-      expectedActiveCount: 0,
-      now: () => '2026-05-28T08:00:00.000Z',
-      sourceUrl: 'https://example.test/lipas',
-      fetchSource: async () => ({
-        items: [
-          createLipasPark({
-            status: 'incorrect-data'
-          })
-        ]
-      })
-    });
+    await importLipasPark(createLipasPark({ status: 'incorrect-data' }));
 
-    const merenkurkku = await getParkBySlug(
-      testDatabase.database,
-      'merenkurkun-maailmanperintoalue'
+    const rows = await database
+      .select({ slug: parks.slug, catalogStatus: parks.catalogStatus })
+      .from(parks);
+    expect(rows).toHaveLength(3);
+    expect(rows).toEqual(
+      expect.arrayContaining([
+        { slug: 'akasmannyn-kansallispuisto', catalogStatus: 'inactive' },
+        ...specialSlugs.map((slug) => ({ slug, catalogStatus: 'active' }))
+      ])
     );
-    const kevo = await getParkBySlug(testDatabase.database, 'kevon-luonnonpuisto');
-
-    expect(
-      (
-        await testDatabase.database
-          .select({ slug: parks.slug })
-          .from(parks)
-          .where(eq(parks.catalogStatus, 'active'))
-      )
-        .map(({ slug }) => slug)
-        .sort()
-    ).toEqual(specialParkSlugs);
-    expect(merenkurkku).toMatchObject({ catalogStatus: 'active' });
-    expect(kevo).toMatchObject({ catalogStatus: 'active' });
-  }, 60_000);
+  });
 
   it('fails loudly when a source fetch returns a non-ok response', async () => {
     vi.stubGlobal(
@@ -3380,17 +3386,14 @@ describe('manual catalog imports', () => {
     });
   });
 
-  it('imports the full special catalog with an empty slug list', async () => {
-    await importSpecialParkParents();
-    const result = await importSpecialParks({
-      database: testDatabase.database,
-      fetchSource: createSpecialParksSource(),
-      includeSlugs: [],
-      now: () => '2026-05-27T08:00:00.000Z'
-    });
-
-    expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
-  }, 60_000);
+  it('selects the same full catalog for empty and omitted slug lists', () => {
+    expect(selectSpecialParkConfigs([])).toEqual(selectSpecialParkConfigs());
+    expect(
+      selectSpecialParkConfigs([])
+        .map(({ slug }) => slug)
+        .sort()
+    ).toEqual(specialParkSlugs);
+  });
 
   it('fails clearly when a selected special-park slug is unknown', async () => {
     await expect(

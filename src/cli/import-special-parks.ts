@@ -6,6 +6,7 @@ import {
   reconcileSpecialParkLinks,
   SpecialParkLinkReconciliationError
 } from '../importer/import-special-parks.js';
+import { reportImportMetrics } from './report-import-metrics.js';
 import { reportParkAreaLinks } from './report-park-area-links.js';
 
 const args = process.argv.slice(2);
@@ -48,6 +49,7 @@ const reportTrailLinks = (
   console.log(
     `${scope}: ${report.automaticLinks} automatic trail links; ${report.manualExclusions} manual exclusions.`
   );
+  reportImportMetrics('Trail reconciliation workload', report.workload);
 };
 
 try {
@@ -58,11 +60,12 @@ try {
         `Apply pending database migrations before reconciliation: ${pending.join(', ')}`
       );
     }
-    const { parkLinks, trailReport } = await reconcileSpecialParkLinks(
+    const { parkLinks, trailReport, timings } = await reconcileSpecialParkLinks(
       reconciliationDatabase,
       new Date().toISOString(),
       false
     );
+    reportImportMetrics('Import phase timings (ms)', timings);
     reportTrailLinks('Existing catalog', trailReport!);
     reportCacheExpiry(trailReport!.newlyHiddenPublicSlugs);
     reportParkAreaLinks(parkLinks);
@@ -76,6 +79,7 @@ try {
     });
 
     reportImports(result);
+    reportImportMetrics('Import phase timings (ms)', result.timings);
     if (deferTrailLinks) console.log('Trail link reconciliation deferred for this import.');
     reportCacheExpiry([...result.publicTrailSlugs, ...result.retiredParkSlugs]);
 
@@ -86,6 +90,7 @@ try {
 } catch (error) {
   if (!(error instanceof SpecialParkLinkReconciliationError)) throw error;
   reportImports(error.catalogResult);
+  reportImportMetrics('Completed import phase timings (ms)', error.catalogResult.timings);
   reportCacheExpiry(error.catalogResult.retiredParkSlugs);
   reportParkAreaLinks(error.catalogResult.newParkAreaLinks);
   console.error(error.message);
