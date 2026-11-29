@@ -53,6 +53,7 @@ import {
   findVisitImageById,
   findVisitImageByUploadKey,
   findVisitRecordById,
+  getAdminParkVisibility,
   getAdminParkVisitsBySlug,
   getAdminTripPreviewById,
   getAdminVisitById,
@@ -223,6 +224,7 @@ import {
   getAdminHomeFeaturedParkRoute,
   getAdminHomeFeaturedVisitRoute,
   getAdminParkFeaturedImageRoute,
+  getAdminParkVisibilityRoute,
   getAdminParkVisitsRoute,
   getAdminVisitRoute,
   getParkRoute,
@@ -1681,6 +1683,15 @@ export const createApp = ({
       const visibility = await listAdminParkVisibility(database);
 
       return context.json(visibility, 200);
+    });
+
+    app.openapi(getAdminParkVisibilityRoute, async (context) => {
+      context.header('Cache-Control', PRIVATE_CACHE_CONTROL);
+      const authFailure = await requireAdminSession(context, auth);
+      if (authFailure) return authFailure;
+
+      const { slug } = context.req.valid('param');
+      return context.json(await getAdminParkVisibility(database, slug), 200);
     });
 
     app.openapi(listTrailAreasRoute, async (context) => {

@@ -120,6 +120,8 @@ describe('admin trail relationships', () => {
       .returning();
     const headers = { cookie };
     const visibilityPath = '/api/admin/parks/visibility';
+    const trailVisibility = async () =>
+      (await app.request(`/api/admin/parks/${trail!.slug}/visibility`, { headers })).json();
     const linkPath = (areaSlug: string) => `/api/admin/parks/${areaSlug}/trails/${trail!.id}`;
     expect((await app.request(linkPath(area!.slug), { method: 'PUT', headers })).status).toBe(200);
     await db.database.insert(trailAreaLinks).values({
@@ -144,6 +146,8 @@ describe('admin trail relationships', () => {
       removedParks: []
     });
 
+    expect(await trailVisibility()).toEqual({ visibility: null });
+
     await db.database.update(parks).set({ areaLinkOnly: true }).where(eq(parks.id, trail!.id));
     expect(await (await app.request(visibilityPath, { headers })).json()).toMatchObject({
       linkedTrails: [linkedTrail],
@@ -160,12 +164,14 @@ describe('admin trail relationships', () => {
       linkedTrails: [],
       removedParks: [{ slug: trail!.slug }]
     });
+    expect(await trailVisibility()).toEqual({ visibility: 'hidden' });
     const restored = await app.request(`/api/parks/${trail!.slug}/removed`, {
       method: 'PATCH',
       headers: { ...headers, 'content-type': 'application/json' },
       body: JSON.stringify({ removed: false })
     });
     expect(restored.status).toBe(204);
+    expect(await trailVisibility()).toEqual({ visibility: 'visible' });
     expect(await (await app.request(visibilityPath, { headers })).json()).toMatchObject({
       linkedTrails: [],
       removedParks: [],

@@ -664,6 +664,10 @@ export const combinedSearchResponseSchema = z.object({
   )
 });
 
+export const adminSingleParkVisibilityResponseSchema = z.object({
+  visibility: z.enum(['visible', 'hidden']).nullable()
+});
+
 export const adminParkVisibilityResponseSchema = z.object({
   linkedAreas: z
     .array(adminParkVisibilityItemSchema.extend({ mainPark: areaReferenceSchema }))

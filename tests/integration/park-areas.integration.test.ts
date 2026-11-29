@@ -199,6 +199,9 @@ it('publishes a linked area only through its parent and restores standalone visi
   expect((await app.request(detailPath)).status).toBe(404);
   expect((await app.request(`${detailPath}/weather`)).status).toBe(404);
   expect((await app.request(`${detailPath}/visits`)).status).toBe(404);
+  expect(
+    await (await app.request(`/api/admin/parks/${aulanko.slug}/visibility`, { headers })).json()
+  ).toEqual({ visibility: null });
   const adminDetail = await app.request(detailPath, { headers });
   expect(adminDetail.headers.get('cache-control')).toContain('private');
   expect(await adminDetail.json()).toMatchObject({ mainPark: { slug: main } });

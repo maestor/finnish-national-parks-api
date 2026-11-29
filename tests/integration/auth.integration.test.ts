@@ -138,25 +138,21 @@ describe('auth middleware', () => {
     expect(response.status).toBe(200);
   });
 
-  it('keeps admin park visibility listing protected', async () => {
-    const app = createApp({ apiKey, auth: authConfig, database: testDatabase.database });
+  it.each(['/api/admin/parks/visibility', '/api/admin/parks/park/visibility'])(
+    'keeps %s protected by both the API key and an admin session',
+    async (path) => {
+      const app = createApp({ apiKey, auth: authConfig, database: testDatabase.database });
+      const remote = { 'x-forwarded-for': '203.0.113.1' };
+      const authorization = `Bearer ${apiKey}`;
+      const cookie = await createAdminSessionCookie();
 
-    const unauthorizedResponse = await app.request('/api/admin/parks/visibility', {
-      headers: {
-        'x-forwarded-for': '203.0.113.1'
-      }
-    });
-    const authorizedResponse = await app.request('/api/admin/parks/visibility', {
-      headers: {
-        authorization: `Bearer ${apiKey}`,
-        cookie: await createAdminSessionCookie(),
-        'x-forwarded-for': '203.0.113.1'
-      }
-    });
-
-    expect(unauthorizedResponse.status).toBe(401);
-    expect(authorizedResponse.status).toBe(200);
-  });
+      expect((await app.request(path, { headers: { ...remote, cookie } })).status).toBe(401);
+      expect((await app.request(path, { headers: { ...remote, authorization } })).status).toBe(401);
+      expect(
+        (await app.request(path, { headers: { ...remote, authorization, cookie } })).status
+      ).toBe(200);
+    }
+  );
 
   it('rejects signed sessions with a non-admin role or missing expiry', async () => {
     const app = createApp({ auth: authConfig, database: testDatabase.database });

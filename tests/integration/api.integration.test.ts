@@ -6016,6 +6016,35 @@ describe('API routes', () => {
     expect(deleteTripStopBody.error).toBe('Unauthorized');
   });
 
+  it('reads one park visibility for an admin and reflects changes immediately', async () => {
+    const app = createAuthedApp();
+    const slug = 'akasmannyn-kansallispuisto';
+    const path = `/api/admin/parks/${slug}/visibility`;
+
+    const unauthorized = await app.request(path);
+    expect(unauthorized.status).toBe(401);
+    expect(unauthorized.headers.get('cache-control')).toBe('private, no-store');
+
+    const visible = await requestAsAdmin(app, path);
+    expect(visible.status).toBe(200);
+    expect(visible.headers.get('cache-control')).toBe('private, no-store');
+    expect(await visible.json()).toEqual({ visibility: 'visible' });
+
+    expect(
+      (
+        await requestAsAdmin(app, `/api/parks/${slug}/removed`, {
+          method: 'PATCH',
+          body: JSON.stringify({ removed: true }),
+          headers: { 'content-type': 'application/json' }
+        })
+      ).status
+    ).toBe(204);
+    expect(await (await requestAsAdmin(app, path)).json()).toEqual({ visibility: 'hidden' });
+    expect(
+      await (await requestAsAdmin(app, '/api/admin/parks/no-such-park/visibility')).json()
+    ).toEqual({ visibility: null });
+  });
+
   it('serves lightweight admin park visibility data for visible and removed parks', async () => {
     const app = createAuthedApp();
 
