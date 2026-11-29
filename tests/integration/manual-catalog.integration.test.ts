@@ -40,6 +40,9 @@ import {
 import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
   type: 'json'
 };
+import vanhaPorvoo from '../../src/importer/special-parks/data/vanha-porvoo.json' with {
+  type: 'json'
+};
 import { specialParkConfigs } from '../../src/importer/special-parks/index.js';
 import { measureTrailAreaOverlap } from '../../src/importer/trail-area-geometry.js';
 import { createLipasPark, createLipasTrail, parkTypeFixtures } from '../fixtures/lipas.js';
@@ -1169,6 +1172,30 @@ describe('manual catalog imports', () => {
     expect(
       await database.select().from(parkAreaLinks).where(eq(parkAreaLinks.areaId, neristan!.id))
     ).toEqual([]);
+  });
+
+  it('publishes the full Vanha Porvoo boundary as a linked area alongside Linnamäki', async () => {
+    const { database } = testDatabase;
+    await importSpecialParkParents();
+    await importSpecialParks({
+      database,
+      includeSlugs: ['porvoon-linnamaki', 'vanha-porvoo']
+    });
+
+    const parent = await findParkForAreaLinks(database, 'porvoon-kansallinen-kaupunkipuisto');
+    const areas = await listPublicParkAreas(database, parent!.id);
+    const oldTown = areas.find(({ slug }) => slug === 'vanha-porvoo');
+    expect(oldTown).toMatchObject({ name: 'Vanha Porvoo' });
+    expect(oldTown?.boundaryGeoJson.features.map(({ geometry }) => geometry)).toEqual(
+      vanhaPorvoo.features[0]!.geometry.coordinates.map((coordinates) => ({
+        type: 'Polygon',
+        coordinates
+      }))
+    );
+    expect(areas).toContainEqual(
+      expect.objectContaining({ slug: 'porvoon-linnamaki', name: 'Linnamäki' })
+    );
+    await expect(getParkBySlug(database, 'vanha-porvoo')).resolves.toBeNull();
   });
 
   it('imports all special parks with correct metadata', async () => {
