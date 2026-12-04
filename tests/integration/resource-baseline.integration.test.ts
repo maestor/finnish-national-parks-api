@@ -330,4 +330,96 @@ describe('resource baseline API', () => {
       })
     );
   });
+
+  it('keeps authenticated admin visit list reads bounded as visits grow', async () => {
+    const auth = {
+      cookieName: '__session',
+      frontendUrl: 'http://localhost:4300',
+      googleClientId: 'baseline-client-id',
+      googleClientSecret: 'baseline-client-secret',
+      jwtSecret: 'baseline-secret-at-least-32-characters-long'
+    };
+    const adminSession = await createSessionToken(
+      {
+        email: 'admin@example.com',
+        name: 'Baseline Admin',
+        picture: 'https://example.com/admin.jpg',
+        role: 'admin',
+        sub: 'baseline-admin'
+      },
+      new TextEncoder().encode(auth.jwtSecret)
+    );
+    const app = createApp({
+      auth,
+      database: testDatabase.database,
+      storage: createMemoryStorage()
+    });
+    const trip = await createTrip(testDatabase.database, {
+      name: 'Draft query budget trip',
+      status: 'draft',
+      slug: 'draft-query-budget-trip'
+    });
+    const parks = createBaselineParks();
+    const visitIds: number[] = [];
+
+    const addVisits = async (count: number) => {
+      for (let index = visitIds.length; index < count; index += 1) {
+        const park = parks[index % parks.length]!;
+        const draftStandalone = index >= 3 && index % 3 === 1;
+        const tripStopOrder = index < 3 ? [3, 1, 2][index]! : index + 1;
+        const visit = await createVisit(testDatabase.database, createSlug(park.name), {
+          note: `Query budget visit ${index + 1}`,
+          status: draftStandalone ? 'draft' : 'published',
+          ...(draftStandalone ? {} : { tripId: trip.id, tripStopOrder }),
+          visitedOn: new Date(Date.UTC(2025, 0, index < 3 ? 1 : index + 1))
+            .toISOString()
+            .slice(0, 10)
+        });
+        visitIds.push(visit.id);
+      }
+    };
+
+    const executeSpy = vi.spyOn(testDatabase.client, 'execute');
+    const measure = async (expectedCount: number) => {
+      executeSpy.mockClear();
+      const response = await app.request('/api/admin/visits', {
+        headers: { cookie: `__session=${adminSession}` }
+      });
+      const body = (await response.json()) as { visits: Array<{ id: number }> };
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get('cache-control')).toBe('private, no-store');
+      expect(body.visits).toHaveLength(expectedCount);
+      expect(body.visits[0]?.id).toBe(visitIds[expectedCount - 1]);
+      expect(body.visits.slice(-3).map(({ id }) => id)).toEqual([
+        visitIds[1],
+        visitIds[2],
+        visitIds[0]
+      ]);
+
+      return {
+        queryCount: executeSpy.mock.calls.length
+      };
+    };
+
+    await addVisits(10);
+    const tenVisitResult = await measure(10);
+    await addVisits(100);
+    const hundredVisitResult = await measure(100);
+    await addVisits(501);
+    const fiveHundredOneVisitResult = await measure(501);
+
+    console.info(
+      'O4 admin visit query baseline',
+      JSON.stringify({
+        tenVisitQueries: tenVisitResult.queryCount,
+        hundredVisitQueries: hundredVisitResult.queryCount,
+        fiveHundredOneVisitQueries: fiveHundredOneVisitResult.queryCount
+      })
+    );
+    expect(hundredVisitResult.queryCount).toBe(tenVisitResult.queryCount);
+    expect(fiveHundredOneVisitResult.queryCount - hundredVisitResult.queryCount).toBe(
+      tenVisitResult.queryCount - 1
+    );
+  });
 });
