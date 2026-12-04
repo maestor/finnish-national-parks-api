@@ -638,7 +638,11 @@ describe('API routes', () => {
     const adminTripsResponse = await requestAsAdmin(app, '/api/admin/trips');
     const missingAdminVisitResponse = await requestAsAdmin(app, '/api/admin/visits/99999');
     const adminVisits = (await adminVisitsResponse.json()) as {
-      visits: Array<{ id: number; status: 'draft' | 'published' }>;
+      visits: Array<{
+        id: number;
+        status: 'draft' | 'published';
+        trip: { status: 'draft' | 'published' } | null;
+      }>;
     };
     const missingParkResponse = await requestAsAdmin(app, '/api/admin/parks/missing/visits');
     const missingTripResponse = await requestAsAdmin(app, '/api/admin/trips/99999/preview');
@@ -702,7 +706,11 @@ describe('API routes', () => {
     expect(missingAdminVisitResponse.status).toBe(404);
     expect(adminTripsResponse.status).toBe(200);
     expect(adminVisits.visits).toContainEqual(
-      expect.objectContaining({ id: visit.body.id, status: 'draft' })
+      expect.objectContaining({
+        id: visit.body.id,
+        status: 'draft',
+        trip: expect.objectContaining({ status: 'draft' })
+      })
     );
     expect(missingParkResponse.status).toBe(404);
     expect(missingTripResponse.status).toBe(404);

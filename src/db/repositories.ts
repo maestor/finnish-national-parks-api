@@ -2116,8 +2116,10 @@ const listVisitRowsWithPark = async (database: Database, scope: VisitListingScop
     .where(scope === 'public' ? visibilityWhere : undefined)
     .orderBy(desc(parkVisits.visitedOn), desc(parkVisits.id));
 
+  const rowsByVisitId = new Map(visitRows.map((row) => [row.visit.id, row]));
+
   return sortTripAwareVisitRows(visitRows.map((row) => row.visit)).map(
-    (visit) => visitRows.find((row) => row.visit.id === visit.id)!
+    (visit) => rowsByVisitId.get(visit.id)!
   );
 };
 
@@ -3047,20 +3049,56 @@ const buildVisitWithPark = async (
   };
 };
 
-const buildAdminVisitWithPark = async (
+const ADMIN_VISIT_BATCH_SIZE = 500;
+
+const buildAdminVisitsWithPark = async (
   database: Database,
-  row: VisitRowWithPark,
+  rows: VisitRowWithPark[],
   getImagePublicUrl: (key: string) => Promise<string>
 ) => {
-  const visit = await buildVisitWithPark(database, row, getImagePublicUrl, true);
-  const trip =
-    visit.trip && row.visit.tripId !== null
-      ? await getTripRecordById(database, row.visit.tripId)
-      : null;
-  return {
-    ...visit,
-    trip: visit.trip && trip ? { ...visit.trip, status: trip.status } : null
-  };
+  const visitRows = rows.map((row) => row.visit);
+  const visits = await buildVisits(database, visitRows, getImagePublicUrl, true);
+  const tripIds = [
+    ...new Set(visitRows.map((visit) => visit.tripId).filter((tripId) => tripId !== null))
+  ];
+  const tripRows =
+    tripIds.length > 0
+      ? await database
+          .select({ id: trips.id, status: trips.status })
+          .from(trips)
+          .where(inArray(trips.id, tripIds))
+      : [];
+  const tripStatusesById = new Map(tripRows.map((trip) => [trip.id, trip.status]));
+
+  return visits.map((visit, index) => {
+    const row = rows[index]!;
+    const tripStatus =
+      row.visit.tripId === null ? undefined : tripStatusesById.get(row.visit.tripId);
+
+    return {
+      ...visit,
+      park: {
+        name: row.park.name,
+        slug: row.park.slug
+      },
+      trip: visit.trip && tripStatus ? { ...visit.trip, status: tripStatus } : null
+    };
+  });
+};
+
+const buildAdminVisitsWithParkInBatches = async (
+  database: Database,
+  rows: VisitRowWithPark[],
+  getImagePublicUrl: (key: string) => Promise<string>
+) => {
+  const visits = [];
+
+  for (let offset = 0; offset < rows.length; offset += ADMIN_VISIT_BATCH_SIZE) {
+    const batch = rows.slice(offset, offset + ADMIN_VISIT_BATCH_SIZE);
+    visits.push(...(await buildAdminVisitsWithPark(database, batch, getImagePublicUrl)));
+  }
+
+  return visits;
 };
 
 export const getParkVisitsBySlug = async (
@@ -3101,7 +3139,7 @@ export const getAdminParkVisitsBySlug = async (
     .where(eq(parks.id, park.id))
     .orderBy(desc(parkVisits.visitedOn), desc(parkVisits.id));
 
-  return Promise.all(rows.map((row) => buildAdminVisitWithPark(database, row, getImagePublicUrl)));
+  return buildAdminVisitsWithParkInBatches(database, rows, getImagePublicUrl);
 };
 
 export const getPublicTripVisitImagesBySlug = async (
@@ -3630,7 +3668,7 @@ export const listAdminVisits = async (
   getImagePublicUrl: (key: string) => Promise<string>
 ) => {
   const rows = await listVisitRowsWithPark(database, 'admin');
-  return Promise.all(rows.map((row) => buildAdminVisitWithPark(database, row, getImagePublicUrl)));
+  return buildAdminVisitsWithParkInBatches(database, rows, getImagePublicUrl);
 };
 
 export const listTrips = async (database: Database) => {
@@ -4432,7 +4470,12 @@ export const getAdminVisitById = async (
   getImagePublicUrl: (key: string) => Promise<string>
 ) => {
   const row = await getVisitRowWithParkById(database, visitId, true);
-  return row ? buildAdminVisitWithPark(database, row, getImagePublicUrl) : null;
+  if (!row) {
+    return null;
+  }
+
+  const [visit] = await buildAdminVisitsWithPark(database, [row], getImagePublicUrl);
+  return visit!;
 };
 
 export const getPublicVisitDataVersion = async (
