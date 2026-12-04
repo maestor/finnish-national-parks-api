@@ -96,12 +96,19 @@ To reduce traffic to remote libSQL, the main import upserts at most ten parks pe
 Back up the target database before applying. Run `npm run import:parks -- --dry-run` first. The dry run rolls back catalog changes and reports new rows, automatic links, exclusions, deactivations, in-place source transfers and affected public slugs. Automatic matching skips standalone trails with visits, including drafts, while continuing the import. See [the parent-area import workflow](#import-a-parent-area-for-a-trail-with-visits). After review, run `npm run import:parks` and immediately expire every reported slug through the UI's authenticated `POST /api/revalidate-public-cache` with `{ "parkSlugs": ["slug"] }` (maximum 500 per request). That endpoint also expires summary, map, planner and sitemap paths. API ETags do not invalidate the UI cache by themselves. Repeat the dry run to check stability before rollout.
 
 Scheduled and manual imports commit qualifying links for unvisited trails and
-report the former standalone URLs. Expire the reported URLs and the affected
-area URLs through the frontend endpoint when immediate updates are needed.
-Otherwise the frontend cache refreshes on its normal schedule. A newly
-imported special area is visible in the catalog as soon as the import commits.
+report affected URLs. Routine geometry changes can use the frontend's
+six-hour, demand-driven park-detail fallback; an idle page is not scheduled for
+regeneration, and its first request after expiry may receive stale output while
+the frontend regenerates it. For a removal, withdrawal, visibility change,
+rename or urgent correction, clear the union of old and new trail slugs and old
+and new parent slugs through the authenticated UI endpoint. The parent-page
+button includes current links only and can miss renamed or detached trails. Use
+the authenticated batch clear, or the super-admin full park clear if the list
+is incomplete. Retry a failed clear and verify the next anonymous read shows the
+updated parent and no withdrawn content. A newly imported special area is
+visible in the API catalog as soon as its import commits.
 
-Admin-session endpoints `GET /api/admin/parks/{slug}/trails` and `/trail-candidates` expose private link and candidate data; `PUT`/`DELETE /api/admin/parks/{slug}/trails/{trailId}` record durable inclusion/exclusion overrides. The candidate read accepts `q`, `limit` (1–100) and `offset`. An API key alone is insufficient. Callers making a manual change must immediately expire both the area slug and returned trail slug through the same UI endpoint. Public area detail requests with `includeBoundary=true` include effective linked trails, their names, available addresses and lengths, and stored geometry. Park detail caches revalidate after one hour to pick up scheduled imports; immediately expire affected area details after an import when prompt updates are required. No relation editor is included.
+Admin-session endpoints `GET /api/admin/parks/{slug}/trails` and `/trail-candidates` expose private link and candidate data; `PUT`/`DELETE /api/admin/parks/{slug}/trails/{trailId}` record durable inclusion/exclusion overrides. The candidate read accepts `q`, `limit` (1–100) and `offset`. An API key alone is insufficient. Callers making a manual change must immediately expire both the area slug and returned trail slug through the same UI endpoint. Public area detail requests with `includeBoundary=true` include effective linked trails, their names, available addresses and lengths, and stored geometry. Park detail caches use a six-hour demand-driven fallback for routine imports; for prompt correction, immediately clear the affected old/new trail and parent slugs as described above. No relation editor is included.
 
 ### LIPAS trail consolidation
 
@@ -408,8 +415,13 @@ can appear again in a later weekly report. Manual imports still let an operator
 add a reviewed LIPAS trail.
 
 The job log prints a `parkSlugs` payload for immediate expiry of affected pages
-through the UI endpoint above. Area detail caches refresh on their normal
-one-hour cycle.
+through the UI endpoint above. The unattended workflow reports the slugs but
+does not call that authenticated endpoint. A withdrawal can remain in cached
+public output for up to six hours unless an operator completes the clear; an
+idle page regenerates only after a later request. For a reported withdrawal,
+visibility change, rename or urgent correction, clear the union of old/new
+trail and parent slugs, retry on failure, and verify the next anonymous read.
+Use the super-admin full park clear when the reported list is incomplete.
 
 Existing parks are refreshed using the same import and preservation rules as
 the manual command. Missing LIPAS-managed parks become inactive. Normal API
