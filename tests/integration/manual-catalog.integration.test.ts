@@ -35,6 +35,7 @@ import { hasAnyPointInsideArea, isFullyInsideArea } from '../../src/importer/geo
 import { importParks } from '../../src/importer/import-parks.js';
 import {
   assertUniqueSyntheticLipasIds,
+  importSpecialParkCatalog,
   importSpecialParks,
   selectSpecialParkConfigs
 } from '../../src/importer/import-special-parks.js';
@@ -1397,9 +1398,9 @@ describe('manual catalog imports', () => {
     });
   });
 
-  it('imports all special parks with correct metadata', async () => {
+  it('writes metadata and curated memberships for the full special-park catalog', async () => {
     await importSpecialParkParents(true);
-    const result = await importSpecialParks({
+    const result = await importSpecialParkCatalog({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
       now: () => '2026-05-27T08:00:00.000Z'
@@ -2985,7 +2986,7 @@ describe('manual catalog imports', () => {
         type: { slug: 'cultural-history-area' }
       });
     }
-  }, 60_000);
+  });
 
   it('keeps synthetic LIPAS IDs unique across special park configs', () => {
     const ids = specialParkConfigs.map(({ syntheticLipasId }) => syntheticLipasId);
