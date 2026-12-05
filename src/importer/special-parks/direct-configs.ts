@@ -57,6 +57,21 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    initialParentSlug: 'teijon-kansallispuisto',
+    locationLabel: 'Kirjakkala',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/teijon-ruukkikylat',
+    name: 'Kirjakkalan ruukki',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: null,
+    postalOffice: null,
+    responseShapeVersion: 'syke-building-protection-area-v1',
+    slug: 'kirjakkalan-ruukkialue',
+    sourceUrl: 'special://kirjakkalan-ruukkialue',
+    syntheticLipasId: 9_002_550
+  },
+  {
+    displayTypeName: null,
     locationLabel: 'Sotungintie 4',
     markerPoint: { lat: 60.2814, lon: 25.1256 },
     parkUrl: 'https://www.vantaa.fi/fi/laila-pullinen-veistospuisto-kotimuseo',
