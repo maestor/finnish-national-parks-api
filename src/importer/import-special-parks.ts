@@ -293,13 +293,16 @@ const extractSykeMetadata = (
   };
 };
 
-type ImportSpecialParksOptions = {
+type ImportSpecialParkCatalogOptions = {
   database: Database;
-  reconciliationDatabase?: Database;
   fetchSource?: (sourceUrl: string) => Promise<unknown>;
   includeSlugs?: string[];
-  deferTrailLinks?: boolean;
   now?: () => string;
+};
+
+type ImportSpecialParksOptions = ImportSpecialParkCatalogOptions & {
+  reconciliationDatabase?: Database;
+  deferTrailLinks?: boolean;
 };
 
 type SpecialParkCatalogResult = {
@@ -372,14 +375,12 @@ export const selectSpecialParkConfigs = (includeSlugs?: string[]) => {
   return matchingConfigs;
 };
 
-export const importSpecialParks = async ({
+export const importSpecialParkCatalog = async ({
   database,
-  reconciliationDatabase = database,
   fetchSource = defaultFetchSource,
   includeSlugs,
-  deferTrailLinks = false,
   now = () => new Date().toISOString()
-}: ImportSpecialParksOptions) => {
+}: ImportSpecialParkCatalogOptions) => {
   assertUniqueSyntheticLipasIds(specialParkConfigs);
   const importedAt = now();
   const selectedConfigs = selectSpecialParkConfigs(includeSlugs);
@@ -389,10 +390,6 @@ export const importSpecialParks = async ({
   const publicTrailSlugs: string[] = [];
   const retiredParkSlugs: SpecialParkCatalogResult['retiredParkSlugs'] = [];
   const newParkAreaLinks: SpecialParkCatalogResult['newParkAreaLinks'] = [];
-  const trailAreaReports: Array<{
-    areaSlug: string;
-    report: Awaited<ReturnType<typeof planTrailAreaLinks>>['report'];
-  }> = [];
   const results: SpecialParkCatalogResult['results'] = [];
 
   const sourcePreparationStartedAt = performance.now();
@@ -556,6 +553,7 @@ export const importSpecialParks = async ({
         boundaryGeojson,
         catalogStatus: 'active',
         createdAt: importedAt,
+        description: config.initialDescription ?? null,
         displayTypeName: config.displayTypeName,
         establishmentYear: metadata.establishmentYear,
         hasMagnet: hasMagnetByDefaultForTypeSlug(parkType.slug),
@@ -686,8 +684,41 @@ export const importSpecialParks = async ({
     sourcePreparationMs,
     catalogWriteMs: performance.now() - catalogWritingStartedAt
   };
-  const areas = prepared.filter(({ parkType }) => !isTrailTypeCode(parkType.code));
-  const reconciliation = areas.length
+  const areaSlugs = prepared
+    .filter(({ parkType }) => !isTrailTypeCode(parkType.code))
+    .map(({ config }) => config.slug);
+
+  return {
+    importedAt,
+    timings,
+    results,
+    publicTrailSlugs,
+    retiredParkSlugs,
+    newParkAreaLinks,
+    areaSlugs
+  };
+};
+
+export const importSpecialParks = async ({
+  database,
+  reconciliationDatabase = database,
+  deferTrailLinks = false,
+  ...catalogOptions
+}: ImportSpecialParksOptions) => {
+  const {
+    importedAt,
+    timings,
+    results,
+    publicTrailSlugs,
+    retiredParkSlugs,
+    newParkAreaLinks,
+    areaSlugs
+  } = await importSpecialParkCatalog({ database, ...catalogOptions });
+  const trailAreaReports: Array<{
+    areaSlug: string;
+    report: Awaited<ReturnType<typeof planTrailAreaLinks>>['report'];
+  }> = [];
+  const reconciliation = areaSlugs.length
     ? await reconcileSpecialParkLinks(reconciliationDatabase, importedAt, deferTrailLinks).catch(
         (cause: unknown) => {
           throw new SpecialParkLinkReconciliationError(
@@ -703,7 +734,7 @@ export const importSpecialParks = async ({
     if (trailReport) {
       publicTrailSlugs.push(...trailReport.newlyHiddenPublicSlugs);
       trailAreaReports.push({
-        areaSlug: areas.map(({ config }) => config.slug).join(', '),
+        areaSlug: areaSlugs.join(', '),
         report: trailReport
       });
     }

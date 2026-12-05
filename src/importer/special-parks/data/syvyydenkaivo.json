@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Syvyydenkaivo",
+    "display_name": "Syvyydenkaivo",
+    "initial_parent_slug": "rokuan-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Approximate complete kettle rim traced at the outer terrain slope break in MML topography. The wider Rokua deposit is a context source. Pookivaara remains a separate area.",
+    "stored_parent_overlap_pct": 88.84,
+    "visitor_url": "https://rokuageopark.fi/palveluhaku/syvyydenkaivo-suomen-suurin-suppa/",
+    "source_feature_ids": ["Arvokkaat_tuuli_ja_rantakerrostumat.415", "TUU-12-077"],
+    "source_features": [
+      {
+        "feature_id": "Arvokkaat_tuuli_ja_rantakerrostumat.415",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_geologisetmuodostumat/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_geologisetmuodostumat%3AArvokkaat_tuuli_ja_rantakerrostumat&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Arvokkaat_tuuli_ja_rantakerrostumat.415",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and GTK",
+        "dataset": "Arvokkaat tuuli ja rantakerrostumat",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "muodtunnus": "TUU-12-077",
+        "muutospvm": "2012-05-08T00:00:00Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Syvyydenkierroksen näköalakohta",
+        "coordinates": [26.4756557, 64.5730729]
+      },
+      {
+        "name": "Suppakuopan pohja",
+        "coordinates": [26.4775039, 64.5719391]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Rokua Geopark geosite",
+        "url": "https://rokuageopark.fi/palveluhaku/syvyydenkaivo-suomen-suurin-suppa/"
+      },
+      {
+        "title": "Metsähallitus Syvyydenkierros",
+        "url": "https://www.luontoon.fi/fi/reitit/syvyydenkierros-utajarvi-191653"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [474367.5, 7160260.8, 475617.5, 7161510.8]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 94800.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.474343287, 64.573479507],
+            [26.473877935, 64.572804832],
+            [26.47441199, 64.572171109],
+            [26.475030466, 64.571668548],
+            [26.475910885, 64.57111083],
+            [26.477354721, 64.570648579],
+            [26.478576464, 64.570428562],
+            [26.479922923, 64.570508094],
+            [26.481046653, 64.570867253],
+            [26.481733467, 64.571337039],
+            [26.481767358, 64.57184192],
+            [26.481235613, 64.572363509],
+            [26.480270432, 64.57280879],
+            [26.479175122, 64.573234911],
+            [26.47816961, 64.573511782],
+            [26.47677486, 64.573675097],
+            [26.475426456, 64.573689005],
+            [26.474343287, 64.573479507]
+          ]
+        ]
+      }
+    }
+  ]
+}

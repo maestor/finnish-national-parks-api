@@ -5,6 +5,8 @@ import type { SpecialParkConfig } from '../types.js';
 type NationalParkAreaSeed = Pick<
   SpecialParkConfig,
   | 'displayTypeName'
+  | 'initialDescription'
+  | 'markerPoint'
   | 'name'
   | 'parkTypeSlug'
   | 'parkUrl'
@@ -469,6 +471,229 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     syntheticLipasId: 9002658,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Saari'
+  },
+  {
+    name: 'Vuori-Kalaja',
+    slug: 'vuori-kalaja',
+    initialParentSlug: 'etela-konneveden-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/06/etelakonnevesi-patikointikartta.pdf#page=1',
+    syntheticLipasId: 9002660,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Värikallio',
+    slug: 'varikallio',
+    initialParentSlug: 'hossan-kansallispuisto',
+    parkUrl: 'https://www.kyppi.fi/vark.aspx?id=777010100',
+    syntheticLipasId: 9002661,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Kalliomaalaus',
+    markerPoint: { lat: 65.5142089, lon: 29.3032226 }
+  },
+  {
+    name: 'Julma-Ölkky',
+    slug: 'julma-olkky',
+    initialParentSlug: 'hossan-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/reitit/olokyn-ylitys-kuusamo-190370',
+    syntheticLipasId: 9002662,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Rotkojärvi'
+  },
+  {
+    name: 'Ristisaari',
+    slug: 'ristisaari',
+    initialParentSlug: 'itaisen-suomenlahden-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/en/articles/the-islands-of-gulf-of-finland-national-park',
+    syntheticLipasId: 9002663,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Kivijata',
+    slug: 'kivijata',
+    initialParentSlug: 'lauhanvuoren-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/reitit/lauhanvuoren-polut-kivijata-lauhanvuori-isojoki-35686',
+    syntheticLipasId: 9002664,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kivikko'
+  },
+  {
+    name: 'Kaapin Jounin kenttä',
+    slug: 'kaapin-jounin-kentta',
+    initialParentSlug: 'lemmenjoen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/artikkelit/kaapin-jounin-kentta-saamelaisen-suvun-vanha-asuinpaikka',
+    syntheticLipasId: 9002665,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Asuinkenttä'
+  },
+  {
+    name: 'Linnavuori',
+    slug: 'linnavuori',
+    initialParentSlug: 'linnansaaren-kansallispuisto',
+    parkUrl:
+      'https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=681010004',
+    syntheticLipasId: 9002666,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kallioalue'
+  },
+  {
+    name: 'Holma-Saarijärvi',
+    slug: 'holma-saarijarvi',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    parkUrl: 'https://www.jarviwiki.fi/wiki/Holma-Saarij%C3%A4rvi_%2881.057.1.048%29',
+    syntheticLipasId: 9002667,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Suomunjärvi',
+    slug: 'suomunjarvi',
+    initialParentSlug: 'patvinsuon-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/en/destinations/patvinsuo-national-park/activities-and-trails/hiking-and-outdoor-recreation',
+    syntheticLipasId: 9002668,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Isokuru',
+    slug: 'isokuru',
+    initialParentSlug: 'pyha-luoston-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/09/pyhaluostoreitit-kesa.pdf#page=2',
+    syntheticLipasId: 9002669,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kuru'
+  },
+  {
+    name: 'Säppi',
+    slug: 'sappi',
+    initialParentSlug: 'selkameren-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/selkameren-kansallispuiston-saaret#sappi',
+    syntheticLipasId: 9002670,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Luirojärvi',
+    slug: 'luirojarvi',
+    initialParentSlug: 'urho-kekkosen-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/en/articles/from-kiilopaa-to-luirojarvi-unmarked-trail',
+    syntheticLipasId: 9002671,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Raja-Jooseppi',
+    slug: 'raja-joosepin-asuinkentta',
+    initialParentSlug: 'urho-kekkosen-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/en/articles/raja-jooseppi-homestead',
+    syntheticLipasId: 9002672,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Asuinkenttä',
+    initialDescription:
+      'Asuinkentälle kuljetaan merkittyä reittiä Raja-Joosepin pysäköintialueelta. Noudata maastossa rajavyöhykkeen opasteita.'
+  },
+  {
+    name: 'Helvetinkolu',
+    slug: 'helvetinkolu',
+    initialParentSlug: 'helvetinjarven-kansallispuisto',
+    parkUrl: 'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/09/c182.pdf#page=102',
+    syntheticLipasId: 9002673,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kalliosola'
+  },
+  {
+    name: 'Nahkiaissalo',
+    slug: 'nahkiaissalo',
+    initialParentSlug: 'koloveden-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/reitit/nahkiaissalo-luontopolku-savonlinna-16580',
+    syntheticLipasId: 9002674,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Vanha metsä'
+  },
+  {
+    name: 'Ravadasköngäs',
+    slug: 'ravadaskongas',
+    initialParentSlug: 'lemmenjoen-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/lemmenjoen-kansallispuisto/ohjeet-ja-saannot',
+    syntheticLipasId: 9002675,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Vesiputous',
+    initialDescription:
+      'Ravadaskönkään putouksia voi katsella merkityltä reitiltä. Rajoitusalueella saa liikkua vain merkityillä reiteillä.',
+    markerPoint: { lat: 68.6836853, lon: 25.9577368 }
+  },
+  {
+    name: 'Sammakkoniemi',
+    slug: 'sammakkoniemi',
+    initialParentSlug: 'linnansaaren-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/linnansaarifin.pdf#page=2',
+    syntheticLipasId: 9002676,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Leirintäalue'
+  },
+  {
+    name: 'Kattila',
+    slug: 'kattila',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    parkUrl:
+      'https://www.metsa.fi/projekti/nuuksion-kansallispuiston-hoidon-ja-kayton-suunnittelu/mika-muuttuu-nuuksiossa/',
+    syntheticLipasId: 9002677,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Retkeilyalue'
+  },
+  {
+    name: 'Jyrävä',
+    slug: 'jyrava',
+    initialParentSlug: 'oulangan-kansallispuisto',
+    parkUrl: 'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/oulanka-js.pdf#page=9',
+    syntheticLipasId: 9002678,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Vesiputous'
+  },
+  {
+    name: 'Päijätsalo',
+    slug: 'paijatsalo',
+    initialParentSlug: 'paijanteen-kansallispuisto',
+    parkUrl:
+      'https://www.ymparisto.fi/fi/luonto-vesistot-ja-meri/luonnon-monimuotoisuus/suojelu-ennallistaminen-ja-luonnonhoito/natura-2000-alueet/paijatsalo',
+    syntheticLipasId: 9002679,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Retkeilyalue'
+  },
+  {
+    name: 'Lapinsalmi',
+    slug: 'lapinsalmi',
+    initialParentSlug: 'repoveden-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/repovesi-ketunlenkki.pdf#page=1',
+    syntheticLipasId: 9002680,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Salmi'
+  },
+  {
+    name: 'Syvyydenkaivo',
+    slug: 'syvyydenkaivo',
+    initialParentSlug: 'rokuan-kansallispuisto',
+    parkUrl: 'https://rokuageopark.fi/palveluhaku/syvyydenkaivo-suomen-suurin-suppa/',
+    syntheticLipasId: 9002681,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Suppa'
+  },
+  {
+    name: 'Nikkallio',
+    slug: 'nikkallio',
+    initialParentSlug: 'teijon-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/reitit/onnelannummen-reitti-salo-57047',
+    syntheticLipasId: 9002682,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kallioalue'
   }
 ];
 

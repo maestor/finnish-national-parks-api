@@ -1,0 +1,177 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Isokuru",
+    "display_name": "Isokuru",
+    "initial_parent_slug": "pyha-luoston-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Extends Syke’s 5.13 ha talus to the adjoining gorge walls and signed route approaches shown by MML and the Metsähallitus summer map, including the Pyhänkasteenlampi setting. The two ends use approximate terrain breaks. Green shows the source talus.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/09/pyhaluostoreitit-kesa.pdf#page=2",
+    "source_feature_ids": ["Arvokkaat_kivikot.75"],
+    "source_features": [
+      {
+        "feature_id": "Arvokkaat_kivikot.75",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_geologisetmuodostumat/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_geologisetmuodostumat%3AArvokkaat_kivikot&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Arvokkaat_kivikot.75",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and GTK",
+        "dataset": "Arvokkaat kivikot",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "tunnus": "KIVI-19-068"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Pyhänkasteenlampi",
+        "coordinates": [27.1941359, 67.0207922]
+      },
+      {
+        "name": "Kurun merkitty reitti",
+        "coordinates": [27.2025966, 67.019372]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus summer route map",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/09/pyhaluostoreitit-kesa.pdf#page=2"
+      },
+      {
+        "title": "Park rules",
+        "url": "https://www.luontoon.fi/fi/kohteet/pyha-luoston-kansallispuisto/ohjeet-ja-saannot"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [508368.0, 7432916.3, 509464.4, 7434012.6]
+    },
+    "source_talus_geometry": {
+      "type": "MultiPolygon",
+      "coordinates": [
+        [
+          [
+            [27.210312455, 67.015433436],
+            [27.210737996, 67.015341975],
+            [27.210970931, 67.015387116],
+            [27.210972507, 67.015568909],
+            [27.210392847, 67.015766623],
+            [27.209813444, 67.015994631],
+            [27.209002002, 67.016283541],
+            [27.208385366, 67.01669339],
+            [27.207845459, 67.017012238],
+            [27.207152426, 67.017558529],
+            [27.207455688, 67.017933852],
+            [27.207366723, 67.018183179],
+            [27.206578697, 67.018350344],
+            [27.205532808, 67.018545355],
+            [27.204953161, 67.018758198],
+            [27.203677686, 67.019199173],
+            [27.20251782, 67.019564243],
+            [27.201860973, 67.019822622],
+            [27.20120499, 67.020187043],
+            [27.200549241, 67.02058176],
+            [27.200201972, 67.020779141],
+            [27.200407975, 67.021194489],
+            [27.200501424, 67.021479184],
+            [27.199652702, 67.021670125],
+            [27.199107063, 67.021789481],
+            [27.198315669, 67.021564991],
+            [27.198498018, 67.020993369],
+            [27.199076535, 67.020629056],
+            [27.1996554, 67.020310189],
+            [27.20038819, 67.019854779],
+            [27.201276003, 67.01939917],
+            [27.201816177, 67.019095495],
+            [27.202976286, 67.018760729],
+            [27.203982331, 67.018547348],
+            [27.204599721, 67.018213264],
+            [27.20498478, 67.017909774],
+            [27.204905856, 67.017743231],
+            [27.2054077, 67.017500189],
+            [27.206179699, 67.017120452],
+            [27.206912266, 67.016665011],
+            [27.207258389, 67.016346419],
+            [27.207954233, 67.016133416],
+            [27.208766462, 67.015935409],
+            [27.209463318, 67.015843596],
+            [27.210081479, 67.015615535],
+            [27.210312455, 67.015433436]
+          ]
+        ]
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 111138.34
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.194059322, 67.021710176],
+            [27.193133165, 67.021285129],
+            [27.192919807, 67.020826433],
+            [27.193336237, 67.020448929],
+            [27.194424896, 67.020218125],
+            [27.195559165, 67.020446214],
+            [27.196903301, 67.020690427],
+            [27.198285665, 67.020475625],
+            [27.199415144, 67.020113607],
+            [27.200418498, 67.019718957],
+            [27.201518282, 67.019262967],
+            [27.201816177, 67.019095495],
+            [27.202264505, 67.018966126],
+            [27.203553767, 67.018485635],
+            [27.204890832, 67.017893834],
+            [27.204962352, 67.017862448],
+            [27.204905856, 67.017743231],
+            [27.2054077, 67.017500189],
+            [27.206179699, 67.017120452],
+            [27.206912266, 67.016665011],
+            [27.207258389, 67.016346419],
+            [27.207954233, 67.016133416],
+            [27.208766462, 67.015935409],
+            [27.209463318, 67.015843596],
+            [27.210081479, 67.015615535],
+            [27.210312455, 67.015433436],
+            [27.210737996, 67.015341975],
+            [27.210821139, 67.015358088],
+            [27.210991116, 67.015279654],
+            [27.212328969, 67.014818919],
+            [27.213002756, 67.015145845],
+            [27.212377197, 67.015540072],
+            [27.211124597, 67.016164606],
+            [27.209662818, 67.016854972],
+            [27.208786809, 67.017397035],
+            [27.207786908, 67.018168733],
+            [27.206113273, 67.018629864],
+            [27.204146548, 67.019156918],
+            [27.202390123, 67.019765637],
+            [27.200990369, 67.020316232],
+            [27.200885491, 67.020379362],
+            [27.200220192, 67.020815877],
+            [27.200407975, 67.021194489],
+            [27.200501424, 67.021479184],
+            [27.199652702, 67.021670125],
+            [27.199107063, 67.021789481],
+            [27.198315669, 67.021564991],
+            [27.198412319, 67.021262019],
+            [27.197201816, 67.021296534],
+            [27.195820715, 67.021675238],
+            [27.194059322, 67.021710176]
+          ]
+        ]
+      }
+    }
+  ]
+}

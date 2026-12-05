@@ -1,0 +1,192 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Nikkallio",
+    "display_name": "Nikkallio",
+    "initial_parent_slug": "teijon-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Compact upper rock and lakeside cliff traced from MML contours and the signed Onnelannummen route. Hamarinjärvi defines the waterside edge. The regional rock inventory provides context.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/reitit/onnelannummen-reitti-salo-57047",
+    "source_feature_ids": ["Arvokkaat_kallioalueet.874", "KAO020358", "Ranta10_Jarvi.28946"],
+    "source_features": [
+      {
+        "feature_id": "Arvokkaat_kallioalueet.874",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_geologisetmuodostumat/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_geologisetmuodostumat%3AArvokkaat_kallioalueet&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Arvokkaat_kallioalueet.874",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and GTK",
+        "dataset": "Arvokkaat kallioalueet",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "lskallioaluetunnus": "KAO020358",
+        "muutospvm": "2015-05-12T00:00:00Z"
+      },
+      {
+        "feature_id": "Ranta10_Jarvi.28946",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.28946",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "82.024.1.001",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Nikkallion näköalakohta",
+        "coordinates": [23.0010664, 60.2662467]
+      },
+      {
+        "name": "Onnelannummen reitti",
+        "coordinates": [23.0028814, 60.2666963]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus route",
+        "url": "https://www.luontoon.fi/fi/reitit/onnelannummen-reitti-salo-57047"
+      },
+      {
+        "title": "Park visitor map",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2017/12/b231.pdf#page=9"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [278098.5, 6687053.5, 279648.5, 6688603.5]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 105509.09
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.000559353, 60.267717797],
+            [22.999826874, 60.267558741],
+            [22.999824545, 60.267557529],
+            [22.999732666, 60.267505899],
+            [22.999686079, 60.267481092],
+            [22.99963022, 60.267456527],
+            [22.999573036, 60.267434493],
+            [22.999524704, 60.267416275],
+            [22.999419236, 60.26736631],
+            [22.9993742, 60.267346143],
+            [22.999333716, 60.267322006],
+            [22.999295583, 60.267295388],
+            [22.999254411, 60.267268166],
+            [22.999201068, 60.267239588],
+            [22.99914611, 60.267216084],
+            [22.99910095, 60.267196928],
+            [22.998993611, 60.26715458],
+            [22.998947424, 60.267135394],
+            [22.998900959, 60.267118769],
+            [22.998802849, 60.267085874],
+            [22.99874913, 60.267069551],
+            [22.998650772, 60.267038689],
+            [22.998597071, 60.267022367],
+            [22.998547586, 60.267005138],
+            [22.998443129, 60.266964395],
+            [22.99839182, 60.266945081],
+            [22.99835654, 60.26692058],
+            [22.99833863, 60.266897079],
+            [22.998329885, 60.266874349],
+            [22.998329993, 60.266846252],
+            [22.998329622, 60.26682222],
+            [22.998329295, 60.266797677],
+            [22.998322884, 60.266745372],
+            [22.998316996, 60.266715557],
+            [22.998308885, 60.266687221],
+            [22.998285042, 60.266634425],
+            [22.998270195, 60.266611017],
+            [22.998245617, 60.266582732],
+            [22.998216777, 60.266555855],
+            [22.998189868, 60.26653006],
+            [22.998101318, 60.266448882],
+            [22.998041754, 60.266393553],
+            [22.998012895, 60.266366684],
+            [22.997981583, 60.266343318],
+            [22.99794305, 60.266320264],
+            [22.997855941, 60.26627184],
+            [22.997814683, 60.266245639],
+            [22.99779084, 60.266219929],
+            [22.997769158, 60.266193249],
+            [22.997734843, 60.266169298],
+            [22.997711079, 60.266143078],
+            [22.997699591, 60.2661172],
+            [22.997716043, 60.266090073],
+            [22.997757961, 60.26606517],
+            [22.997806759, 60.266043027],
+            [22.997821951, 60.266017901],
+            [22.997835089, 60.265992713],
+            [22.997847535, 60.265964449],
+            [22.9978514, 60.265939503],
+            [22.997854112, 60.265915555],
+            [22.997855688, 60.265892616],
+            [22.997851164, 60.265868971],
+            [22.99784653, 60.265846356],
+            [22.997846684, 60.265817739],
+            [22.997856863, 60.265791455],
+            [22.997873862, 60.265768415],
+            [22.997895202, 60.265743458],
+            [22.997938652, 60.265696117],
+            [22.997953701, 60.265672011],
+            [22.99795467, 60.265645458],
+            [22.997945785, 60.265596664],
+            [22.997943741, 60.265551113],
+            [22.997932758, 60.265502767],
+            [22.997930581, 60.265476641],
+            [22.997926286, 60.265450972],
+            [22.99789901, 60.265391944],
+            [22.997880227, 60.265339794],
+            [22.997875869, 60.265314636],
+            [22.99787432, 60.265292106],
+            [22.99785434, 60.265241458],
+            [22.997821685, 60.265120953],
+            [22.997806485, 60.265073522],
+            [22.997797744, 60.265050783],
+            [22.997785312, 60.265024365],
+            [22.997755117, 60.264972932],
+            [22.997738173, 60.264949973],
+            [22.99770812, 60.264924596],
+            [22.997674791, 60.264901178],
+            [22.997645517, 60.264877873],
+            [22.997624649, 60.264853267],
+            [22.997607999, 60.264827755],
+            [22.997592419, 60.264801772],
+            [22.997583784, 60.264778021],
+            [22.997576427, 60.264752259],
+            [22.997573052, 60.264727634],
+            [22.997572851, 60.264702071],
+            [22.997575531, 60.264678401],
+            [22.997788179, 60.264382785],
+            [22.998735319, 60.263900435],
+            [22.99997866, 60.264054071],
+            [23.001442092, 60.26470204],
+            [23.002221081, 60.265213238],
+            [23.002912593, 60.265675345],
+            [23.003505321, 60.26618092],
+            [23.003903279, 60.266750294],
+            [23.003969551, 60.267356121],
+            [23.003263759, 60.267776111],
+            [23.002015955, 60.268040411],
+            [23.000559353, 60.267717797]
+          ]
+        ]
+      }
+    }
+  ]
+}

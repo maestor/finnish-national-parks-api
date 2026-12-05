@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Linnavuori",
+    "display_name": "Linnavuori",
+    "initial_parent_slug": "linnansaaren-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "source feature",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Complete source feature in the scope described in the plan.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=681010004",
+    "source_feature_ids": ["muinaisjaannos_alue.9298"],
+    "source_features": [
+      {
+        "feature_id": "muinaisjaannos_alue.9298",
+        "url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Amuinaisjaannos_alue&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=muinaisjaannos_alue.9298",
+        "publisher": "Museovirasto",
+        "attribution": "Museovirasto",
+        "dataset": "Muinaisjäännösrekisteri",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "mjtunnus": 681010004,
+        "Muutospvm": "20.3.2008 12:53:48"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Näköalapaikka",
+        "coordinates": [28.471292, 62.1163979]
+      },
+      {
+        "name": "Näköalapolku",
+        "coordinates": [28.4729858, 62.1159496]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Museovirasto site record",
+        "url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=681010004"
+      },
+      {
+        "title": "Metsähallitus route",
+        "url": "https://www.luontoon.fi/fi/reitit/linnansaari-luontopolku-rantasalmi-10872"
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 6055.98
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [28.471078116, 62.116198705],
+              [28.471479911, 62.11599282],
+              [28.472185598, 62.11588011],
+              [28.472642886, 62.115664925],
+              [28.472977854, 62.115626262],
+              [28.473246014, 62.115754913],
+              [28.473309906, 62.115911952],
+              [28.473190147, 62.11614114],
+              [28.472730842, 62.116321342],
+              [28.471799523, 62.116410062],
+              [28.471274247, 62.116380639],
+              [28.471178439, 62.116337852],
+              [28.471078116, 62.116198705]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

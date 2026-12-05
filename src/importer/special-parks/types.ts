@@ -17,6 +17,7 @@ export type SpecialParkConfig = {
     features: Array<{ properties?: Record<string, unknown> | undefined }>
   ) => SpecialParkMetadata;
   filterFeatures?: (feature: { properties: { ely?: string | undefined; nimi: string } }) => boolean;
+  initialDescription?: string;
   initialParentSlug?: string;
   locationLabel: string;
   markerPoint?: {

@@ -35,6 +35,7 @@ import { hasAnyPointInsideArea, isFullyInsideArea } from '../../src/importer/geo
 import { importParks } from '../../src/importer/import-parks.js';
 import {
   assertUniqueSyntheticLipasIds,
+  importSpecialParkCatalog,
   importSpecialParks,
   selectSpecialParkConfigs
 } from '../../src/importer/import-special-parks.js';
@@ -109,7 +110,16 @@ describe('manual catalog imports', () => {
           [529996, 'Rokuan kansallispuisto'],
           [606205, 'Salamajärven kansallispuisto'],
           [514913, 'Torronsuon kansallispuisto'],
-          [606226, 'Syötteen kansallispuisto']
+          [606226, 'Syötteen kansallispuisto'],
+          [606182, 'Etelä-Konneveden kansallispuisto'],
+          [606252, 'Hossan kansallispuisto'],
+          [606196, 'Lauhanvuoren kansallispuisto'],
+          [606197, 'Lemmenjoen kansallispuisto'],
+          [606200, 'Linnansaaren kansallispuisto'],
+          [606201, 'Patvinsuon kansallispuisto'],
+          [606242, 'Pyhä-Luoston kansallispuisto'],
+          [606215, 'Urho Kekkosen kansallispuisto'],
+          [606253, 'Helvetinjärven kansallispuisto']
         ] as const)
       : [];
     const names = [
@@ -1367,9 +1377,30 @@ describe('manual catalog imports', () => {
     }
   });
 
-  it('imports all special parks with correct metadata', async () => {
+  it('seeds visitor guidance on import and preserves existing guidance on reimport', async () => {
+    const { database } = testDatabase;
     await importSpecialParkParents(true);
-    const result = await importSpecialParks({
+    const includeSlugs = ['ravadaskongas'];
+
+    await importSpecialParks({ database, includeSlugs });
+    const imported = await getParkBySlugIncludingRemoved(database, 'ravadaskongas');
+    expect(imported?.description).toContain('vain merkityillä reiteillä');
+
+    const editedDescription = 'Tarkista reitin kunto ennen lähtöä.';
+    await database
+      .update(parks)
+      .set({ description: editedDescription })
+      .where(eq(parks.slug, 'ravadaskongas'));
+    await importSpecialParks({ database, includeSlugs });
+
+    await expect(getParkBySlugIncludingRemoved(database, 'ravadaskongas')).resolves.toMatchObject({
+      description: editedDescription
+    });
+  });
+
+  it('writes metadata and curated memberships for the full special-park catalog', async () => {
+    await importSpecialParkParents(true);
+    const result = await importSpecialParkCatalog({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),
       now: () => '2026-05-27T08:00:00.000Z'
@@ -2955,7 +2986,7 @@ describe('manual catalog imports', () => {
         type: { slug: 'cultural-history-area' }
       });
     }
-  }, 60_000);
+  });
 
   it('keeps synthetic LIPAS IDs unique across special park configs', () => {
     const ids = specialParkConfigs.map(({ syntheticLipasId }) => syntheticLipasId);

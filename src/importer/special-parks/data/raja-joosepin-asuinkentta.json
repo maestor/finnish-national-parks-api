@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Raja-Joosepin asuinkenttä",
+    "display_name": "Raja-Jooseppi",
+    "initial_parent_slug": "urho-kekkosen-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "source feature",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Complete source feature in the scope described in the plan.",
+    "stored_parent_overlap_pct": 71.07,
+    "visitor_url": "https://www.luontoon.fi/en/articles/raja-jooseppi-homestead",
+    "source_feature_ids": ["rky_alue.752"],
+    "source_features": [
+      {
+        "feature_id": "rky_alue.752",
+        "url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=rky_alue.752",
+        "publisher": "Museovirasto",
+        "attribution": "Museovirasto",
+        "dataset": "RKY",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "ID": 2133
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Asuinkenttä",
+        "coordinates": [28.468052, 68.4664634]
+      },
+      {
+        "name": "Pysäköinnin suunnasta",
+        "coordinates": [28.459977, 68.4680024]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus homestead guide",
+        "url": "https://www.luontoon.fi/en/articles/raja-jooseppi-homestead"
+      },
+      {
+        "title": "RKY record",
+        "url": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2133"
+      }
+    ],
+    "visitor_description_fi": "Asuinkentälle kuljetaan merkittyä reittiä Raja-Joosepin pysäköintialueelta. Noudata maastossa rajavyöhykkeen opasteita."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 144117.34
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [28.465130768, 68.468561017],
+              [28.461236377, 68.46673278],
+              [28.465068006, 68.465256518],
+              [28.472506339, 68.465605729],
+              [28.474622471, 68.466855225],
+              [28.471448835, 68.468513307],
+              [28.465130768, 68.468561017]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

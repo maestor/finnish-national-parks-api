@@ -6,7 +6,6 @@ const summaryPath = process.env.GITHUB_STEP_SUMMARY;
 export default defineConfig({
   test: {
     ...(summaryPath && { reporters: ['default', slowTestReporter(summaryPath)] }),
-    // The full-catalog importer fixture needs more headroom on CI than the 5s default.
     testTimeout: 20000,
     coverage: {
       provider: 'v8',

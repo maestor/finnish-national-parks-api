@@ -1,0 +1,99 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Lapinsalmi",
+    "display_name": "Lapinsalmi",
+    "initial_parent_slug": "repoveden-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Covers the narrows, both bridge approaches and the connected shore facilities. The ends of the crossing are approximately traced at the Ranta10 shore breaks. Parking and the Ketunlossi crossing are contextual.",
+    "stored_parent_overlap_pct": 55.82,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/repovesi-ketunlenkki.pdf#page=1",
+    "source_feature_ids": ["Ranta10_Jarvi.56539"],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.56539",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.56539",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "14.981.1.001",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Lapinsalmen silta",
+        "coordinates": [26.8359613, 61.1645773]
+      },
+      {
+        "name": "Tulentekopaikka ja laituri",
+        "coordinates": [26.8366702, 61.164188]
+      },
+      {
+        "name": "Pysäköintialue",
+        "coordinates": [26.8368443, 61.1597981]
+      },
+      {
+        "name": "Ketunlossi",
+        "coordinates": [26.8441687, 61.1589043]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus Ketunlenkki map",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/repovesi-ketunlenkki.pdf#page=1"
+      },
+      {
+        "title": "Lapinsalmi visitor grounds",
+        "url": "https://repovesi.fi/fi_FI/repoveden-kansallispuisto/repoveden-tulipaikat-ja-laavut/lapinsalmi-2"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [490494.6, 6780005.3, 492124.6, 6781635.3]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 70935.54
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.831918062, 61.165328458],
+            [26.831417574, 61.164498595],
+            [26.832378823, 61.164133947],
+            [26.832684084, 61.163695314],
+            [26.833896837, 61.163501692],
+            [26.834602396, 61.16374645],
+            [26.835661517, 61.163967245],
+            [26.836621566, 61.16382207],
+            [26.837582358, 61.163530553],
+            [26.839047763, 61.163288408],
+            [26.839347839, 61.163849722],
+            [26.838789101, 61.164507572],
+            [26.837978136, 61.16511634],
+            [26.836916946, 61.165285792],
+            [26.836007598, 61.165382251],
+            [26.835048136, 61.165405475],
+            [26.834290382, 61.165477719],
+            [26.833178411, 61.165695858],
+            [26.831918062, 61.165328458]
+          ]
+        ]
+      }
+    }
+  ]
+}

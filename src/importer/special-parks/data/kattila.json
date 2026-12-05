@@ -1,0 +1,107 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Kattila",
+    "display_name": "Kattila",
+    "initial_parent_slug": "nuuksion-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Approximate main visitor grounds from the Kattila inset, orthophoto, and MML map. Encloses the field, mapped buildings and parking near Kattilantie. The map shows reservation-only or private premises and does not establish a right of access.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.metsa.fi/projekti/nuuksion-kansallispuiston-hoidon-ja-kayton-suunnittelu/mika-muuttuu-nuuksiossa/",
+    "source_feature_ids": [],
+    "source_features": [],
+    "review_anchors": [
+      {
+        "name": "Pääpysäköinti",
+        "coordinates": [24.4956123, 60.3271157]
+      },
+      {
+        "name": "Torpan piha",
+        "coordinates": [24.4925473, 60.3270487]
+      },
+      {
+        "name": "Reittien lähtöpiste",
+        "coordinates": [24.4927705, 60.3265795]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus Nuuksio planning",
+        "url": "https://www.metsa.fi/projekti/nuuksion-kansallispuiston-hoidon-ja-kayton-suunnittelu/mika-muuttuu-nuuksiossa/"
+      },
+      {
+        "title": "Kattila site update",
+        "url": "https://www.luontoon.fi/fi/ajankohtaista/nuuksion-kansallispuiston-kattilan-rakennusten-tulevaisuutta-selvitetaan"
+      },
+      {
+        "title": "Visitor grounds",
+        "url": "https://www.visitespoo.fi/matkailija/nae-ja-koe/nuuksio-ja-lahiluonto/kattilan-alue"
+      },
+      {
+        "title": "Metsähallitus visitor map with Kattila inset",
+        "url": "https://www.matkallaluonnossa.fi/wp-content/uploads/2025/01/nuuksio_kartta.pdf"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [361215.7, 6690146.4, 361835.7, 6690766.4]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 57460.33
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.492719125, 60.328713496],
+            [24.49247946, 60.328421213],
+            [24.492915107, 60.328355171],
+            [24.493314786, 60.328269883],
+            [24.493497249, 60.328087672],
+            [24.493359788, 60.327927274],
+            [24.493010301, 60.327846421],
+            [24.492839724, 60.327629703],
+            [24.492539719, 60.327391977],
+            [24.492078792, 60.327299736],
+            [24.491814047, 60.327090522],
+            [24.492132342, 60.326845897],
+            [24.492526114, 60.326593413],
+            [24.492383486, 60.326256547],
+            [24.492459478, 60.325998066],
+            [24.492943143, 60.325793691],
+            [24.493504623, 60.325794999],
+            [24.494093823, 60.325434805],
+            [24.494654369, 60.325204025],
+            [24.495310719, 60.325188549],
+            [24.495869348, 60.325226924],
+            [24.496548881, 60.325397531],
+            [24.496754016, 60.325652026],
+            [24.496239611, 60.326013641],
+            [24.495901242, 60.326276462],
+            [24.495884195, 60.326498924],
+            [24.496304896, 60.326627524],
+            [24.496570376, 60.326827461],
+            [24.496351261, 60.326999703],
+            [24.495749047, 60.327285401],
+            [24.4948515, 60.327760465],
+            [24.494054503, 60.328144593],
+            [24.493562278, 60.328460203],
+            [24.493077866, 60.32867385],
+            [24.492719125, 60.328713496]
+          ]
+        ]
+      }
+    }
+  ]
+}
