@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Ukko-Koli",
+    "display_name": "Ukko-Koli",
+    "initial_parent_slug": "kolin-kansallispuisto",
+    "source_feature_ids": [],
+    "retrieved_at": "2026-12-05",
+    "scope": "Public summit outcrop and viewpoint on Huippujen kierros.",
+    "geometry_processing": "Traced the summit crest at the exposed rock and nearby contour breaks on the topographic map. Ends at the change in slope before the next summit.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/koli-huippujenkierros.pdf#page=2",
+    "attribution": "Maanmittauslaitos",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://kartat.kapsi.fi/",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.372",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 4015.48
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [29.807547132175213, 63.094781197491386],
+            [29.807909561542104, 63.09478183408707],
+            [29.8082591835878, 63.09464979689422],
+            [29.80866800469535, 63.094594777403586],
+            [29.809086510885827, 63.0944613724512],
+            [29.809324499346914, 63.094245534435004],
+            [29.809374547357294, 63.09404906139576],
+            [29.809044310943356, 63.094024332706375],
+            [29.808741845933458, 63.094108521777216],
+            [29.808439379163516, 63.094192710210564],
+            [29.80800139152889, 63.09430304173918],
+            [29.807670501299445, 63.094450345557604],
+            [29.807547132175213, 63.094781197491386]
+          ]
+        ]
+      }
+    }
+  ]
+}

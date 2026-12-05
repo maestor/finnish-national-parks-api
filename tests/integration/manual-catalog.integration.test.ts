@@ -38,6 +38,7 @@ import {
   importSpecialParks,
   selectSpecialParkConfigs
 } from '../../src/importer/import-special-parks.js';
+import jussaro from '../../src/importer/special-parks/data/jussaro.json' with { type: 'json' };
 import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
   type: 'json'
 };
@@ -81,7 +82,28 @@ const kevoSourceUrl =
 describe('manual catalog imports', () => {
   let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
 
-  const importSpecialParkParents = async () => {
+  const importSpecialParkParents = async (includeNationalParks = false) => {
+    const nationalParks = includeNationalParks
+      ? ([
+          [606187, 'Itäisen Suomenlahden kansallispuisto'],
+          [606194, 'Kurjenrahkan kansallispuisto'],
+          [606195, 'Leivonmäen kansallispuisto'],
+          [606198, 'Nuuksion kansallispuisto'],
+          [606203, 'Päijänteen kansallispuisto'],
+          [606181, 'Perämeren kansallispuisto'],
+          [514901, 'Liesjärven kansallispuisto'],
+          [606202, 'Puurijärven ja Isosuon kansallispuisto'],
+          [606204, 'Saaristomeren kansallispuisto'],
+          [606206, 'Seitsemisen kansallispuisto'],
+          [606251, 'Selkämeren kansallispuisto'],
+          [606250, 'Sipoonkorven kansallispuisto'],
+          [606207, 'Tammisaaren saariston kansallispuisto'],
+          [606211, 'Tiilikkajärven kansallispuisto'],
+          [606216, 'Valkmusan kansallispuisto'],
+          [606176, 'Pyhä-Häkin kansallispuisto'],
+          [606248, 'Kolin kansallispuisto']
+        ] as const)
+      : [];
     const names = [
       'Kotkan kansallinen kaupunkipuisto',
       'Porin kansallinen kaupunkipuisto',
@@ -110,6 +132,7 @@ describe('manual catalog imports', () => {
         items: [
           createLipasPark({ 'lipas-id': 606228, name: 'Repoveden kansallispuisto' }),
           createLipasPark({ 'lipas-id': 606179, name: 'Teijon kansallispuisto' }),
+          ...nationalParks.map(([id, name]) => createLipasPark({ 'lipas-id': id, name })),
           ...names.map((name, index) =>
             createLipasPark({
               'lipas-id': 7_654_321 + index,
@@ -1253,8 +1276,40 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('links full national park visitor areas to their curated parents on import and rerun', async () => {
+    const { database } = testDatabase;
+    await importSpecialParkParents(true);
+    const includeSlugs = ['jussaro', 'tervajarvi', 'stortrask-jarvi', 'ukko-koli'];
+
+    await importSpecialParks({ database, includeSlugs });
+    await importSpecialParks({ database, includeSlugs });
+
+    for (const [slug, name, parentSlug] of [
+      ['jussaro', 'Jussarö', 'tammisaaren-saariston-kansallispuisto'],
+      ['tervajarvi', 'Tervajärvi', 'repoveden-kansallispuisto'],
+      ['stortrask-jarvi', 'Storträsk', 'sipoonkorven-kansallispuisto'],
+      ['ukko-koli', 'Ukko-Koli', 'kolin-kansallispuisto']
+    ] as const) {
+      const parent = await findParkForAreaLinks(database, parentSlug);
+      const areas = await listPublicParkAreas(database, parent!.id);
+      expect(areas.filter((area) => area.slug === slug)).toEqual([
+        expect.objectContaining({ name })
+      ]);
+      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+    }
+    const island = await getParkBySlugIncludingRemoved(database, 'jussaro');
+    expect(island?.boundaryGeoJson?.features.map(({ geometry }) => geometry)).toEqual(
+      jussaro.features[0]!.geometry.coordinates.map((coordinates) => ({
+        type: 'Polygon',
+        coordinates
+      }))
+    );
+    const summit = await getParkBySlugIncludingRemoved(database, 'ukko-koli');
+    expect(summit?.areaKm2).toBe(0.004);
+  });
+
   it('imports all special parks with correct metadata', async () => {
-    await importSpecialParkParents();
+    await importSpecialParkParents(true);
     const result = await importSpecialParks({
       database: testDatabase.database,
       fetchSource: createSpecialParksSource(),

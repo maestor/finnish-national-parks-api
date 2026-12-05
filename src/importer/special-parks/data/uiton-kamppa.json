@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Tiilikkajoen uittorakenteet",
+    "display_name": "Uiton kämppä",
+    "initial_parent_slug": "tiilikkajarven-kansallispuisto",
+    "feature_id": "rky_alue.1470",
+    "retrieved_at": "2026-12-05",
+    "scope": "Only the named Uiton kämppä component of the log-driving heritage site.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2020",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D1470",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.49",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1470",
+      "properties": {
+        "source_feature_name": "Uiton kämppä",
+        "area_m2": 167484.08
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [28.30911134, 63.64736872],
+              [28.31618734, 63.64762553],
+              [28.31710902, 63.65070759],
+              [28.30972011, 63.65092339],
+              [28.30743785, 63.64968326],
+              [28.30620096, 63.64818636],
+              [28.30911134, 63.64736872]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Katanpään linnake",
+    "display_name": "Katanpää",
+    "initial_parent_slug": "selkameren-kansallispuisto",
+    "feature_id": "rky_alue.501",
+    "retrieved_at": "2026-12-05",
+    "scope": "Full historic fort setting at Katanpää.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2121",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D501",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.384",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.501",
+      "properties": {
+        "area_m2": 795312.54
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [21.15914131, 60.6118874],
+              [21.16276177, 60.61006868],
+              [21.16835391, 60.60891276],
+              [21.17740955, 60.61128991],
+              [21.1832144, 60.61515263],
+              [21.18223806, 60.61660546],
+              [21.17590439, 60.6172791],
+              [21.15958664, 60.61488046],
+              [21.15914131, 60.6118874]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

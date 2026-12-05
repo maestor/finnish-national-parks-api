@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Korteniemen metsänvartijan tila",
+    "display_name": "Korteniemi",
+    "initial_parent_slug": "liesjarven-kansallispuisto",
+    "feature_id": "rky_alue.61",
+    "retrieved_at": "2026-12-05",
+    "scope": "Full forest ranger farm landscape. The heritage boundary extends beyond the stored park.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 88.81,
+    "visitor_url": "https://www.luontoon.fi/fi/artikkelit/korteniemen-perinnetila",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D61",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.33",
+    "published_parent_overlap_pct": 87.75
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.61",
+      "properties": {
+        "area_m2": 181820.95
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [23.89645388, 60.65619783],
+              [23.89236021, 60.65557293],
+              [23.89396263, 60.65175183],
+              [23.89546082, 60.65161673],
+              [23.89830451, 60.65148039],
+              [23.89961972, 60.65168912],
+              [23.90093089, 60.65318959],
+              [23.90092713, 60.65444695],
+              [23.89645388, 60.65619783]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

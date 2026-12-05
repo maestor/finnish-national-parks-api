@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Jussarön kaivossaari",
+    "display_name": "Jussarö",
+    "initial_parent_slug": "tammisaaren-saariston-kansallispuisto",
+    "feature_id": "rky_alue.214",
+    "retrieved_at": "2026-12-05",
+    "scope": "Full mining-island heritage footprint. The leased visitor-service area is outside the national park. Landing and movement restrictions apply on the west side.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 43.78,
+    "visitor_url": "https://www.luontoon.fi/fi/kohteet/tammisaaren-saariston-kansallispuisto/ohjeet-ja-saannot",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D214",
+    "visitor_context_url": "https://www.metsa.fi/tiedotteet/uusi-yritys-aloittaa-jussarossa/",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.48",
+    "published_parent_overlap_pct": 35.59
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.214",
+      "properties": {
+        "area_m2": 2038666.54
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [23.58078076, 59.83298754],
+              [23.56395753, 59.83076985],
+              [23.55485382, 59.82722827],
+              [23.55035399, 59.82165109],
+              [23.56199993, 59.81837591],
+              [23.57432071, 59.81886562],
+              [23.58218137, 59.82363822],
+              [23.58231166, 59.83105423],
+              [23.58078076, 59.83298754]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

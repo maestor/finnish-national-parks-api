@@ -167,13 +167,16 @@ export const createMuseovirastoRkyAreaConfig = ({
   slug,
   sourceFeatureName,
   sourceObjectId,
+  sourceSnapshot,
   sourceName,
   syntheticLipasId
 }: MuseovirastoRkyAreaSeed): SpecialParkConfig => ({
   displayTypeName: normalizeSpecialParkDisplayTypeName(name, displayTypeName),
   ...(areaKm2 !== undefined
     ? { extractMetadata: () => ({ areaKm2, establishmentYear: null }) }
-    : {}),
+    : sourceSnapshot
+      ? { extractMetadata: extractGeoJsonAreaM2Metadata }
+      : {}),
   ...(initialParentSlug ? { initialParentSlug } : {}),
   locationLabel: locationLabel ?? name,
   ...(markerPoint ? { markerPoint } : {}),
@@ -185,11 +188,13 @@ export const createMuseovirastoRkyAreaConfig = ({
   responseShapeVersion: 'museovirasto-rky-areas-v1',
   slug,
   sourceParser: 'geojson',
-  sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
-    ...(excludedSourceNames ? { excludedSourceNames } : {}),
-    ...(sourceFeatureName ? { sourceFeatureName } : {}),
-    ...(sourceObjectId !== undefined ? { sourceObjectId } : {}),
-    sourceName
-  }),
+  sourceUrl: sourceSnapshot
+    ? `special://${slug}`
+    : buildMuseovirastoRkyAreaSourceUrl({
+        ...(excludedSourceNames ? { excludedSourceNames } : {}),
+        ...(sourceFeatureName ? { sourceFeatureName } : {}),
+        ...(sourceObjectId !== undefined ? { sourceObjectId } : {}),
+        sourceName
+      }),
   syntheticLipasId
 });
