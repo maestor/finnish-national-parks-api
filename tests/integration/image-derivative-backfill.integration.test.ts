@@ -324,6 +324,12 @@ describe('image derivative backfill', () => {
       .mockRejectedValue(
         new Error('ssl3_read_bytes: ssl/tls alert bad record mac: SSL alert number 20')
       );
+    const setTimeoutWithoutMock = globalThis.setTimeout;
+    using _retryTimer = vi
+      .spyOn(globalThis, 'setTimeout')
+      .mockImplementation((callback, _delay, ...args) =>
+        setTimeoutWithoutMock(callback, 0, ...args)
+      );
 
     const result = await runImageDerivativeBackfill({
       batchSize: 1,

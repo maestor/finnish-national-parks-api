@@ -1,30 +1,26 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFile, writeFile } from 'node:fs/promises';
+import { dirname, join, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { createClient } from '@libsql/client';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createDatabase } from '../../src/db/database.js';
-import { migrateDatabase } from '../../src/db/migrate.js';
 import { parks, trailAreaLinks } from '../../src/db/schema.js';
 import { importParks } from '../../src/importer/import-parks.js';
 import { createLipasPark } from '../fixtures/lipas.js';
+import { createTestDatabase } from '../helpers/test-db.js';
 
 const exec = promisify(execFile);
 const cli = resolve('src/cli/import-osm-trails.ts');
 const loader = resolve('node_modules/tsx/dist/loader.mjs');
 describe('OSM import command', () => {
   let directory: string;
-  let client: ReturnType<typeof createClient>;
-  let database: ReturnType<typeof createDatabase>;
+  let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
+  let database: typeof testDatabase.database;
   let preload: string;
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), 'osm-cli-'));
-    client = createClient({ url: `file:${join(directory, 'catalog.db')}` });
-    await migrateDatabase(client);
-    database = createDatabase(client);
+    testDatabase = await createTestDatabase();
+    directory = dirname(testDatabase.file);
+    database = testDatabase.database;
     await importParks({
       database,
       sourceUrl: 'https://example.test',
@@ -40,14 +36,11 @@ const members=[relation(12345,[{lon:25,lat:61},{lon:25.01,lat:61}]),relation(123
 globalThis.fetch=async (_url,options)=>Response.json({osm3s,elements:options.body.get('data').includes('out geom')?members:roots});`
     );
   });
-  afterEach(async () => {
-    await client.close();
-    await rm(directory, { recursive: true, force: true });
-  });
+  afterEach(async () => testDatabase.dispose());
   const run = async (...args: string[]) => {
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      DATABASE_URL: `file:${join(directory, 'catalog.db')}`,
+      DATABASE_URL: `file:${testDatabase.file}`,
       DOTENV_CONFIG_QUIET: 'true'
     };
     delete env.DATABASE_AUTH_TOKEN;
