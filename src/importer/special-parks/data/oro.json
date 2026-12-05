@@ -1,0 +1,65 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Örön linnake",
+    "display_name": "Örö",
+    "initial_parent_slug": "saaristomeren-kansallispuisto",
+    "feature_id": "rky_alue.1578",
+    "retrieved_at": "2026-12-05",
+    "scope": "Full fort inventory boundary including surrounding water.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/artikkelit/saaristomeren-kansallispuiston-saaret",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D1578",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.45",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1578",
+      "properties": {
+        "area_m2": 4282051.75
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [22.3061827, 59.80294403],
+              [22.30764208, 59.79922493],
+              [22.31123996, 59.7995107],
+              [22.31479576, 59.80157563],
+              [22.32590006, 59.80170962],
+              [22.33315672, 59.80259631],
+              [22.33940969, 59.80397079],
+              [22.34283518, 59.80623972],
+              [22.3437401, 59.80794788],
+              [22.3417145, 59.81128057],
+              [22.34245487, 59.81565408],
+              [22.33731521, 59.8181953],
+              [22.33005864, 59.81950874],
+              [22.3260352, 59.82297961],
+              [22.32541731, 59.82515753],
+              [22.31995173, 59.82925785],
+              [22.31610758, 59.82995886],
+              [22.31402974, 59.82993708],
+              [22.31334747, 59.82813188],
+              [22.31366294, 59.82589096],
+              [22.31418373, 59.82219072],
+              [22.31179632, 59.81550581],
+              [22.30925722, 59.81138208],
+              [22.30737011, 59.80853862],
+              [22.30621539, 59.80640217],
+              [22.3061827, 59.80294403]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

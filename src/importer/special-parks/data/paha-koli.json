@@ -1,0 +1,50 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Paha-Koli",
+    "display_name": "Paha-Koli",
+    "initial_parent_slug": "kolin-kansallispuisto",
+    "source_feature_ids": [],
+    "retrieved_at": "2026-12-05",
+    "scope": "Public summit outcrop and viewpoint on Huippujen kierros.",
+    "geometry_processing": "Traced the summit crest at the exposed rock and nearby contour breaks on the topographic map. Ends at the change in slope before the next summit.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/koli-huippujenkierros.pdf#page=2",
+    "attribution": "Maanmittauslaitos",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://kartat.kapsi.fi/",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.372",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 7853.61
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [29.809973157209473, 63.09220749051087],
+            [29.810392494778245, 63.092261726094826],
+            [29.810816237450446, 63.09218294612506],
+            [29.811091652875433, 63.09199763895081],
+            [29.811260723302684, 63.09178316465189],
+            [29.8113945957273, 63.09156156940306],
+            [29.811536637078635, 63.091245981046434],
+            [29.811548454003557, 63.091011169462725],
+            [29.811226422260305, 63.09089245268669],
+            [29.81081250055285, 63.09107268934423],
+            [29.81045174304402, 63.09126750845803],
+            [29.81016137095928, 63.09147656882697],
+            [29.81002824323661, 63.09170596723654],
+            [29.80984721910664, 63.091975411628574],
+            [29.809973157209473, 63.09220749051087]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Klassarinkallio",
+    "display_name": "Klassarinkallio",
+    "initial_parent_slug": "nuuksion-kansallispuisto",
+    "source_feature_ids": [],
+    "retrieved_at": "2026-12-05",
+    "scope": "Named outcrop and summit on Klassarinkierros west of Kurjolampi.",
+    "geometry_processing": "Traced from exposed rock and the enclosing contours on the topographic map. Kept the slope break between the outcrop and the lake.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/09/nuuksio_vastuullisen_matkailun_kehitysohjelma_2023_2030.pdf#page=17",
+    "attribution": "Maanmittauslaitos",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://kartat.kapsi.fi/",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.35",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 78181.54
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.433067703451496, 60.31893914201177],
+            [24.43359443513131, 60.31955807538338],
+            [24.434256956173712, 60.319913296526906],
+            [24.435746114494886, 60.3199991135929],
+            [24.436572723841227, 60.31972970750844],
+            [24.43742421503506, 60.319631989442804],
+            [24.4380559253562, 60.31989147849907],
+            [24.43857166444005, 60.31967313714023],
+            [24.438639731374664, 60.31929397577909],
+            [24.438193967350713, 60.31861955362736],
+            [24.438457983066165, 60.318187099025025],
+            [24.438619011216108, 60.317600469287434],
+            [24.43808179421725, 60.317114520126324],
+            [24.43689762966512, 60.317053635072185],
+            [24.435667724956353, 60.317086975144676],
+            [24.43456714690513, 60.31742718028799],
+            [24.434266281466034, 60.31783989251907],
+            [24.433670968919973, 60.31809472775397],
+            [24.433327315005474, 60.31856368276912],
+            [24.433067703451496, 60.31893914201177]
+          ]
+        ]
+      }
+    }
+  ]
+}

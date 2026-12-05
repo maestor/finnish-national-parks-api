@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Koveron kruununmetsätorppa",
+    "display_name": "Kovero",
+    "initial_parent_slug": "seitsemisen-kansallispuisto",
+    "feature_id": "rky_alue.882",
+    "retrieved_at": "2026-12-05",
+    "scope": "Full tenant farm and fields. The heritage boundary extends beyond the stored park.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 94.53,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/06/seitseminen-kovero.pdf#page=1",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D882",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.47",
+    "published_parent_overlap_pct": 94.75
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.882",
+      "properties": {
+        "area_m2": 89249.34
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [23.37805246, 61.91520574],
+              [23.37880185, 61.91317416],
+              [23.38122841, 61.9132507],
+              [23.38231383, 61.91290376],
+              [23.38330523, 61.91306722],
+              [23.38333308, 61.91332475],
+              [23.384967, 61.9134244],
+              [23.38521348, 61.91457809],
+              [23.38465417, 61.91556919],
+              [23.38396309, 61.91555821],
+              [23.38341977, 61.91574654],
+              [23.37946826, 61.91531777],
+              [23.37805246, 61.91520574]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

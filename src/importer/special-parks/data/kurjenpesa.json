@@ -1,0 +1,48 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Kurjenpesä",
+    "display_name": "Kurjenpesä",
+    "initial_parent_slug": "kurjenrahkan-kansallispuisto",
+    "source_feature_ids": ["way/712644721"],
+    "retrieved_at": "2026-12-05",
+    "scope": "Maintained public grounds at Kurjenpesä beside Savojärvi.",
+    "geometry_processing": "Assembled the closed mapped recreation-ground way (version 3). Verified its footprint against the topographic map.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.poytya.fi/koe-ja-nae/matkailu/luontomatkailu/",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "source_url": "https://www.openstreetmap.org/way/712644721",
+    "additional_sources": ["https://kartat.kapsi.fi/"],
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.30",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 3405.81
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [22.4139185, 60.74058099999999],
+            [22.4134469, 60.740469000000026],
+            [22.413181900000005, 60.740229699999986],
+            [22.4132201, 60.739890599999995],
+            [22.4135457, 60.7398313],
+            [22.413923000000004, 60.7399114],
+            [22.4141207, 60.74006399999999],
+            [22.4142659, 60.740241],
+            [22.4140801, 60.740322],
+            [22.4141701, 60.740370199999994],
+            [22.414030800000003, 60.740543699999996],
+            [22.4139185, 60.74058099999999]
+          ]
+        ]
+      }
+    }
+  ]
+}

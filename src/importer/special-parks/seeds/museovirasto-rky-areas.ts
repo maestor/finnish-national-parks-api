@@ -670,3 +670,94 @@ export const sourceReadyFactoryVillageSeeds: MuseovirastoRkyAreaSeed[] = [
     syntheticLipasId: 9_002_031
   }
 ];
+
+export const nationalParkRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
+  {
+    name: 'Katanpää',
+    slug: 'katanpaa',
+    initialParentSlug: 'selkameren-kansallispuisto',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2121',
+    syntheticLipasId: 9002601,
+    sourceName: 'Katanpään linnake',
+    sourceObjectId: 501,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null
+  },
+  {
+    name: 'Kovero',
+    slug: 'kovero',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/06/seitseminen-kovero.pdf#page=1',
+    syntheticLipasId: 9002602,
+    sourceName: 'Koveron kruununmetsätorppa',
+    sourceObjectId: 882,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null
+  },
+  {
+    name: 'Uiton kämppä',
+    slug: 'uiton-kamppa',
+    initialParentSlug: 'tiilikkajarven-kansallispuisto',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2020',
+    syntheticLipasId: 9002603,
+    sourceName: 'Tiilikkajoen uittorakenteet',
+    sourceObjectId: 1470,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null,
+    sourceFeatureName: 'Uiton kämppä'
+  },
+  {
+    name: 'Örö',
+    slug: 'oro',
+    initialParentSlug: 'saaristomeren-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/saaristomeren-kansallispuiston-saaret',
+    syntheticLipasId: 9002604,
+    sourceName: 'Örön linnake',
+    sourceObjectId: 1578,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null
+  },
+  {
+    name: 'Selkä-Sarvi',
+    slug: 'selka-sarvi',
+    initialParentSlug: 'perameren-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/perameren-saaret',
+    syntheticLipasId: 9002605,
+    sourceName: 'Perämeren kalasatamat ja kalastustukikohdat',
+    sourceObjectId: 1669,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null,
+    sourceFeatureName: 'Selkä-Sarvi'
+  },
+  {
+    name: 'Korteniemi',
+    slug: 'korteniemi',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/korteniemen-perinnetila',
+    syntheticLipasId: 9002606,
+    sourceName: 'Korteniemen metsänvartijan tila',
+    sourceObjectId: 61,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null
+  },
+  {
+    name: 'Jussarö',
+    slug: 'jussaro',
+    initialParentSlug: 'tammisaaren-saariston-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/tammisaaren-saariston-kansallispuisto/ohjeet-ja-saannot',
+    syntheticLipasId: 9002607,
+    sourceName: 'Jussarön kaivossaari',
+    sourceObjectId: 214,
+    sourceSnapshot: true,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: null
+  }
+];

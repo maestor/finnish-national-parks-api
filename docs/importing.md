@@ -578,7 +578,10 @@ This workflow already supports the common edge cases:
 - `excludedSourceNames`
   - excludes known false-positive sibling features from a broader RKY match
 
-Filters select whole published features. To use only part of a feature, store a reviewed local snapshot and record the clipping method.
+Filters select whole published features. For reviewed RKY boundaries that
+should stay fixed, set `sourceSnapshot: true` and store the feature in
+`data/<slug>.json` alongside its RKY name, feature ID, and source URL. When
+using part of a published feature, record how it was clipped.
 
 ### 4. World heritage WFS with feature ID filtering
 

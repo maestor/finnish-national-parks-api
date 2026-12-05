@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Simonsaari",
+    "display_name": "Simonsaari",
+    "initial_parent_slug": "valkmusan-kansallispuisto",
+    "source_feature_ids": [217045927],
+    "retrieved_at": "2026-12-05",
+    "scope": "Dry-ground forest island, including the tower at the boardwalk edge.",
+    "geometry_processing": "Selected the dry-forest habitat parcel. Checked the footprint against the Maanmittauslaitos topographic map and the Metsähallitus visitor map.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/valkmusaeng.pdf#page=1",
+    "attribution": "Metsähallitus",
+    "license": "Metsähallitus open-data attribution terms",
+    "license_url": "https://www.metsa.fi/wp-content/uploads/2020/09/Valtion_suojelualueiden_biotooppikuviot.pdf#page=38",
+    "source_url": "https://www.metsa.fi/maat-ja-vedet/paikkatieto/suojelualueiden-biotooppikuviot/",
+    "additional_sources": ["https://kartat.kapsi.fi/"],
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.52",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 11675.04
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.7145691912319, 60.569617223915294],
+            [26.714818100025703, 60.57008154907851],
+            [26.7155834526873, 60.57011323189361],
+            [26.7161287279313, 60.569836313881396],
+            [26.7161406860268, 60.569795349533116],
+            [26.7163723343748, 60.56970788926349],
+            [26.7165171682533, 60.569375877272904],
+            [26.7170416050359, 60.56918427753752],
+            [26.7170416957025, 60.56917390302209],
+            [26.717023125218304, 60.569045468733485],
+            [26.7162377482373, 60.56891486551519],
+            [26.7157133225442, 60.56906235592649],
+            [26.7149892345433, 60.5689613774108],
+            [26.7145796634887, 60.56945427043411],
+            [26.7145691912319, 60.569617223915294]
+          ]
+        ]
+      }
+    }
+  ]
+}

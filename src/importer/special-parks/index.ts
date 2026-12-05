@@ -11,9 +11,11 @@ import {
   sourceReadyHistoryAreaSeeds
 } from './seeds/museovirasto-protected-sites.js';
 import {
+  nationalParkRkyAreaSeeds,
   sourceReadyFactoryVillageSeeds,
   sourceReadyHistoryRkyAreaSeeds
 } from './seeds/museovirasto-rky-areas.js';
+import { nationalParkAreaConfigs } from './seeds/national-park-areas.js';
 import { nationalUrbanParkAreaConfigs } from './seeds/national-urban-park-areas.js';
 import { nationalUrbanParkRkyAreaSeeds } from './seeds/national-urban-park-rky-areas.js';
 import { openDestinationAreaConfigs } from './seeds/open-destination-areas.js';
@@ -24,6 +26,8 @@ import {
 
 export const specialParkConfigs = [
   ...baseSpecialParkConfigs,
+  ...nationalParkAreaConfigs,
+  ...nationalParkRkyAreaSeeds.map(createMuseovirastoRkyAreaConfig),
   ...missingTrailParentAreaConfigs,
   ...nationalUrbanParkAreaConfigs,
   ...nationalUrbanParkRkyAreaSeeds.map(createMuseovirastoRkyAreaConfig),

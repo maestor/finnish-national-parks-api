@@ -1,0 +1,54 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Perämeren kalasatamat ja kalastustukikohdat",
+    "display_name": "Selkä-Sarvi",
+    "initial_parent_slug": "perameren-kansallispuisto",
+    "feature_id": "rky_alue.1669",
+    "retrieved_at": "2026-12-05",
+    "scope": "Named Selkä-Sarvi component, including the broader fishing heritage setting.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/artikkelit/perameren-saaret",
+    "attribution": "Museovirasto",
+    "dataset": "RKY 2009",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D1669",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.38",
+    "published_parent_overlap_pct": 100.0
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1669",
+      "properties": {
+        "source_feature_name": "Selkä-Sarvi",
+        "area_m2": 890817.94
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [24.199517, 65.61522558],
+              [24.1957765, 65.61656757],
+              [24.19246782, 65.61601742],
+              [24.18734656, 65.610768],
+              [24.18776843, 65.60518838],
+              [24.19037995, 65.60333655],
+              [24.20040942, 65.60229877],
+              [24.2055973, 65.60397455],
+              [24.20693822, 65.60461999],
+              [24.20357498, 65.60670281],
+              [24.20277542, 65.60905854],
+              [24.19976236, 65.61126057],
+              [24.19817952, 65.6124354],
+              [24.199517, 65.61522558]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

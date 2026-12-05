@@ -1,0 +1,88 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Kirveslampi",
+    "display_name": "Kirveslampi",
+    "initial_parent_slug": "leivonmaen-kansallispuisto",
+    "feature_id": "Ranta10_Jarvi.52319",
+    "retrieved_at": "2026-12-05",
+    "scope": "Full pond outline.",
+    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "stored_parent_overlap_pct": 5.07,
+    "visitor_url": "https://julkaisut.metsa.fi/assets/pdf/lp/Esitteet/leivonmaki-kirveslammenkierrosfin.pdf#page=2",
+    "attribution": "Syke ja Maanmittauslaitos",
+    "dataset": "Ranta10 – rantaviiva 1:10 000",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D52319",
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.4",
+    "published_parent_overlap_pct": 4.03
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "Ranta10_Jarvi.52319",
+      "properties": {
+        "jarvitunnus": "14.236.1.048",
+        "area_m2": 17193.63
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [26.02069991, 61.8887015],
+              [26.0208748, 61.8886269],
+              [26.02112063, 61.88866536],
+              [26.02134506, 61.88865192],
+              [26.02152089, 61.88855712],
+              [26.02166384, 61.88845299],
+              [26.02188382, 61.88843276],
+              [26.02220261, 61.88843827],
+              [26.022432, 61.88842039],
+              [26.0226733, 61.88837932],
+              [26.0228348, 61.88828835],
+              [26.02291078, 61.8882362],
+              [26.02308751, 61.88803833],
+              [26.023072, 61.88787646],
+              [26.02300138, 61.88776788],
+              [26.02282657, 61.88764913],
+              [26.02256652, 61.88761476],
+              [26.02231643, 61.88763585],
+              [26.02229871, 61.88763868],
+              [26.02187385, 61.88775515],
+              [26.021648, 61.88788959],
+              [26.02140802, 61.88811369],
+              [26.02125514, 61.8882175],
+              [26.021172, 61.88827653],
+              [26.02102674, 61.88839112],
+              [26.0209912, 61.88842194],
+              [26.02065726, 61.88849213],
+              [26.02035552, 61.88852948],
+              [26.02000619, 61.88856635],
+              [26.019759, 61.88855709],
+              [26.01950187, 61.88855671],
+              [26.01930732, 61.88864458],
+              [26.01928162, 61.88866507],
+              [26.01913628, 61.88884053],
+              [26.0190535, 61.88908457],
+              [26.01909151, 61.88929164],
+              [26.01929111, 61.88950487],
+              [26.01949077, 61.88961475],
+              [26.01965993, 61.88966365],
+              [26.0199892, 61.88964904],
+              [26.02028969, 61.88963864],
+              [26.02055298, 61.88950653],
+              [26.02077342, 61.88937399],
+              [26.02075642, 61.88922778],
+              [26.02073577, 61.88905683],
+              [26.02065202, 61.88891219],
+              [26.02062443, 61.88878835],
+              [26.02069991, 61.8887015]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
