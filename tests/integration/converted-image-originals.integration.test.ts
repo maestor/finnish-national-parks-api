@@ -1,5 +1,5 @@
 import { eq, sql } from 'drizzle-orm';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createTrip, createTripStop, createVisit } from '../../src/db/repositories.js';
 import { tripStopImages, visitImages } from '../../src/db/schema.js';
@@ -287,6 +287,12 @@ describe('converted image original retirement', () => {
   it('retries a transient R2 deletion failure before removing an eligible source', async () => {
     const { sourceKey } = await createConvertedVisitImage();
     let attempts = 0;
+    const setTimeoutWithoutMock = globalThis.setTimeout;
+    using _retryTimer = vi
+      .spyOn(globalThis, 'setTimeout')
+      .mockImplementation((callback, _delay, ...args) =>
+        setTimeoutWithoutMock(callback, 0, ...args)
+      );
 
     const result = await runConvertedImageOriginalRetirement({
       apply: true,

@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { createApp } from '../../src/app.js';
 import { createTrip, createVisit } from '../../src/db/repositories.js';
-import { visitImages } from '../../src/db/schema.js';
+import { parks, parkVisits, visitImages } from '../../src/db/schema.js';
 import { createSessionToken } from '../../src/http/session.js';
 import { createSlug } from '../../src/parks/park-normalization.js';
 import { createMemoryStorage } from '../../src/storage/memory-storage.js';
@@ -359,24 +359,30 @@ describe('resource baseline API', () => {
       status: 'draft',
       slug: 'draft-query-budget-trip'
     });
-    const parks = createBaselineParks();
-    const visitIds: number[] = [];
+    const parkRows = await testDatabase.database.select({ id: parks.id }).from(parks);
 
-    const addVisits = async (count: number) => {
-      for (let index = visitIds.length; index < count; index += 1) {
-        const park = parks[index % parks.length]!;
-        const draftStandalone = index >= 3 && index % 3 === 1;
-        const tripStopOrder = index < 3 ? [3, 1, 2][index]! : index + 1;
-        const visit = await createVisit(testDatabase.database, createSlug(park.name), {
-          note: `Query budget visit ${index + 1}`,
-          status: draftStandalone ? 'draft' : 'published',
-          ...(draftStandalone ? {} : { tripId: trip.id, tripStopOrder }),
-          visitedOn: new Date(Date.UTC(2025, 0, index < 3 ? 1 : index + 1))
-            .toISOString()
-            .slice(0, 10)
-        });
-        visitIds.push(visit.id);
-      }
+    const addVisits = async (startIndex: number, endIndex: number) => {
+      const visits = Array.from(
+        { length: endIndex - startIndex },
+        (_, offset): typeof parkVisits.$inferInsert => {
+          const index = startIndex + offset;
+          const draftStandalone = index >= 3 && index % 3 === 1;
+          const tripStopOrder = index < 3 ? [3, 1, 2][index]! : index + 1;
+          return {
+            id: index + 1,
+            parkId: parkRows[index % parkRows.length]!.id,
+            createdAt: BASELINE_TIMESTAMP,
+            updatedAt: BASELINE_TIMESTAMP,
+            note: `Query budget visit ${index + 1}`,
+            status: draftStandalone ? 'draft' : 'published',
+            ...(draftStandalone ? {} : { tripId: trip.id, tripStopOrder }),
+            visitedOn: new Date(Date.UTC(2025, 0, index < 3 ? 1 : index + 1))
+              .toISOString()
+              .slice(0, 10)
+          };
+        }
+      );
+      await testDatabase.database.insert(parkVisits).values(visits);
     };
 
     const executeSpy = vi.spyOn(testDatabase.client, 'execute');
@@ -390,23 +396,19 @@ describe('resource baseline API', () => {
       expect(response.status).toBe(200);
       expect(response.headers.get('cache-control')).toBe('private, no-store');
       expect(body.visits).toHaveLength(expectedCount);
-      expect(body.visits[0]?.id).toBe(visitIds[expectedCount - 1]);
-      expect(body.visits.slice(-3).map(({ id }) => id)).toEqual([
-        visitIds[1],
-        visitIds[2],
-        visitIds[0]
-      ]);
+      expect(body.visits[0]?.id).toBe(expectedCount);
+      expect(body.visits.slice(-3).map(({ id }) => id)).toEqual([2, 3, 1]);
 
       return {
         queryCount: executeSpy.mock.calls.length
       };
     };
 
-    await addVisits(10);
+    await addVisits(0, 10);
     const tenVisitResult = await measure(10);
-    await addVisits(100);
+    await addVisits(10, 100);
     const hundredVisitResult = await measure(100);
-    await addVisits(501);
+    await addVisits(100, 501);
     const fiveHundredOneVisitResult = await measure(501);
 
     console.info(

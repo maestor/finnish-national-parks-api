@@ -1,13 +1,9 @@
 import { execFile } from 'node:child_process';
-import { mkdtemp, readFile, rm } from 'node:fs/promises';
-import { tmpdir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { readFile } from 'node:fs/promises';
+import { dirname, resolve } from 'node:path';
 import { promisify } from 'node:util';
-import { createClient } from '@libsql/client';
 import { eq } from 'drizzle-orm';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { createDatabase } from '../../src/db/database.js';
-import { migrateDatabase } from '../../src/db/migrate.js';
 import {
   curatedTrailSources,
   osmTrailSources,
@@ -16,6 +12,7 @@ import {
 } from '../../src/db/schema.js';
 import { importParks } from '../../src/importer/import-parks.js';
 import { createLipasPark } from '../fixtures/lipas.js';
+import { createTestDatabase } from '../helpers/test-db.js';
 
 const exec = promisify(execFile);
 const cli = resolve('src/cli/import-selected-trails.ts');
@@ -26,14 +23,11 @@ const manifest = JSON.parse(
 const parentSlugs = [...new Set(manifest.selections.map((selection) => selection.parentSlug))];
 
 describe('selected trails CLI', () => {
-  let directory: string;
-  let client: ReturnType<typeof createClient>;
-  let database: ReturnType<typeof createDatabase>;
+  let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
+  let database: typeof testDatabase.database;
   beforeEach(async () => {
-    directory = await mkdtemp(join(tmpdir(), 'selected-trails-cli-'));
-    client = createClient({ url: `file:${join(directory, 'catalog.db')}` });
-    await migrateDatabase(client);
-    database = createDatabase(client);
+    testDatabase = await createTestDatabase();
+    database = testDatabase.database;
     await importParks({
       database,
       sourceUrl: 'https://example.test',
@@ -49,18 +43,18 @@ describe('selected trails CLI', () => {
       }))
     );
   });
-  afterEach(async () => {
-    await client.close();
-    await rm(directory, { recursive: true, force: true });
-  });
+  afterEach(async () => testDatabase.dispose());
   const run = async (...args: string[]) => {
     const env: NodeJS.ProcessEnv = {
       ...process.env,
-      DATABASE_URL: `file:${join(directory, 'catalog.db')}`,
+      DATABASE_URL: `file:${testDatabase.file}`,
       DOTENV_CONFIG_QUIET: 'true'
     };
     delete env.DATABASE_AUTH_TOKEN;
-    return exec(process.execPath, ['--import', loader, cli, ...args], { cwd: directory, env });
+    return exec(process.execPath, ['--import', loader, cli, ...args], {
+      cwd: dirname(testDatabase.file),
+      env
+    });
   };
   it('lists only changed trails in readable preview and apply output', async () => {
     const preview = await run('--dry-run');
@@ -226,7 +220,7 @@ describe('selected trails CLI', () => {
   });
 
   it('refuses pending migrations and unsupported arguments', async () => {
-    await client.execute(
+    await testDatabase.client.execute(
       "DELETE FROM schema_migrations WHERE name = '0052_curated_trail_sources.sql'"
     );
     await expect(run('--dry-run')).rejects.toThrow('Database schema is not current');

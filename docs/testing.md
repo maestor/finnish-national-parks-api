@@ -26,6 +26,11 @@ Use API integration tests for:
 - importer plus database behavior when realistic enough
 - deployment-entry contracts that cannot be reproduced reliably through localhost alone, such as Vercel's Hono auto-detection behavior
 
+Use `createTestDatabase` for tests that need a current schema. It runs the real
+migrations once per test file and gives each test its own writable SQLite copy.
+Tests that exercise migration behavior should create their own database with
+the starting schema the scenario requires.
+
 Use focused unit tests for:
 
 - LIPAS-to-domain mapping
