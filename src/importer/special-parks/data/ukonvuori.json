@@ -1,0 +1,49 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Ukonvuori",
+    "display_name": "Ukonvuori",
+    "initial_parent_slug": "koloveden-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "scope": "Public rock-art stop on the south shore of Ukonvuori. The landing and marked approach are shown for context.",
+    "geometry_processing": "Used the full geometry of Museovirasto feature muinaisjaannos_alue.139 (register 46010028). Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "stored_parent_overlap_pct": 100.0,
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.29",
+    "published_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=46010028",
+    "source_feature_ids": ["muinaisjaannos_alue.139"],
+    "register_id": 46010028,
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Amuinaisjaannos_alue&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=muinaisjaannos_alue.139",
+    "dataset": "Muinaisjäännösrekisteri",
+    "attribution": "Museovirasto",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 1842.58
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [28.868169142, 62.242845749],
+              [28.868340492, 62.242949286],
+              [28.868292174, 62.243071491],
+              [28.86815762, 62.243152124],
+              [28.867718121, 62.24318946],
+              [28.867369178, 62.243145767],
+              [28.867200069, 62.242980883],
+              [28.867469016, 62.242819532],
+              [28.867862596, 62.242843232],
+              [28.868169142, 62.242845749]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

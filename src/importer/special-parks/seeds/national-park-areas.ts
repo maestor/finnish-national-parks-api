@@ -4,7 +4,13 @@ import type { SpecialParkConfig } from '../types.js';
 
 type NationalParkAreaSeed = Pick<
   SpecialParkConfig,
-  'displayTypeName' | 'name' | 'parkTypeSlug' | 'parkUrl' | 'slug' | 'syntheticLipasId'
+  | 'displayTypeName'
+  | 'name'
+  | 'parkTypeSlug'
+  | 'parkUrl'
+  | 'slug'
+  | 'syntheticLipasId'
+  | 'retiredSyntheticLipasId'
 > & { initialParentSlug: string };
 
 export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
@@ -292,6 +298,177 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     syntheticLipasId: 9002638,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Kallioalue'
+  },
+  {
+    name: 'Mustaviiri',
+    slug: 'mustaviiri',
+    initialParentSlug: 'itaisen-suomenlahden-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/en/articles/the-islands-of-gulf-of-finland-national-park',
+    syntheticLipasId: 9002641,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Ukonvuori',
+    slug: 'ukonvuori',
+    initialParentSlug: 'koloveden-kansallispuisto',
+    parkUrl:
+      'https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=46010028',
+    syntheticLipasId: 9002642,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Kalliomaalaus'
+  },
+  {
+    name: 'Kelvenne',
+    slug: 'kelvenne',
+    initialParentSlug: 'paijanteen-kansallispuisto',
+    parkUrl: 'https://visitpaijanne.fi/aktiviteetit/retkeilyreitit/kelventeen-harjupolku-97-km/',
+    syntheticLipasId: 9002643,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Älgö',
+    slug: 'algo',
+    initialParentSlug: 'tammisaaren-saariston-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/tammisaaren-saariston-kansallispuiston-saaret',
+    syntheticLipasId: 9002644,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Heretty',
+    slug: 'heretty',
+    initialParentSlug: 'isojarven-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/isojarvenkampat',
+    syntheticLipasId: 9002645,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Savottakämppä'
+  },
+  {
+    name: 'Kuhankuono',
+    slug: 'kuhankuono',
+    initialParentSlug: 'kurjenrahkan-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/kurjenrahkan-kansallispuisto/luonto',
+    syntheticLipasId: 9002659,
+    retiredSyntheticLipasId: 9002646,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Rajakivi'
+  },
+  {
+    name: 'Joutsniemi',
+    slug: 'joutsniemi',
+    initialParentSlug: 'leivonmaen-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/leivonmakifin.pdf#page=2',
+    syntheticLipasId: 9002647,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Harjuniemi'
+  },
+  {
+    name: 'Kiutaköngäs',
+    slug: 'kiutakongas',
+    initialParentSlug: 'oulangan-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/05/oulankafineng.pdf#page=2',
+    syntheticLipasId: 9002648,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Koski'
+  },
+  {
+    name: 'Petraniemi',
+    slug: 'petraniemi',
+    initialParentSlug: 'petkeljarven-kansallispuisto',
+    parkUrl: 'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2020/12/b255.pdf#page=10',
+    syntheticLipasId: 9002649,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Niemi'
+  },
+  {
+    name: 'Isosuo',
+    slug: 'isosuo',
+    initialParentSlug: 'puurijarven-ja-isosuon-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/09/puurijarvifin.pdf#page=2',
+    syntheticLipasId: 9002650,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Suo'
+  },
+  {
+    name: 'Mastomäki',
+    slug: 'mastomaki',
+    initialParentSlug: 'pyha-hakin-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/reitit/mastomaen-polku-saarijarvi-11042',
+    syntheticLipasId: 9002651,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Vanha metsä'
+  },
+  {
+    name: 'Olhavanvuori',
+    slug: 'olhavanvuori',
+    initialParentSlug: 'repoveden-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/repovesi-kaakkurinkierros.pdf#page=2',
+    syntheticLipasId: 9002652,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kallioalue'
+  },
+  {
+    name: 'Pookivaara',
+    slug: 'pookivaara',
+    initialParentSlug: 'rokuan-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/rokuan-kansallispuisto/luonto',
+    syntheticLipasId: 9002653,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Harju'
+  },
+  {
+    name: 'Koirasalmi',
+    slug: 'koirasalmi',
+    initialParentSlug: 'salamajarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/salamajarven-kansallispuisto/palvelu/koirasalmen-luontotuvan-kahvio-salamajarven-kansallispuistossa-koirasalmi-7df6ecb7-c65d-4878-95fb-6b02850ee17e',
+    syntheticLipasId: 9002654,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Luontotuvan piha'
+  },
+  {
+    name: 'Kiljamo',
+    slug: 'kiljamo',
+    initialParentSlug: 'torronsuon-kansallispuisto',
+    parkUrl:
+      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/torronsuofin.pdf#page=2',
+    syntheticLipasId: 9002655,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Suo'
+  },
+  {
+    name: 'Rytivaara',
+    slug: 'rytivaara',
+    initialParentSlug: 'syotteen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/artikkelit/rytivaaran-kruununmetsatorppa-kurjuudesta-kulttuuriperinnoksi',
+    syntheticLipasId: 9002656,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Kruununmetsätorppa'
+  },
+  {
+    name: 'Iso-Huituri',
+    slug: 'iso-huituri',
+    initialParentSlug: 'perameren-kansallispuisto',
+    parkUrl: 'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/09/peramerifin.pdf#page=2',
+    syntheticLipasId: 9002657,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Vähä-Huituri',
+    slug: 'vaha-huituri',
+    initialParentSlug: 'perameren-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/perameren-saaret#vaha-huituri',
+    syntheticLipasId: 9002658,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
   }
 ];
 

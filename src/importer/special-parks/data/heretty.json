@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Heretty",
+    "display_name": "Heretty",
+    "initial_parent_slug": "isojarven-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "scope": "Museum logging camp, sauna, outbuildings and common yard. The separate trailhead parking and wider path are outside the footprint.",
+    "geometry_processing": "Approximate grounds traced from MML mapped buildings, yard and woodland edge with Metsähallitus building descriptions as reference. No public protection-decision perimeter was available. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "stored_parent_overlap_pct": 100.0,
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.26",
+    "published_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/artikkelit/isojarvenkampat",
+    "source_url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+    "attribution": "Maanmittauslaitos",
+    "dataset": "Maastokartta 1:10 000",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "geometry_kind": "derived visitor area",
+    "topographic_reference": {
+      "dataset": "Maanmittauslaitos Maastokartta 1:10 000",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "review_bbox_epsg3067": [393805.2, 6839259.1, 394435.2, 6839889.1]
+    },
+    "additional_sources": [
+      "https://www.metsa.fi/wp-content/uploads/2026/09/heretty_kuvaus_ja_hakuohjeet.pdf#page=2",
+      "https://www.metsa.fi/wp-content/uploads/2026/09/heretty_kuvia_ja_kokotietoja_vuokrattavista_rakennuksista.pdf"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 5155.94
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.999302304, 61.674849631],
+            [24.999412366, 61.674564017],
+            [24.99967586, 61.674454718],
+            [25.000010859, 61.674372575],
+            [25.000506607, 61.674353705],
+            [25.000936468, 61.674220722],
+            [25.001283014, 61.674243189],
+            [25.001344404, 61.674426863],
+            [25.00104488, 61.674526935],
+            [25.000835724, 61.674645733],
+            [25.000698074, 61.674791686],
+            [25.00036026, 61.674917308],
+            [25.000028069, 61.674955975],
+            [24.999627182, 61.674924007],
+            [24.999302304, 61.674849631]
+          ]
+        ]
+      }
+    }
+  ]
+}

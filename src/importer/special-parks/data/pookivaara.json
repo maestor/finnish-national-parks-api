@@ -1,0 +1,52 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Pookivaara",
+    "display_name": "Pookivaara",
+    "initial_parent_slug": "rokuan-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "scope": "Summit visitor area around the fire tower, Pookin pirtti and Pookinpaussi.",
+    "geometry_processing": "Digitized the Pooki recreation zone in Figure 4 of the management plan and fitted an affine transform from Hätäjärvi, Pitkäjärvi, Saarijärvi and the three Kolmoset ponds on MML topography. Largest control residual about 42 m. Verified the summit facilities against the contemporary map and heritage register. The outline is approximate. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "stored_parent_overlap_pct": 100.0,
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.44",
+    "published_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/kohteet/rokuan-kansallispuisto/luonto",
+    "source_url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+    "attribution": "Maanmittauslaitos",
+    "dataset": "Maastokartta 1:10 000",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "geometry_kind": "derived visitor area",
+    "topographic_reference": {
+      "dataset": "Maanmittauslaitos Maastokartta 1:10 000",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "review_bbox_epsg3067": [474233.8, 7158483.3, 477333.8, 7161583.3]
+    },
+    "outline_reference": "Metsähallitus management plan c37, Figure 4 (printed page 23)",
+    "additional_sources": [
+      "https://julkaisut.metsa.fi/assets/pdf/lp/Csarja/c37_teksti.pdf#page=25",
+      "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000040512"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 103711.02
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.490675332, 64.565130292],
+            [26.487283406, 64.563036481],
+            [26.495585797, 64.56256714],
+            [26.498959575, 64.564850868],
+            [26.490675332, 64.565130292]
+          ]
+        ]
+      }
+    }
+  ]
+}
