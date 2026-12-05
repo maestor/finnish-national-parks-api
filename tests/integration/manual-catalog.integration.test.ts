@@ -109,6 +109,7 @@ describe('manual catalog imports', () => {
       fetchSource: async () => ({
         items: [
           createLipasPark({ 'lipas-id': 606228, name: 'Repoveden kansallispuisto' }),
+          createLipasPark({ 'lipas-id': 606179, name: 'Teijon kansallispuisto' }),
           ...names.map((name, index) =>
             createLipasPark({
               'lipas-id': 7_654_321 + index,
@@ -1223,6 +1224,33 @@ describe('manual catalog imports', () => {
       expect.objectContaining({ slug: 'porvoon-linnamaki', name: 'Linnamäki' })
     );
     await expect(getParkBySlug(database, 'vanha-porvoo')).resolves.toBeNull();
+  });
+
+  it('publishes both parts of Kirjakkalan ruukki through Teijon kansallispuisto', async () => {
+    const { database } = testDatabase;
+    const areaSlug = 'kirjakkalan-ruukkialue';
+    await importPublishedParkFixtures({
+      database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: [createLipasPark({ 'lipas-id': 606179, name: 'Teijon kansallispuisto' })]
+      })
+    });
+    await importSpecialParks({ database, includeSlugs: [areaSlug] });
+
+    const parent = await findParkForAreaLinks(database, 'teijon-kansallispuisto');
+    const areas = await listPublicParkAreas(database, parent!.id);
+    const area = areas.find(({ slug }) => slug === areaSlug);
+    expect(area).toMatchObject({ name: 'Kirjakkalan ruukki' });
+    expect(area?.boundaryGeoJson.features.map(({ geometry }) => geometry.type)).toEqual([
+      'Polygon',
+      'Polygon'
+    ]);
+    await expect(getParkBySlug(database, areaSlug)).resolves.toBeNull();
+    await expect(getParkBySlugIncludingRemoved(database, areaSlug)).resolves.toMatchObject({
+      areaKm2: 0.02,
+      type: { slug: 'cultural-history-area' }
+    });
   });
 
   it('imports all special parks with correct metadata', async () => {

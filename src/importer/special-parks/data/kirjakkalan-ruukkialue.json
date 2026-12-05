@@ -1,0 +1,79 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-05",
+    "attribution": "Syke, Lupa- ja valvontavirasto",
+    "attribution_url": "https://ckan.ymparisto.fi/fi/dataset/rakennussuojelu",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rakennussuojelukohteet/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=syke_rakennussuojelukohteet%3ARakennussuojelualueet&outputFormat=application%2Fjson&srsName=CRS%3A84&featureID=Rakennussuojelualueet.76",
+    "feature_id": "Rakennussuojelualueet.76",
+    "feature_name": "Kirjakkalan ruukin rakennukset",
+    "decision_reference": "VARELY/3951/2014",
+    "decision_date": "2022-09-06",
+    "scope": "Heritage protection area designated by the 2022 ELY decision.",
+    "processing": "Kept both polygon parts as returned in WGS84 longitude/latitude. No clipping or simplification."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 18803.905355359468
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [22.9924583, 60.27114757],
+              [22.99244543, 60.27103427],
+              [22.99208327, 60.27111108],
+              [22.99184429, 60.2711755],
+              [22.99123302, 60.27134027],
+              [22.99100503, 60.27147154],
+              [22.99092822, 60.27167596],
+              [22.99069794, 60.27174569],
+              [22.99032304, 60.27185335],
+              [22.99047345, 60.27220655],
+              [22.99044061, 60.27231766],
+              [22.99055151, 60.27239844],
+              [22.99085356, 60.2724525],
+              [22.99118756, 60.27246087],
+              [22.99151617, 60.27255635],
+              [22.99192392, 60.27270408],
+              [22.99242996, 60.27250233],
+              [22.99241164, 60.2720509],
+              [22.99258035, 60.27168168],
+              [22.99310002, 60.27161293],
+              [22.99332869, 60.27152656],
+              [22.99331417, 60.27149766],
+              [22.99319902, 60.27150169],
+              [22.99276649, 60.27135528],
+              [22.99254235, 60.27125358],
+              [22.9924583, 60.27114757]
+            ]
+          ],
+          [
+            [
+              [22.98761375, 60.27260141],
+              [22.98757796, 60.27230764],
+              [22.98739786, 60.27221839],
+              [22.98703486, 60.27217657],
+              [22.98678139, 60.27234208],
+              [22.98692728, 60.27267332],
+              [22.9872369, 60.27291899],
+              [22.98755176, 60.27302695],
+              [22.98792608, 60.27308103],
+              [22.9879856, 60.27303706],
+              [22.98761878, 60.27298379],
+              [22.98735102, 60.27289199],
+              [22.98727628, 60.27284279],
+              [22.98753457, 60.27277857],
+              [22.98761375, 60.27260141]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
