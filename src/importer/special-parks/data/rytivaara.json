@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Rytivaara",
+    "display_name": "Rytivaara",
+    "initial_parent_slug": "syotteen-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "scope": "Historic croft, maintained meadow and yard with Rytitupa.",
+    "geometry_processing": "Used Metsähallitus mown-meadow parcel 2102600221 and joined the north, east and southwest yard extensions traced around croft buildings and clearing margins in the topographic map. Checked the north yard against the published Rytitupa coordinates. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "stored_parent_overlap_pct": 100.0,
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.342",
+    "published_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/artikkelit/rytivaaran-kruununmetsatorppa-kurjuudesta-kulttuuriperinnoksi",
+    "source_feature_ids": [2102600221],
+    "parcel_id_field": "SK_BTKUVID_C",
+    "source_url": "https://www.metsa.fi/maat-ja-vedet/paikkatieto/suojelualueiden-biotooppikuviot/",
+    "service_url": "https://services-eu1.arcgis.com/Bq1fy7PGeG9cH5jX/arcgis/rest/services/MH_Valtion_suojelualueiden_biotooppikuviot_REST/FeatureServer/0",
+    "attribution": "Metsähallitus",
+    "dataset": "Valtion suojelualueiden biotooppikuviot",
+    "license": "Metsähallitus open-data attribution terms",
+    "license_url": "https://www.metsa.fi/wp-content/uploads/2020/09/Valtion_suojelualueiden_biotooppikuviot.pdf#page=38",
+    "geometry_kind": "derived visitor area",
+    "topographic_reference": {
+      "dataset": "Maanmittauslaitos Maastokartta 1:10 000",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "review_bbox_epsg3067": [531843.3, 7294955.4, 532343.3, 7295455.4]
+    },
+    "additional_sources": [
+      "https://pohjois-pohjanmaa.fi/wp-content/uploads/2020/08/4051.pdf#page=168",
+      "https://www.eraluvat.fi/kohteet/rytitupa-1112"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 14610.52
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.699565399, 65.776175156],
+            [27.699352779, 65.776108774],
+            [27.698964884, 65.776055333],
+            [27.698990072, 65.775744638],
+            [27.699577316, 65.775714346],
+            [27.699981633, 65.775753907],
+            [27.700310509, 65.775668682],
+            [27.700305533, 65.775643902],
+            [27.700302878, 65.775546044],
+            [27.700308004, 65.775501773],
+            [27.700484682, 65.775486417],
+            [27.700914762, 65.775478554],
+            [27.701273687, 65.775491635],
+            [27.70155139, 65.775508227],
+            [27.701649965, 65.775555015],
+            [27.701659761, 65.775554778],
+            [27.70174392, 65.77557329],
+            [27.701764984, 65.775624889],
+            [27.701910574, 65.775703764],
+            [27.702020781, 65.77580047],
+            [27.702058469, 65.775868055],
+            [27.70213959, 65.775950168],
+            [27.702148224, 65.775965325],
+            [27.702154811, 65.775964802],
+            [27.702459839, 65.776060026],
+            [27.702463033, 65.776177342],
+            [27.702197049, 65.77628209],
+            [27.70209813, 65.776271291],
+            [27.702098535, 65.776286189],
+            [27.702006917, 65.776345526],
+            [27.701937124, 65.776416555],
+            [27.70190288, 65.776475628],
+            [27.701950458, 65.776521311],
+            [27.701869114, 65.776552375],
+            [27.701784576, 65.776608737],
+            [27.701698441, 65.776660833],
+            [27.701680109, 65.776662427],
+            [27.701587827, 65.776740403],
+            [27.701489088, 65.776816775],
+            [27.701236331, 65.776790327],
+            [27.700882959, 65.776771242],
+            [27.700771144, 65.776730414],
+            [27.700765257, 65.776733241],
+            [27.700592633, 65.776712279],
+            [27.70051158, 65.776652851],
+            [27.700418215, 65.776626091],
+            [27.700298428, 65.776595541],
+            [27.700278353, 65.776603864],
+            [27.699972712, 65.776440285],
+            [27.699851733, 65.776356456],
+            [27.699828234, 65.776346072],
+            [27.699667659, 65.776281572],
+            [27.699627357, 65.776260004],
+            [27.699602558, 65.776230536],
+            [27.69959677, 65.776230243],
+            [27.699565399, 65.776175156]
+          ]
+        ]
+      }
+    }
+  ]
+}

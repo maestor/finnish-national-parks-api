@@ -101,7 +101,15 @@ describe('manual catalog imports', () => {
           [606211, 'Tiilikkajärven kansallispuisto'],
           [606216, 'Valkmusan kansallispuisto'],
           [606176, 'Pyhä-Häkin kansallispuisto'],
-          [606248, 'Kolin kansallispuisto']
+          [606248, 'Kolin kansallispuisto'],
+          [606186, 'Isojärven kansallispuisto'],
+          [606193, 'Koloveden kansallispuisto'],
+          [500322, 'Oulangan kansallispuisto'],
+          [606178, 'Petkeljärven kansallispuisto'],
+          [529996, 'Rokuan kansallispuisto'],
+          [606205, 'Salamajärven kansallispuisto'],
+          [514913, 'Torronsuon kansallispuisto'],
+          [606226, 'Syötteen kansallispuisto']
         ] as const)
       : [];
     const names = [
@@ -1306,6 +1314,57 @@ describe('manual catalog imports', () => {
     );
     const summit = await getParkBySlugIncludingRemoved(database, 'ukko-koli');
     expect(summit?.areaKm2).toBe(0.004);
+  });
+
+  it('publishes the follow-up visitor areas under their selected parks on import and rerun', async () => {
+    const { database } = testDatabase;
+    await importSpecialParkParents(true);
+    const expectedAreas = [
+      ['mustaviiri', 'Mustaviiri', 'itaisen-suomenlahden-kansallispuisto'],
+      ['ukonvuori', 'Ukonvuori', 'koloveden-kansallispuisto'],
+      ['kelvenne', 'Kelvenne', 'paijanteen-kansallispuisto'],
+      ['algo', 'Älgö', 'tammisaaren-saariston-kansallispuisto'],
+      ['heretty', 'Heretty', 'isojarven-kansallispuisto'],
+      ['kuhankuono', 'Kuhankuono', 'kurjenrahkan-kansallispuisto'],
+      ['joutsniemi', 'Joutsniemi', 'leivonmaen-kansallispuisto'],
+      ['kiutakongas', 'Kiutaköngäs', 'oulangan-kansallispuisto'],
+      ['petraniemi', 'Petraniemi', 'petkeljarven-kansallispuisto'],
+      ['isosuo', 'Isosuo', 'puurijarven-ja-isosuon-kansallispuisto'],
+      ['mastomaki', 'Mastomäki', 'pyha-hakin-kansallispuisto'],
+      ['olhavanvuori', 'Olhavanvuori', 'repoveden-kansallispuisto'],
+      ['pookivaara', 'Pookivaara', 'rokuan-kansallispuisto'],
+      ['koirasalmi', 'Koirasalmi', 'salamajarven-kansallispuisto'],
+      ['kiljamo', 'Kiljamo', 'torronsuon-kansallispuisto'],
+      ['rytivaara', 'Rytivaara', 'syotteen-kansallispuisto'],
+      ['iso-huituri', 'Iso-Huituri', 'perameren-kansallispuisto'],
+      ['vaha-huituri', 'Vähä-Huituri', 'perameren-kansallispuisto']
+    ] as const;
+    const includeSlugs = expectedAreas.map(([slug]) => slug);
+
+    await importSpecialParks({ database, includeSlugs });
+    const firstLinks = await database.select().from(parkAreaLinks);
+    expect(firstLinks).toHaveLength(expectedAreas.length);
+
+    await importSpecialParks({ database, includeSlugs });
+    expect(await database.select().from(parkAreaLinks)).toEqual(firstLinks);
+
+    for (const [slug, name, parentSlug] of expectedAreas) {
+      const parent = await findParkForAreaLinks(database, parentSlug);
+      const areas = await listPublicParkAreas(database, parent!.id);
+      expect(areas.filter((area) => area.slug === slug)).toEqual([
+        expect.objectContaining({ name })
+      ]);
+      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+    }
+    await expect(getParkBySlugIncludingRemoved(database, 'algo')).resolves.toMatchObject({
+      areaKm2: 7.3962,
+      displayTypeName: 'Saari'
+    });
+    for (const slug of ['ukonvuori', 'heretty', 'kuhankuono', 'rytivaara']) {
+      await expect(getParkBySlugIncludingRemoved(database, slug)).resolves.toMatchObject({
+        type: { slug: 'cultural-history-area' }
+      });
+    }
   });
 
   it('imports all special parks with correct metadata', async () => {

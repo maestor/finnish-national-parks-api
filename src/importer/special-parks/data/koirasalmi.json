@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Koirasalmi",
+    "display_name": "Koirasalmi",
+    "initial_parent_slug": "salamajarven-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "scope": "Maintained east-shore visitor grounds at Koirasalmen luontotupa, including public buildings, parking and the common trailhead.",
+    "geometry_processing": "Traced the grounds along the access road, mapped buildings and forest edge. Used Ranta10_Jarvi.42783 for the Pieni Koirajärvi shoreline. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "stored_parent_overlap_pct": 100.0,
+    "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.46",
+    "published_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/kohteet/salamajarven-kansallispuisto/palvelu/koirasalmen-luontotuvan-kahvio-salamajarven-kansallispuistossa-koirasalmi-7df6ecb7-c65d-4878-95fb-6b02850ee17e",
+    "source_feature_ids": ["Ranta10_Jarvi.42783"],
+    "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.42783",
+    "attribution": "Syke and Maanmittauslaitos",
+    "dataset": "Ranta10 – rantaviiva 1:10 000",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "geometry_kind": "derived visitor area",
+    "topographic_reference": {
+      "dataset": "Maanmittauslaitos Maastokartta 1:10 000",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "review_bbox_epsg3067": [390313.6, 7013337.2, 391043.6, 7014067.2]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 14426.71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.822361773, 63.236391859],
+            [24.821949088, 63.236526715],
+            [24.821800958, 63.236389474],
+            [24.821991152, 63.236272461],
+            [24.82211305, 63.236170898],
+            [24.822175045, 63.236062889],
+            [24.822193096, 63.235989266],
+            [24.822431886, 63.235757645],
+            [24.822850623, 63.235542209],
+            [24.822865578, 63.23553232],
+            [24.823056417, 63.235481902],
+            [24.823302931, 63.23538868],
+            [24.823488479, 63.235262161],
+            [24.823601312, 63.235196295],
+            [24.82369713, 63.235147034],
+            [24.823768241, 63.235128027],
+            [24.823906383, 63.235099544],
+            [24.824071977, 63.235035267],
+            [24.824195524, 63.234975094],
+            [24.824241267, 63.234948008],
+            [24.824534964, 63.234852022],
+            [24.825014234, 63.235020694],
+            [24.825178532, 63.235214801],
+            [24.825092589, 63.235465585],
+            [24.825294746, 63.235751025],
+            [24.825205773, 63.236042099],
+            [24.824827564, 63.236016148],
+            [24.824183588, 63.235955878],
+            [24.823620624, 63.236007769],
+            [24.82300692, 63.236139553],
+            [24.822361773, 63.236391859]
+          ]
+        ]
+      }
+    }
+  ]
+}
