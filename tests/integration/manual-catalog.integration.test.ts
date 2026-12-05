@@ -109,7 +109,16 @@ describe('manual catalog imports', () => {
           [529996, 'Rokuan kansallispuisto'],
           [606205, 'Salamajärven kansallispuisto'],
           [514913, 'Torronsuon kansallispuisto'],
-          [606226, 'Syötteen kansallispuisto']
+          [606226, 'Syötteen kansallispuisto'],
+          [606182, 'Etelä-Konneveden kansallispuisto'],
+          [606252, 'Hossan kansallispuisto'],
+          [606196, 'Lauhanvuoren kansallispuisto'],
+          [606197, 'Lemmenjoen kansallispuisto'],
+          [606200, 'Linnansaaren kansallispuisto'],
+          [606201, 'Patvinsuon kansallispuisto'],
+          [606242, 'Pyhä-Luoston kansallispuisto'],
+          [606215, 'Urho Kekkosen kansallispuisto'],
+          [606253, 'Helvetinjärven kansallispuisto']
         ] as const)
       : [];
     const names = [
@@ -1365,6 +1374,27 @@ describe('manual catalog imports', () => {
         type: { slug: 'cultural-history-area' }
       });
     }
+  });
+
+  it('seeds visitor guidance on import and preserves existing guidance on reimport', async () => {
+    const { database } = testDatabase;
+    await importSpecialParkParents(true);
+    const includeSlugs = ['ravadaskongas'];
+
+    await importSpecialParks({ database, includeSlugs });
+    const imported = await getParkBySlugIncludingRemoved(database, 'ravadaskongas');
+    expect(imported?.description).toContain('vain merkityillä reiteillä');
+
+    const editedDescription = 'Tarkista reitin kunto ennen lähtöä.';
+    await database
+      .update(parks)
+      .set({ description: editedDescription })
+      .where(eq(parks.slug, 'ravadaskongas'));
+    await importSpecialParks({ database, includeSlugs });
+
+    await expect(getParkBySlugIncludingRemoved(database, 'ravadaskongas')).resolves.toMatchObject({
+      description: editedDescription
+    });
   });
 
   it('imports all special parks with correct metadata', async () => {

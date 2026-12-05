@@ -672,7 +672,9 @@ areas stay in history.
 Curated special areas can set `initialParentSlug` to create a specific parent
 link on their first import, including when their boundary does not meet the
 automatic overlap threshold. Import the active parent first. Later special-area
-imports preserve admin link changes.
+imports preserve admin link changes. A special park can also set
+`initialDescription` to seed visitor guidance on insert. Reimports preserve the
+stored description so they respect edits made in admin.
 
 Production Migration applies links to existing records when it installs the
 exclusion migration. To repeat this operation in production, run that workflow

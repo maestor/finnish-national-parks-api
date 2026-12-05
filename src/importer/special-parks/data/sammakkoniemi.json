@@ -1,0 +1,119 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Sammakkoniemi",
+    "display_name": "Sammakkoniemi",
+    "initial_parent_slug": "linnansaaren-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Shore grounds fitted to Ranta10 and the orthophoto clearing. The adjoining main landing is included with a narrow pier apron. The western pier and Linnansaaren torppa are access context.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/linnansaarifin.pdf#page=2",
+    "source_feature_ids": ["Ranta10_Jarvi.208565"],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.208565",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.208565",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "04.211.1.001",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Leirintäalue",
+        "coordinates": [28.5167861, 62.1018123]
+      },
+      {
+        "name": "Laituri",
+        "coordinates": [28.5182773, 62.1012363]
+      },
+      {
+        "name": "Erillinen länsilaituri",
+        "coordinates": [28.5127187, 62.0999337]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus park map",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/linnansaarifin.pdf#page=2"
+      },
+      {
+        "title": "Campsite facilities",
+        "url": "https://www.oravivillage.com/en/linnansaari-national-park/services-on-linnansaari-island/"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [578858.5, 6886059.8, 579538.5, 6886739.8]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 22441.92
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [28.516603084, 62.10249605],
+            [28.515964677, 62.102757431],
+            [28.515692683, 62.102963917],
+            [28.515501293, 62.102609879],
+            [28.515440633, 62.102264583],
+            [28.515359794, 62.101950034],
+            [28.515563628, 62.101683243],
+            [28.515306126, 62.101309578],
+            [28.515552346, 62.101021972],
+            [28.515930803, 62.100773617],
+            [28.516449931, 62.100707974],
+            [28.516536307, 62.100760545],
+            [28.516665116, 62.100801107],
+            [28.516792167, 62.100824134],
+            [28.516908704, 62.100825638],
+            [28.517038538, 62.100845287],
+            [28.517142629, 62.100871796],
+            [28.517228212, 62.100908488],
+            [28.517416695, 62.100911025],
+            [28.517500933, 62.100951098],
+            [28.517488914, 62.100997655],
+            [28.517539529, 62.101082358],
+            [28.517619115, 62.101178384],
+            [28.517662745, 62.101215777],
+            [28.517674821, 62.101236943],
+            [28.518231372, 62.101185922],
+            [28.518291395, 62.10108351],
+            [28.518575558, 62.101121092],
+            [28.518587252, 62.101354996],
+            [28.518305121, 62.101358093],
+            [28.518258158, 62.101287381],
+            [28.517734996, 62.101342411],
+            [28.517787821, 62.101434998],
+            [28.517803067, 62.10174009],
+            [28.517891601, 62.101840233],
+            [28.517869883, 62.101847246],
+            [28.517664942, 62.101956668],
+            [28.517576219, 62.10205008],
+            [28.51740651, 62.10212294],
+            [28.517275648, 62.102196315],
+            [28.5172283, 62.102255171],
+            [28.5170492, 62.102297827],
+            [28.516603084, 62.10249605]
+          ]
+        ]
+      }
+    }
+  ]
+}

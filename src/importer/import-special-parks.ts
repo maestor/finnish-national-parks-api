@@ -556,6 +556,7 @@ export const importSpecialParks = async ({
         boundaryGeojson,
         catalogStatus: 'active',
         createdAt: importedAt,
+        description: config.initialDescription ?? null,
         displayTypeName: config.displayTypeName,
         establishmentYear: metadata.establishmentYear,
         hasMagnet: hasMagnetByDefaultForTypeSlug(parkType.slug),

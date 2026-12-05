@@ -1,0 +1,106 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Jyrävä",
+    "display_name": "Jyrävä",
+    "initial_parent_slug": "oulangan-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "The Kitkajoki reach is cut above the falls and below the immediate pool. The traced landward edges follow the cliff breaks and include the south-bank viewing path. Siilastupa is shown as context.",
+    "stored_parent_overlap_pct": 66.86,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/oulanka-js.pdf#page=9",
+    "source_feature_ids": ["Ranta10_Aluemainen_joki.10876"],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Aluemainen_joki.10876",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Aluemainen_joki&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Aluemainen_joki.10876",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "muutospvm": "2020-11-17Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Jyrävän putous",
+        "coordinates": [29.4335197, 66.2547837]
+      },
+      {
+        "name": "Näköalakohta reitillä",
+        "coordinates": [29.4337714, 66.2543417]
+      },
+      {
+        "name": "Siilastupa",
+        "coordinates": [29.437481, 66.2540736]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus park map and rules",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/oulanka-js.pdf#page=9"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [608981.3, 7350149.3, 609591.3, 7350759.3]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 41150.05
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [29.432891023, 66.255541968],
+            [29.432406867, 66.255686453],
+            [29.43202695, 66.255738039],
+            [29.431853935, 66.255366067],
+            [29.431769884, 66.255185358],
+            [29.43177179, 66.255152766],
+            [29.431786976, 66.254893046],
+            [29.432177182, 66.25471353],
+            [29.432666595, 66.254623721],
+            [29.433198578, 66.254505864],
+            [29.433699156, 66.254297234],
+            [29.433954588, 66.254128953],
+            [29.434366492, 66.253939964],
+            [29.435074012, 66.253764589],
+            [29.435669657, 66.253837378],
+            [29.436108161, 66.253964724],
+            [29.43641502, 66.254053837],
+            [29.436826602, 66.254330293],
+            [29.437091135, 66.254458286],
+            [29.437301606, 66.25456012],
+            [29.437621022, 66.254819769],
+            [29.437804449, 66.255155873],
+            [29.437720038, 66.255134744],
+            [29.437734484, 66.255353587],
+            [29.43781966, 66.255376833],
+            [29.437823607, 66.255510194],
+            [29.437466606, 66.25579872],
+            [29.436915532, 66.255953396],
+            [29.436345962, 66.255916707],
+            [29.435558851, 66.255737408],
+            [29.435003095, 66.255609233],
+            [29.434415061, 66.255381172],
+            [29.433843748, 66.255326248],
+            [29.433465598, 66.255396063],
+            [29.432891023, 66.255541968]
+          ]
+        ]
+      }
+    }
+  ]
+}

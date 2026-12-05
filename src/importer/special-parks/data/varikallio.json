@@ -1,0 +1,71 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Värikallio",
+    "display_name": "Värikallio",
+    "initial_parent_slug": "hossan-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "source feature",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Complete source feature in the scope described in the plan.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.kyppi.fi/vark.aspx?id=777010100",
+    "source_feature_ids": ["vark_alueet.464"],
+    "source_features": [
+      {
+        "feature_id": "vark_alueet.464",
+        "url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Avark_alueet&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=vark_alueet.464",
+        "publisher": "Museovirasto",
+        "attribution": "Museovirasto",
+        "dataset": "VARK",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "VARK_ID": 100921,
+        "Mj_tunnus": "777010100"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Katselulava",
+        "coordinates": [29.3032226, 65.5142089]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "VARK site",
+        "url": "https://www.kyppi.fi/vark.aspx?id=777010100"
+      },
+      {
+        "title": "Metsähallitus rock-art guide",
+        "url": "https://www.luontoon.fi/fi/artikkelit/kalliomaalaukset-suomessa"
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 746.69
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [29.302786308, 65.514399569],
+              [29.302564084, 65.51442044],
+              [29.30233794, 65.514390937],
+              [29.302224632, 65.514285311],
+              [29.302306281, 65.514193692],
+              [29.302529354, 65.514139953],
+              [29.302803129, 65.514167476],
+              [29.302896373, 65.514233647],
+              [29.302920642, 65.514312527],
+              [29.302786308, 65.514399569]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}

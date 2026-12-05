@@ -1,0 +1,123 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Ravadasköngäs",
+    "display_name": "Ravadasköngäs",
+    "initial_parent_slug": "lemmenjoen-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "The river reach starts above the falls and ends at the Ravadasjärvi mouth. The rough land edges follow the gorge contours and include the signed viewpoint and footbridge. Stay on marked trails in the restricted area.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://www.luontoon.fi/fi/kohteet/lemmenjoen-kansallispuisto/ohjeet-ja-saannot",
+    "source_feature_ids": ["Ranta10_Aluemainen_joki.16425", "Ranta10_Jarvi.205163"],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Aluemainen_joki.16425",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Aluemainen_joki&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Aluemainen_joki.16425",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "muutospvm": "2020-11-17Z"
+      },
+      {
+        "feature_id": "Ranta10_Jarvi.205163",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.205163",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "71.821.1.001",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Yläkosken rajaus",
+        "coordinates": [25.9508846, 68.68414]
+      },
+      {
+        "name": "Merkitty katselupaikka",
+        "coordinates": [25.9577368, 68.6836853]
+      },
+      {
+        "name": "Suu ja silta",
+        "coordinates": [25.9611574, 68.6831525]
+      },
+      {
+        "name": "Ravadasjärven tuvat",
+        "coordinates": [25.9666461, 68.6877024]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus park map",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/03/lemmenjokifin.pdf#page=2"
+      },
+      {
+        "title": "Park rules",
+        "url": "https://www.luontoon.fi/fi/kohteet/lemmenjoen-kansallispuisto/ohjeet-ja-saannot"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [457254.9, 7618999.3, 458204.9, 7619949.3]
+    },
+    "visitor_description_fi": "Ravadaskönkään putouksia voi katsella merkityltä reitiltä. Rajoitusalueella saa liikkua vain merkityillä reiteillä."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 59125.03
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.95351821, 68.684582411],
+            [25.951252165, 68.684625174],
+            [25.950445983, 68.68433613],
+            [25.950583697, 68.683896723],
+            [25.952070548, 68.683820736],
+            [25.953405948, 68.683644384],
+            [25.953491646, 68.683644914],
+            [25.954732705, 68.683652594],
+            [25.955801581, 68.683514244],
+            [25.955801581, 68.683514244],
+            [25.955989368, 68.683489937],
+            [25.956019192, 68.683485225],
+            [25.957287019, 68.683284918],
+            [25.95823015, 68.683148713],
+            [25.95913821, 68.682927076],
+            [25.959666608, 68.682475866],
+            [25.960997254, 68.68239884],
+            [25.961878909, 68.682745105],
+            [25.962449737, 68.683061053],
+            [25.962752598, 68.683472911],
+            [25.962774263, 68.683502373],
+            [25.962963793, 68.683760105],
+            [25.96282369, 68.684256314],
+            [25.962036635, 68.684393502],
+            [25.96142412, 68.684134104],
+            [25.960334769, 68.684056397],
+            [25.95947164, 68.6841505],
+            [25.95856882, 68.684258555],
+            [25.957555536, 68.684223905],
+            [25.956344489, 68.684244836],
+            [25.955013055, 68.684336023],
+            [25.95351821, 68.684582411]
+          ]
+        ]
+      }
+    }
+  ]
+}

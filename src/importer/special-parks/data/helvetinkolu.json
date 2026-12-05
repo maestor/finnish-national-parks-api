@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Helvetinkolu",
+    "display_name": "Helvetinkolu",
+    "initial_parent_slug": "helvetinjarven-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Trace of the cleft and adjacent rock and hut grounds from MML contours and the management map. The lower edge follows the Iso Helvetinjärvi shoreline.",
+    "stored_parent_overlap_pct": 100.0,
+    "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/09/c182.pdf#page=102",
+    "source_feature_ids": ["Ranta10_Jarvi.5380"],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.5380",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.5380",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "35.414.1.012",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Päivätupa",
+        "coordinates": [23.8285971, 62.0543639]
+      },
+      {
+        "name": "Ylempi katselupaikka",
+        "coordinates": [23.8293206, 62.0547687]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus management plan and visitor map",
+        "url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/09/c182.pdf#page=102"
+      },
+      {
+        "title": "Helvetinkolu visitor facility",
+        "url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/helvetinkolu-tulentekopaikka-tulentekopaikka-18604"
+      }
+    ],
+    "topographic_reference": {
+      "publisher": "Maanmittauslaitos",
+      "attribution": "National Land Survey of Finland",
+      "dataset": "Maastokartta and orthophotos",
+      "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "review_bbox_epsg3067": [334102.1, 6884045.0, 334582.1, 6884525.0]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 11104.67
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.828146018, 62.054871056],
+            [23.828036177, 62.054770071],
+            [23.828062446, 62.054734743],
+            [23.82821508, 62.054658333],
+            [23.828248315, 62.054604441],
+            [23.828138239, 62.054577583],
+            [23.828037812, 62.054566429],
+            [23.827956309, 62.054510367],
+            [23.827941668, 62.05444528],
+            [23.828051245, 62.054359915],
+            [23.828194358, 62.054288001],
+            [23.828433104, 62.054229482],
+            [23.828695936, 62.054213582],
+            [23.828925375, 62.054206694],
+            [23.829255169, 62.054197494],
+            [23.829537176, 62.054190564],
+            [23.82976664, 62.054190411],
+            [23.829881732, 62.05417485],
+            [23.829980754, 62.054144488],
+            [23.830541917, 62.054070784],
+            [23.830759123, 62.054190768],
+            [23.830761697, 62.054313013],
+            [23.830474742, 62.054421423],
+            [23.830383406, 62.054563074],
+            [23.830706813, 62.054692684],
+            [23.83062926, 62.054849026],
+            [23.830315481, 62.054920883],
+            [23.829599661, 62.054882884],
+            [23.829280645, 62.055004931],
+            [23.828818568, 62.055030254],
+            [23.828629676, 62.054932479],
+            [23.828350934, 62.054962013],
+            [23.828146018, 62.054871056]
+          ]
+        ]
+      }
+    }
+  ]
+}

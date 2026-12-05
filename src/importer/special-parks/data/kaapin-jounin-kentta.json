@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Kaapin Jounin kenttä",
+    "display_name": "Kaapin Jounin kenttä",
+    "initial_parent_slug": "lemmenjoen-kansallispuisto",
+    "retrieved_at": "2026-12-05",
+    "geometry_kind": "source feature",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Complete source feature in the scope described in the plan.",
+    "stored_parent_overlap_pct": 88.74,
+    "visitor_url": "https://www.luontoon.fi/fi/artikkelit/kaapin-jounin-kentta-saamelaisen-suvun-vanha-asuinpaikka",
+    "source_feature_ids": ["rky_alue.1765"],
+    "source_features": [
+      {
+        "feature_id": "rky_alue.1765",
+        "url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=rky_alue.1765",
+        "publisher": "Museovirasto",
+        "attribution": "Museovirasto",
+        "dataset": "RKY",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "ID": 5214,
+        "nimi": "Kaapin Jouni"
+      }
+    ],
+    "review_anchors": [
+      {
+        "name": "Asuinkenttä",
+        "coordinates": [26.1984238, 68.7598994]
+      },
+      {
+        "name": "Rantautuminen",
+        "coordinates": [26.1994829, 68.7592873]
+      },
+      {
+        "name": "Merkitty lähestyminen",
+        "coordinates": [26.1942076, 68.7603037]
+      }
+    ],
+    "visitor_references": [
+      {
+        "title": "Metsähallitus homestead guide",
+        "url": "https://www.luontoon.fi/fi/artikkelit/kaapin-jounin-kentta-saamelaisen-suvun-vanha-asuinpaikka"
+      },
+      {
+        "title": "RKY register",
+        "url": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5214"
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 63415.9
+      },
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [26.194697086, 68.760400808],
+              [26.193948974, 68.759670696],
+              [26.196515306, 68.758547223],
+              [26.200634168, 68.759195597],
+              [26.202230474, 68.75975875],
+              [26.202729429, 68.760402191],
+              [26.201165788, 68.760803931],
+              [26.199099733, 68.761130018],
+              [26.194697086, 68.760400808]
+            ]
+          ]
+        ]
+      }
+    }
+  ]
+}
