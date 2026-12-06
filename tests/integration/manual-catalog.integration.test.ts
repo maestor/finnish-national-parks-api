@@ -3238,6 +3238,33 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('imports Karhusaari in Espoo with the Karhusaarenpuisto boundary', async () => {
+    await importSpecialParks({
+      database: testDatabase.database,
+      includeSlugs: ['karhusaari-espoo']
+    });
+
+    const park = await getParkBySlug(testDatabase.database, 'karhusaari-espoo');
+    expect(park).toMatchObject({
+      address: 'Karhusaarenpiha 5, 02100 Espoo',
+      areaKm2: 0.13,
+      name: 'Karhusaari',
+      parkUrl: 'https://www.espoo.fi/fi/liikunta-ja-luonto/koe-karhusaari',
+      type: { slug: 'outdoor-recreation-area' }
+    });
+
+    const features = park?.boundaryGeoJson?.features;
+    expect(features).toHaveLength(1);
+    const geometry = features?.[0]?.geometry;
+    expect(geometry?.type).toBe('Polygon');
+    if (geometry?.type === 'Polygon') {
+      expect(geometry.coordinates).toHaveLength(1);
+      expect(geometry.coordinates[0]).toHaveLength(186);
+      expect(geometry.coordinates[0]?.[0]).toEqual([24.8198441, 60.1691271]);
+      expect(geometry.coordinates[0]?.at(-1)).toEqual([24.8198441, 60.1691271]);
+    }
+  });
+
   it('can import Tammion saaristokylä without the Kuorsalo sibling geometry', async () => {
     const result = await importSpecialParks({
       database: testDatabase.database,

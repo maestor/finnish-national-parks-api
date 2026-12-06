@@ -763,6 +763,20 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Karhusaarenpiha 5',
+    parkUrl: 'https://www.espoo.fi/fi/liikunta-ja-luonto/koe-karhusaari',
+    name: 'Karhusaari',
+    parkTypeSlug: 'outdoor-recreation-area',
+    postalCode: '02100',
+    postalOffice: 'Espoo',
+    responseShapeVersion: 'manual-osm-park-boundary-v1',
+    slug: 'karhusaari-espoo',
+    sourceUrl: 'special://karhusaari-espoo',
+    syntheticLipasId: 9_002_687
+  },
+  {
+    displayTypeName: null,
     locationLabel: 'Niinisaarentie',
     parkUrl: 'https://vihreatsylit.fi/vuosaarenhuippu/',
     name: 'Vuosaarenhuippu',
