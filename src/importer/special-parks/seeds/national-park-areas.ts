@@ -13,7 +13,10 @@ type NationalParkAreaSeed = Pick<
   | 'slug'
   | 'syntheticLipasId'
   | 'retiredSyntheticLipasId'
-> & { initialParentSlug: string };
+> &
+  Partial<Pick<SpecialParkConfig, 'locationLabel' | 'postalCode' | 'postalOffice'>> & {
+    initialParentSlug: string;
+  };
 
 export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
@@ -694,6 +697,53 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     syntheticLipasId: 9002682,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Kallioalue'
+  },
+  {
+    name: 'Håkansbölen louhos',
+    slug: 'hakansbolen-louhos',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl:
+      'https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000001621',
+    syntheticLipasId: 9002683,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Kalkkilouhos',
+    markerPoint: { lat: 60.29345391, lon: 25.14709499 }
+  },
+  {
+    name: 'Byabäckenin laakso',
+    slug: 'byabackenin-laakso',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/sipoonkorven-kansallispuisto/luonto',
+    syntheticLipasId: 9002684,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Perinnemaisema',
+    initialDescription:
+      'Byabäckenin purolaaksossa on peltoja, laidunniittyjä ja hakamaita. Karttarajaus on suuntaa antava. Kulje merkityillä reiteillä ja vältä viljelyksiä.'
+  },
+  {
+    name: 'Korvenportti',
+    slug: 'korvenportti',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl: 'https://www.sipoo.fi/fi/visit-sipoo/korvenportti/',
+    syntheticLipasId: 9002685,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Sisääntuloportti',
+    locationLabel: 'Knutersintie 256',
+    postalCode: '04130',
+    postalOffice: 'Sipoo'
+  },
+  {
+    name: 'Knutersin portti',
+    slug: 'knutersin-portti',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/knutersin-portti-pysakointialue-pysakointi-193537',
+    syntheticLipasId: 9002686,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Sisääntuloportti',
+    locationLabel: 'Knutersintie 667',
+    postalCode: '00890',
+    postalOffice: 'Helsinki'
   }
 ];
 
@@ -709,9 +759,9 @@ export const nationalParkAreaConfigs: SpecialParkConfig[] = nationalParkAreaSeed
 
     return { areaKm2: Math.round(totalAreaM2 / 100) / 10_000, establishmentYear: null };
   },
-  locationLabel: seed.name,
-  postalCode: null,
-  postalOffice: null,
+  locationLabel: seed.locationLabel ?? seed.name,
+  postalCode: seed.postalCode ?? null,
+  postalOffice: seed.postalOffice ?? null,
   responseShapeVersion: 'national-park-area-v1',
   sourceUrl: `special://${seed.slug}`
 }));

@@ -1297,17 +1297,20 @@ describe('manual catalog imports', () => {
   it('links full national park visitor areas to their curated parents on import and rerun', async () => {
     const { database } = testDatabase;
     await importSpecialParkParents(true);
-    const includeSlugs = ['jussaro', 'tervajarvi', 'stortrask-jarvi', 'ukko-koli'];
-
-    await importSpecialParks({ database, includeSlugs });
-    await importSpecialParks({ database, includeSlugs });
-
-    for (const [slug, name, parentSlug] of [
+    const expectedAreas = [
       ['jussaro', 'Jussarö', 'tammisaaren-saariston-kansallispuisto'],
       ['tervajarvi', 'Tervajärvi', 'repoveden-kansallispuisto'],
       ['stortrask-jarvi', 'Storträsk', 'sipoonkorven-kansallispuisto'],
-      ['ukko-koli', 'Ukko-Koli', 'kolin-kansallispuisto']
-    ] as const) {
+      ['ukko-koli', 'Ukko-Koli', 'kolin-kansallispuisto'],
+      ['korvenportti', 'Korvenportti', 'sipoonkorven-kansallispuisto'],
+      ['knutersin-portti', 'Knutersin portti', 'sipoonkorven-kansallispuisto']
+    ] as const;
+    const includeSlugs = expectedAreas.map(([slug]) => slug);
+
+    await importSpecialParks({ database, includeSlugs });
+    await importSpecialParks({ database, includeSlugs });
+
+    for (const [slug, name, parentSlug] of expectedAreas) {
       const parent = await findParkForAreaLinks(database, parentSlug);
       const areas = await listPublicParkAreas(database, parent!.id);
       expect(areas.filter((area) => area.slug === slug)).toEqual([
