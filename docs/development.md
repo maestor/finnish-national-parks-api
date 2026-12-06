@@ -29,7 +29,7 @@ Use [Clean Code for TypeScript](../.agents/skills/clean-code-typescript/SKILL.md
 
 ## Runtime Requirements
 
-- Node.js 24 or newer.
+- Node.js 26.x. GitHub Actions uses the same `.nvmrc` as local development.
 
 ## Backfill Park Featured Images
 
@@ -476,7 +476,7 @@ One continuously requested marker on a warm instance costs up to 168 FMI calls i
 The production target is Vercel Functions plus Turso. This repository uses Vercel's Hono zero-config deployment shape through `src/index.ts`, including the direct `hono` import Vercel looks for in a recognized entry file.
 This is intentionally a narrow contract: `src/index.ts` is the one place that should advertise Hono to Vercel, while `src/app.ts` stays framework-agnostic enough to avoid entrypoint mis-detection.
 
-`package.json` pins Vercel to Node.js 24.x. Vercel invokes TypeScript 7 with a temporary config outside the checkout that extends `tsconfig.json`. Keep `typeRoots` relative to the repository config so the compiler can resolve the explicitly listed Node and Vitest types during deployment.
+`package.json` pins Vercel to Node.js 26.x. Vercel invokes TypeScript 7 with a temporary config outside the checkout that extends `tsconfig.json`. Keep `typeRoots` relative to the repository config so the compiler can resolve the explicitly listed Node and Vitest types during deployment.
 
 ### Vercel Deployment Checklist
 

@@ -15,7 +15,7 @@ The API imports selected park and outdoor-area data from the open LIPAS API into
 
 ## Stack
 
-- Node.js 24, TypeScript 7 for type checking, and `tsx` for the local server and CLIs.
+- Node.js 26.x, TypeScript 7 for type checking, and `tsx` for the local server and CLIs.
 - Hono for HTTP routing.
 - Zod and OpenAPI for API contracts.
 - Drizzle ORM with `@libsql/client`.
@@ -27,6 +27,8 @@ The API imports selected park and outdoor-area data from the open LIPAS API into
 - Local long-running server entrypoint: `src/local-server.ts`.
 
 ## Setup
+
+With nvm, run `nvm install` and `nvm use` to select the version in `.nvmrc`.
 
 ```sh
 npm install
