@@ -12,6 +12,7 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "allowSyntheticDefaultImports": true,
+    "typeRoots": ["./node_modules/@types", "./node_modules"],
     "types": ["node", "vitest/globals"]
   },
   "include": ["src", "tests", "vitest.config.ts"]
