@@ -3265,6 +3265,32 @@ describe('manual catalog imports', () => {
     }
   });
 
+  it('imports Haagan alppiruusupuisto as an outdoor recreation area', async () => {
+    await importSpecialParks({
+      database: testDatabase.database,
+      includeSlugs: ['haagan-alppiruusupuisto']
+    });
+
+    const park = await getParkBySlug(testDatabase.database, 'haagan-alppiruusupuisto');
+    expect(park).toMatchObject({
+      address: 'Laajasuontie 40, 00320 Helsinki',
+      areaKm2: 0.08,
+      name: 'Haagan alppiruusupuisto',
+      type: { slug: 'outdoor-recreation-area' }
+    });
+
+    const features = park?.boundaryGeoJson?.features;
+    expect(features).toHaveLength(1);
+    const geometry = features?.[0]?.geometry;
+    expect(geometry?.type).toBe('Polygon');
+    if (geometry?.type === 'Polygon') {
+      expect(geometry.coordinates).toHaveLength(1);
+      expect(geometry.coordinates[0]).toHaveLength(32);
+      expect(geometry.coordinates[0]?.[0]).toEqual([24.8915089, 60.2243488]);
+      expect(geometry.coordinates[0]?.at(-1)).toEqual([24.8915089, 60.2243488]);
+    }
+  });
+
   it('can import Tammion saaristokylä without the Kuorsalo sibling geometry', async () => {
     const result = await importSpecialParks({
       database: testDatabase.database,
