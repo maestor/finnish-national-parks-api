@@ -25,32 +25,45 @@ describe('health endpoint', () => {
     });
   });
 
-  it('exposes the OpenAPI document', async () => {
+  it('exposes the OpenAPI 3.1 document with JSON Schema nullability', async () => {
     const response = await createApp({
       database: testDatabase.database,
       storage: createMemoryStorage()
     }).request('/openapi.json');
-    const document = (await response.json()) as {
-      paths: Record<
-        string,
-        {
-          post?: {
-            responses?: Record<string, unknown>;
-          };
-        }
-      >;
-    };
+    const document: unknown = await response.json();
     const serialized = JSON.stringify(document);
 
     expect(response.status).toBe(200);
-    expect(document.paths['/health']).toBeDefined();
+    expect(document).toMatchObject({
+      paths: {
+        '/health': { get: expect.any(Object) },
+        '/api/admin/parks/{slug}/subarea-candidates': {
+          get: {
+            responses: {
+              '200': {
+                content: {
+                  'application/json': {
+                    schema: {
+                      properties: {
+                        nextOffset: { type: ['integer', 'null'] }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        '/api/visits/{id}/images/complete': {
+          post: { responses: { '200': expect.any(Object) } }
+        },
+        '/api/trip-stops/{id}/images/complete': {
+          post: { responses: { '200': expect.any(Object) } }
+        }
+      }
+    });
+    expect(document).toHaveProperty('openapi', '3.1.2');
     expect(serialized).toContain('hasMagnet');
-    expect(
-      document.paths['/api/visits/{id}/images/complete']?.post?.responses?.['200']
-    ).toBeDefined();
-    expect(
-      document.paths['/api/trip-stops/{id}/images/complete']?.post?.responses?.['200']
-    ).toBeDefined();
   });
 
   it('returns safe 500 for unhandled errors without leaking stack traces', async () => {

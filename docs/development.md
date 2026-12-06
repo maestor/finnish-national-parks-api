@@ -374,7 +374,9 @@ migrations 0054 and 0055 and the additive API before the UI. Expire the relevant
 member, visit and trip caches through authenticated UI revalidation after
 membership, assignment or name changes.
 
-The API uses Zod schemas as the contract source of truth with OpenAPI exposed at `GET /openapi.json`.
+The API uses Zod schemas as the contract source of truth. `GET /openapi.json` serves
+OpenAPI 3.1.2 through Hono's `doc31()` generator so the published schemas use
+OpenAPI 3.1 semantics, including JSON Schema null types and tuple items.
 
 Key route behavior:
 

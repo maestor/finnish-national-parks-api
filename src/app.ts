@@ -3957,8 +3957,8 @@ export const createApp = ({
     }
   }
 
-  app.doc('/openapi.json', {
-    openapi: '3.1.0',
+  app.doc31('/openapi.json', {
+    openapi: '3.1.2',
     info: {
       title: 'Finnish National Parks API',
       version: '0.1.0'
