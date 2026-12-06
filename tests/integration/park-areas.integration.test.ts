@@ -587,6 +587,11 @@ it('updates the parent map and trip visit labels when a hidden linked area is re
   const itinerary = await app.request(`/api/trips/slug/${trip.slug}`);
   expect(itinerary.status).toBe(200);
   expect(await itinerary.json()).toMatchObject({ itinerary: [{ visit: { areas: expected } }] });
+  const adminItinerary = await app.request(`/api/admin/trips/${trip.id}`, { headers });
+  expect(adminItinerary.status).toBe(200);
+  expect(await adminItinerary.json()).toMatchObject({
+    itinerary: [{ visit: { areas: expected } }]
+  });
   const withoutBoundary = await (await app.request(`/api/parks/${main}`)).json();
   expect(withoutBoundary).not.toHaveProperty('linkedAreas');
   expect(await (await app.request(`/api/parks/${main}?includeBoundary=true`)).json()).toMatchObject(

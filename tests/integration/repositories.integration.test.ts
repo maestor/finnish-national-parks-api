@@ -485,7 +485,8 @@ describe('repositories', () => {
 
   it('updates locations on route-relevant visits and invalidates their route cache', async () => {
     const trip = await createTrip(testDatabase.database, {
-      name: 'Location update trip'
+      name: 'Location update trip',
+      startingPoint: { coordinate: { lat: 60.1699, lon: 24.9384 }, label: 'Helsinki' }
     });
     const visit = await createVisit(testDatabase.database, 'akasmannyn-kansallispuisto', {
       location: {
@@ -497,12 +498,43 @@ describe('repositories', () => {
       visitedOn: '2026-04-13'
     });
 
+    const route = {
+      fingerprint: 'route-fingerprint',
+      routeJson: JSON.stringify({ distanceMeters: 1 }),
+      tripId: trip.id,
+      updatedAt: '2026-05-01T10:00:00.000Z'
+    };
+    await testDatabase.database.insert(tripRoutes).values(route);
+    const cachedRoutes = () =>
+      testDatabase.database.select().from(tripRoutes).where(eq(tripRoutes.tripId, trip.id));
+
+    const relabeledTrip = await updateTrip(testDatabase.database, trip.id, {
+      startingPoint: { coordinate: { lat: 60.1699, lon: 24.9384 }, label: 'Helsingin keskusta' }
+    });
+    expect(relabeledTrip?.startingPoint?.label).toBe('Helsingin keskusta');
+    expect(await cachedRoutes()).toMatchObject([route]);
+    await updateVisit(testDatabase.database, visit.id, {
+      location: { lat: 60.3141, lon: 24.2718 }
+    });
+    expect(await cachedRoutes()).toMatchObject([route]);
+    const clearedVisit = await updateVisit(testDatabase.database, visit.id, { location: null });
+    expect(clearedVisit?.location).toBeNull();
+    expect(await cachedRoutes()).toEqual([]);
+    const clearedTrip = await updateTrip(testDatabase.database, trip.id, { startingPoint: null });
+    expect(clearedTrip?.startingPoint).toBeNull();
+    await testDatabase.database.insert(tripRoutes).values(route);
+    await updateTrip(testDatabase.database, trip.id, { startingPoint: null });
+    expect(await cachedRoutes()).toMatchObject([route]);
+    await updateVisit(testDatabase.database, visit.id, { location: null });
+    expect(await cachedRoutes()).toMatchObject([route]);
+
     const latitudeUpdate = await updateVisit(testDatabase.database, visit.id, {
       location: {
         lat: 60.3142,
         lon: 24.2718
       }
     });
+    expect(await cachedRoutes()).toEqual([]);
     const longitudeUpdate = await updateVisit(testDatabase.database, visit.id, {
       location: {
         lat: 60.3142,

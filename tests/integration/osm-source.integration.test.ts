@@ -154,7 +154,8 @@ describe('OSM source acquisition', () => {
       },
       { type: 'relation', id: 3, tags: { type: 'route', route: 'bicycle', name: 'Pyörä' } },
       { type: 'relation', id: 4, tags: { type: 'route', route: 'foot' } },
-      { type: 'relation', id: 5, tags: { type: 'route', route: 'foot', name: 'Rajat puuttuvat' } }
+      { type: 'relation', id: 5, tags: { type: 'route', route: 'foot', name: 'Rajat puuttuvat' } },
+      { type: 'relation', id: 6, tags: { type: 'route', name: 'Reittityyppi puuttuu' } }
     ];
     const members = [
       {
@@ -181,11 +182,15 @@ describe('OSM source acquisition', () => {
       },
       { type: 'relation', id: 5, members: [] }
     ];
-    let calls = 0;
+    const fetchSource = vi
+      .fn<(query: string) => Promise<unknown>>()
+      .mockResolvedValueOnce({ osm3s, elements: roots })
+      .mockResolvedValueOnce({ osm3s, elements: members });
     const result = await fetchOsmTrailSnapshot({
       areas: [{ minLon: 24, minLat: 60, maxLon: 27, maxLat: 63 }],
-      fetchSource: async () => ({ osm3s, elements: ++calls === 1 ? roots : members })
+      fetchSource
     });
+    expect(fetchSource.mock.calls[1]?.[0]).toContain('rel(id:1,5)');
     expect(result.snapshot.routes).toMatchObject([
       { id: 1, name: 'Polku', reportedLengthKm: 1.2, aliases: ['Trail', 'Polku', 'A', 'B'] }
     ]);

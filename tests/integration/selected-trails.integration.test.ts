@@ -13,6 +13,8 @@ import {
   parkVisits,
   publicDataVersions,
   trailAreaLinks,
+  trailMergeGroups,
+  trailMergeMembers,
   visitImages
 } from '../../src/db/schema.js';
 import {
@@ -778,6 +780,47 @@ describe('selected trail batch', () => {
     });
     await expect(importSelectedTrails({ database: db.database, dryRun: true })).rejects.toThrow(
       'Conflicting source trail'
+    );
+    expect(await db.database.select().from(curatedTrailSources)).toEqual([]);
+  });
+
+  it('refuses to replace an active OSM relation that is already a canonical merged trail', async () => {
+    const selection = manifest.selections.find((item) => item.osmRelationId !== null)!;
+    const area = (await db.database.select().from(parks))[0]!;
+    const { id: _id, ...park } = area;
+    const [canonical, member] = await db.database
+      .insert(parks)
+      .values([
+        {
+          ...park,
+          slug: 'canonical-trail',
+          lipasId: -501,
+          managedByLipasImport: false,
+          typeId: 4405
+        },
+        { ...park, slug: 'merged-member', lipasId: -502, managedByLipasImport: false, typeId: 4405 }
+      ])
+      .returning();
+    const sourceTimestamp = '2026-01-01T00:00:00Z';
+    await db.database.insert(osmTrailSources).values({
+      trailId: canonical!.id,
+      relationId: selection.osmRelationId!,
+      sourceTimestamp
+    });
+    await db.database.insert(trailMergeGroups).values({
+      trailId: canonical!.id,
+      measuredLengthKm: 1,
+      createdAt: sourceTimestamp
+    });
+    await db.database.insert(trailMergeMembers).values({
+      trailId: member!.id,
+      canonicalTrailId: canonical!.id,
+      sourceGeometry: member!.boundaryGeojson,
+      sourceTimestamp
+    });
+
+    await expect(importSelectedTrails({ database: db.database })).rejects.toThrow(
+      `Conflicting source trail: ${selection.selectionKey}`
     );
     expect(await db.database.select().from(curatedTrailSources)).toEqual([]);
   });

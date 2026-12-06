@@ -1761,7 +1761,10 @@ export const createApp = ({
         listParkAreas(database, park.id),
         findVisitMainPark(database, park.id)
       ]);
-      return context.json({ trails, ...(areas.length ? { areas } : {}), mainPark }, 200);
+      return context.json(
+        { trails, ...(areas.length ? { areas } : {}), ...(mainPark ? { mainPark } : {}) },
+        200
+      );
     });
     app.openapi(listAreaTrailsRoute, async (context) => {
       try {
@@ -1994,7 +1997,11 @@ export const createApp = ({
           : null;
         const mainPark = await findVisitMainPark(database, record!.id);
         return context.json(
-          { ...park, featuredImage: featuredImage?.image ?? null, mainPark },
+          {
+            ...park,
+            featuredImage: featuredImage?.image ?? null,
+            ...(mainPark ? { mainPark } : {})
+          },
           200
         );
       } catch (error) {
