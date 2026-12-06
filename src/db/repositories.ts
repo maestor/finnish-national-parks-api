@@ -274,6 +274,8 @@ const listMediaUploadKeysForParent = async (
 };
 
 type PutVisitInput = {
+  additionalAreas?: string[] | undefined;
+  additionalTrails?: string[] | undefined;
   areaIds?: number[] | undefined;
   trailIds?: number[] | undefined;
   author?: string | null | undefined;
@@ -294,6 +296,8 @@ type PutVisitInput = {
 };
 
 type UpdateVisitInput = {
+  additionalAreas?: string[] | undefined;
+  additionalTrails?: string[] | undefined;
   areaIds?: number[] | undefined;
   trailIds?: number[] | undefined;
   author?: string | null | undefined;
@@ -537,7 +541,12 @@ export type TripArchiveCursor = {
 type TripStopRow = typeof tripStops.$inferSelect;
 type TripRouteWaypointRow = typeof tripRouteWaypoints.$inferSelect;
 
-type TripDetailVisitRow = {
+type VisitLocationRow = Pick<
+  typeof parkVisits.$inferSelect,
+  'additionalAreas' | 'additionalTrails' | 'route'
+>;
+
+type TripDetailVisitRow = VisitLocationRow & {
   author: string | null;
   createdAt: string;
   excludeFromRoute: boolean;
@@ -547,7 +556,6 @@ type TripDetailVisitRow = {
   note: string | null;
   parkName: string;
   parkSlug: string;
-  route: string | null;
   tripStopOrder: number;
   updatedAt: string;
   visitedOn: string;
@@ -642,7 +650,7 @@ type PublicVisitRow = {
   visitedOn: string;
 };
 
-type VisitTimelineRow = {
+type VisitTimelineRow = VisitLocationRow & {
   createdAt: string;
   displayTypeName: string | null;
   id: number;
@@ -650,7 +658,6 @@ type VisitTimelineRow = {
   parkHasMagnet: boolean;
   parkName: string;
   parkSlug: string;
-  route: string | null;
   tripId: number | null;
   tripName: string | null;
   tripSlug: string | null;
@@ -1456,7 +1463,26 @@ const toPublicTripStop = (row: TripStopRow, imageCount: number) => {
   };
 };
 
-const toTripItineraryVisitEntry = (row: TripDetailVisitRow, areas: AreaReference[] | undefined) => {
+const legacyVisitArea = (route: string | null | undefined) => {
+  const name = route?.trim();
+  return name ? [name] : [];
+};
+
+const toAdditionalVisitLocations = (row: VisitLocationRow) => {
+  const legacyArea = legacyVisitArea(row.route);
+  // An older API instance may still write route between migration and deployment.
+  const additionalAreas =
+    row.additionalAreas?.[0] === legacyArea[0]
+      ? (row.additionalAreas ?? [])
+      : [...legacyArea, ...(row.additionalAreas ?? []).slice(1)];
+  return { additionalAreas, additionalTrails: row.additionalTrails };
+};
+
+const toTripItineraryVisitEntry = (
+  row: TripDetailVisitRow,
+  areas: AreaReference[] | undefined,
+  trails: { id: number; name: string; slug: string }[]
+) => {
   return {
     kind: 'visit' as const,
     tripStopOrder: row.tripStopOrder,
@@ -1472,7 +1498,9 @@ const toTripItineraryVisitEntry = (row: TripDetailVisitRow, areas: AreaReference
         name: row.parkName,
         slug: row.parkSlug
       },
+      ...toAdditionalVisitLocations(row),
       route: row.route,
+      trails,
       updatedAt: row.updatedAt,
       visitedOn: row.visitedOn
     }
@@ -1507,6 +1535,7 @@ const toPublicTripItineraryVisitEntry = (
         slug: row.parkSlug,
         typeLabel: resolveTypeLabel(row)
       },
+      ...toAdditionalVisitLocations(row),
       route: row.route,
       trails,
       updatedAt: row.updatedAt,
@@ -1554,6 +1583,7 @@ const toVisit = (
     images,
     location: toOptionalMarkerPoint(row),
     note: row.note,
+    ...toAdditionalVisitLocations(row),
     route: row.route,
     trails,
     status: row.status,
@@ -2336,6 +2366,8 @@ const listTripDetailVisitRowsByTripId = async (
       note: parkVisits.note,
       parkName: parks.name,
       parkSlug: parks.slug,
+      additionalAreas: parkVisits.additionalAreas,
+      additionalTrails: parkVisits.additionalTrails,
       route: parkVisits.route,
       tripStopOrder: parkVisits.tripStopOrder,
       updatedAt: parkVisits.updatedAt,
@@ -2367,6 +2399,8 @@ const listPublicTripDetailVisitRowsByTripId = async (
       note: parkVisits.note,
       parkName: parks.name,
       parkSlug: parks.slug,
+      additionalAreas: parkVisits.additionalAreas,
+      additionalTrails: parkVisits.additionalTrails,
       route: parkVisits.route,
       tripStopOrder: parkVisits.tripStopOrder,
       typeName: parkTypes.name,
@@ -2392,6 +2426,8 @@ const listPublicTripDetailVisitRowsByTripId = async (
       parkVisits.locationLat,
       parkVisits.locationLon,
       parkVisits.note,
+      parkVisits.additionalAreas,
+      parkVisits.additionalTrails,
       parkVisits.route,
       parkVisits.tripStopOrder,
       parkVisits.updatedAt,
@@ -2418,6 +2454,8 @@ const listVisitTimelineRows = async (database: Database): Promise<VisitTimelineR
       parkHasMagnet: parks.hasMagnet,
       parkName: parks.name,
       parkSlug: parks.slug,
+      additionalAreas: parkVisits.additionalAreas,
+      additionalTrails: parkVisits.additionalTrails,
       route: parkVisits.route,
       tripId: trips.id,
       tripName: trips.name,
@@ -2438,6 +2476,8 @@ const listVisitTimelineRows = async (database: Database): Promise<VisitTimelineR
     .groupBy(
       parkVisits.id,
       parkVisits.createdAt,
+      parkVisits.additionalAreas,
+      parkVisits.additionalTrails,
       parkVisits.route,
       parkVisits.tripId,
       parkVisits.tripStopOrder,
@@ -3707,12 +3747,15 @@ export const getTripById = async (
     getImagePublicUrl
   );
 
-  const visitAreasById = await getVisitAreas(
-    database,
-    tripVisitRows.map(({ id }) => id)
-  );
+  const visitIds = tripVisitRows.map(({ id }) => id);
+  const [visitAreasById, visitTrailsById] = await Promise.all([
+    getVisitAreas(database, visitIds),
+    getVisitTrails(database, visitIds)
+  ]);
   const itinerary = [
-    ...tripVisitRows.map((row) => toTripItineraryVisitEntry(row, visitAreasById.get(row.id))),
+    ...tripVisitRows.map((row) =>
+      toTripItineraryVisitEntry(row, visitAreasById.get(row.id), visitTrailsById.get(row.id) ?? [])
+    ),
     ...tripStopRows.map((row) =>
       toTripItineraryStopEntry(row, tripStopImagesByTripStopId.get(row.id))
     ),
@@ -4650,6 +4693,8 @@ const getHomeVisitPreview = async (
     .select({
       id: parkVisits.id,
       note: parkVisits.note,
+      additionalAreas: parkVisits.additionalAreas,
+      additionalTrails: parkVisits.additionalTrails,
       route: parkVisits.route,
       parkName: parks.name,
       parkSlug: parks.slug,
@@ -4670,7 +4715,7 @@ const getHomeVisitPreview = async (
     .orderBy(desc(parkVisits.visitedOn), desc(parkVisits.createdAt), desc(parkVisits.id))
     .limit(1);
   if (!visit) return null;
-  const [images, counts, areasByVisitId] = await Promise.all([
+  const [images, counts, areasByVisitId, trailsByVisitId] = await Promise.all([
     database
       .select()
       .from(visitImages)
@@ -4681,15 +4726,18 @@ const getHomeVisitPreview = async (
       .select({ count: sql<number>`COUNT(*)` })
       .from(visitImages)
       .where(eq(visitImages.visitId, visit.id)),
-    getVisitAreas(database, [visit.id])
+    getVisitAreas(database, [visit.id]),
+    getVisitTrails(database, [visit.id])
   ]);
   const image = images[0];
   const url = image ? await getImagePublicUrl(image.fullKey) : null;
   return {
     id: visit.id,
     areas: areasByVisitId.get(visit.id),
+    trails: trailsByVisitId.get(visit.id) ?? [],
     park: { name: visit.parkName, slug: visit.parkSlug },
     visitedOn: visit.visitedOn,
+    ...toAdditionalVisitLocations(visit),
     route: visit.route,
     imageCount: Number(counts[0]!.count),
     descriptionExcerpt: createTripDescriptionExcerpt(visit.note),
@@ -4901,30 +4949,35 @@ export const listVisitsTimeline = async (
     getVisitAreas(database, visitIds)
   ]);
 
-  return visitRows.map((visit) => ({
-    featuredImage: featuredImages.get(visit.id) ?? null,
-    createdAt: visit.createdAt,
-    id: visit.id,
-    imageCount: visit.imageCount,
-    park: {
-      name: visit.parkName,
-      slug: visit.parkSlug,
-      typeLabel: resolveTypeLabel(visit)
-    },
-    route: visit.route,
-    trails: trailsByVisitId.get(visit.id) ?? [],
-    areas: areasByVisitId.get(visit.id),
-    trip:
-      visit.tripId === null || !visit.tripName || !visit.tripSlug
-        ? null
-        : {
-            id: visit.tripId,
-            name: visit.tripName,
-            slug: visit.tripSlug
-          },
-    tripStopOrder: visit.tripStopOrder,
-    visitedOn: visit.visitedOn
-  }));
+  return visitRows.map((visit) => {
+    const { additionalAreas, additionalTrails } = toAdditionalVisitLocations(visit);
+    return {
+      featuredImage: featuredImages.get(visit.id) ?? null,
+      createdAt: visit.createdAt,
+      id: visit.id,
+      imageCount: visit.imageCount,
+      park: {
+        name: visit.parkName,
+        slug: visit.parkSlug,
+        typeLabel: resolveTypeLabel(visit)
+      },
+      additionalAreas: additionalAreas.length > 0 ? additionalAreas : undefined,
+      additionalTrails: additionalTrails.length > 0 ? additionalTrails : undefined,
+      route: visit.route,
+      trails: trailsByVisitId.get(visit.id) ?? [],
+      areas: areasByVisitId.get(visit.id),
+      trip:
+        visit.tripId === null || !visit.tripName || !visit.tripSlug
+          ? null
+          : {
+              id: visit.tripId,
+              name: visit.tripName,
+              slug: visit.tripSlug
+            },
+      tripStopOrder: visit.tripStopOrder,
+      visitedOn: visit.visitedOn
+    };
+  });
 };
 
 export const listYearReviewTimelineVisits = async (database: Database) => {
@@ -4947,6 +5000,7 @@ export const listYearReviewTimelineVisits = async (database: Database) => {
       typeLabel: resolveTypeLabel(visit),
       typeSlug: visit.typeSlug
     },
+    ...toAdditionalVisitLocations(visit),
     route: visit.route,
     trails: trailsByVisitId.get(visit.id) ?? [],
     areas: areasByVisitId.get(visit.id),
@@ -5162,74 +5216,6 @@ const replaceVisitTrails = async (
     await database.insert(visitTrails).values(ids.map((trailId) => ({ visitId, trailId })));
 };
 
-type VisitTrailBackfillVisit = {
-  visitId: number;
-  visitedOn: string;
-  parkSlug: string;
-  route: string;
-};
-
-export const backfillVisitTrails = async (database: Database, dryRun: boolean) =>
-  database.transaction(async (tx) => {
-    const visits = await tx
-      .select({
-        visitId: parkVisits.id,
-        visitedOn: parkVisits.visitedOn,
-        parkId: parkVisits.parkId,
-        parkSlug: parks.slug,
-        route: sql<string>`${parkVisits.route}`
-      })
-      .from(parkVisits)
-      .innerJoin(parks, eq(parks.id, parkVisits.parkId))
-      .where(sql`length(${parkVisits.route}) > 0`)
-      .orderBy(asc(parks.id), asc(parkVisits.id));
-    const existing = await getVisitTrails(
-      tx,
-      visits.map((visit) => visit.visitId)
-    );
-    const choices = new Map<number, Awaited<ReturnType<typeof listAreaTrails>>>();
-    const added: (VisitTrailBackfillVisit & { trailId: number })[] = [];
-    const ambiguous: (VisitTrailBackfillVisit & { trailIds: number[] })[] = [];
-    let alreadyLinked = 0;
-    let unmatched = 0;
-    const timestamp = new Date().toISOString();
-    for (const { parkId, ...visit } of visits) {
-      let trails = choices.get(parkId);
-      if (!trails) {
-        trails = (await listAreaTrails(tx, parkId)).filter((trail) => trail.effective);
-        choices.set(parkId, trails);
-      }
-      const matches = trails.filter((trail) => trail.name === visit.route);
-      if (matches.length === 0) {
-        unmatched += 1;
-        continue;
-      }
-      if (matches.length > 1) {
-        ambiguous.push({ ...visit, trailIds: matches.map((trail) => trail.trailId) });
-        continue;
-      }
-      const trailId = matches[0]!.trailId;
-      if (existing.get(visit.visitId)?.some((trail) => trail.id === trailId)) {
-        alreadyLinked += 1;
-        continue;
-      }
-      added.push({ ...visit, trailId });
-      if (!dryRun) {
-        await tx
-          .update(trailAreaLinks)
-          .set({ override: 'include', updatedAt: timestamp })
-          .where(and(eq(trailAreaLinks.areaId, parkId), eq(trailAreaLinks.trailId, trailId)));
-        await tx.insert(visitTrails).values({ visitId: visit.visitId, trailId });
-        await tx
-          .update(parkVisits)
-          .set({ updatedAt: timestamp })
-          .where(eq(parkVisits.id, visit.visitId));
-      }
-    }
-    if (!dryRun && added.length > 0) await bumpPublicVisitDataVersion(tx, timestamp);
-    return { dryRun, added, ambiguous, alreadyLinked, unmatched };
-  });
-
 export const createVisit = async (database: Database, slug: string, input: PutVisitInput) => {
   const park = await database.query.parks.findFirst({
     where: and(eq(parks.slug, slug), publishedCatalogParkWhere())
@@ -5256,6 +5242,7 @@ export const createVisit = async (database: Database, slug: string, input: PutVi
       timestamp
     );
     const location = input.location ?? null;
+    const additionalAreas = [...new Set(input.additionalAreas ?? legacyVisitArea(input.route))];
     const row = (
       await tx
         .insert(parkVisits)
@@ -5268,7 +5255,9 @@ export const createVisit = async (database: Database, slug: string, input: PutVi
           note: input.note?.trim() || null,
           parkId: park.id,
           status: input.status ?? 'draft',
-          route: input.route?.trim() || null,
+          additionalAreas,
+          additionalTrails: [...new Set(input.additionalTrails)],
+          route: additionalAreas[0] ?? null,
           tripId: tripId ?? null,
           tripStopOrder,
           updatedAt: timestamp,
@@ -5908,6 +5897,13 @@ export const updateVisit = async (database: Database, visitId: number, input: Up
       existingVisit.id
     );
 
+    const additionalAreas =
+      input.additionalAreas ??
+      (input.route === undefined
+        ? undefined
+        : [...legacyVisitArea(input.route), ...(existingVisit.additionalAreas ?? []).slice(1)]);
+    const uniqueAdditionalAreas = additionalAreas && [...new Set(additionalAreas)];
+
     await tx
       .update(parkVisits)
       .set({
@@ -5921,7 +5917,12 @@ export const updateVisit = async (database: Database, visitId: number, input: Up
         locationLon:
           input.location === undefined ? existingVisit.locationLon : (input.location?.lon ?? null),
         note: input.note === undefined ? existingVisit.note : input.note?.trim() || null,
-        route: input.route === undefined ? existingVisit.route : input.route?.trim() || null,
+        ...(uniqueAdditionalAreas === undefined
+          ? {}
+          : { additionalAreas: uniqueAdditionalAreas, route: uniqueAdditionalAreas[0] ?? null }),
+        ...(input.additionalTrails === undefined
+          ? {}
+          : { additionalTrails: [...new Set(input.additionalTrails)] }),
         status: input.status ?? existingVisit.status,
         tripId: resolvedTripId,
         tripStopOrder,

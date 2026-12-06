@@ -178,7 +178,7 @@ describe('admin trail relationships', () => {
       visibleParks: expect.arrayContaining([expect.objectContaining({ slug: trail!.slug })])
     });
   });
-  it('includes linked visit trails in public trips and admin previews', async () => {
+  it('includes linked and additional visit locations in public trips and admin previews', async () => {
     const app = createApp({ auth, database: db.database });
     const trail = (await db.database.select().from(parks).where(eq(parks.lipasId, 440401)))[0]!;
     const slug = 'akasmannyn-kansallispuisto';
@@ -193,7 +193,9 @@ describe('admin trail relationships', () => {
         visitedOn: '2026-11-12',
         status: 'published',
         tripId: trip.id,
-        trailIds: [trail.id]
+        trailIds: [trail.id],
+        additionalAreas: ['  North shore  ', 'Old village'],
+        additionalTrails: ['Forest loop', 'Ridge walk']
       })
     });
     expect(response.status).toBe(201);
@@ -201,9 +203,80 @@ describe('admin trail relationships', () => {
       const result = await app.request(path, { headers });
       expect(result.status).toBe(200);
       expect(await result.json()).toMatchObject({
-        itinerary: [{ visit: { trails: [{ id: trail.id, name: trail.name, slug: trail.slug }] } }]
+        itinerary: [
+          {
+            visit: {
+              additionalAreas: ['North shore', 'Old village'],
+              additionalTrails: ['Forest loop', 'Ridge walk'],
+              trails: [{ id: trail.id, name: trail.name, slug: trail.slug }]
+            }
+          }
+        ]
       });
     }
+  });
+  it('replaces or clears manual locations independently and preserves legacy writes during rollout', async () => {
+    const app = createApp({ auth, database: db.database });
+    const slug = 'akasmannyn-kansallispuisto';
+    await db.database.update(parks).set({ removed: false }).where(eq(parks.slug, slug));
+    const headers = { cookie, 'content-type': 'application/json' };
+    const created = await app.request(`/api/parks/${slug}/visits`, {
+      method: 'POST',
+      headers,
+      body: JSON.stringify({
+        visitedOn: '2026-11-12',
+        status: 'published',
+        additionalAreas: ['North shore', 'Old village', 'North shore'],
+        additionalTrails: ['Forest loop']
+      })
+    });
+    expect(created.status).toBe(201);
+    const visit = (await created.json()) as { id: number };
+    expect(visit).toMatchObject({
+      route: 'North shore',
+      additionalAreas: ['North shore', 'Old village'],
+      additionalTrails: ['Forest loop']
+    });
+    const update = (body: unknown) =>
+      app.request(`/api/visits/${visit.id}`, {
+        method: 'PATCH',
+        headers,
+        body: JSON.stringify(body)
+      });
+    expect(await (await app.request('/api/visits-timeline')).json()).toMatchObject({
+      visits: [{ additionalTrails: ['Forest loop'] }]
+    });
+    expect((await update({ additionalAreas: ['  '] })).status).toBe(400);
+    expect(await (await update({ additionalTrails: [] })).json()).toMatchObject({
+      additionalTrails: []
+    });
+
+    await db.database
+      .update(parkVisits)
+      .set({ route: 'South shore' })
+      .where(eq(parkVisits.id, visit.id));
+    const timeline = await app.request('/api/visits-timeline');
+    expect(await timeline.json()).toMatchObject({
+      visits: [{ additionalAreas: ['South shore', 'Old village'] }]
+    });
+    expect(await (await update({ route: 'Revised shore' })).json()).toMatchObject({
+      additionalAreas: ['Revised shore', 'Old village']
+    });
+    expect(
+      await (await update({ additionalAreas: [], additionalTrails: ['Ridge walk'] })).json()
+    ).toMatchObject({
+      route: null,
+      additionalAreas: [],
+      additionalTrails: ['Ridge walk']
+    });
+    await db.database
+      .update(parkVisits)
+      .set({ additionalAreas: null })
+      .where(eq(parkVisits.id, visit.id));
+    expect(await (await update({ route: 'First target' })).json()).toMatchObject({
+      additionalAreas: ['First target'],
+      additionalTrails: ['Ridge walk']
+    });
   });
   it('roundtrips visit trails and blocks unlink until every draft and published visit releases it', async () => {
     const app = createApp({ auth, database: db.database });

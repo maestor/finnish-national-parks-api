@@ -104,7 +104,8 @@ describe('migrateDatabase', () => {
       '0053_area_link_only_trails.sql',
       '0054_park_areas.sql',
       '0055_park_area_auto_link_exclusions.sql',
-      '0056_catalog_link_revision.sql'
+      '0056_catalog_link_revision.sql',
+      '0057_visit_additional_locations.sql'
     ]);
     expect(parkTypes.rows.map((row) => String(row.slug))).toEqual([
       'outdoor-recreation-area',
@@ -239,6 +240,32 @@ describe('migrateDatabase', () => {
     ]);
   });
 
+  it('backfills each legacy visit target as one additional area', async () => {
+    await client.executeMultiple(`
+      CREATE TABLE park_visits (id INTEGER PRIMARY KEY, route TEXT);
+      INSERT INTO park_visits (id, route) VALUES
+        (1, '  Rantaniitty, pohjoisosa / "Kylä"  '), (2, NULL), (3, char(9, 32, 10));
+    `);
+    const migrationSql = await readFile(
+      new URL('../../src/db/migrations/0057_visit_additional_locations.sql', import.meta.url),
+      'utf8'
+    );
+    await client.executeMultiple(migrationSql);
+    const { rows } = await client.execute(
+      'SELECT route, additional_areas, additional_trails FROM park_visits ORDER BY id'
+    );
+
+    expect(rows).toEqual([
+      {
+        route: '  Rantaniitty, pohjoisosa / "Kylä"  ',
+        additional_areas: JSON.stringify(['Rantaniitty, pohjoisosa / "Kylä"']),
+        additional_trails: '[]'
+      },
+      { route: null, additional_areas: null, additional_trails: '[]' },
+      { route: '\t \n', additional_areas: null, additional_trails: '[]' }
+    ]);
+  });
+
   it('stores independent automatic and manual decisions with bounded measurements', async () => {
     await migrateDatabase(client);
     await client.execute(`INSERT INTO import_runs (id, source_url, active_count, imported_at, response_shape_version)
@@ -348,7 +375,8 @@ describe('migrateDatabase', () => {
       '0053_area_link_only_trails.sql',
       '0054_park_areas.sql',
       '0055_park_area_auto_link_exclusions.sql',
-      '0056_catalog_link_revision.sql'
+      '0056_catalog_link_revision.sql',
+      '0057_visit_additional_locations.sql'
     ]);
     expect(schemaMigrationTableBeforeApply.rows).toEqual([]);
     expect(pendingAfterApply).toEqual([]);
