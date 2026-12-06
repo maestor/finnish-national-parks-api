@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "P Knuters, Sipoonkorpi",
+    "display_name": "Knutersin portti",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "feature_id": "way/758585849",
+    "osm_way_version": 6,
+    "retrieved_at": "2026-12-06",
+    "scope": "Mapped visitor parking footprint at the national park entrance.",
+    "geometry_processing": "Preserved the closed OpenStreetMap way in WGS84, oriented the exterior ring counterclockwise, and measured area in EPSG:3067.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/knutersin-portti-pysakointialue-pysakointi-193537",
+    "attribution": "© OpenStreetMap contributors",
+    "dataset": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "source_url": "https://www.openstreetmap.org/way/758585849"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/758585849",
+      "properties": {
+        "area_m2": 4999.32
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.1949117, 60.2818716],
+            [25.1940498, 60.2816702],
+            [25.1944958, 60.2809359],
+            [25.1950674, 60.2809753],
+            [25.1954567, 60.2810417],
+            [25.195136, 60.2814936],
+            [25.1951161, 60.2816066],
+            [25.19508, 60.2817735],
+            [25.1949117, 60.2818716]
+          ]
+        ]
+      }
+    }
+  ]
+}

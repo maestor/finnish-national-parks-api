@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "Sotungin - Håkansbölen louhos",
+    "display_name": "Håkansbölen louhos",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "feature_id": "muinaisjaannos_alue.199801",
+    "retrieved_at": "2026-12-06",
+    "geometry_processing": "Preserved the published polygon rings in WGS84 and measured area in EPSG:3067.",
+    "visitor_url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000001621",
+    "attribution": "Museovirasto",
+    "dataset": "Kiinteiden muinaisjäännösten aluerajaukset",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Amuinaisjaannos_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=mjtunnus%3D1000001621"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "muinaisjaannos_alue.199801",
+      "properties": {
+        "mjtunnus": 1000001621,
+        "area_m2": 3468.63
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.14718614, 60.29378116],
+            [25.14697604, 60.29365699],
+            [25.14693821, 60.29352623],
+            [25.14686295, 60.2934174],
+            [25.14680679, 60.29329088],
+            [25.14694822, 60.29318957],
+            [25.14719585, 60.29313016],
+            [25.1474324, 60.29310651],
+            [25.14756952, 60.29308148],
+            [25.14770425, 60.29325849],
+            [25.1477888, 60.29336296],
+            [25.14788316, 60.29345409],
+            [25.14800464, 60.29354559],
+            [25.147873, 60.29363357],
+            [25.14771374, 60.29373014],
+            [25.14744727, 60.29380277],
+            [25.14718614, 60.29378116]
+          ]
+        ]
+      }
+    }
+  ]
+}

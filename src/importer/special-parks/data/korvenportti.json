@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "source_name": "P Korvenportti, Sipoonkorpi",
+    "display_name": "Korvenportti",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "feature_id": "way/1058046113",
+    "osm_way_version": 6,
+    "retrieved_at": "2026-12-06",
+    "scope": "Mapped visitor parking footprint at the national park entrance.",
+    "geometry_processing": "Preserved the closed OpenStreetMap way in WGS84, oriented the exterior ring counterclockwise, and measured area in EPSG:3067.",
+    "visitor_url": "https://www.sipoo.fi/fi/visit-sipoo/korvenportti/",
+    "attribution": "© OpenStreetMap contributors",
+    "dataset": "OpenStreetMap",
+    "license": "ODbL 1.0",
+    "license_url": "https://opendatacommons.org/licenses/odbl/1-0/",
+    "source_url": "https://www.openstreetmap.org/way/1058046113"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1058046113",
+      "properties": {
+        "area_m2": 3422.82
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.2020417, 60.3158537],
+            [25.2013733, 60.3153889],
+            [25.2014807, 60.3152104],
+            [25.2019584, 60.3150583],
+            [25.2027091, 60.3156183],
+            [25.2020417, 60.3158537]
+          ]
+        ]
+      }
+    }
+  ]
+}
