@@ -259,6 +259,11 @@ export const parkVisits = sqliteTable(
     locationLon: real('location_lon'),
     note: text('note'),
     route: text('route'),
+    additionalAreas: text('additional_areas', { mode: 'json' }).$type<string[]>(),
+    additionalTrails: text('additional_trails', { mode: 'json' })
+      .$type<string[]>()
+      .notNull()
+      .default([]),
     excludeFromRoute: integer('exclude_from_route', { mode: 'boolean' }).notNull().default(false),
     status: text('status', { enum: ['draft', 'published'] })
       .notNull()

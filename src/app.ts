@@ -2092,7 +2092,7 @@ export const createApp = ({
 
     app.openapi(getPublicHomeSummaryRoute, async (context) => {
       const seed = await getPublicVisitSummaryEtagSeed(database);
-      const etag = createPublicSummaryEtag({ ...seed, kind: 'home', responseVersion: 'v6' });
+      const etag = createPublicSummaryEtag({ ...seed, kind: 'home', responseVersion: 'v7' });
       context.header('Cache-Control', PUBLICATION_SUMMARY_CACHE_CONTROL);
       context.header('ETag', etag);
 
@@ -2143,7 +2143,7 @@ export const createApp = ({
       const etag = createPublicSummaryEtag({
         activeCount: catalogSeed.activeCount,
         kind: 'timeline',
-        responseVersion: 'v5',
+        responseVersion: 'v6',
         latestCatalogImportRunId: catalogSeed.latestImportRunId,
         latestCatalogUpdatedAt: catalogSeed.latestUpdatedAt,
         publicUpdatedAt: version.updatedAt,

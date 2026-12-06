@@ -1053,6 +1053,8 @@ describe('date range review routes', () => {
           typeLabel: 'Kansallispuisto',
           typeSlug: 'national-park'
         },
+        additionalAreas: [],
+        additionalTrails: [],
         trails: [],
         visitedOn: '2026-06-10'
       },
@@ -1063,6 +1065,8 @@ describe('date range review routes', () => {
           typeLabel: 'Kansallispuisto',
           typeSlug: 'national-park'
         },
+        additionalAreas: [],
+        additionalTrails: [],
         trails: [],
         visitedOn: '2026-06-12'
       }
@@ -1075,6 +1079,8 @@ describe('date range review routes', () => {
           typeLabel: 'Valtion retkeilyalue',
           typeSlug: 'hiking-area'
         },
+        additionalAreas: [],
+        additionalTrails: [],
         trails: [],
         visitedOn: '2026-06-18'
       }

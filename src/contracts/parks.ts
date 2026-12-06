@@ -317,7 +317,15 @@ export const visitTrailSchema = z.object({
   slug: z.string()
 });
 
+export const additionalVisitLocationsSchema = z.object({
+  additionalAreas: z.array(z.string()).optional(),
+  additionalTrails: z.array(z.string()).optional()
+});
+
+const additionalVisitLocationInputSchema = z.array(z.string().trim().min(1).max(80)).max(50);
+
 export const visitSchema = z.object({
+  ...additionalVisitLocationsSchema.shape,
   areas: z.array(areaReferenceSchema).optional(),
   author: z.string().nullable(),
   createdAt: z.string(),
@@ -326,7 +334,7 @@ export const visitSchema = z.object({
   images: z.array(visitImageSchema),
   location: pointSchema.nullable(),
   note: z.string().nullable(),
-  route: z.string().nullable(),
+  route: z.string().nullable().openapi({ deprecated: true }),
   trails: z.array(visitTrailSchema).optional(),
   status: z.enum(['draft', 'published']).optional(),
   trip: visitTripSchema.nullable(),
@@ -361,6 +369,7 @@ export const visitParkSchema = z.object({
 });
 
 export const tripItineraryVisitSchema = z.object({
+  ...additionalVisitLocationsSchema.shape,
   areas: z.array(areaReferenceSchema).optional(),
   author: z.string().nullable(),
   createdAt: z.string().datetime(),
@@ -369,7 +378,8 @@ export const tripItineraryVisitSchema = z.object({
   location: pointSchema.nullable(),
   note: z.string().nullable(),
   park: visitParkSchema,
-  route: z.string().nullable(),
+  trails: z.array(visitTrailSchema).optional(),
+  route: z.string().nullable().openapi({ deprecated: true }),
   updatedAt: z.string().datetime(),
   visitedOn: visitDateSchema
 });
@@ -413,8 +423,7 @@ export const publicTripVisitParkSchema = visitParkSchema.extend({
 
 export const publicTripItineraryVisitSchema = tripItineraryVisitSchema.extend({
   imageCount: z.number().int(),
-  park: publicTripVisitParkSchema,
-  trails: z.array(visitTrailSchema).optional()
+  park: publicTripVisitParkSchema
 });
 
 export const publicTripItineraryVisitEntrySchema = z.object({
@@ -526,12 +535,14 @@ export const publicCategoryProgressSchema = z.object({
 });
 
 export const standaloneVisitPreviewSchema = z.object({
+  ...additionalVisitLocationsSchema.shape,
   areas: z.array(areaReferenceSchema).optional(),
   id: z.number().int(),
   park: visitParkSchema,
   visitedOn: visitDateSchema,
-  route: z.string().nullable(),
+  route: z.string().nullable().openapi({ deprecated: true }),
   imageCount: z.number().int().nonnegative(),
+  trails: z.array(visitTrailSchema).optional(),
   descriptionExcerpt: z.string().nullable(),
   featuredImage: tripArchiveFeaturedImageSchema.nullable()
 });
@@ -607,13 +618,14 @@ export const visitTimelineParkSchema = visitParkSchema.extend({
 });
 
 export const visitTimelineEntrySchema = z.object({
+  ...additionalVisitLocationsSchema.shape,
   areas: z.array(areaReferenceSchema).optional(),
   featuredImage: z.object({ url: z.string().url() }).nullable(),
   createdAt: z.string().datetime(),
   id: z.number().int(),
   imageCount: z.number().int(),
   park: visitTimelineParkSchema,
-  route: z.string().nullable(),
+  route: z.string().nullable().openapi({ deprecated: true }),
   trails: z.array(visitTrailSchema).optional(),
   trip: visitTripSchema.nullable(),
   tripStopOrder: z.number().int().positive().nullable(),
@@ -694,13 +706,15 @@ export const adminVisitListResponseSchema = z.object({
 export const adminParkVisitsResponseSchema = adminVisitListResponseSchema;
 
 export const createVisitRequestSchema = z.object({
+  additionalAreas: additionalVisitLocationInputSchema.optional(),
+  additionalTrails: additionalVisitLocationInputSchema.optional(),
   areaIds: z.array(z.number().int().positive()).max(500).optional(),
   trailIds: z.array(z.number().int().positive()).max(500).optional(),
   author: z.string().max(50).nullable().optional(),
   excludeFromRoute: z.boolean().optional(),
   location: pointSchema.nullable().optional(),
   note: z.string().max(5000).nullable().optional(),
-  route: z.string().max(80).nullable().optional(),
+  route: z.string().max(80).nullable().optional().openapi({ deprecated: true }),
   status: publicationStatusSchema.optional(),
   tripId: z.number().int().nullable().optional(),
   tripStopOrder: z.number().int().positive().optional(),
@@ -772,6 +786,8 @@ export const updateVisitRequestSchema = createVisitRequestSchema
   .partial()
   .refine(
     (input) =>
+      input.additionalAreas !== undefined ||
+      input.additionalTrails !== undefined ||
       input.areaIds !== undefined ||
       input.trailIds !== undefined ||
       input.author !== undefined ||
