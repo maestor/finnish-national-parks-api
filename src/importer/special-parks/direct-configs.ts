@@ -777,6 +777,21 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Laajasuontie 40',
+    parkUrl:
+      'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/puistot/alppiruusupuisto',
+    name: 'Haagan alppiruusupuisto',
+    parkTypeSlug: 'outdoor-recreation-area',
+    postalCode: '00320',
+    postalOffice: 'Helsinki',
+    responseShapeVersion: 'manual-osm-park-boundary-v1',
+    slug: 'haagan-alppiruusupuisto',
+    sourceUrl: 'special://haagan-alppiruusupuisto',
+    syntheticLipasId: 9_002_688
+  },
+  {
+    displayTypeName: null,
     locationLabel: 'Niinisaarentie',
     parkUrl: 'https://vihreatsylit.fi/vuosaarenhuippu/',
     name: 'Vuosaarenhuippu',
