@@ -1461,7 +1461,7 @@ const toTripItineraryVisitEntry = (row: TripDetailVisitRow, areas: AreaReference
     kind: 'visit' as const,
     tripStopOrder: row.tripStopOrder,
     visit: {
-      areas,
+      ...(areas ? { areas } : {}),
       author: row.author,
       createdAt: row.createdAt,
       excludeFromRoute: row.excludeFromRoute,
@@ -1493,7 +1493,7 @@ const toPublicTripItineraryVisitEntry = (
     kind: 'visit' as const,
     tripStopOrder: row.tripStopOrder,
     visit: {
-      areas,
+      ...(areas ? { areas } : {}),
       author: row.author,
       createdAt: row.createdAt,
       excludeFromRoute: row.excludeFromRoute,
@@ -1546,7 +1546,7 @@ const toVisit = (
   areas: AreaReference[] | undefined
 ) => {
   return {
-    areas,
+    ...(areas ? { areas } : {}),
     author: row.author,
     createdAt: row.createdAt,
     excludeFromRoute: row.excludeFromRoute,
@@ -3508,12 +3508,15 @@ export const listCombinedSearchEntries = async (database: Database) => {
   }
 
   return {
-    parks: parkRows.map((row) => ({
-      ...toSearchPark(row),
-      areaNames: areaNamesByParkSlug.get(row.slug),
-      trailNames: trailNamesByParkSlug.get(row.slug) ?? [],
-      visited: visitedParkSlugs.has(row.slug)
-    })),
+    parks: parkRows.map((row) => {
+      const areaNames = areaNamesByParkSlug.get(row.slug);
+      return {
+        ...toSearchPark(row),
+        ...(areaNames ? { areaNames } : {}),
+        trailNames: trailNamesByParkSlug.get(row.slug) ?? [],
+        visited: visitedParkSlugs.has(row.slug)
+      };
+    }),
     trips: [...publishedTrips.entries()].map(([tripId, trip]) => ({
       ...trip,
       stopNames: [...(tripStopNames.get(tripId) ?? [])],
