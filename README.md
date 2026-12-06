@@ -15,7 +15,7 @@ The API imports selected park and outdoor-area data from the open LIPAS API into
 
 ## Stack
 
-- Node.js 24 and TypeScript.
+- Node.js 24, TypeScript 7 for type checking, and `tsx` for the local server and CLIs.
 - Hono for HTTP routing.
 - Zod and OpenAPI for API contracts.
 - Drizzle ORM with `@libsql/client`.
