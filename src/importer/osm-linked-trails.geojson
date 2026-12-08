@@ -2907,6 +2907,58 @@
       "license": "ODbL 1.0",
       "licenseUrl": "https://www.openstreetmap.org/copyright",
       "selectionPolicy": "The out-and-back main route connects the small Haukkalampi parking area to the Haukanholma cooking shelter via the café and the named Haukanholman silta bridge. The mapped bridge and its approaches differ from the Luontoon line by up to about 20 m. The optional island loop branches at Café Haukka, crosses the pontoon bridge, and follows the complete mapped island loop. Store each way portion once and measure the walk with the return over the main route and island approach."
+    },
+    {
+      "selectionKey": "osm-relation-3978452",
+      "name": "Klassarinkierros",
+      "parentName": "Nuuksion kansallispuisto",
+      "parentSlug": "nuuksion-kansallispuisto",
+      "sourceKind": "osm-relation",
+      "osmRelationId": 3978452,
+      "osmWayIds": [
+        9363855,
+        9364734,
+        78344577,
+        80538274,
+        80538275,
+        299294534,
+        327684616,
+        435209680,
+        484229929,
+        484229939,
+        885090013,
+        885090014,
+        953119496,
+        953119497,
+        1058389851,
+        1058389853,
+        1058389854,
+        1058389855,
+        1058389856,
+        1174736516,
+        1262309845,
+        1262311071,
+        1262311072,
+        1262311073,
+        1368072134,
+        1368072135
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/relation/3978452"
+      ],
+      "sourceTimestamp": "2026-12-08T18:00:23Z",
+      "geometrySha256": "ebd3a1f369616d95bd3f355fbdf44fd03de7877dba015c792de9f7385cb32dbc",
+      "featureCount": 27,
+      "requestedLengthKm": 4.1,
+      "measuredUniqueLengthKm": 4.07691,
+      "walkLengthKm": 4.11407,
+      "initialDisplayLengthKm": 4.1,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon. The mapped loop and return trip to Saarilampi measure about 4.11 km, excluding the existing optional lookout spur.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/klassarinkierros-vihti-83828",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Adopt the existing Klassarinkierros relation trail and preserve all stored relation members, including the optional Klassarinkallio lookout spur. Add the mapped Saarilampi stop spur from the existing junction on way 1058389854 via boardwalk 327684616 and the portion of path 1058389853 ending beside the fire site. The spur is about 120 m one way and counts twice in the walking length."
     }
   ],
   "features": [
@@ -134679,6 +134731,1465 @@
           [
             24.513075,
             60.3095143
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 9363855,
+        "sourceUrl": "https://www.openstreetmap.org/way/9363855",
+        "fromNodeId": 70943808,
+        "toNodeId": 915617080,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4462581,
+            60.3120478
+          ],
+          [
+            24.4464305,
+            60.3122016
+          ],
+          [
+            24.4464964,
+            60.3122743
+          ],
+          [
+            24.4465887,
+            60.3124736
+          ],
+          [
+            24.4466824,
+            60.3128432
+          ],
+          [
+            24.4467093,
+            60.3129976
+          ],
+          [
+            24.4467319,
+            60.3132227
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1058389856,
+        "sourceUrl": "https://www.openstreetmap.org/way/1058389856",
+        "fromNodeId": 915617080,
+        "toNodeId": 9725473086,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4467319,
+            60.3132227
+          ],
+          [
+            24.4468161,
+            60.3132129
+          ],
+          [
+            24.4471285,
+            60.3131925
+          ],
+          [
+            24.4473743,
+            60.3131992
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1058389855,
+        "sourceUrl": "https://www.openstreetmap.org/way/1058389855",
+        "fromNodeId": 9725473086,
+        "toNodeId": 9725473085,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4473743,
+            60.3131992
+          ],
+          [
+            24.447436,
+            60.3132022
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 885090013,
+        "sourceUrl": "https://www.openstreetmap.org/way/885090013",
+        "fromNodeId": 9725473085,
+        "toNodeId": 915617089,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.447436,
+            60.3132022
+          ],
+          [
+            24.4475915,
+            60.3132145
+          ],
+          [
+            24.447635,
+            60.313301
+          ],
+          [
+            24.447781,
+            60.3134966
+          ],
+          [
+            24.4479171,
+            60.3136923
+          ],
+          [
+            24.4481676,
+            60.3139892
+          ],
+          [
+            24.4484622,
+            60.3141407
+          ],
+          [
+            24.4487608,
+            60.3144378
+          ],
+          [
+            24.4489078,
+            60.3146496
+          ],
+          [
+            24.4491452,
+            60.3148693
+          ],
+          [
+            24.4494484,
+            60.3151132
+          ],
+          [
+            24.449695,
+            60.3152353
+          ],
+          [
+            24.4497239,
+            60.3153161
+          ],
+          [
+            24.4499044,
+            60.3155201
+          ],
+          [
+            24.4501748,
+            60.3157957
+          ],
+          [
+            24.4503603,
+            60.3159963
+          ],
+          [
+            24.4504557,
+            60.3161939
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1368072135,
+        "sourceUrl": "https://www.openstreetmap.org/way/1368072135",
+        "fromNodeId": 915617089,
+        "toNodeId": 12669913819,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4504557,
+            60.3161939
+          ],
+          [
+            24.4503431,
+            60.3162238
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1368072134,
+        "sourceUrl": "https://www.openstreetmap.org/way/1368072134",
+        "fromNodeId": 12669913819,
+        "toNodeId": 8230892338,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4503431,
+            60.3162238
+          ],
+          [
+            24.4502945,
+            60.3162689
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 885090014,
+        "sourceUrl": "https://www.openstreetmap.org/way/885090014",
+        "fromNodeId": 8230892338,
+        "toNodeId": 8230892341,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4502945,
+            60.3162689
+          ],
+          [
+            24.450124,
+            60.3164162
+          ],
+          [
+            24.450202,
+            60.316595
+          ],
+          [
+            24.4505072,
+            60.3167323
+          ],
+          [
+            24.4505676,
+            60.3167739
+          ],
+          [
+            24.4506579,
+            60.3167987
+          ],
+          [
+            24.450825,
+            60.316842
+          ],
+          [
+            24.4509402,
+            60.3168643
+          ],
+          [
+            24.4510826,
+            60.3168804
+          ],
+          [
+            24.4514815,
+            60.3168873
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 80538274,
+        "sourceUrl": "https://www.openstreetmap.org/way/80538274",
+        "fromNodeId": 8230892341,
+        "toNodeId": 8821978625,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4514815,
+            60.3168873
+          ],
+          [
+            24.4515987,
+            60.3168919
+          ],
+          [
+            24.4519991,
+            60.3170165
+          ],
+          [
+            24.4522645,
+            60.3171033
+          ],
+          [
+            24.4523887,
+            60.317204
+          ],
+          [
+            24.4523843,
+            60.3174587
+          ],
+          [
+            24.4524572,
+            60.3178265
+          ],
+          [
+            24.4528343,
+            60.3183935
+          ],
+          [
+            24.4529075,
+            60.3185209
+          ],
+          [
+            24.452809,
+            60.3186784
+          ],
+          [
+            24.4528208,
+            60.3190281
+          ],
+          [
+            24.4527998,
+            60.3192254
+          ],
+          [
+            24.452854,
+            60.3193527
+          ],
+          [
+            24.452796,
+            60.3194565
+          ],
+          [
+            24.4527258,
+            60.3195352
+          ],
+          [
+            24.4525971,
+            60.3195963
+          ],
+          [
+            24.4525938,
+            60.3196663
+          ],
+          [
+            24.452625,
+            60.319708
+          ],
+          [
+            24.452504,
+            60.3198135
+          ],
+          [
+            24.4524786,
+            60.319877
+          ],
+          [
+            24.4525023,
+            60.3201427
+          ],
+          [
+            24.4525434,
+            60.3204797
+          ],
+          [
+            24.4526303,
+            60.3205819
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1058389854,
+        "sourceUrl": "https://www.openstreetmap.org/way/1058389854",
+        "fromNodeId": 8821978625,
+        "toNodeId": 939595304,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4526303,
+            60.3205819
+          ],
+          [
+            24.452741,
+            60.3208797
+          ],
+          [
+            24.4529097,
+            60.3210145
+          ],
+          [
+            24.4529381,
+            60.3210185
+          ],
+          [
+            24.4528883,
+            60.321036
+          ],
+          [
+            24.4528443,
+            60.3210935
+          ],
+          [
+            24.4524204,
+            60.3211164
+          ],
+          [
+            24.4523274,
+            60.3211803
+          ],
+          [
+            24.4522561,
+            60.3212366
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 299294534,
+        "sourceUrl": "https://www.openstreetmap.org/way/299294534",
+        "fromNodeId": 70943842,
+        "toNodeId": 939595304,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4495631,
+            60.3212127
+          ],
+          [
+            24.4497122,
+            60.3211935
+          ],
+          [
+            24.4499355,
+            60.3211824
+          ],
+          [
+            24.4501629,
+            60.3211556
+          ],
+          [
+            24.4504716,
+            60.3211502
+          ],
+          [
+            24.4508506,
+            60.3211449
+          ],
+          [
+            24.451208,
+            60.3211502
+          ],
+          [
+            24.4515275,
+            60.3211663
+          ],
+          [
+            24.4518037,
+            60.3211958
+          ],
+          [
+            24.4522561,
+            60.3212366
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 484229929,
+        "sourceUrl": "https://www.openstreetmap.org/way/484229929",
+        "fromNodeId": 939595311,
+        "toNodeId": 70943842,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4489247,
+            60.3211582
+          ],
+          [
+            24.4491479,
+            60.3212079
+          ],
+          [
+            24.4493287,
+            60.3212244
+          ],
+          [
+            24.4495631,
+            60.3212127
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 953119496,
+        "sourceUrl": "https://www.openstreetmap.org/way/953119496",
+        "fromNodeId": 939595311,
+        "toNodeId": 915617111,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4489247,
+            60.3211582
+          ],
+          [
+            24.4485815,
+            60.3211661
+          ],
+          [
+            24.44844,
+            60.3211548
+          ],
+          [
+            24.4479189,
+            60.3210869
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 953119497,
+        "sourceUrl": "https://www.openstreetmap.org/way/953119497",
+        "fromNodeId": 915617111,
+        "toNodeId": 4331475893,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4479189,
+            60.3210869
+          ],
+          [
+            24.4471802,
+            60.3210959
+          ],
+          [
+            24.4468477,
+            60.3210735
+          ],
+          [
+            24.4464416,
+            60.3210847
+          ],
+          [
+            24.4463001,
+            60.3211133
+          ],
+          [
+            24.4461913,
+            60.3211363
+          ],
+          [
+            24.4460934,
+            60.3211323
+          ],
+          [
+            24.4459673,
+            60.3211004
+          ],
+          [
+            24.4457226,
+            60.3211035
+          ],
+          [
+            24.4455312,
+            60.3210908
+          ],
+          [
+            24.4453824,
+            60.3210673
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 80538275,
+        "sourceUrl": "https://www.openstreetmap.org/way/80538275",
+        "fromNodeId": 4331475893,
+        "toNodeId": 915617139,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4453824,
+            60.3210673
+          ],
+          [
+            24.4451374,
+            60.3210453
+          ],
+          [
+            24.4449138,
+            60.3210669
+          ],
+          [
+            24.444607,
+            60.321184
+          ],
+          [
+            24.444265,
+            60.321283
+          ],
+          [
+            24.444061,
+            60.321306
+          ],
+          [
+            24.443651,
+            60.321285
+          ],
+          [
+            24.443485,
+            60.321311
+          ],
+          [
+            24.44307,
+            60.3215083
+          ],
+          [
+            24.4429506,
+            60.3215572
+          ],
+          [
+            24.4427548,
+            60.3215802
+          ],
+          [
+            24.442571,
+            60.321549
+          ],
+          [
+            24.4421809,
+            60.3214922
+          ],
+          [
+            24.44183,
+            60.321445
+          ],
+          [
+            24.441347,
+            60.321418
+          ],
+          [
+            24.441192,
+            60.321395
+          ],
+          [
+            24.440878,
+            60.321327
+          ],
+          [
+            24.440646,
+            60.321258
+          ],
+          [
+            24.440462,
+            60.321163
+          ],
+          [
+            24.440081,
+            60.320869
+          ],
+          [
+            24.43964,
+            60.320599
+          ],
+          [
+            24.43942,
+            60.320269
+          ],
+          [
+            24.439343,
+            60.32021
+          ],
+          [
+            24.439238,
+            60.320162
+          ],
+          [
+            24.438932,
+            60.320066
+          ],
+          [
+            24.438468,
+            60.319947
+          ],
+          [
+            24.438271,
+            60.319856
+          ],
+          [
+            24.438199,
+            60.319786
+          ],
+          [
+            24.438131,
+            60.319638
+          ],
+          [
+            24.438069,
+            60.319011
+          ],
+          [
+            24.437998,
+            60.318874
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1262309845,
+        "sourceUrl": "https://www.openstreetmap.org/way/1262309845",
+        "fromNodeId": 915617139,
+        "toNodeId": 4331475892,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.437998,
+            60.318874
+          ],
+          [
+            24.437876,
+            60.318787
+          ],
+          [
+            24.437762,
+            60.318746
+          ],
+          [
+            24.437537,
+            60.318715
+          ],
+          [
+            24.437052,
+            60.318688
+          ],
+          [
+            24.4366986,
+            60.3187002
+          ],
+          [
+            24.4363993,
+            60.3187753
+          ],
+          [
+            24.4358372,
+            60.3187698
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1058389851,
+        "sourceUrl": "https://www.openstreetmap.org/way/1058389851",
+        "fromNodeId": 4331475892,
+        "toNodeId": 4741840024,
+        "routeSection": "existing lookout spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4358372,
+            60.3187698
+          ],
+          [
+            24.435541,
+            60.3188789
+          ],
+          [
+            24.4352944,
+            60.3192469
+          ],
+          [
+            24.4350585,
+            60.3193693
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1058389851,
+        "sourceUrl": "https://www.openstreetmap.org/way/1058389851",
+        "fromNodeId": 4331475892,
+        "toNodeId": 4741840024,
+        "routeSection": "existing lookout spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4358372,
+            60.3187698
+          ],
+          [
+            24.435541,
+            60.3188789
+          ],
+          [
+            24.4352944,
+            60.3192469
+          ],
+          [
+            24.4350585,
+            60.3193693
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1262311071,
+        "sourceUrl": "https://www.openstreetmap.org/way/1262311071",
+        "fromNodeId": 4331475892,
+        "toNodeId": 915617150,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4358372,
+            60.3187698
+          ],
+          [
+            24.4358833,
+            60.3187105
+          ],
+          [
+            24.4359925,
+            60.31857
+          ],
+          [
+            24.43634,
+            60.318463
+          ],
+          [
+            24.436568,
+            60.318313
+          ],
+          [
+            24.436754,
+            60.318248
+          ],
+          [
+            24.437242,
+            60.318154
+          ],
+          [
+            24.437945,
+            60.318095
+          ],
+          [
+            24.438116,
+            60.318055
+          ],
+          [
+            24.4382015,
+            60.3179908
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1262311072,
+        "sourceUrl": "https://www.openstreetmap.org/way/1262311072",
+        "fromNodeId": 915617150,
+        "toNodeId": 915617155,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4382015,
+            60.3179908
+          ],
+          [
+            24.43898,
+            60.317244
+          ],
+          [
+            24.439033,
+            60.317159
+          ],
+          [
+            24.4390783,
+            60.3168516
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1262311073,
+        "sourceUrl": "https://www.openstreetmap.org/way/1262311073",
+        "fromNodeId": 915617155,
+        "toNodeId": 8831931569,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4390783,
+            60.3168516
+          ],
+          [
+            24.4391602,
+            60.3166705
+          ],
+          [
+            24.4390882,
+            60.3162012
+          ],
+          [
+            24.4390674,
+            60.3159426
+          ],
+          [
+            24.4391357,
+            60.3158228
+          ],
+          [
+            24.4391879,
+            60.315703
+          ],
+          [
+            24.4391832,
+            60.3155712
+          ],
+          [
+            24.439356,
+            60.3154099
+          ],
+          [
+            24.4396199,
+            60.3151782
+          ],
+          [
+            24.439798,
+            60.314974
+          ],
+          [
+            24.439864,
+            60.3149103
+          ],
+          [
+            24.4398702,
+            60.3148704
+          ],
+          [
+            24.4398281,
+            60.3148465
+          ],
+          [
+            24.4397756,
+            60.3148396
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 435209680,
+        "sourceUrl": "https://www.openstreetmap.org/way/435209680",
+        "fromNodeId": 8831931569,
+        "toNodeId": 915617176,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4397756,
+            60.3148396
+          ],
+          [
+            24.439542,
+            60.3148091
+          ],
+          [
+            24.4393639,
+            60.314735
+          ],
+          [
+            24.4392503,
+            60.3146491
+          ],
+          [
+            24.4390605,
+            60.3145834
+          ],
+          [
+            24.4389245,
+            60.3145117
+          ],
+          [
+            24.4386094,
+            60.3144691
+          ],
+          [
+            24.4384267,
+            60.3143821
+          ],
+          [
+            24.4382226,
+            60.3143815
+          ],
+          [
+            24.4380851,
+            60.3143413
+          ],
+          [
+            24.4378591,
+            60.3143304
+          ],
+          [
+            24.4377078,
+            60.3142408
+          ],
+          [
+            24.4375672,
+            60.3142202
+          ],
+          [
+            24.4372186,
+            60.3141476
+          ],
+          [
+            24.4370952,
+            60.314096
+          ],
+          [
+            24.436945,
+            60.3140736
+          ],
+          [
+            24.4367089,
+            60.3140133
+          ],
+          [
+            24.4363954,
+            60.3139801
+          ],
+          [
+            24.4362743,
+            60.3139139
+          ],
+          [
+            24.4362381,
+            60.3138455
+          ],
+          [
+            24.4362432,
+            60.3137786
+          ],
+          [
+            24.436368,
+            60.313685
+          ],
+          [
+            24.4364869,
+            60.3134601
+          ],
+          [
+            24.4366391,
+            60.3133925
+          ],
+          [
+            24.4368002,
+            60.3133169
+          ],
+          [
+            24.4370377,
+            60.3131797
+          ],
+          [
+            24.4373709,
+            60.3130684
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1174736516,
+        "sourceUrl": "https://www.openstreetmap.org/way/1174736516",
+        "fromNodeId": 915617176,
+        "toNodeId": 4769707895,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4373709,
+            60.3130684
+          ],
+          [
+            24.4375892,
+            60.3130034
+          ],
+          [
+            24.4377172,
+            60.312938
+          ],
+          [
+            24.4377621,
+            60.3128471
+          ],
+          [
+            24.4378954,
+            60.3126658
+          ],
+          [
+            24.4379845,
+            60.3125403
+          ],
+          [
+            24.4381361,
+            60.3123902
+          ],
+          [
+            24.4382601,
+            60.3123967
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 484229939,
+        "sourceUrl": "https://www.openstreetmap.org/way/484229939",
+        "fromNodeId": 939595307,
+        "toNodeId": 4769707895,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.440226,
+            60.311646
+          ],
+          [
+            24.4398153,
+            60.3118131
+          ],
+          [
+            24.4386383,
+            60.3121953
+          ],
+          [
+            24.4384675,
+            60.3122673
+          ],
+          [
+            24.4382601,
+            60.3123967
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 78344577,
+        "sourceUrl": "https://www.openstreetmap.org/way/78344577",
+        "fromNodeId": 418594842,
+        "toNodeId": 939595307,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4402585,
+            60.3113565
+          ],
+          [
+            24.4402778,
+            60.3114323
+          ],
+          [
+            24.440226,
+            60.311646
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 9364734,
+        "sourceUrl": "https://www.openstreetmap.org/way/9364734",
+        "fromNodeId": 70943808,
+        "toNodeId": 418594842,
+        "routeSection": "main loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4462581,
+            60.3120478
+          ],
+          [
+            24.4453264,
+            60.3120556
+          ],
+          [
+            24.4446595,
+            60.3120721
+          ],
+          [
+            24.4443252,
+            60.3120584
+          ],
+          [
+            24.4439903,
+            60.3120456
+          ],
+          [
+            24.4437526,
+            60.3120226
+          ],
+          [
+            24.4428965,
+            60.3119324
+          ],
+          [
+            24.4424536,
+            60.3118685
+          ],
+          [
+            24.4418151,
+            60.3117668
+          ],
+          [
+            24.4411994,
+            60.3116522
+          ],
+          [
+            24.4406929,
+            60.3115272
+          ],
+          [
+            24.4404791,
+            60.3114615
+          ],
+          [
+            24.4402585,
+            60.3113565
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 327684616,
+        "sourceUrl": "https://www.openstreetmap.org/way/327684616",
+        "fromNodeId": 915617102,
+        "toNodeId": 915622213,
+        "routeSection": "Saarilampi spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4529381,
+            60.3210185
+          ],
+          [
+            24.4531784,
+            60.3210727
+          ],
+          [
+            24.4534722,
+            60.3210868
+          ],
+          [
+            24.4538252,
+            60.3210501
+          ],
+          [
+            24.4541434,
+            60.3209761
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-3978452",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1058389853,
+        "sourceUrl": "https://www.openstreetmap.org/way/1058389853",
+        "fromNodeId": 915622213,
+        "toNodeId": 918826659,
+        "routeSection": "Saarilampi spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.4541434,
+            60.3209761
+          ],
+          [
+            24.4543077,
+            60.3209138
+          ],
+          [
+            24.4544185,
+            60.3208813
+          ],
+          [
+            24.4544953,
+            60.3208672
+          ],
+          [
+            24.4545609,
+            60.320854
+          ],
+          [
+            24.4545978,
+            60.3209007
+          ],
+          [
+            24.4546794,
+            60.32094
+          ],
+          [
+            24.4547564,
+            60.3209656
+          ],
+          [
+            24.4548443,
+            60.3209869
           ]
         ]
       }
