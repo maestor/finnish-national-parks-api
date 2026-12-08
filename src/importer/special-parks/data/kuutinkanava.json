@@ -1,0 +1,210 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kuutinkanava",
+    "initial_parent_slug": "repoveden-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Both Kuutinkanava visitor sites, joined along the historic canal and its adjacent mapped route. Includes the two ends of the canal, the Tervajärvi information board, fire sites, shelters, docks, toilets and well.",
+    "geometry_processing": "Verified facility pins and mapped footprints are enclosed by approximate local margins.  A buffered mapped connection joins the grounds.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-taukopaikka-202ba2c7-e0ed-4c5e-9205-978a48af7c68",
+    "reference_urls": [
+      "https://www.luontoon.fi/fi/kohteet/repoveden-kansallispuisto",
+      "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarvi-taukopaikka-5c477e31-ee8b-41bb-9199-374167d33959"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/121073079",
+        "https://www.openstreetmap.org/way/348699724",
+        "https://www.openstreetmap.org/way/169081190",
+        "https://www.openstreetmap.org/way/169081191",
+        "https://www.openstreetmap.org/way/472093419",
+        "https://www.openstreetmap.org/way/1240792082",
+        "https://www.openstreetmap.org/way/1240792083",
+        "https://www.openstreetmap.org/way/1240792085",
+        "https://www.openstreetmap.org/way/169081196"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-taukopaikka-202ba2c7-e0ed-4c5e-9205-978a48af7c68",
+        "coordinates": [26.863686120973, 61.175195270913]
+      },
+      {
+        "name": "Vene- tai kanoottilaituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-laivalaituri-vene-tai-kanoottilaituri-196117",
+        "coordinates": [26.863278120359, 61.175535726207]
+      },
+      {
+        "name": "Vene- tai kanoottilaituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-kanoottilaituri-vene-tai-kanoottilaituri-196116",
+        "coordinates": [26.863308210544, 61.175402736907]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-grillikatos-keittokatos-15875",
+        "coordinates": [26.863686120973, 61.175195270913]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-campfire-site-tulentekopaikka-39519",
+        "coordinates": [26.863446861117, 61.175541895337]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tulentekopaikka-tulentekopaikka-39520",
+        "coordinates": [26.863780031874, 61.174999833199]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-ruokailukatos-levahdyspaikka-39272",
+        "coordinates": [26.863962440643, 61.174951090851]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-poytapenkki-levahdyspaikka-131344",
+        "coordinates": [26.863778136217, 61.175028553603]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-poytapenkki-levahdyspaikka-57558",
+        "coordinates": [26.863727489276, 61.175011287938]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-poytapenkki-levahdyspaikka-57557",
+        "coordinates": [26.863579273019, 61.175042901774]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-poytapenkki-levahdyspaikka-57560",
+        "coordinates": [26.86385093844, 61.174985521348]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-opastustaulu-opastustaulu-187016",
+        "coordinates": [26.863770148181, 61.175143021837]
+      },
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarvi-taukopaikka-5c477e31-ee8b-41bb-9199-374167d33959",
+        "coordinates": [26.867797711474, 61.174094476537]
+      },
+      {
+        "name": "Vene- tai kanoottilaituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarven-kanoottilaituri-vene-tai-kanoottilaituri-131366",
+        "coordinates": [26.867980479491, 61.173992189798]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarvi-tulentekopaikka-tulentekopaikka-131364",
+        "coordinates": [26.867797711474, 61.174094476537]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-kaymala-kaymala-193136",
+        "coordinates": [26.866614459985, 61.174046057766]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-esteeton-kaymala-kaymala-193137",
+        "coordinates": [26.866623883331, 61.174111746905]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarvi-poytapenkki-levahdyspaikka-131365",
+        "coordinates": [26.867744618002, 61.174129863218]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarvi-poytapenkki1-levahdyspaikka-187677",
+        "coordinates": [26.867769190291, 61.174139500518]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-tervajarvi-ruokailukatos-levahdyspaikka-131363",
+        "coordinates": [26.867509104628, 61.174213314932]
+      },
+      {
+        "name": "Kaivo",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-kaivo-kaivo-57595",
+        "coordinates": [26.867103634602, 61.173880401196]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kuutinkanava-opastustaulu-opastustaulu-187017",
+        "coordinates": [26.867224759031, 61.174320985056]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 15079.94
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.866465024, 61.173943151],
+            [26.866379539, 61.173991951],
+            [26.866354809, 61.174054744],
+            [26.866364232, 61.174120433],
+            [26.866396427, 61.174172841],
+            [26.866427635, 61.174189789],
+            [26.863952603, 61.174802531],
+            [26.863869456, 61.174811761],
+            [26.863774957, 61.17483596],
+            [26.863758911, 61.17484043],
+            [26.863574103, 61.174896229],
+            [26.863515925, 61.174910631],
+            [26.863508934, 61.174912438],
+            [26.863385435, 61.174945738],
+            [26.863302612, 61.174984601],
+            [26.863271125, 61.175038254],
+            [26.863272453, 61.175040792],
+            [26.863090805, 61.175176922],
+            [26.863075618, 61.175189944],
+            [26.863031218, 61.175233944],
+            [26.863022999, 61.175242971],
+            [26.862765697, 61.175558671],
+            [26.86274881, 61.175616735],
+            [26.86278831, 61.175672181],
+            [26.86281111, 61.175689481],
+            [26.862896225, 61.175729614],
+            [26.86300943, 61.175747267],
+            [26.863127079, 61.175738753],
+            [26.863543241, 61.175658649],
+            [26.863681833, 61.175595962],
+            [26.864176436, 61.175094738],
+            [26.864213802, 61.175087736],
+            [26.864245589, 61.175080335],
+            [26.865672528, 61.174678008],
+            [26.866956343, 61.174382474],
+            [26.867072526, 61.174422932],
+            [26.867222083, 61.174446666],
+            [26.867372619, 61.174424422],
+            [26.867917051, 61.174242936],
+            [26.8679646, 61.174222523],
+            [26.86808011, 61.174159122],
+            [26.868111352, 61.174137888],
+            [26.868260751, 61.174010088],
+            [26.868294253, 61.1739521],
+            [26.868268069, 61.17389324],
+            [26.868188206, 61.173847013],
+            [26.868072987, 61.173824023],
+            [26.867142525, 61.173756125],
+            [26.866954198, 61.173777495],
+            [26.866465024, 61.173943151]
+          ]
+        ]
+      }
+    }
+  ]
+}

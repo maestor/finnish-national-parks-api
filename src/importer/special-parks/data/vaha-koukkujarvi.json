@@ -1,0 +1,230 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Vähä-Koukkujärvi",
+    "initial_parent_slug": "evon-retkeilyalue",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "The full Vähä-Koukkujärvi lake and the visitor grounds around its boardwalk, including the fishing piers, shelter, woodshed and toilet.",
+    "geometry_processing": "Unioned the Syke lake outline with the grounds enclosed by the mapped boardwalk. Included the mapped shore facilities and verified pier locations with local margins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-taukopaikka-1bc4e752-5350-4ac9-b315-32ca77f0a573",
+    "reference_urls": [
+      "https://www.luontoon.fi/fi/reitit/vaha-koukkujarvi-vaativa-esteeton-reitti-hameenlinna-194360"
+    ],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.12542",
+        "source_name": "Vähä-Koukkujärvi",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&featureID=Ranta10_Jarvi.12542"
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/85965363",
+        "https://www.openstreetmap.org/way/85965361",
+        "https://www.openstreetmap.org/way/85965356",
+        "https://www.openstreetmap.org/way/132856901",
+        "https://www.openstreetmap.org/way/626649961",
+        "https://www.openstreetmap.org/way/626649962",
+        "https://www.openstreetmap.org/node/4147094727"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-taukopaikka-1bc4e752-5350-4ac9-b315-32ca77f0a573",
+        "coordinates": [25.02186801473, 61.224523153795]
+      },
+      {
+        "name": "Laavu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laavunuotiokeha-laavu-40516",
+        "coordinates": [25.02186801473, 61.224523153795]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-puusuojawc-puuvaja-40512",
+        "coordinates": [25.022118113071, 61.224675854718]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-2-laituri-40518",
+        "coordinates": [25.021491999164, 61.224138999544]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-8-laituri-40529",
+        "coordinates": [25.021387869207, 61.224872819806]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-4-laituri-40523",
+        "coordinates": [25.020717572883, 61.224724480579]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-7-laituri-40528",
+        "coordinates": [25.021313498102, 61.225151134669]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-5-laituri-40526",
+        "coordinates": [25.020288326872, 61.225220058353]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-3-laituri-40520",
+        "coordinates": [25.020769250883, 61.224260818712]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-laituri-1-laituri-40514",
+        "coordinates": [25.021491540909, 61.224492770732]
+      },
+      {
+        "name": "Silta",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-silta-silta-40569",
+        "coordinates": [25.020224335025, 61.224008302258]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.openstreetmap.org/node/4147094727",
+        "coordinates": [25.0221169, 61.2245581]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 16547.74
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.01994124, 61.22395728],
+            [25.01988035, 61.2239503],
+            [25.01975869, 61.22393771],
+            [25.01971272, 61.223932],
+            [25.01958321, 61.22391596],
+            [25.01946193, 61.2239124],
+            [25.01940558, 61.22391022],
+            [25.01934996, 61.22392334],
+            [25.01930945, 61.22395158],
+            [25.01927613, 61.22397907],
+            [25.01925003, 61.22400715],
+            [25.01921669, 61.22403463],
+            [25.01919213, 61.22406479],
+            [25.01917321, 61.2240921],
+            [25.01916872, 61.22411996],
+            [25.01915418, 61.22414862],
+            [25.01915112, 61.22417577],
+            [25.01915673, 61.22420351],
+            [25.01916663, 61.22423052],
+            [25.01918661, 61.22425742],
+            [25.0192412, 61.22428464],
+            [25.01929911, 61.22428958],
+            [25.01935983, 61.22429309],
+            [25.01941742, 61.22429108],
+            [25.01947515, 61.22429254],
+            [25.01953697, 61.22428839],
+            [25.01959685, 61.22427385],
+            [25.01965508, 61.22425444],
+            [25.01971158, 61.22422951],
+            [25.01976366, 61.22420184],
+            [25.01986761, 61.22414232],
+            [25.01991673, 61.22411328],
+            [25.01997323, 61.22408765],
+            [25.02002852, 61.22406758],
+            [25.02008565, 61.22405584],
+            [25.020102635, 61.224055073],
+            [25.020099915, 61.224083081],
+            [25.020110843, 61.224108956],
+            [25.020145968, 61.224129217],
+            [25.020602049, 61.224288502],
+            [25.020696829, 61.224337816],
+            [25.02070512, 61.224352204],
+            [25.020675699, 61.22463304],
+            [25.020641016, 61.224657882],
+            [25.020330385, 61.224761395],
+            [25.0203019, 61.22477515],
+            [25.0201319, 61.22489415],
+            [25.020113903, 61.224915303],
+            [25.020065903, 61.225045903],
+            [25.020064281, 61.225057478],
+            [25.02008178, 61.225265978],
+            [25.020092503, 61.225286918],
+            [25.020203203, 61.225399218],
+            [25.020220547, 61.225411849],
+            [25.020389347, 61.22550355],
+            [25.020419356, 61.225515069],
+            [25.020496456, 61.225535369],
+            [25.020535689, 61.225541514],
+            [25.020646489, 61.225548414],
+            [25.02067963, 61.225548088],
+            [25.02094163, 61.225526488],
+            [25.020989082, 61.225516754],
+            [25.021166083, 61.225453853],
+            [25.021195924, 61.225437942],
+            [25.021446723, 61.225233741],
+            [25.021451903, 61.225229001],
+            [25.021484286, 61.225195412],
+            [25.021620839, 61.225109841],
+            [25.021643708, 61.225080965],
+            [25.021651607, 61.225029365],
+            [25.021648624, 61.225012431],
+            [25.021589231, 61.224897014],
+            [25.021603009, 61.224786224],
+            [25.021601038, 61.224772432],
+            [25.021550489, 61.224650646],
+            [25.021539537, 61.22458754],
+            [25.021994035, 61.22475441],
+            [25.022091161, 61.224773736],
+            [25.022195382, 61.224767297],
+            [25.022279264, 61.224736789],
+            [25.022320728, 61.224690242],
+            [25.022351414, 61.224589787],
+            [25.022333873, 61.224533119],
+            [25.022305273, 61.224504019],
+            [25.022243694, 61.224467531],
+            [25.022073294, 61.224405431],
+            [25.021943833, 61.224385502],
+            [25.021662547, 61.224389455],
+            [25.021723849, 61.224275187],
+            [25.021727339, 61.224259812],
+            [25.021717294, 61.224121767],
+            [25.021714304, 61.223916222],
+            [25.021713994, 61.223912574],
+            [25.021699194, 61.223817374],
+            [25.02168968, 61.223799312],
+            [25.02164398, 61.223750312],
+            [25.021587624, 61.223723217],
+            [25.021288324, 61.223658817],
+            [25.02124752, 61.22365419],
+            [25.02112982, 61.22365179],
+            [25.021076828, 61.22365703],
+            [25.020611529, 61.22376453],
+            [25.020587873, 61.223771892],
+            [25.020418715, 61.223840529],
+            [25.020327992, 61.223865108],
+            [25.020206045, 61.223876171],
+            [25.02016071, 61.223885644],
+            [25.020128285, 61.22390362],
+            [25.020115116, 61.223926581],
+            [25.020112006, 61.223958601],
+            [25.02000065, 61.2239636],
+            [25.01994124, 61.22395728]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -83,8 +83,8 @@ const kevoSourceUrl =
 describe('manual catalog imports', () => {
   let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
 
-  const importSpecialParkParents = async (includeNationalParks = false) => {
-    const nationalParks = includeNationalParks
+  const importSpecialParkParents = async (includeAllParents = false) => {
+    const nationalParks = includeAllParents
       ? ([
           [606187, 'Itäisen Suomenlahden kansallispuisto'],
           [606194, 'Kurjenrahkan kansallispuisto'],
@@ -151,6 +151,15 @@ describe('manual catalog imports', () => {
           createLipasPark({ 'lipas-id': 606228, name: 'Repoveden kansallispuisto' }),
           createLipasPark({ 'lipas-id': 606179, name: 'Teijon kansallispuisto' }),
           ...nationalParks.map(([id, name]) => createLipasPark({ 'lipas-id': id, name })),
+          ...(includeAllParents
+            ? [
+                createLipasPark({
+                  'lipas-id': 514911,
+                  name: 'Evon retkeilyalue',
+                  type: { 'type-code': parkTypeFixtures.stateHikingArea.typeCode }
+                })
+              ]
+            : []),
           ...names.map((name, index) =>
             createLipasPark({
               'lipas-id': 7_654_321 + index,

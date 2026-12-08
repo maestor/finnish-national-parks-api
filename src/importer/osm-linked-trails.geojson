@@ -2959,6 +2959,141 @@
       "license": "ODbL 1.0",
       "licenseUrl": "https://www.openstreetmap.org/copyright",
       "selectionPolicy": "Adopt the existing Klassarinkierros relation trail and preserve all stored relation members, including the optional Klassarinkallio lookout spur. Add the mapped Saarilampi stop spur from the existing junction on way 1058389854 via boardwalk 327684616 and the portion of path 1058389853 ending beside the fire site. The spur is about 120 m one way and counts twice in the walking length."
+    },
+    {
+      "selectionKey": "kelvenne-luontopolku",
+      "name": "Kelvenne luontopolku",
+      "parentName": "Päijänteen kansallispuisto",
+      "parentSlug": "paijanteen-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        118200747,
+        118200760,
+        118200762,
+        118200764,
+        174579644,
+        174579647,
+        174579648,
+        174579651,
+        174579653,
+        174579654,
+        174579655
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/118200747",
+        "https://www.openstreetmap.org/way/118200760",
+        "https://www.openstreetmap.org/way/118200762",
+        "https://www.openstreetmap.org/way/118200764",
+        "https://www.openstreetmap.org/way/174579644",
+        "https://www.openstreetmap.org/way/174579647",
+        "https://www.openstreetmap.org/way/174579648",
+        "https://www.openstreetmap.org/way/174579651",
+        "https://www.openstreetmap.org/way/174579653",
+        "https://www.openstreetmap.org/way/174579654",
+        "https://www.openstreetmap.org/way/174579655"
+      ],
+      "sourceTimestamp": "2026-12-08T20:10:06Z",
+      "geometrySha256": "5982226dcfc7747c2b834a18837458cdd232c40b1495e67f30c30f017dc6ed9b",
+      "featureCount": 16,
+      "requestedLengthKm": 10.3,
+      "measuredUniqueLengthKm": 10.16642,
+      "walkLengthKm": null,
+      "initialDisplayLengthKm": 10.3,
+      "displayLengthBasis": "Nominal distance shown by Luontoon. The mapped length covers both alternative paths and the Kyyränlahti branch.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/kelvenne-polku-padasjoki-16509",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Use connected mapped paths between the Likolahti campsite approach and the Kirkkosalmi picnic site, including both alternatives between Koukulanlahti and Supanlahti and the Kyyränlahti spur. The mapped northern endpoint is about 48 m from the waterfront endpoint shown by Luontoon and about 11 m from the mapped Likolahti campsite. Use the existing mapped approach; do not extend the track to the shoreline by estimation."
+    },
+    {
+      "selectionKey": "niemis-koukkunen",
+      "name": "Niemis-Koukkunen",
+      "parentName": "Evon retkeilyalue",
+      "parentSlug": "evon-retkeilyalue",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        85965347,
+        85965352,
+        85965363,
+        132856887,
+        167106343,
+        233450987,
+        257327493,
+        413358916,
+        883210932,
+        957431188,
+        1064121790,
+        1072005456,
+        1072005457
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/85965347",
+        "https://www.openstreetmap.org/way/85965352",
+        "https://www.openstreetmap.org/way/85965363",
+        "https://www.openstreetmap.org/way/132856887",
+        "https://www.openstreetmap.org/way/167106343",
+        "https://www.openstreetmap.org/way/233450987",
+        "https://www.openstreetmap.org/way/257327493",
+        "https://www.openstreetmap.org/way/413358916",
+        "https://www.openstreetmap.org/way/883210932",
+        "https://www.openstreetmap.org/way/957431188",
+        "https://www.openstreetmap.org/way/1064121790",
+        "https://www.openstreetmap.org/way/1072005456",
+        "https://www.openstreetmap.org/way/1072005457"
+      ],
+      "sourceTimestamp": "2026-12-08T20:10:05Z",
+      "geometrySha256": "9a0d33ff8b7409cb251927677c8c9d040250e228f11827d6acc2502532e1e832",
+      "featureCount": 13,
+      "requestedLengthKm": 3,
+      "measuredUniqueLengthKm": 1.49397,
+      "walkLengthKm": 2.98795,
+      "initialDisplayLengthKm": 3,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/niemis-koukkunen-vaativa-esteeton-reitti-hameenlinna-194361",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Follow the mapped approach from the official route start near the Niemisjärvi fire site through the Ylinen Niemisjärvi shore path, steel bridge and boardwalk to the Vähä-Koukkujärvi parking approach. Store the one-way alignment and count both directions for the walking length."
+    },
+    {
+      "selectionKey": "vaha-koukkujarven-kierros",
+      "name": "Vähä-Koukkujärven kierros",
+      "parentName": "Evon retkeilyalue",
+      "parentSlug": "evon-retkeilyalue",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        85965361,
+        85965363,
+        132856887,
+        167106343,
+        233450987,
+        257327493
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/85965361",
+        "https://www.openstreetmap.org/way/85965363",
+        "https://www.openstreetmap.org/way/132856887",
+        "https://www.openstreetmap.org/way/167106343",
+        "https://www.openstreetmap.org/way/233450987",
+        "https://www.openstreetmap.org/way/257327493"
+      ],
+      "sourceTimestamp": "2026-12-08T20:10:05Z",
+      "geometrySha256": "613b598910eb8df128962d43af64c65a51bd9f0f4024b9cbbec53bbec2d0963a",
+      "featureCount": 8,
+      "requestedLengthKm": 0.9,
+      "measuredUniqueLengthKm": 0.68617,
+      "walkLengthKm": 0.85921,
+      "initialDisplayLengthKm": 0.9,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/vaha-koukkujarvi-vaativa-esteeton-reitti-hameenlinna-194360",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Use the mapped out-and-back approach from the Vähä-Koukkujärvi parking area and the complete boardwalk loop. Join the approach at the boardwalk junction and store the shared segments only once."
     }
   ],
   "features": [
@@ -136190,6 +136325,2323 @@
           [
             24.4548443,
             60.3209869
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579655,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579655",
+        "fromNodeId": 12161532302,
+        "toNodeId": 1852465873,
+        "routeSection": "Likolahti approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4462184,
+            61.3949723
+          ],
+          [
+            25.4455272,
+            61.3946023
+          ],
+          [
+            25.4454876,
+            61.394562
+          ],
+          [
+            25.445197,
+            61.3942672
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579654,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579654",
+        "fromNodeId": 1852465873,
+        "toNodeId": 1329860154,
+        "routeSection": "Likolahti approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.445197,
+            61.3942672
+          ],
+          [
+            25.4449571,
+            61.394319
+          ],
+          [
+            25.4447777,
+            61.3943207
+          ],
+          [
+            25.4447209,
+            61.3942936
+          ],
+          [
+            25.4445538,
+            61.393805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 118200747,
+        "sourceUrl": "https://www.openstreetmap.org/way/118200747",
+        "fromNodeId": 1329860154,
+        "toNodeId": 1329859983,
+        "routeSection": "Likolahti approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4445538,
+            61.393805
+          ],
+          [
+            25.4445607,
+            61.393496
+          ],
+          [
+            25.4446478,
+            61.3934012
+          ],
+          [
+            25.4446631,
+            61.3933846
+          ],
+          [
+            25.4447065,
+            61.3932455
+          ],
+          [
+            25.4447803,
+            61.3930897
+          ],
+          [
+            25.4449538,
+            61.3929069
+          ],
+          [
+            25.44511,
+            61.3925829
+          ],
+          [
+            25.4451967,
+            61.3925372
+          ],
+          [
+            25.4452705,
+            61.3923398
+          ],
+          [
+            25.4457694,
+            61.391833
+          ],
+          [
+            25.4458127,
+            61.3917105
+          ],
+          [
+            25.4459602,
+            61.3916045
+          ],
+          [
+            25.4460253,
+            61.3913802
+          ],
+          [
+            25.4461381,
+            61.3912057
+          ],
+          [
+            25.4461034,
+            61.3910499
+          ],
+          [
+            25.446047,
+            61.3909045
+          ],
+          [
+            25.4461988,
+            61.390433
+          ],
+          [
+            25.4459689,
+            61.3899116
+          ],
+          [
+            25.4459906,
+            61.3897952
+          ],
+          [
+            25.4458056,
+            61.3893589
+          ],
+          [
+            25.4458556,
+            61.3892725
+          ],
+          [
+            25.4459833,
+            61.3891635
+          ],
+          [
+            25.4459944,
+            61.3891236
+          ],
+          [
+            25.4459556,
+            61.3890584
+          ],
+          [
+            25.4459528,
+            61.3889507
+          ],
+          [
+            25.4460305,
+            61.3887899
+          ],
+          [
+            25.4461249,
+            61.3887407
+          ],
+          [
+            25.446211,
+            61.3887261
+          ],
+          [
+            25.4462526,
+            61.3886729
+          ],
+          [
+            25.4464026,
+            61.3885865
+          ],
+          [
+            25.4467163,
+            61.388387
+          ],
+          [
+            25.4470624,
+            61.3883163
+          ],
+          [
+            25.4475613,
+            61.3880436
+          ],
+          [
+            25.4479409,
+            61.3879761
+          ],
+          [
+            25.4485266,
+            61.3875139
+          ],
+          [
+            25.4484452,
+            61.3872594
+          ],
+          [
+            25.448548,
+            61.3868752
+          ],
+          [
+            25.4485902,
+            61.3863876
+          ],
+          [
+            25.4487952,
+            61.3862346
+          ],
+          [
+            25.4489633,
+            61.3861092
+          ],
+          [
+            25.4500254,
+            61.3858651
+          ],
+          [
+            25.4502244,
+            61.3858193
+          ],
+          [
+            25.4513857,
+            61.385272
+          ],
+          [
+            25.4528795,
+            61.3845679
+          ],
+          [
+            25.4541115,
+            61.3839016
+          ],
+          [
+            25.4547554,
+            61.3832645
+          ],
+          [
+            25.4554587,
+            61.3817589
+          ],
+          [
+            25.4557252,
+            61.3814735
+          ],
+          [
+            25.4557758,
+            61.3810573
+          ],
+          [
+            25.4556636,
+            61.380835
+          ],
+          [
+            25.4556715,
+            61.3806047
+          ],
+          [
+            25.4559795,
+            61.3803346
+          ],
+          [
+            25.456025,
+            61.3801475
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 118200764,
+        "sourceUrl": "https://www.openstreetmap.org/way/118200764",
+        "fromNodeId": 1329859983,
+        "toNodeId": 1329859966,
+        "routeSection": "Likolahti approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.456025,
+            61.3801475
+          ],
+          [
+            25.4560365,
+            61.3798502
+          ],
+          [
+            25.4559739,
+            61.3797236
+          ],
+          [
+            25.455858,
+            61.3795832
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 118200747,
+        "sourceUrl": "https://www.openstreetmap.org/way/118200747",
+        "fromNodeId": 1329859966,
+        "toNodeId": 1329859954,
+        "routeSection": "Likolahti approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.455858,
+            61.3795832
+          ],
+          [
+            25.4556644,
+            61.3792027
+          ],
+          [
+            25.4551525,
+            61.378729
+          ],
+          [
+            25.4551091,
+            61.3785752
+          ],
+          [
+            25.4552622,
+            61.3785536
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 118200747,
+        "sourceUrl": "https://www.openstreetmap.org/way/118200747",
+        "fromNodeId": 1329859954,
+        "toNodeId": 1329859950,
+        "routeSection": "Ridge alternative"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4552622,
+            61.3785536
+          ],
+          [
+            25.4556491,
+            61.3784991
+          ],
+          [
+            25.4562087,
+            61.3782539
+          ],
+          [
+            25.4565198,
+            61.3782123
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579648,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579648",
+        "fromNodeId": 1329859950,
+        "toNodeId": 1329859949,
+        "routeSection": "Ridge alternative"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4565198,
+            61.3782123
+          ],
+          [
+            25.4567683,
+            61.378179
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579644,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579644",
+        "fromNodeId": 1329859949,
+        "toNodeId": 1329859904,
+        "routeSection": "Ridge alternative"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4567683,
+            61.378179
+          ],
+          [
+            25.4564624,
+            61.3766393
+          ],
+          [
+            25.4562455,
+            61.3764445
+          ],
+          [
+            25.4563133,
+            61.376214
+          ],
+          [
+            25.4560218,
+            61.3758698
+          ],
+          [
+            25.4557981,
+            61.3757009
+          ],
+          [
+            25.4552152,
+            61.3747332
+          ],
+          [
+            25.4552452,
+            61.3745798
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 118200760,
+        "sourceUrl": "https://www.openstreetmap.org/way/118200760",
+        "fromNodeId": 1329859954,
+        "toNodeId": 1329859916,
+        "routeSection": "Lakeside alternative"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4552622,
+            61.3785536
+          ],
+          [
+            25.4552882,
+            61.3779189
+          ],
+          [
+            25.4551417,
+            61.3773578
+          ],
+          [
+            25.4546311,
+            61.3766979
+          ],
+          [
+            25.4545943,
+            61.3764126
+          ],
+          [
+            25.4544033,
+            61.3761973
+          ],
+          [
+            25.4542686,
+            61.3760166
+          ],
+          [
+            25.4541665,
+            61.3757235
+          ],
+          [
+            25.4541133,
+            61.3752417
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 118200762,
+        "sourceUrl": "https://www.openstreetmap.org/way/118200762",
+        "fromNodeId": 1329859916,
+        "toNodeId": 1329859904,
+        "routeSection": "Lakeside alternative"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4541133,
+            61.3752417
+          ],
+          [
+            25.4543176,
+            61.3750221
+          ],
+          [
+            25.4549103,
+            61.3747226
+          ],
+          [
+            25.4552452,
+            61.3745798
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579644,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579644",
+        "fromNodeId": 1329859904,
+        "toNodeId": 1852465855,
+        "routeSection": "Central trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4552452,
+            61.3745798
+          ],
+          [
+            25.455083,
+            61.3742356
+          ],
+          [
+            25.4543149,
+            61.3735067
+          ],
+          [
+            25.452812,
+            61.3728573
+          ],
+          [
+            25.4522111,
+            61.37235
+          ],
+          [
+            25.4515658,
+            61.3722097
+          ],
+          [
+            25.4515983,
+            61.3719187
+          ],
+          [
+            25.4517881,
+            61.3716407
+          ],
+          [
+            25.4513543,
+            61.3711938
+          ],
+          [
+            25.4513407,
+            61.3706194
+          ],
+          [
+            25.4507137,
+            61.3698846
+          ],
+          [
+            25.4508069,
+            61.3692919
+          ],
+          [
+            25.4515949,
+            61.3687844
+          ],
+          [
+            25.4530777,
+            61.3673918
+          ],
+          [
+            25.4528828,
+            61.3666934
+          ],
+          [
+            25.4531031,
+            61.366332
+          ],
+          [
+            25.4529845,
+            61.36606
+          ],
+          [
+            25.4522897,
+            61.3656702
+          ],
+          [
+            25.451866,
+            61.3652357
+          ],
+          [
+            25.4517051,
+            61.3649985
+          ],
+          [
+            25.4514665,
+            61.3648717
+          ],
+          [
+            25.4513623,
+            61.3646222
+          ],
+          [
+            25.4515359,
+            61.3644642
+          ],
+          [
+            25.451866,
+            61.3644725
+          ],
+          [
+            25.4524493,
+            61.3642794
+          ],
+          [
+            25.4531094,
+            61.3638927
+          ],
+          [
+            25.4534644,
+            61.3636357
+          ],
+          [
+            25.4536764,
+            61.3632386
+          ],
+          [
+            25.4535514,
+            61.363014
+          ],
+          [
+            25.453076,
+            61.3628377
+          ],
+          [
+            25.4525035,
+            61.3627115
+          ],
+          [
+            25.4517444,
+            61.3626465
+          ],
+          [
+            25.4509352,
+            61.362501
+          ],
+          [
+            25.4501135,
+            61.3619934
+          ],
+          [
+            25.4496685,
+            61.3609269
+          ],
+          [
+            25.4496897,
+            61.3600021
+          ],
+          [
+            25.4500997,
+            61.3596092
+          ],
+          [
+            25.4504899,
+            61.3591957
+          ],
+          [
+            25.4517082,
+            61.3577597
+          ],
+          [
+            25.4520571,
+            61.3575165
+          ],
+          [
+            25.4519676,
+            61.3570568
+          ],
+          [
+            25.4512933,
+            61.3562584
+          ],
+          [
+            25.4515442,
+            61.3562215
+          ],
+          [
+            25.451744,
+            61.3561504
+          ],
+          [
+            25.4522243,
+            61.3560501
+          ],
+          [
+            25.4528999,
+            61.3558469
+          ],
+          [
+            25.4535595,
+            61.3556819
+          ],
+          [
+            25.453984,
+            61.3554607
+          ],
+          [
+            25.4541145,
+            61.355024
+          ],
+          [
+            25.4542864,
+            61.3546355
+          ],
+          [
+            25.4547399,
+            61.354596
+          ],
+          [
+            25.4548254,
+            61.3542155
+          ],
+          [
+            25.4552104,
+            61.353963
+          ],
+          [
+            25.4553006,
+            61.3535282
+          ],
+          [
+            25.4556775,
+            61.3531906
+          ],
+          [
+            25.4562383,
+            61.3529912
+          ],
+          [
+            25.4563285,
+            61.3527929
+          ],
+          [
+            25.4565571,
+            61.3527074
+          ],
+          [
+            25.4576525,
+            61.3524116
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579644,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579644",
+        "fromNodeId": 1852465855,
+        "toNodeId": 1329859586,
+        "routeSection": "Kirkkosalmi approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4576525,
+            61.3524116
+          ],
+          [
+            25.4583142,
+            61.3520937
+          ],
+          [
+            25.4589708,
+            61.351459
+          ],
+          [
+            25.4592347,
+            61.3510116
+          ],
+          [
+            25.459612,
+            61.3506839
+          ],
+          [
+            25.4598307,
+            61.3501729
+          ],
+          [
+            25.4606736,
+            61.3499177
+          ],
+          [
+            25.4610196,
+            61.3499065
+          ],
+          [
+            25.4612204,
+            61.3498624
+          ],
+          [
+            25.4617061,
+            61.3498097
+          ],
+          [
+            25.4623665,
+            61.3491013
+          ],
+          [
+            25.4631014,
+            61.3488099
+          ],
+          [
+            25.4636164,
+            61.3482796
+          ],
+          [
+            25.4639845,
+            61.3482262
+          ],
+          [
+            25.4646221,
+            61.3478895
+          ],
+          [
+            25.4655814,
+            61.3478908
+          ],
+          [
+            25.4662175,
+            61.3479938
+          ],
+          [
+            25.4667884,
+            61.3481221
+          ],
+          [
+            25.4671434,
+            61.3482804
+          ],
+          [
+            25.4680445,
+            61.3483091
+          ],
+          [
+            25.469046,
+            61.3474676
+          ],
+          [
+            25.4689782,
+            61.3472856
+          ],
+          [
+            25.4691816,
+            61.3469833
+          ],
+          [
+            25.4700153,
+            61.3462292
+          ],
+          [
+            25.4704695,
+            61.3457449
+          ],
+          [
+            25.4713507,
+            61.3454134
+          ],
+          [
+            25.4714252,
+            61.3451078
+          ],
+          [
+            25.4713168,
+            61.3448348
+          ],
+          [
+            25.4710795,
+            61.3447015
+          ],
+          [
+            25.471066,
+            61.3444902
+          ],
+          [
+            25.4706051,
+            61.3440189
+          ],
+          [
+            25.470761,
+            61.3435248
+          ],
+          [
+            25.470663,
+            61.3431394
+          ],
+          [
+            25.4707615,
+            61.3428611
+          ],
+          [
+            25.4727274,
+            61.3413469
+          ],
+          [
+            25.4728969,
+            61.3408788
+          ],
+          [
+            25.4728833,
+            61.340622
+          ],
+          [
+            25.4725475,
+            61.3403617
+          ],
+          [
+            25.4721171,
+            61.3401687
+          ],
+          [
+            25.4711365,
+            61.3400752
+          ],
+          [
+            25.47062,
+            61.3401714
+          ],
+          [
+            25.4696538,
+            61.3401698
+          ],
+          [
+            25.4689015,
+            61.3400477
+          ],
+          [
+            25.4684063,
+            61.3399157
+          ],
+          [
+            25.4678832,
+            61.339793
+          ],
+          [
+            25.467365,
+            61.3396322
+          ],
+          [
+            25.4664575,
+            61.3395753
+          ],
+          [
+            25.4661437,
+            61.3395034
+          ],
+          [
+            25.4653244,
+            61.3391938
+          ],
+          [
+            25.4650361,
+            61.3392254
+          ],
+          [
+            25.4640329,
+            61.3390628
+          ],
+          [
+            25.4636866,
+            61.3390285
+          ],
+          [
+            25.4627507,
+            61.3389185
+          ],
+          [
+            25.4622502,
+            61.338962
+          ],
+          [
+            25.461698,
+            61.3388429
+          ],
+          [
+            25.46143,
+            61.3387279
+          ],
+          [
+            25.4612866,
+            61.3386199
+          ],
+          [
+            25.4604874,
+            61.3386071
+          ],
+          [
+            25.4600273,
+            61.3381814
+          ],
+          [
+            25.4596695,
+            61.3377539
+          ],
+          [
+            25.4593761,
+            61.3375012
+          ],
+          [
+            25.4590779,
+            61.3373607
+          ],
+          [
+            25.4587226,
+            61.337238
+          ],
+          [
+            25.4583433,
+            61.337107
+          ],
+          [
+            25.458146,
+            61.3370813
+          ],
+          [
+            25.4580434,
+            61.33703
+          ],
+          [
+            25.4579196,
+            61.3368648
+          ],
+          [
+            25.4576915,
+            61.3366799
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579653,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579653",
+        "fromNodeId": 1329859586,
+        "toNodeId": 1852465842,
+        "routeSection": "Kirkkosalmi approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4576915,
+            61.3366799
+          ],
+          [
+            25.4578359,
+            61.3365106
+          ],
+          [
+            25.4574477,
+            61.3358465
+          ],
+          [
+            25.457383,
+            61.334925
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579644,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579644",
+        "fromNodeId": 1852465842,
+        "toNodeId": 13111068171,
+        "routeSection": "Kirkkosalmi approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.457383,
+            61.334925
+          ],
+          [
+            25.4571364,
+            61.3341954
+          ],
+          [
+            25.4569936,
+            61.3337102
+          ],
+          [
+            25.4568533,
+            61.3334149
+          ],
+          [
+            25.4564296,
+            61.3332359
+          ],
+          [
+            25.4562171,
+            61.3327966
+          ],
+          [
+            25.4552844,
+            61.3322716
+          ],
+          [
+            25.454147,
+            61.3315116
+          ],
+          [
+            25.4532588,
+            61.3306844
+          ],
+          [
+            25.4518951,
+            61.3302836
+          ],
+          [
+            25.4507495,
+            61.3299299
+          ],
+          [
+            25.4508062,
+            61.3297291
+          ],
+          [
+            25.4513407,
+            61.3294843
+          ],
+          [
+            25.4517029,
+            61.329177
+          ],
+          [
+            25.4516993,
+            61.3290973
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579651,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579651",
+        "fromNodeId": 1852465846,
+        "toNodeId": 1852465858,
+        "routeSection": "Kyyränlahti spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4541821,
+            61.3517307
+          ],
+          [
+            25.4547494,
+            61.3519807
+          ],
+          [
+            25.455731,
+            61.3523103
+          ],
+          [
+            25.4560132,
+            61.3524179
+          ],
+          [
+            25.4563162,
+            61.3525648
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "kelvenne-luontopolku",
+        "parentSlug": "paijanteen-kansallispuisto",
+        "osmWayId": 174579647,
+        "sourceUrl": "https://www.openstreetmap.org/way/174579647",
+        "fromNodeId": 1852465858,
+        "toNodeId": 1852465855,
+        "routeSection": "Kyyränlahti spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.4563162,
+            61.3525648
+          ],
+          [
+            25.4576525,
+            61.3524116
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965347,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965347",
+        "fromNodeId": 997851035,
+        "toNodeId": 997851193,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0143551,
+            61.2155084
+          ],
+          [
+            25.0142291,
+            61.2156638
+          ],
+          [
+            25.0142551,
+            61.2157632
+          ],
+          [
+            25.0144117,
+            61.2158614
+          ],
+          [
+            25.0145131,
+            61.2159439
+          ],
+          [
+            25.0146478,
+            61.2160119
+          ],
+          [
+            25.0147134,
+            61.216053
+          ],
+          [
+            25.0147418,
+            61.2161575
+          ],
+          [
+            25.0147544,
+            61.2162472
+          ],
+          [
+            25.0147035,
+            61.2163161
+          ],
+          [
+            25.014563,
+            61.2164213
+          ],
+          [
+            25.0145349,
+            61.216452
+          ],
+          [
+            25.0144851,
+            61.2165864
+          ],
+          [
+            25.0144807,
+            61.2166639
+          ],
+          [
+            25.0145096,
+            61.2167369
+          ],
+          [
+            25.0147648,
+            61.2169152
+          ],
+          [
+            25.0149304,
+            61.2169957
+          ],
+          [
+            25.0149902,
+            61.2170329
+          ],
+          [
+            25.01502,
+            61.2170992
+          ],
+          [
+            25.0149621,
+            61.2171872
+          ],
+          [
+            25.0148259,
+            61.2173181
+          ],
+          [
+            25.014837,
+            61.2173584
+          ],
+          [
+            25.0149424,
+            61.2175157
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 883210932,
+        "sourceUrl": "https://www.openstreetmap.org/way/883210932",
+        "fromNodeId": 997851193,
+        "toNodeId": 8213515408,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0149424,
+            61.2175157
+          ],
+          [
+            25.0151237,
+            61.2176753
+          ],
+          [
+            25.0152611,
+            61.2178138
+          ],
+          [
+            25.0154113,
+            61.217915
+          ],
+          [
+            25.0156087,
+            61.2180059
+          ],
+          [
+            25.0158876,
+            61.2180927
+          ],
+          [
+            25.0161537,
+            61.2181237
+          ],
+          [
+            25.0163769,
+            61.2181216
+          ],
+          [
+            25.0166043,
+            61.2180638
+          ],
+          [
+            25.0168446,
+            61.217977
+          ],
+          [
+            25.0170678,
+            61.2179212
+          ],
+          [
+            25.0172523,
+            61.2178448
+          ],
+          [
+            25.0175012,
+            61.2177786
+          ],
+          [
+            25.0176772,
+            61.21776
+          ],
+          [
+            25.0178568,
+            61.2177804
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 413358916,
+        "sourceUrl": "https://www.openstreetmap.org/way/413358916",
+        "fromNodeId": 8213515408,
+        "toNodeId": 997851038,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0178568,
+            61.2177804
+          ],
+          [
+            25.0179288,
+            61.2178791
+          ],
+          [
+            25.0179747,
+            61.2180161
+          ],
+          [
+            25.0180565,
+            61.2181332
+          ],
+          [
+            25.0180981,
+            61.2185484
+          ],
+          [
+            25.0181463,
+            61.2186695
+          ],
+          [
+            25.0181452,
+            61.2188095
+          ],
+          [
+            25.0182583,
+            61.2189256
+          ],
+          [
+            25.0182858,
+            61.2190608
+          ],
+          [
+            25.0184843,
+            61.2192954
+          ],
+          [
+            25.0185674,
+            61.2193992
+          ],
+          [
+            25.0190988,
+            61.2197011
+          ],
+          [
+            25.0192442,
+            61.2197322
+          ],
+          [
+            25.0193457,
+            61.2197958
+          ],
+          [
+            25.0193561,
+            61.21992
+          ],
+          [
+            25.0192873,
+            61.2200356
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965352,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965352",
+        "fromNodeId": 997851038,
+        "toNodeId": 997850999,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0192873,
+            61.2200356
+          ],
+          [
+            25.0192591,
+            61.220185
+          ],
+          [
+            25.0193432,
+            61.2202173
+          ],
+          [
+            25.0194615,
+            61.2202262
+          ],
+          [
+            25.0196417,
+            61.220206
+          ],
+          [
+            25.0199804,
+            61.220134
+          ],
+          [
+            25.020161,
+            61.2201234
+          ],
+          [
+            25.0203172,
+            61.220143
+          ],
+          [
+            25.0203987,
+            61.2201849
+          ],
+          [
+            25.0204993,
+            61.2202521
+          ],
+          [
+            25.0206489,
+            61.2203522
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 1064121790,
+        "sourceUrl": "https://www.openstreetmap.org/way/1064121790",
+        "fromNodeId": 997850999,
+        "toNodeId": 8859224861,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0206489,
+            61.2203522
+          ],
+          [
+            25.0207375,
+            61.2204998
+          ],
+          [
+            25.0207748,
+            61.2206436
+          ],
+          [
+            25.0207118,
+            61.2207334
+          ],
+          [
+            25.0205233,
+            61.2209876
+          ],
+          [
+            25.0208206,
+            61.2213889
+          ],
+          [
+            25.0207921,
+            61.2215561
+          ],
+          [
+            25.020606,
+            61.2217936
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 957431188,
+        "sourceUrl": "https://www.openstreetmap.org/way/957431188",
+        "fromNodeId": 8859224861,
+        "toNodeId": 997851059,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.020606,
+            61.2217936
+          ],
+          [
+            25.0204847,
+            61.2221258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 1072005457,
+        "sourceUrl": "https://www.openstreetmap.org/way/1072005457",
+        "fromNodeId": 997851059,
+        "toNodeId": 9836437105,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0204847,
+            61.2221258
+          ],
+          [
+            25.0205966,
+            61.222313
+          ],
+          [
+            25.0205966,
+            61.2224458
+          ],
+          [
+            25.0205023,
+            61.2225356
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 1072005456,
+        "sourceUrl": "https://www.openstreetmap.org/way/1072005456",
+        "fromNodeId": 9836437105,
+        "toNodeId": 997851254,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0205023,
+            61.2225356
+          ],
+          [
+            25.0205694,
+            61.222576
+          ],
+          [
+            25.0207292,
+            61.2226845
+          ],
+          [
+            25.0210149,
+            61.2230002
+          ],
+          [
+            25.0211273,
+            61.2231153
+          ],
+          [
+            25.0211358,
+            61.2231717
+          ],
+          [
+            25.0211787,
+            61.223247
+          ],
+          [
+            25.0213449,
+            61.2233842
+          ],
+          [
+            25.0214614,
+            61.2234831
+          ],
+          [
+            25.0216097,
+            61.2236346
+          ],
+          [
+            25.0216381,
+            61.2236867
+          ],
+          [
+            25.021616,
+            61.2237376
+          ],
+          [
+            25.0215421,
+            61.2237724
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965363,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965363",
+        "fromNodeId": 997851254,
+        "toNodeId": 997851126,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0215421,
+            61.2237724
+          ],
+          [
+            25.0215878,
+            61.2238214
+          ],
+          [
+            25.0216026,
+            61.2239166
+          ],
+          [
+            25.0216056,
+            61.2241229
+          ],
+          [
+            25.0216157,
+            61.2242617
+          ],
+          [
+            25.021501,
+            61.2244755
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 132856887,
+        "sourceUrl": "https://www.openstreetmap.org/way/132856887",
+        "fromNodeId": 997851126,
+        "toNodeId": 2418373399,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.021501,
+            61.2244755
+          ],
+          [
+            25.0216013,
+            61.2244899
+          ],
+          [
+            25.0218217,
+            61.2245351
+          ],
+          [
+            25.0219567,
+            61.2245666
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 233450987,
+        "sourceUrl": "https://www.openstreetmap.org/way/233450987",
+        "fromNodeId": 2418373399,
+        "toNodeId": 1785219036,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0219567,
+            61.2245666
+          ],
+          [
+            25.0220613,
+            61.2246527
+          ],
+          [
+            25.0221131,
+            61.2247642
+          ],
+          [
+            25.0220817,
+            61.2250858
+          ],
+          [
+            25.0220874,
+            61.2251952
+          ],
+          [
+            25.0222247,
+            61.225315
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 167106343,
+        "sourceUrl": "https://www.openstreetmap.org/way/167106343",
+        "fromNodeId": 1785219036,
+        "toNodeId": 1785219001,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0222247,
+            61.225315
+          ],
+          [
+            25.0220916,
+            61.2254135
+          ],
+          [
+            25.021775,
+            61.2256563
+          ],
+          [
+            25.0217318,
+            61.2257224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "niemis-koukkunen",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 257327493,
+        "sourceUrl": "https://www.openstreetmap.org/way/257327493",
+        "fromNodeId": 1785219001,
+        "toNodeId": 14318558229,
+        "routeSection": "Out-and-back trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0217318,
+            61.2257224
+          ],
+          [
+            25.0216191,
+            61.2257457
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 257327493,
+        "sourceUrl": "https://www.openstreetmap.org/way/257327493",
+        "fromNodeId": 14318558229,
+        "toNodeId": 1785219001,
+        "routeSection": "Parking approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0216191,
+            61.2257457
+          ],
+          [
+            25.0217318,
+            61.2257224
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 167106343,
+        "sourceUrl": "https://www.openstreetmap.org/way/167106343",
+        "fromNodeId": 1785219001,
+        "toNodeId": 1785219036,
+        "routeSection": "Parking approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0217318,
+            61.2257224
+          ],
+          [
+            25.021775,
+            61.2256563
+          ],
+          [
+            25.0220916,
+            61.2254135
+          ],
+          [
+            25.0222247,
+            61.225315
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 233450987,
+        "sourceUrl": "https://www.openstreetmap.org/way/233450987",
+        "fromNodeId": 1785219036,
+        "toNodeId": 2418373399,
+        "routeSection": "Parking approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0222247,
+            61.225315
+          ],
+          [
+            25.0220874,
+            61.2251952
+          ],
+          [
+            25.0220817,
+            61.2250858
+          ],
+          [
+            25.0221131,
+            61.2247642
+          ],
+          [
+            25.0220613,
+            61.2246527
+          ],
+          [
+            25.0219567,
+            61.2245666
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 132856887,
+        "sourceUrl": "https://www.openstreetmap.org/way/132856887",
+        "fromNodeId": 2418373399,
+        "toNodeId": 997851126,
+        "routeSection": "Parking approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0219567,
+            61.2245666
+          ],
+          [
+            25.0218217,
+            61.2245351
+          ],
+          [
+            25.0216013,
+            61.2244899
+          ],
+          [
+            25.021501,
+            61.2244755
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965363,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965363",
+        "fromNodeId": 997851126,
+        "toNodeId": 997851321,
+        "routeSection": "Boardwalk loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.021501,
+            61.2244755
+          ],
+          [
+            25.0214216,
+            61.2245539
+          ],
+          [
+            25.0214397,
+            61.2246582
+          ],
+          [
+            25.0214915,
+            61.224783
+          ],
+          [
+            25.0214767,
+            61.224902
+          ],
+          [
+            25.0215402,
+            61.2250254
+          ],
+          [
+            25.0215323,
+            61.225077
+          ],
+          [
+            25.0213882,
+            61.2251673
+          ],
+          [
+            25.0213506,
+            61.2252063
+          ],
+          [
+            25.0210998,
+            61.2254105
+          ],
+          [
+            25.0209228,
+            61.2254734
+          ],
+          [
+            25.0206608,
+            61.225495
+          ],
+          [
+            25.02055,
+            61.2254881
+          ],
+          [
+            25.0204729,
+            61.2254678
+          ],
+          [
+            25.0203041,
+            61.2253761
+          ],
+          [
+            25.0201934,
+            61.2252638
+          ],
+          [
+            25.0201759,
+            61.2250553
+          ],
+          [
+            25.0202239,
+            61.2249247
+          ],
+          [
+            25.0203939,
+            61.2248057
+          ],
+          [
+            25.0207219,
+            61.2246964
+          ],
+          [
+            25.0207857,
+            61.2246507
+          ],
+          [
+            25.0208176,
+            61.2243462
+          ],
+          [
+            25.0207972,
+            61.2243108
+          ],
+          [
+            25.0206765,
+            61.224248
+          ],
+          [
+            25.0202115,
+            61.2240856
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965361,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965361",
+        "fromNodeId": 997851321,
+        "toNodeId": 997851353,
+        "routeSection": "Boardwalk loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0202115,
+            61.2240856
+          ],
+          [
+            25.0202267,
+            61.2239291
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965363,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965363",
+        "fromNodeId": 997851353,
+        "toNodeId": 997851145,
+        "routeSection": "Boardwalk loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0202267,
+            61.2239291
+          ],
+          [
+            25.0203667,
+            61.2239164
+          ],
+          [
+            25.0204826,
+            61.223885
+          ],
+          [
+            25.0206598,
+            61.2238131
+          ],
+          [
+            25.0211251,
+            61.2237056
+          ],
+          [
+            25.0212428,
+            61.223708
+          ],
+          [
+            25.0215421,
+            61.2237724
+          ],
+          [
+            25.0215878,
+            61.2238214
+          ],
+          [
+            25.0216026,
+            61.2239166
+          ],
+          [
+            25.0216056,
+            61.2241229
+          ],
+          [
+            25.0216157,
+            61.2242617
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "vaha-koukkujarven-kierros",
+        "parentSlug": "evon-retkeilyalue",
+        "osmWayId": 85965363,
+        "sourceUrl": "https://www.openstreetmap.org/way/85965363",
+        "fromNodeId": 997851145,
+        "toNodeId": 997851126,
+        "routeSection": "Boardwalk loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            25.0216157,
+            61.2242617
+          ],
+          [
+            25.021501,
+            61.2244755
           ]
         ]
       }

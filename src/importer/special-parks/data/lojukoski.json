@@ -1,0 +1,154 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Lojukoski",
+    "initial_parent_slug": "repoveden-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "One area for both Lojukoski service groups, from the bridge and reservable kota to the lakeside campsite, fire site and dock.",
+    "geometry_processing": "Verified facility pins and mapped footprints are enclosed by approximate local margins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-taukopaikka-62dd0368-7a2e-4ac7-972d-66ece8a56a3e",
+    "reference_urls": [
+      "https://www.luontoon.fi/fi/kohteet/repoveden-kansallispuisto",
+      "https://www.luontoon.fi/fi/palvelut/lojukoski-taukopaikka-84ee4e2a-d54d-41a3-84e1-5484b0563317"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/188456801",
+        "https://www.openstreetmap.org/way/1240490407",
+        "https://www.openstreetmap.org/way/1240490409",
+        "https://www.openstreetmap.org/way/1240490410",
+        "https://www.openstreetmap.org/way/1240490411",
+        "https://www.openstreetmap.org/way/232617587",
+        "https://www.openstreetmap.org/way/439376887"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-taukopaikka-62dd0368-7a2e-4ac7-972d-66ece8a56a3e",
+        "coordinates": [26.896759054513, 61.177323003838]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-vuokrakota-tulentekopaikka-tulentekopaikka-187717",
+        "coordinates": [26.896767952912, 61.177471490626]
+      },
+      {
+        "name": "Varauskota",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-vuokrakota-varauskota-84368",
+        "coordinates": [26.896761579361, 61.17732416119]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-vuokrakota-polttopuusuoja-puuvaja-131224",
+        "coordinates": [26.896959651419, 61.177332066943]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-vuokrakota-kaymala-kaymala-171670",
+        "coordinates": [26.897099019494, 61.177364165751]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-vuokrakota-poytapenkki-levahdyspaikka-187716",
+        "coordinates": [26.896831589284, 61.177460653682]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-vuokrakota-poytapenkki-levahdyspaikka-187715",
+        "coordinates": [26.896697442261, 61.177489842]
+      },
+      {
+        "name": "Kaivo",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-kaivo-kaivo-141850",
+        "coordinates": [26.896241237251, 61.177206424419]
+      },
+      {
+        "name": "Silta",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-silta-silta-38394",
+        "coordinates": [26.896292509009, 61.177668317592]
+      },
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-taukopaikka-84ee4e2a-d54d-41a3-84e1-5484b0563317",
+        "coordinates": [26.89546858294, 61.176521262591]
+      },
+      {
+        "name": "Vene- tai kanoottilaituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-kanottilaituri-vene-tai-kanoottilaituri-187713",
+        "coordinates": [26.895542687383, 61.176361430004]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-tulentekopaikka-tulentekopaikka-39555",
+        "coordinates": [26.89546858294, 61.176521262591]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-telttailualue-telttailupaikka-234346",
+        "coordinates": [26.895642538243, 61.176529397647]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-kaymala-kaymala-37269",
+        "coordinates": [26.896187899421, 61.176351488649]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-poytapenkki-levahdyspaikka-187697",
+        "coordinates": [26.895471869512, 61.176485485488]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lojukoski-poytapenkki-levahdyspaikka-187698",
+        "coordinates": [26.895391829784, 61.176545388298]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 15521.96
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.895916398, 61.17615334],
+            [26.895803314, 61.176151829],
+            [26.895336716, 61.176192029],
+            [26.895217863, 61.176217052],
+            [26.895135289, 61.176265322],
+            [26.895106841, 61.176326405],
+            [26.895112969, 61.176547193],
+            [26.895124729, 61.176584122],
+            [26.895910289, 61.177847135],
+            [26.89598241, 61.177904683],
+            [26.896103178, 61.177938209],
+            [26.896242464, 61.177939349],
+            [26.896365517, 61.177907819],
+            [26.897329818, 61.177482418],
+            [26.897409333, 61.177420879],
+            [26.897411203, 61.17734835],
+            [26.897390302, 61.17731045],
+            [26.897377986, 61.177293013],
+            [26.896501279, 61.176283715],
+            [26.896430215, 61.17623551],
+            [26.896323217, 61.176206668],
+            [26.896254618, 61.176196868],
+            [26.896249376, 61.176196146],
+            [26.895994577, 61.176162346],
+            [26.895984798, 61.17616114],
+            [26.895916398, 61.17615334]
+          ]
+        ]
+      }
+    }
+  ]
+}
