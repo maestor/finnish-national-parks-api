@@ -1,0 +1,140 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Haukilampi",
+    "initial_parent_slug": "seitsemisen-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Full lake by the Haukilampi service group and its north shore camping facilities, including the fire site, woodshed and toilet.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 15 m margin around each group. The full Syke lake outline is retained and joined to the grounds at the nearest shoreline.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/haukilampi-taukopaikka-de528737-3205-4194-9554-f7d114883d57",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/04/seitseminenfin.pdf#page=2"
+    ],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.6437",
+        "source_name": "Haukilampi",
+        "jarvitunnus": "35.582.1.029",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&featureID=Ranta10_Jarvi.6437"
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/995257522",
+        "https://www.openstreetmap.org/node/523614505"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukilampi-taukopaikka-de528737-3205-4194-9554-f7d114883d57",
+        "coordinates": [23.395890658663, 61.921957711438]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukilampi-tulentekopaikka-tulentekopaikka-9315",
+        "coordinates": [23.395877476831, 61.921864347705]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukilampi-telttailualue-telttailupaikka-59563",
+        "coordinates": [23.395890658663, 61.921957711438]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukilampi-polttopuusuoja-puuvaja-38421",
+        "coordinates": [23.395830969535, 61.922142310455]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukilampi-kaymala-kaymala-38382",
+        "coordinates": [23.3957487558, 61.922310114759]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 24084.77
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.39821156, 61.92066849],
+            [23.39798346, 61.92062767],
+            [23.39761531, 61.92063651],
+            [23.39724111, 61.9206454],
+            [23.3968354, 61.92062033],
+            [23.39651748, 61.92060023],
+            [23.3962281, 61.92061552],
+            [23.39611473, 61.92065211],
+            [23.39604886, 61.92066692],
+            [23.39594861, 61.9206562],
+            [23.39583826, 61.92061438],
+            [23.39565791, 61.9205589],
+            [23.39547576, 61.92053479],
+            [23.39535767, 61.92052724],
+            [23.39525079, 61.92049679],
+            [23.39499171, 61.92051466],
+            [23.39483947, 61.92056156],
+            [23.39466776, 61.92065139],
+            [23.39456222, 61.92073495],
+            [23.3945177, 61.92083368],
+            [23.39448174, 61.92099429],
+            [23.39450662, 61.921091],
+            [23.39461223, 61.92116707],
+            [23.39470424, 61.92120335],
+            [23.39482558, 61.92129496],
+            [23.39489271, 61.92139131],
+            [23.39495051, 61.92148061],
+            [23.39508689, 61.92157067],
+            [23.39526805, 61.92164753],
+            [23.3956238, 61.92171605],
+            [23.395634348, 61.921717034],
+            [23.39551694, 61.921868376],
+            [23.39549984, 61.921908775],
+            [23.395463492, 61.92230429],
+            [23.395500765, 61.922376825],
+            [23.395614292, 61.922428848],
+            [23.395769164, 61.922444362],
+            [23.395917762, 61.922418597],
+            [23.396014392, 61.922359476],
+            [23.396130735, 61.922220361],
+            [23.396150148, 61.922178815],
+            [23.396202501, 61.92175448],
+            [23.39622035, 61.92175517],
+            [23.39649518, 61.92175426],
+            [23.39690503, 61.9217294],
+            [23.39714901, 61.92171165],
+            [23.39731124, 61.92168889],
+            [23.39744821, 61.92163784],
+            [23.3975522, 61.92159277],
+            [23.39772075, 61.9214987],
+            [23.3978206, 61.92142516],
+            [23.39788195, 61.92137611],
+            [23.3979906, 61.92129537],
+            [23.39808256, 61.92117344],
+            [23.39816863, 61.92113422],
+            [23.39824846, 61.92108936],
+            [23.3983388, 61.92099095],
+            [23.39840104, 61.9208821],
+            [23.39841323, 61.92080646],
+            [23.39837747, 61.9207412],
+            [23.39821156, 61.92066849]
+          ]
+        ]
+      }
+    }
+  ]
+}

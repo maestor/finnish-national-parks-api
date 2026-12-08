@@ -53,7 +53,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     slug: 'haukkalampi',
     initialParentSlug: 'nuuksion-kansallispuisto',
     parkUrl:
-      'https://www.metsa.fi/projekti/nuuksion-kansallispuiston-hoidon-ja-kayton-suunnittelu/mika-muuttuu-nuuksiossa/',
+      'https://www.luontoon.fi/fi/palvelut/haukkalampi-kohdekokonaisuus-494ad5da-e4fb-4cb6-8ade-7432f1ea28b1',
     syntheticLipasId: 9002611,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Lampi'
@@ -92,7 +92,8 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Storträsk',
     slug: 'stortrask-jarvi',
     initialParentSlug: 'sipoonkorven-kansallispuisto',
-    parkUrl: 'https://www.luontoon.fi/fi/reitit/stortrask-vaativa-esteeton-reitti-vantaa-191974',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/stortrask-pohjoinen-taukopaikka-31437d90-2f1f-4283-9484-5738a2b86ba2',
     syntheticLipasId: 9002615,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -110,7 +111,8 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Fiskträsk',
     slug: 'fisktrask',
     initialParentSlug: 'sipoonkorven-kansallispuisto',
-    parkUrl: 'https://www.luontoon.fi/smn/kiainuh/fisktraskin-reitti-sipoo-142267',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/fisktrask-taukopaikka-e6f6f406-5520-46c6-a6a5-54e812a3fe1d',
     syntheticLipasId: 9002617,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -119,7 +121,8 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Bisajärvi',
     slug: 'bisajarvi',
     initialParentSlug: 'sipoonkorven-kansallispuisto',
-    parkUrl: 'https://www.jarviwiki.fi/wiki/Bisaj%C3%A4rvi_%2881.048.1.002%29',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/bisajarvi-taukopaikka-4ce46e26-dc51-496a-b8f3-8ec3f8d12244',
     syntheticLipasId: 9002618,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -547,7 +550,8 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Holma-Saarijärvi',
     slug: 'holma-saarijarvi',
     initialParentSlug: 'nuuksion-kansallispuisto',
-    parkUrl: 'https://www.jarviwiki.fi/wiki/Holma-Saarij%C3%A4rvi_%2881.057.1.048%29',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/holma-saarijarvi-itapuoli-taukopaikka-8634c867-834a-4f44-8d84-3c467cd49a80',
     syntheticLipasId: 9002667,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -794,6 +798,137 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     syntheticLipasId: 9002693,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Kirkas-Soljanen',
+    slug: 'kirkas-soljanen',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kirkas-soljanen-taukopaikka-43af5679-8390-4aca-b4ab-229821749282',
+    syntheticLipasId: 9002694,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Saari-Soljanen',
+    slug: 'saari-soljanen',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/saari-soljanen-taukopaikka-37ea456e-603d-49d6-94e9-0aa763c8857f',
+    syntheticLipasId: 9002695,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Kortesalo',
+    slug: 'kortesalo',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kortesalo-taukopaikka-1a6af131-4508-41d9-9e17-19d2462a2eca',
+    syntheticLipasId: 9002696,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Retkeilyalue'
+  },
+  {
+    name: 'Multiharju',
+    slug: 'multiharju',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/reitit/aarnipolku-ikaalinen-36945',
+    syntheticLipasId: 9002697,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Harju',
+    initialDescription:
+      'Multiharjun aarnimetsään tutustutaan Aarnipolulla. Multiharjun rajoitusosalla liiku vain merkityillä reiteillä.'
+  },
+  {
+    name: 'Haukilampi',
+    slug: 'haukilampi',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/haukilampi-taukopaikka-de528737-3205-4194-9554-f7d114883d57',
+    syntheticLipasId: 9002699,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampi'
+  },
+  {
+    name: 'Kirkaslampi',
+    slug: 'kirkaslampi',
+    initialParentSlug: 'seitsemisen-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kirkaslampi-taukopaikka-f98bfef0-8602-4f1c-8680-372473761bbe',
+    syntheticLipasId: 9002700,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampi'
+  },
+  {
+    name: 'Kalkkiruukki',
+    slug: 'kalkkiruukki',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kalkkiruukki-taukopaikka-3cb3d7eb-c92a-483b-889b-d7de8d04357f',
+    syntheticLipasId: 9002701,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Telttailualue'
+  },
+  {
+    name: 'Bakunkärr',
+    slug: 'bakunkarr',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/bakunkarr-taukopaikka-4b47bccb-23df-41c0-bcce-20bfb51ddce4',
+    syntheticLipasId: 9002702,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Telttailualue'
+  },
+  {
+    name: 'Ängesböle',
+    slug: 'angesbole',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/angesbole-taukopaikka-09e1e87f-be3b-4975-91aa-3ae2c7f07b74',
+    syntheticLipasId: 9002703,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Telttailualue'
+  },
+  {
+    name: 'Saarilampi',
+    slug: 'saarilampi',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/saarilampi-taukopaikka-99128ad8-6c47-42ff-8a21-955f2be1d4ad',
+    syntheticLipasId: 9002704,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampi'
+  },
+  {
+    name: 'Iso-Holma',
+    slug: 'iso-holma',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/iso-holma-taukopaikka-b4410f15-d3fd-465d-b977-0d88049f89f1',
+    syntheticLipasId: 9002705,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Mustalampi',
+    slug: 'mustalampi',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/mustalampi-taukopaikka-9947a2ec-9a5b-4624-b90f-14ee3c989ac7',
+    syntheticLipasId: 9002706,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampi'
+  },
+  {
+    name: 'Haukanholma',
+    slug: 'haukanholma',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/haukanholma-taukopaikka-1170b974-76a8-4982-a604-b3be3ae4ae8c',
+    syntheticLipasId: 9002707,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Telttailualue'
   }
 ];
 

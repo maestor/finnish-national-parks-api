@@ -1,0 +1,100 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Bakunkärr",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Visitor grounds around Bakunkärr campsite, cooking shelter, picnic tables, viewpoint, woodshed and toilets. The Bakunkärr trailhead parking is a separate place.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 16 m margin around each group.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/bakunkarr-taukopaikka-4b47bccb-23df-41c0-bcce-20bfb51ddce4",
+    "reference_urls": [
+      "https://www.matkallaluonnossa.fi/wp-content/uploads/2025/01/sipoonkorpi_kartta.pdf"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/941509388",
+        "https://www.openstreetmap.org/way/941509389",
+        "https://www.openstreetmap.org/way/941509390",
+        "https://www.openstreetmap.org/node/7276646993",
+        "https://www.openstreetmap.org/node/13853985181"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarr-taukopaikka-4b47bccb-23df-41c0-bcce-20bfb51ddce4",
+        "coordinates": [25.188184252011, 60.295893624766]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarrin-keittokatos-keittokatos-197780",
+        "coordinates": [25.188084122051, 60.296022326812]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarr-telttailualue-telttailupaikka-232131",
+        "coordinates": [25.188184252011, 60.295893624766]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarrin-liiteri-puuvaja-197782",
+        "coordinates": [25.187610457967, 60.295930321541]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarr-kuivakaymala-2-kaymala-218548",
+        "coordinates": [25.187575859243, 60.295800560589]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarrin-kuivakaymala-kaymala-197781",
+        "coordinates": [25.18756217404, 60.295851244891]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/bakunkarrin-poytapenkit-3-kpl-levahdyspaikka-206702",
+        "coordinates": [25.188263780012555, 60.29583805817245]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 3579.89
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.187607453, 60.295657775],
+            [25.187461492, 60.295668609],
+            [25.187345272, 60.295713757],
+            [25.187289019, 60.29578148],
+            [25.187275333, 60.295832164],
+            [25.187285208, 60.295892907],
+            [25.187333491, 60.295971983],
+            [25.187366062, 60.296007257],
+            [25.187426604, 60.296054636],
+            [25.187586649, 60.296115107],
+            [25.188112351, 60.296194608],
+            [25.188296325, 60.296192065],
+            [25.188465025, 60.296161365],
+            [25.18858188, 60.296121834],
+            [25.188647047, 60.296059541],
+            [25.188644966, 60.295989359],
+            [25.188543344, 60.295800918],
+            [25.188452275, 60.29572906],
+            [25.188295371, 60.295695272],
+            [25.187607453, 60.295657775]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kortesalo",
+    "initial_parent_slug": "seitsemisen-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Kortesalo visitor grounds on Jaulintie, including the rental lodge, sauna, reserved fire site, other outbuildings and yard around the mapped structures.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 24 m margin around each group.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-taukopaikka-1a6af131-4508-41d9-9e17-19d2462a2eca",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/04/seitseminenfin.pdf#page=2"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/746232695",
+        "https://www.openstreetmap.org/way/746232696",
+        "https://www.openstreetmap.org/way/971705350",
+        "https://www.openstreetmap.org/way/971705351",
+        "https://www.openstreetmap.org/way/971705352"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-taukopaikka-1a6af131-4508-41d9-9e17-19d2462a2eca",
+        "coordinates": [23.398350372287, 61.906911504936]
+      },
+      {
+        "name": "Vuokratupa",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-vuokratupa-vuokratupa-659",
+        "coordinates": [23.398350372287, 61.906911504936]
+      },
+      {
+        "name": "Varaustulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-tulentekopaikka-varaustulentekopaikka-37012",
+        "coordinates": [23.397917282478, 61.906984827222]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-polttopuusuoja-puuvaja-37013",
+        "coordinates": [23.398315226502, 61.907115391652]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-kaymala-kaymala-197315",
+        "coordinates": [23.397627336006, 61.906762961183]
+      },
+      {
+        "name": "Varaussauna",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-koulu-saunarakennus-varaussauna-9121",
+        "coordinates": [23.397872819957, 61.907139840718]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-poytapenkki-levahdyspaikka-147709",
+        "coordinates": [23.39771473461, 61.906997080236]
+      },
+      {
+        "name": "Kaivo",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-kaivo-kaivo-37024",
+        "coordinates": [23.397641789546, 61.907054519803]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kortesalo-opastustaulu-opastustaulu-147712",
+        "coordinates": [23.398032887101, 61.907106742147]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 8021.71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.397792777, 61.906522036],
+            [23.397498048, 61.906529345],
+            [23.397365949, 61.906554344],
+            [23.397198162, 61.906609326],
+            [23.397098014, 61.906693313],
+            [23.397085555, 61.90678949],
+            [23.39719134, 61.90708981],
+            [23.397262401, 61.907174357],
+            [23.39749131, 61.907335538],
+            [23.39776324, 61.907424998],
+            [23.398152942, 61.907469499],
+            [23.398453424, 61.90745536],
+            [23.398532525, 61.90743796],
+            [23.398693828, 61.907378634],
+            [23.398784024, 61.907292049],
+            [23.39894432, 61.906970248],
+            [23.398896524, 61.906814379],
+            [23.398780523, 61.906718379],
+            [23.398508472, 61.906617836],
+            [23.397792777, 61.906522036]
+          ]
+        ]
+      }
+    }
+  ]
+}

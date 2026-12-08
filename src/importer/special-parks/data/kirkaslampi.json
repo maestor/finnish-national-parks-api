@@ -1,0 +1,204 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kirkaslampi",
+    "initial_parent_slug": "seitsemisen-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Full lake and southern shore visitor grounds, including the campsite, cooking shelter, woodshed, parking and accessible toilet.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 15 m margin around each group. The full Syke lake outline is retained and joined to the grounds at the nearest shoreline.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-taukopaikka-f98bfef0-8602-4f1c-8680-372473761bbe",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/04/seitseminenfin.pdf#page=2"
+    ],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.6404",
+        "source_name": "Kirkaslampi",
+        "jarvitunnus": "35.585.1.010",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&featureID=Ranta10_Jarvi.6404"
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/971705355",
+        "https://www.openstreetmap.org/way/971705356"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-taukopaikka-f98bfef0-8602-4f1c-8680-372473761bbe",
+        "coordinates": [23.380082565184, 61.923145304101]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-pysakointialue-pysakointi-202682",
+        "coordinates": [23.379932898814, 61.923170807468]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-keittokatos-keittokatos-202144",
+        "coordinates": [23.3796502722, 61.923816355597]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-telttailualue-telttailupaikka-234457",
+        "coordinates": [23.379458371403, 61.92378097766]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-polttopuusuoja-puuvaja-9280",
+        "coordinates": [23.379728793291, 61.923690291439]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kirkaslampi-esteeton-kaymala-kaymala-202683",
+        "coordinates": [23.380082565184, 61.923145304101]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/poytapenkki-levahdyspaikka-233112",
+        "coordinates": [23.379632358581, 61.923780483897]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/poytapenkki-2-levahdyspaikka-233113",
+        "coordinates": [23.379574331132, 61.923631537669]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 52502.82
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.380355084, 61.923105127],
+            [23.38027287, 61.923044964],
+            [23.380136854, 61.923013168],
+            [23.379985489, 61.923018731],
+            [23.379835823, 61.923044234],
+            [23.379737993, 61.923072449],
+            [23.379671608, 61.923116532],
+            [23.379006336, 61.923828087],
+            [23.37895346, 61.92382731],
+            [23.37875804, 61.92385175],
+            [23.37860402, 61.92385304],
+            [23.37848231, 61.92382983],
+            [23.3784211, 61.92380896],
+            [23.37832701, 61.92379691],
+            [23.37828214, 61.92380869],
+            [23.37825303, 61.92383745],
+            [23.37821222, 61.92387626],
+            [23.37814076, 61.92390395],
+            [23.37800865, 61.923925],
+            [23.37766921, 61.92396436],
+            [23.37748766, 61.92397915],
+            [23.37736635, 61.9239681],
+            [23.37710562, 61.92395176],
+            [23.37681157, 61.9239341],
+            [23.37643577, 61.92392095],
+            [23.37613342, 61.92396461],
+            [23.37593732, 61.92402507],
+            [23.37586522, 61.92407175],
+            [23.37584753, 61.92410887],
+            [23.3757903, 61.92413327],
+            [23.3757209, 61.92415344],
+            [23.37566422, 61.9242192],
+            [23.37567742, 61.92430186],
+            [23.37575995, 61.92435865],
+            [23.37584546, 61.92441115],
+            [23.37591916, 61.9244865],
+            [23.37592915, 61.92455491],
+            [23.37590266, 61.92461345],
+            [23.37589437, 61.92467478],
+            [23.3758949, 61.92471471],
+            [23.37585032, 61.92478693],
+            [23.37579688, 61.92486978],
+            [23.3757949, 61.92494963],
+            [23.37579872, 61.9250095],
+            [23.37580584, 61.92509076],
+            [23.37578879, 61.92517494],
+            [23.37575669, 61.92526913],
+            [23.37570371, 61.92538621],
+            [23.37563827, 61.92556171],
+            [23.37565449, 61.92575113],
+            [23.37566173, 61.92586224],
+            [23.37571936, 61.9259487],
+            [23.3758153, 61.92600919],
+            [23.3759106, 61.92605257],
+            [23.37596129, 61.92611487],
+            [23.37603228, 61.92615418],
+            [23.37620656, 61.92620974],
+            [23.37637409, 61.92624539],
+            [23.37647168, 61.92627023],
+            [23.37658348, 61.92627073],
+            [23.37672204, 61.92625959],
+            [23.37689105, 61.92625534],
+            [23.37702716, 61.9262599],
+            [23.37713999, 61.92628746],
+            [23.37724693, 61.92631934],
+            [23.37741836, 61.92633894],
+            [23.37759054, 61.92633893],
+            [23.37774361, 61.92631199],
+            [23.3778796, 61.92631371],
+            [23.37802123, 61.92630397],
+            [23.37818263, 61.92625844],
+            [23.3783066, 61.92618187],
+            [23.37841451, 61.92607977],
+            [23.378512, 61.92594213],
+            [23.37858092, 61.92575324],
+            [23.37862751, 61.92562743],
+            [23.37864216, 61.92553609],
+            [23.3786628, 61.92544327],
+            [23.37874017, 61.92533288],
+            [23.37880731, 61.92527103],
+            [23.37886586, 61.92522208],
+            [23.37896276, 61.92514859],
+            [23.37913572, 61.92506576],
+            [23.37926094, 61.92502195],
+            [23.37941004, 61.92497082],
+            [23.3795835, 61.92492519],
+            [23.37972544, 61.924924],
+            [23.3798189, 61.92491894],
+            [23.37994482, 61.92489365],
+            [23.38009942, 61.92482823],
+            [23.38019204, 61.92472198],
+            [23.38024552, 61.92461892],
+            [23.380257, 61.92452332],
+            [23.38024366, 61.92441084],
+            [23.38019992, 61.9243043],
+            [23.38015252, 61.92424911],
+            [23.38003164, 61.92416888],
+            [23.37991478, 61.92411428],
+            [23.37982069, 61.92410223],
+            [23.37968366, 61.92407346],
+            [23.37955583, 61.92401895],
+            [23.379526667, 61.924002365],
+            [23.379692295, 61.923982055],
+            [23.379755182, 61.923970454],
+            [23.379850282, 61.923946454],
+            [23.379988476, 61.923867291],
+            [23.380080875, 61.923725391],
+            [23.380085591, 61.923717246],
+            [23.380360252, 61.92317665],
+            [23.380355084, 61.923105127]
+          ]
+        ]
+      }
+    }
+  ]
+}

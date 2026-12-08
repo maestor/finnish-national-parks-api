@@ -1,0 +1,157 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Saari-Soljanen",
+    "initial_parent_slug": "seitsemisen-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Full lake and the west shore visitor grounds, including both parking areas, cooking shelter, campsite, fire site, woodshed and toilet.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 15 m margin around each group. The full Syke lake outline is retained and joined to the grounds at the nearest shoreline. All enclosed dry land is included in the visitor area by filling the interior rings.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-taukopaikka-37ea456e-603d-49d6-94e9-0aa763c8857f",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/04/seitseminenfin.pdf#page=2"
+    ],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.6590",
+        "source_name": "Saari-Soljanen",
+        "jarvitunnus": "35.582.1.023",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&featureID=Ranta10_Jarvi.6590"
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/1136163506",
+        "https://www.openstreetmap.org/way/1136163507",
+        "https://www.openstreetmap.org/way/1136163508",
+        "https://www.openstreetmap.org/way/1512122153"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-taukopaikka-37ea456e-603d-49d6-94e9-0aa763c8857f",
+        "coordinates": [23.469095979466, 61.90164563937]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-pysakointialue-pysakointi-71730",
+        "coordinates": [23.468230383022, 61.901503296485]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-pysakointialue-2-pysakointi-209438",
+        "coordinates": [23.469117147672, 61.902288370607]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-keittokatos-keittokatos-71740",
+        "coordinates": [23.469095983161, 61.901645640363]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-tulentekopaikka-tulentekopaikka-71765",
+        "coordinates": [23.469545825689, 61.901653654121]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-telttailualue-telttailupaikka-233969",
+        "coordinates": [23.469349437601, 61.901636600513]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-polttopuusuoja-puuvaja-71763",
+        "coordinates": [23.469199679007, 61.901862882588]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/saari-soljanen-kaymala-kaymala-197256",
+        "coordinates": [23.467986300801, 61.901428376823]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 45244.34
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.47310009, 61.90111113],
+            [23.47301892, 61.90090623],
+            [23.47290124, 61.90070351],
+            [23.47289035, 61.9006921],
+            [23.47263642, 61.90054473],
+            [23.47237098, 61.90048491],
+            [23.47197099, 61.90047832],
+            [23.4715894, 61.90050105],
+            [23.47131744, 61.90048451],
+            [23.47106622, 61.9004646],
+            [23.47067565, 61.90046255],
+            [23.47037883, 61.9005284],
+            [23.47018487, 61.90068019],
+            [23.4700562, 61.90089522],
+            [23.46999375, 61.90113082],
+            [23.46998838, 61.90136897],
+            [23.470011198, 61.901476193],
+            [23.46821095, 61.901255918],
+            [23.468016185, 61.901264779],
+            [23.467953685, 61.901278879],
+            [23.467920001, 61.901287849],
+            [23.467829502, 61.901315926],
+            [23.467733083, 61.901366335],
+            [23.467701095, 61.90143253],
+            [23.467741678, 61.901497669],
+            [23.468887673, 61.902397794],
+            [23.468899001, 61.902406],
+            [23.469072801, 61.9025224],
+            [23.469186115, 61.902567017],
+            [23.469331536, 61.902578958],
+            [23.46947015, 61.902555027],
+            [23.469557051, 61.902526227],
+            [23.469659363, 61.902464378],
+            [23.470156453, 61.901854185],
+            [23.4702377, 61.90193427],
+            [23.47041663, 61.90202733],
+            [23.47059602, 61.90210018],
+            [23.47081298, 61.90219794],
+            [23.47096287, 61.90231107],
+            [23.47104499, 61.90247328],
+            [23.47116531, 61.9026312],
+            [23.47135693, 61.90279624],
+            [23.47154649, 61.90283992],
+            [23.47177581, 61.90281191],
+            [23.47199137, 61.9027591],
+            [23.47217823, 61.90271065],
+            [23.47239294, 61.90269605],
+            [23.47247031, 61.90264476],
+            [23.47248621, 61.90257295],
+            [23.47247445, 61.90246055],
+            [23.4725287, 61.90237768],
+            [23.47272576, 61.90230007],
+            [23.4729045, 61.90218866],
+            [23.47298343, 61.90206774],
+            [23.47306755, 61.90192661],
+            [23.47313821, 61.90174947],
+            [23.47318225, 61.90169802],
+            [23.473165, 61.90161705],
+            [23.47317194, 61.90152046],
+            [23.47313834, 61.90131806],
+            [23.47310009, 61.90111113]
+          ]
+        ]
+      }
+    }
+  ]
+}

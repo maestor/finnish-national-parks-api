@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Ängesböle",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Visitor grounds covering the campsite, shelter, both fire sites, woodshed, toilet and picnic tables.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 17 m margin around each group.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/angesbole-taukopaikka-09e1e87f-be3b-4975-91aa-3ae2c7f07b74",
+    "reference_urls": [
+      "https://www.matkallaluonnossa.fi/wp-content/uploads/2025/01/sipoonkorpi_kartta.pdf"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/527055979",
+        "https://www.openstreetmap.org/way/614990512",
+        "https://www.openstreetmap.org/way/762697984",
+        "https://www.openstreetmap.org/node/1770565869",
+        "https://www.openstreetmap.org/node/5124508681",
+        "https://www.openstreetmap.org/node/5124508682",
+        "https://www.openstreetmap.org/node/5124508683",
+        "https://www.openstreetmap.org/node/5124508684"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbole-taukopaikka-09e1e87f-be3b-4975-91aa-3ae2c7f07b74",
+        "coordinates": [25.20687964787, 60.343312634917]
+      },
+      {
+        "name": "Laavu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-umpiparilaavu-laavu-194530",
+        "coordinates": [25.206629281524, 60.343463400451]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-avotulipaikka-1-tulentekopaikka-52229",
+        "coordinates": [25.206457564678, 60.343649989163]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-avotulipaikka-2-tulentekopaikka-194531",
+        "coordinates": [25.20581655465, 60.343666567704]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-telttailualue-telttailupaikka-133462",
+        "coordinates": [25.206880014693, 60.343316252036]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-liiteri-puuvaja-125441",
+        "coordinates": [25.206117104913, 60.343441330857]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-parihuussi-kaymala-197936",
+        "coordinates": [25.206284354575, 60.343426800337]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbole-avotulipaikan-1-poytapenkki-levahdyspaikka-82988",
+        "coordinates": [25.20660917267, 60.343598466332]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/angesbolen-avotulipaikan-2-poytapenkki-levahdyspaikka-194532",
+        "coordinates": [25.205959390764, 60.343644355432]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 5866.4
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.206966122, 60.343166155],
+            [25.206840301, 60.343161265],
+            [25.206145456, 60.34320563],
+            [25.206015243, 60.343229598],
+            [25.205919528, 60.343279489],
+            [25.205551281, 60.343589056],
+            [25.205508616, 60.343667514],
+            [25.20555324, 60.343745703],
+            [25.205672504, 60.343801461],
+            [25.205832601, 60.343818981],
+            [25.206473614, 60.343802403],
+            [25.206541509, 60.34379683],
+            [25.207111147, 60.343716841],
+            [25.207241508, 60.343679599],
+            [25.207320702, 60.34361619],
+            [25.207365102, 60.34354689],
+            [25.207378596, 60.343488745],
+            [25.207352595, 60.343324745],
+            [25.207284603, 60.343240462],
+            [25.207132074, 60.34319022],
+            [25.206966122, 60.343166155]
+          ]
+        ]
+      }
+    }
+  ]
+}

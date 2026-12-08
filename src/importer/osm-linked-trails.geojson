@@ -2540,6 +2540,373 @@
       "referenceUrl": "https://www.luontoon.fi/fi/reitit/tuskien-taival-ruovesi-199407",
       "selectionPolicy": "Reviewed OSM alignment with a Haukkajoentie detour west of Iso Poikainlammi where the marked trail is missing from OpenStreetMap. Uses the mapped path south of Löyttyjärvi and a 3.5 m estimated connector between mapped endpoints at Haukkamaantie.",
       "displayLengthBasis": "Rounded length of the mapped alignment with the Haukkajoentie detour. The official marked route is listed as 23.7 km by Luontoon."
+    },
+    {
+      "selectionKey": "osm-relation-15406196",
+      "name": "Runokangas",
+      "parentName": "Seitsemisen kansallispuisto",
+      "parentSlug": "seitsemisen-kansallispuisto",
+      "sourceKind": "osm-relation",
+      "osmRelationId": 15406196,
+      "osmWayIds": [
+        42038633,
+        42091511,
+        382946542,
+        382949926,
+        382949928,
+        689341643,
+        689343011,
+        689343012,
+        1105586088,
+        1136148925,
+        1411013030,
+        1411013031,
+        1411013032,
+        1411013033,
+        1547749901
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/relation/15406196"
+      ],
+      "sourceTimestamp": "2026-12-08T16:57:50Z",
+      "geometrySha256": "fbee562b01ecfa0f4f2bdd5423fb2b9f6b6b9a9c53fe85169695957d02af5649",
+      "featureCount": 15,
+      "requestedLengthKm": 2,
+      "measuredUniqueLengthKm": 2.0573,
+      "walkLengthKm": 2.0573,
+      "initialDisplayLengthKm": 2,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/runokangas-ylojarvi-30656",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Continuous loop from Kulomäki visitor centre. Uses the Runokangas relation members and the mapped Seitsemisentie connection between the southern Runokangas path endpoints (way 1547749901). Returns across Seitsemisentie and through Kulomäki parking on mapped ways."
+    },
+    {
+      "selectionKey": "riiuureitti",
+      "name": "Riiuureitti",
+      "parentName": "Seitsemisen kansallispuisto",
+      "parentSlug": "seitsemisen-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        42038615,
+        42038633,
+        42089994,
+        42091513,
+        135772489,
+        234111640,
+        236091166,
+        382327865,
+        382327866,
+        382327867,
+        382327868,
+        382327869,
+        382348804,
+        382926168,
+        382926169,
+        382926560,
+        382946542,
+        382949926,
+        382949928,
+        382951237,
+        382951238,
+        382951240,
+        467837889,
+        689341643,
+        689342061,
+        689342063,
+        689343011,
+        689343014,
+        689344116,
+        689415318,
+        971705292,
+        971705293,
+        971705294,
+        971705295,
+        971705296,
+        971705297,
+        971705298,
+        971705299,
+        971705301,
+        971705302,
+        971705303,
+        971705304,
+        971705305,
+        1064090759,
+        1105586088,
+        1136148925,
+        1136553919,
+        1215944415,
+        1215944416,
+        1215944417,
+        1377590814,
+        1411013003,
+        1411013004,
+        1411013016,
+        1411013017,
+        1411013018,
+        1411013019,
+        1411013020,
+        1411013021,
+        1411013022,
+        1411013023,
+        1411013024,
+        1411013026,
+        1411013027,
+        1411013028,
+        1411013029,
+        1411013030,
+        1411013031,
+        1411013032,
+        1411013033,
+        1411013034,
+        1411013035,
+        1411013036,
+        1411013037,
+        1411013038,
+        1411013039,
+        1411013040,
+        1411013041,
+        1411013042,
+        1411013043,
+        1411034050,
+        1411034051,
+        1411034052,
+        1411034053,
+        1431642580,
+        1431642581,
+        1431642582,
+        1431642583,
+        1431722577,
+        1507422217,
+        1507422218,
+        1507422638,
+        1507422639,
+        1507423175,
+        1507424616,
+        1507424617,
+        1507424618,
+        1507424619,
+        1507424620,
+        1507424621,
+        1507424622,
+        1507424623,
+        1507424624,
+        1507424625,
+        1511471997,
+        1511471998,
+        1511496263,
+        1511496264,
+        1511496265,
+        1511496267,
+        1511496270,
+        1511496294,
+        1511496295,
+        1511496305,
+        1511496317,
+        1511496318,
+        1511496360,
+        1511496361,
+        1511496362,
+        1511496365,
+        1511496366,
+        1547751067,
+        1547751794,
+        1547751795,
+        1547751796,
+        1547751797,
+        1547751798,
+        1547751799,
+        1547751800
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/42038615",
+        "https://www.openstreetmap.org/way/42038633",
+        "https://www.openstreetmap.org/way/42089994",
+        "https://www.openstreetmap.org/way/42091513",
+        "https://www.openstreetmap.org/way/135772489",
+        "https://www.openstreetmap.org/way/234111640",
+        "https://www.openstreetmap.org/way/236091166",
+        "https://www.openstreetmap.org/way/382327865",
+        "https://www.openstreetmap.org/way/382327866",
+        "https://www.openstreetmap.org/way/382327867",
+        "https://www.openstreetmap.org/way/382327868",
+        "https://www.openstreetmap.org/way/382327869",
+        "https://www.openstreetmap.org/way/382348804",
+        "https://www.openstreetmap.org/way/382926168",
+        "https://www.openstreetmap.org/way/382926169",
+        "https://www.openstreetmap.org/way/382926560",
+        "https://www.openstreetmap.org/way/382946542",
+        "https://www.openstreetmap.org/way/382949926",
+        "https://www.openstreetmap.org/way/382949928",
+        "https://www.openstreetmap.org/way/382951237",
+        "https://www.openstreetmap.org/way/382951238",
+        "https://www.openstreetmap.org/way/382951240",
+        "https://www.openstreetmap.org/way/467837889",
+        "https://www.openstreetmap.org/way/689341643",
+        "https://www.openstreetmap.org/way/689342061",
+        "https://www.openstreetmap.org/way/689342063",
+        "https://www.openstreetmap.org/way/689343011",
+        "https://www.openstreetmap.org/way/689343014",
+        "https://www.openstreetmap.org/way/689344116",
+        "https://www.openstreetmap.org/way/689415318",
+        "https://www.openstreetmap.org/way/971705292",
+        "https://www.openstreetmap.org/way/971705293",
+        "https://www.openstreetmap.org/way/971705294",
+        "https://www.openstreetmap.org/way/971705295",
+        "https://www.openstreetmap.org/way/971705296",
+        "https://www.openstreetmap.org/way/971705297",
+        "https://www.openstreetmap.org/way/971705298",
+        "https://www.openstreetmap.org/way/971705299",
+        "https://www.openstreetmap.org/way/971705301",
+        "https://www.openstreetmap.org/way/971705302",
+        "https://www.openstreetmap.org/way/971705303",
+        "https://www.openstreetmap.org/way/971705304",
+        "https://www.openstreetmap.org/way/971705305",
+        "https://www.openstreetmap.org/way/1064090759",
+        "https://www.openstreetmap.org/way/1105586088",
+        "https://www.openstreetmap.org/way/1136148925",
+        "https://www.openstreetmap.org/way/1136553919",
+        "https://www.openstreetmap.org/way/1215944415",
+        "https://www.openstreetmap.org/way/1215944416",
+        "https://www.openstreetmap.org/way/1215944417",
+        "https://www.openstreetmap.org/way/1377590814",
+        "https://www.openstreetmap.org/way/1411013003",
+        "https://www.openstreetmap.org/way/1411013004",
+        "https://www.openstreetmap.org/way/1411013016",
+        "https://www.openstreetmap.org/way/1411013017",
+        "https://www.openstreetmap.org/way/1411013018",
+        "https://www.openstreetmap.org/way/1411013019",
+        "https://www.openstreetmap.org/way/1411013020",
+        "https://www.openstreetmap.org/way/1411013021",
+        "https://www.openstreetmap.org/way/1411013022",
+        "https://www.openstreetmap.org/way/1411013023",
+        "https://www.openstreetmap.org/way/1411013024",
+        "https://www.openstreetmap.org/way/1411013026",
+        "https://www.openstreetmap.org/way/1411013027",
+        "https://www.openstreetmap.org/way/1411013028",
+        "https://www.openstreetmap.org/way/1411013029",
+        "https://www.openstreetmap.org/way/1411013030",
+        "https://www.openstreetmap.org/way/1411013031",
+        "https://www.openstreetmap.org/way/1411013032",
+        "https://www.openstreetmap.org/way/1411013033",
+        "https://www.openstreetmap.org/way/1411013034",
+        "https://www.openstreetmap.org/way/1411013035",
+        "https://www.openstreetmap.org/way/1411013036",
+        "https://www.openstreetmap.org/way/1411013037",
+        "https://www.openstreetmap.org/way/1411013038",
+        "https://www.openstreetmap.org/way/1411013039",
+        "https://www.openstreetmap.org/way/1411013040",
+        "https://www.openstreetmap.org/way/1411013041",
+        "https://www.openstreetmap.org/way/1411013042",
+        "https://www.openstreetmap.org/way/1411013043",
+        "https://www.openstreetmap.org/way/1411034050",
+        "https://www.openstreetmap.org/way/1411034051",
+        "https://www.openstreetmap.org/way/1411034052",
+        "https://www.openstreetmap.org/way/1411034053",
+        "https://www.openstreetmap.org/way/1431642580",
+        "https://www.openstreetmap.org/way/1431642581",
+        "https://www.openstreetmap.org/way/1431642582",
+        "https://www.openstreetmap.org/way/1431642583",
+        "https://www.openstreetmap.org/way/1431722577",
+        "https://www.openstreetmap.org/way/1507422217",
+        "https://www.openstreetmap.org/way/1507422218",
+        "https://www.openstreetmap.org/way/1507422638",
+        "https://www.openstreetmap.org/way/1507422639",
+        "https://www.openstreetmap.org/way/1507423175",
+        "https://www.openstreetmap.org/way/1507424616",
+        "https://www.openstreetmap.org/way/1507424617",
+        "https://www.openstreetmap.org/way/1507424618",
+        "https://www.openstreetmap.org/way/1507424619",
+        "https://www.openstreetmap.org/way/1507424620",
+        "https://www.openstreetmap.org/way/1507424621",
+        "https://www.openstreetmap.org/way/1507424622",
+        "https://www.openstreetmap.org/way/1507424623",
+        "https://www.openstreetmap.org/way/1507424624",
+        "https://www.openstreetmap.org/way/1507424625",
+        "https://www.openstreetmap.org/way/1511471997",
+        "https://www.openstreetmap.org/way/1511471998",
+        "https://www.openstreetmap.org/way/1511496263",
+        "https://www.openstreetmap.org/way/1511496264",
+        "https://www.openstreetmap.org/way/1511496265",
+        "https://www.openstreetmap.org/way/1511496267",
+        "https://www.openstreetmap.org/way/1511496270",
+        "https://www.openstreetmap.org/way/1511496294",
+        "https://www.openstreetmap.org/way/1511496295",
+        "https://www.openstreetmap.org/way/1511496305",
+        "https://www.openstreetmap.org/way/1511496317",
+        "https://www.openstreetmap.org/way/1511496318",
+        "https://www.openstreetmap.org/way/1511496360",
+        "https://www.openstreetmap.org/way/1511496361",
+        "https://www.openstreetmap.org/way/1511496362",
+        "https://www.openstreetmap.org/way/1511496365",
+        "https://www.openstreetmap.org/way/1511496366",
+        "https://www.openstreetmap.org/way/1547751067",
+        "https://www.openstreetmap.org/way/1547751794",
+        "https://www.openstreetmap.org/way/1547751795",
+        "https://www.openstreetmap.org/way/1547751796",
+        "https://www.openstreetmap.org/way/1547751797",
+        "https://www.openstreetmap.org/way/1547751798",
+        "https://www.openstreetmap.org/way/1547751799",
+        "https://www.openstreetmap.org/way/1547751800"
+      ],
+      "sourceTimestamp": "2026-12-08T16:57:50Z",
+      "geometrySha256": "7cc8dbc4fb74ef3b3db176221e1ec0eaf90e2e79e34ef2f123da97632d40557e",
+      "featureCount": 129,
+      "requestedLengthKm": 25.1,
+      "measuredUniqueLengthKm": 25.27823,
+      "walkLengthKm": 25.27823,
+      "initialDisplayLengthKm": 25.1,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/riiuureitti-ylojarvi-195700",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Continuous mapped loop from Kulomäki via Koverolampi, Kovero, Multiharju, Jokiristi and Kivineva. Orders the selected OSM way portions against the Luontoon alignment, including mapped boardwalks and road crossings. Uses the mapped path where the reference is offset around Multiharju and the Seitsemisjoki section (at most about 25 m). Excludes the optional Liesijärvi campsite spur."
+    },
+    {
+      "selectionKey": "haukanholman-reitti",
+      "name": "Haukanholman reitti",
+      "parentName": "Nuuksion kansallispuisto",
+      "parentSlug": "nuuksion-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        27601012,
+        27601022,
+        30216223,
+        36879155,
+        48810887,
+        48810888,
+        435606414,
+        977681654,
+        1102378192
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/27601012",
+        "https://www.openstreetmap.org/way/27601022",
+        "https://www.openstreetmap.org/way/30216223",
+        "https://www.openstreetmap.org/way/36879155",
+        "https://www.openstreetmap.org/way/48810887",
+        "https://www.openstreetmap.org/way/48810888",
+        "https://www.openstreetmap.org/way/435606414",
+        "https://www.openstreetmap.org/way/977681654",
+        "https://www.openstreetmap.org/way/1102378192"
+      ],
+      "sourceTimestamp": "2026-12-08T17:36:59Z",
+      "geometrySha256": "3ede20cd46d2276c2053d6ab2a9cb7455ce82b0e0fcb662392310def7d05fec8",
+      "featureCount": 11,
+      "requestedLengthKm": 1.9,
+      "measuredUniqueLengthKm": 0.99672,
+      "walkLengthKm": 1.82379,
+      "initialDisplayLengthKm": 1.9,
+      "displayLengthBasis": "Nominal round-trip distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/haukanholma-vaativa-esteeton-reitti-espoo-195440",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "The out-and-back main route connects the small Haukkalampi parking area to the Haukanholma cooking shelter via the café and the named Haukanholman silta bridge. The mapped bridge and its approaches differ from the Luontoon line by up to about 20 m. The optional island loop branches at Café Haukka, crosses the pontoon bridge, and follows the complete mapped island loop. Store each way portion once and measure the walk with the return over the main route and island approach."
     }
   ],
   "features": [
@@ -126626,6 +126993,7693 @@
         "coordinates": [
           [23.9181287, 62.0130981],
           [23.9181039, 62.0130689]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1105586088,
+        "sourceUrl": "https://www.openstreetmap.org/way/1105586088",
+        "fromNodeId": 521873738,
+        "toNodeId": 521873745
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3599497,
+            61.9696889
+          ],
+          [
+            23.360006,
+            61.9696058
+          ],
+          [
+            23.3602496,
+            61.9691692
+          ],
+          [
+            23.3604097,
+            61.9690154
+          ],
+          [
+            23.3605561,
+            61.9688618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 42038633,
+        "sourceUrl": "https://www.openstreetmap.org/way/42038633",
+        "fromNodeId": 521873745,
+        "toNodeId": 3861522347
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3605561,
+            61.9688618
+          ],
+          [
+            23.3605726,
+            61.9686205
+          ],
+          [
+            23.3603999,
+            61.9684168
+          ],
+          [
+            23.3602271,
+            61.9682968
+          ],
+          [
+            23.3600154,
+            61.9681974
+          ],
+          [
+            23.3598353,
+            61.9680653
+          ],
+          [
+            23.3598269,
+            61.9678727
+          ],
+          [
+            23.3600565,
+            61.9674326
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689343011,
+        "sourceUrl": "https://www.openstreetmap.org/way/689343011",
+        "fromNodeId": 3861522347,
+        "toNodeId": 6466730539
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3600565,
+            61.9674326
+          ],
+          [
+            23.3600716,
+            61.967237
+          ],
+          [
+            23.3601048,
+            61.9670412
+          ],
+          [
+            23.3602797,
+            61.9669208
+          ],
+          [
+            23.3603777,
+            61.9668229
+          ],
+          [
+            23.3604367,
+            61.9666925
+          ],
+          [
+            23.3606282,
+            61.9665377
+          ],
+          [
+            23.360837,
+            61.9663539
+          ],
+          [
+            23.360899,
+            61.9661684
+          ],
+          [
+            23.3608162,
+            61.9659955
+          ],
+          [
+            23.3605533,
+            61.9658215
+          ],
+          [
+            23.3603799,
+            61.9657065
+          ],
+          [
+            23.3601466,
+            61.9656001
+          ],
+          [
+            23.3599166,
+            61.9655152
+          ],
+          [
+            23.3598237,
+            61.9653374
+          ],
+          [
+            23.3597808,
+            61.9650928
+          ],
+          [
+            23.3598828,
+            61.964881
+          ],
+          [
+            23.3599774,
+            61.964712
+          ],
+          [
+            23.3601163,
+            61.9645185
+          ],
+          [
+            23.3601799,
+            61.9643335
+          ],
+          [
+            23.3600995,
+            61.9642264
+          ],
+          [
+            23.3599547,
+            61.9641274
+          ],
+          [
+            23.3596596,
+            61.964046
+          ],
+          [
+            23.3593784,
+            61.9638595
+          ],
+          [
+            23.3593087,
+            61.9637036
+          ],
+          [
+            23.3593081,
+            61.9634554
+          ],
+          [
+            23.3595731,
+            61.9631961
+          ],
+          [
+            23.3602193,
+            61.9627227
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689343012,
+        "sourceUrl": "https://www.openstreetmap.org/way/689343012",
+        "fromNodeId": 6466730539,
+        "toNodeId": 521873827
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3602193,
+            61.9627227
+          ],
+          [
+            23.3609129,
+            61.9626625
+          ],
+          [
+            23.3615341,
+            61.9626524
+          ],
+          [
+            23.3621853,
+            61.9626325
+          ],
+          [
+            23.3626568,
+            61.9626497
+          ],
+          [
+            23.3630596,
+            61.9627753
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547749901,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547749901",
+        "fromNodeId": 521873827,
+        "toNodeId": 521873847
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3630596,
+            61.9627753
+          ],
+          [
+            23.3629964,
+            61.962993
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 42091511,
+        "sourceUrl": "https://www.openstreetmap.org/way/42091511",
+        "fromNodeId": 521873847,
+        "toNodeId": 521873852
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3629964,
+            61.962993
+          ],
+          [
+            23.3633678,
+            61.9629669
+          ],
+          [
+            23.3638646,
+            61.9629649
+          ],
+          [
+            23.3641614,
+            61.9629382
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689341643,
+        "sourceUrl": "https://www.openstreetmap.org/way/689341643",
+        "fromNodeId": 521873852,
+        "toNodeId": 3861490967
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3641614,
+            61.9629382
+          ],
+          [
+            23.3641338,
+            61.9631258
+          ],
+          [
+            23.36419,
+            61.9633202
+          ],
+          [
+            23.364277,
+            61.963476
+          ],
+          [
+            23.3643059,
+            61.9636378
+          ],
+          [
+            23.3643706,
+            61.9637595
+          ],
+          [
+            23.3645333,
+            61.9638774
+          ],
+          [
+            23.364533,
+            61.9639904
+          ],
+          [
+            23.3644871,
+            61.9641403
+          ],
+          [
+            23.3643243,
+            61.9643306
+          ],
+          [
+            23.3641665,
+            61.9645156
+          ],
+          [
+            23.3640918,
+            61.9647034
+          ],
+          [
+            23.3641703,
+            61.9648906
+          ],
+          [
+            23.3641844,
+            61.9651074
+          ],
+          [
+            23.3642866,
+            61.9653393
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013033,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013033",
+        "fromNodeId": 3861490967,
+        "toNodeId": 3861490970
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3642866,
+            61.9653393
+          ],
+          [
+            23.3644021,
+            61.9654449
+          ],
+          [
+            23.3645467,
+            61.9656768
+          ],
+          [
+            23.3646722,
+            61.965852
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013032,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013032",
+        "fromNodeId": 3861490970,
+        "toNodeId": 3861490977
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3646722,
+            61.965852
+          ],
+          [
+            23.3646819,
+            61.9660441
+          ],
+          [
+            23.3645516,
+            61.9663324
+          ],
+          [
+            23.364602,
+            61.9665176
+          ],
+          [
+            23.3646815,
+            61.966668
+          ],
+          [
+            23.3646672,
+            61.966843
+          ],
+          [
+            23.3647466,
+            61.9670412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013031,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013031",
+        "fromNodeId": 3861490977,
+        "toNodeId": 3861490983
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3647466,
+            61.9670412
+          ],
+          [
+            23.3646998,
+            61.9673183
+          ],
+          [
+            23.3647928,
+            61.9675344
+          ],
+          [
+            23.3648259,
+            61.9676678
+          ],
+          [
+            23.3647523,
+            61.967803
+          ],
+          [
+            23.3645429,
+            61.9679471
+          ],
+          [
+            23.3642318,
+            61.9681218
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013030,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013030",
+        "fromNodeId": 3861490983,
+        "toNodeId": 3861490993
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3642318,
+            61.9681218
+          ],
+          [
+            23.3640362,
+            61.9682003
+          ],
+          [
+            23.3639434,
+            61.9683379
+          ],
+          [
+            23.3638599,
+            61.9685167
+          ],
+          [
+            23.3637485,
+            61.9687046
+          ],
+          [
+            23.3636559,
+            61.9688027
+          ],
+          [
+            23.3634237,
+            61.9689249
+          ],
+          [
+            23.3631451,
+            61.9692086
+          ],
+          [
+            23.3629408,
+            61.9693046
+          ],
+          [
+            23.3628015,
+            61.9693374
+          ],
+          [
+            23.3625972,
+            61.9693505
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382946542,
+        "sourceUrl": "https://www.openstreetmap.org/way/382946542",
+        "fromNodeId": 3861490993,
+        "toNodeId": 3861490997
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3625972,
+            61.9693505
+          ],
+          [
+            23.3624393,
+            61.9693592
+          ],
+          [
+            23.3623,
+            61.9693243
+          ],
+          [
+            23.362156,
+            61.9692806
+          ],
+          [
+            23.361772,
+            61.9692305
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1136148925,
+        "sourceUrl": "https://www.openstreetmap.org/way/1136148925",
+        "fromNodeId": 3861490997,
+        "toNodeId": 3861522329
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.361772,
+            61.9692305
+          ],
+          [
+            23.3615291,
+            61.9692086
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382949928,
+        "sourceUrl": "https://www.openstreetmap.org/way/382949928",
+        "fromNodeId": 3861522329,
+        "toNodeId": 3861522327
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3615291,
+            61.9692086
+          ],
+          [
+            23.3614011,
+            61.9691946
+          ],
+          [
+            23.3612505,
+            61.9691781
+          ],
+          [
+            23.3610647,
+            61.9695403
+          ],
+          [
+            23.3610428,
+            61.9696524
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "osm-relation-15406196",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382949926,
+        "sourceUrl": "https://www.openstreetmap.org/way/382949926",
+        "fromNodeId": 3861522327,
+        "toNodeId": 521873738
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3610428,
+            61.9696524
+          ],
+          [
+            23.3599497,
+            61.9696889
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1105586088,
+        "sourceUrl": "https://www.openstreetmap.org/way/1105586088",
+        "fromNodeId": 521873738,
+        "toNodeId": 521873745
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3599497,
+            61.9696889
+          ],
+          [
+            23.360006,
+            61.9696058
+          ],
+          [
+            23.3602496,
+            61.9691692
+          ],
+          [
+            23.3604097,
+            61.9690154
+          ],
+          [
+            23.3605561,
+            61.9688618
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 42038633,
+        "sourceUrl": "https://www.openstreetmap.org/way/42038633",
+        "fromNodeId": 521873745,
+        "toNodeId": 3861522347
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3605561,
+            61.9688618
+          ],
+          [
+            23.3605726,
+            61.9686205
+          ],
+          [
+            23.3603999,
+            61.9684168
+          ],
+          [
+            23.3602271,
+            61.9682968
+          ],
+          [
+            23.3600154,
+            61.9681974
+          ],
+          [
+            23.3598353,
+            61.9680653
+          ],
+          [
+            23.3598269,
+            61.9678727
+          ],
+          [
+            23.3600565,
+            61.9674326
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689343011,
+        "sourceUrl": "https://www.openstreetmap.org/way/689343011",
+        "fromNodeId": 3861522347,
+        "toNodeId": 6466730539
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3600565,
+            61.9674326
+          ],
+          [
+            23.3600716,
+            61.967237
+          ],
+          [
+            23.3601048,
+            61.9670412
+          ],
+          [
+            23.3602797,
+            61.9669208
+          ],
+          [
+            23.3603777,
+            61.9668229
+          ],
+          [
+            23.3604367,
+            61.9666925
+          ],
+          [
+            23.3606282,
+            61.9665377
+          ],
+          [
+            23.360837,
+            61.9663539
+          ],
+          [
+            23.360899,
+            61.9661684
+          ],
+          [
+            23.3608162,
+            61.9659955
+          ],
+          [
+            23.3605533,
+            61.9658215
+          ],
+          [
+            23.3603799,
+            61.9657065
+          ],
+          [
+            23.3601466,
+            61.9656001
+          ],
+          [
+            23.3599166,
+            61.9655152
+          ],
+          [
+            23.3598237,
+            61.9653374
+          ],
+          [
+            23.3597808,
+            61.9650928
+          ],
+          [
+            23.3598828,
+            61.964881
+          ],
+          [
+            23.3599774,
+            61.964712
+          ],
+          [
+            23.3601163,
+            61.9645185
+          ],
+          [
+            23.3601799,
+            61.9643335
+          ],
+          [
+            23.3600995,
+            61.9642264
+          ],
+          [
+            23.3599547,
+            61.9641274
+          ],
+          [
+            23.3596596,
+            61.964046
+          ],
+          [
+            23.3593784,
+            61.9638595
+          ],
+          [
+            23.3593087,
+            61.9637036
+          ],
+          [
+            23.3593081,
+            61.9634554
+          ],
+          [
+            23.3595731,
+            61.9631961
+          ],
+          [
+            23.3602193,
+            61.9627227
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013026,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013026",
+        "fromNodeId": 6466730539,
+        "toNodeId": 12965219371
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3602193,
+            61.9627227
+          ],
+          [
+            23.3603593,
+            61.9624195
+          ],
+          [
+            23.3602314,
+            61.9622613
+          ],
+          [
+            23.3598666,
+            61.9618679
+          ],
+          [
+            23.3597909,
+            61.9617696
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013027,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013027",
+        "fromNodeId": 12965219371,
+        "toNodeId": 12965219372
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3597909,
+            61.9617696
+          ],
+          [
+            23.3594204,
+            61.9612888
+          ],
+          [
+            23.3592971,
+            61.9610579
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689343014,
+        "sourceUrl": "https://www.openstreetmap.org/way/689343014",
+        "fromNodeId": 12965219372,
+        "toNodeId": 12952817088
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3592971,
+            61.9610579
+          ],
+          [
+            23.3591371,
+            61.9607584
+          ],
+          [
+            23.3589683,
+            61.9605814
+          ],
+          [
+            23.3589408,
+            61.9603053
+          ],
+          [
+            23.3588442,
+            61.960019
+          ],
+          [
+            23.3588969,
+            61.9598644
+          ],
+          [
+            23.3596062,
+            61.9594003
+          ],
+          [
+            23.3597707,
+            61.9592329
+          ],
+          [
+            23.3597486,
+            61.9590907
+          ],
+          [
+            23.3596887,
+            61.9589372
+          ],
+          [
+            23.3596862,
+            61.9588107
+          ],
+          [
+            23.35974,
+            61.9586741
+          ],
+          [
+            23.3596752,
+            61.9585982
+          ],
+          [
+            23.3595417,
+            61.9585534
+          ],
+          [
+            23.3593885,
+            61.9585388
+          ],
+          [
+            23.3592223,
+            61.9585256
+          ],
+          [
+            23.3591013,
+            61.9585061
+          ],
+          [
+            23.358772,
+            61.9583318
+          ],
+          [
+            23.3584827,
+            61.9582577
+          ],
+          [
+            23.3582582,
+            61.9582608
+          ],
+          [
+            23.3579573,
+            61.9582941
+          ],
+          [
+            23.3576707,
+            61.9583083
+          ],
+          [
+            23.3570349,
+            61.9581785
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013024,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013024",
+        "fromNodeId": 12952817088,
+        "toNodeId": 12952817092
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3570349,
+            61.9581785
+          ],
+          [
+            23.3568893,
+            61.9581449
+          ],
+          [
+            23.3567625,
+            61.9580936
+          ],
+          [
+            23.3564812,
+            61.9579658
+          ],
+          [
+            23.3562519,
+            61.9579056
+          ],
+          [
+            23.3560848,
+            61.9578264
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013023,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013023",
+        "fromNodeId": 12952817092,
+        "toNodeId": 12952817097
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3560848,
+            61.9578264
+          ],
+          [
+            23.3559015,
+            61.9576563
+          ],
+          [
+            23.3558213,
+            61.9575815
+          ],
+          [
+            23.3556234,
+            61.9575293
+          ],
+          [
+            23.3553582,
+            61.957493
+          ],
+          [
+            23.3550493,
+            61.9574307
+          ],
+          [
+            23.3548706,
+            61.9574083
+          ],
+          [
+            23.3548158,
+            61.9574014
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013022,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013022",
+        "fromNodeId": 12952817097,
+        "toNodeId": 6466730569
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3548158,
+            61.9574014
+          ],
+          [
+            23.3546198,
+            61.9573445
+          ],
+          [
+            23.3544277,
+            61.9572446
+          ],
+          [
+            23.3539304,
+            61.9571441
+          ],
+          [
+            23.3536249,
+            61.957073
+          ],
+          [
+            23.3534096,
+            61.9570334
+          ],
+          [
+            23.3532625,
+            61.9569648
+          ],
+          [
+            23.3531579,
+            61.9568818
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013021,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013021",
+        "fromNodeId": 6466730569,
+        "toNodeId": 6466730562
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3531579,
+            61.9568818
+          ],
+          [
+            23.3531945,
+            61.9567802
+          ],
+          [
+            23.3537297,
+            61.9564309
+          ],
+          [
+            23.3539317,
+            61.9561825
+          ],
+          [
+            23.3540692,
+            61.9560523
+          ],
+          [
+            23.3540977,
+            61.9559095
+          ],
+          [
+            23.3542095,
+            61.9557946
+          ],
+          [
+            23.3542797,
+            61.955474
+          ],
+          [
+            23.3543693,
+            61.9553422
+          ],
+          [
+            23.354579,
+            61.9551755
+          ],
+          [
+            23.3546846,
+            61.9550102
+          ],
+          [
+            23.3548931,
+            61.9548552
+          ],
+          [
+            23.354972,
+            61.9547107
+          ],
+          [
+            23.355036,
+            61.9545324
+          ],
+          [
+            23.3550174,
+            61.9543021
+          ],
+          [
+            23.355103,
+            61.954161
+          ],
+          [
+            23.355268,
+            61.9540691
+          ],
+          [
+            23.3555553,
+            61.9539898
+          ],
+          [
+            23.3556712,
+            61.9539371
+          ],
+          [
+            23.3557101,
+            61.9538207
+          ],
+          [
+            23.3563342,
+            61.9530062
+          ],
+          [
+            23.3565688,
+            61.9527883
+          ],
+          [
+            23.3571634,
+            61.9523669
+          ],
+          [
+            23.3572269,
+            61.9522007
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689415318,
+        "sourceUrl": "https://www.openstreetmap.org/way/689415318",
+        "fromNodeId": 6466730562,
+        "toNodeId": 12965219364
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3572269,
+            61.9522007
+          ],
+          [
+            23.3571915,
+            61.9514382
+          ],
+          [
+            23.3569873,
+            61.9513316
+          ],
+          [
+            23.355867,
+            61.9512419
+          ],
+          [
+            23.3555622,
+            61.9511206
+          ],
+          [
+            23.3553048,
+            61.9508318
+          ],
+          [
+            23.3548555,
+            61.9506283
+          ],
+          [
+            23.3546469,
+            61.9503815
+          ],
+          [
+            23.3544803,
+            61.9497827
+          ],
+          [
+            23.3546385,
+            61.9493956
+          ],
+          [
+            23.3551088,
+            61.9491781
+          ],
+          [
+            23.3558488,
+            61.9489882
+          ],
+          [
+            23.3562403,
+            61.9485813
+          ],
+          [
+            23.3564012,
+            61.9483795
+          ],
+          [
+            23.3566487,
+            61.9482001
+          ],
+          [
+            23.3566956,
+            61.9478504
+          ],
+          [
+            23.3570128,
+            61.9476125
+          ],
+          [
+            23.3575377,
+            61.9470677
+          ],
+          [
+            23.3578503,
+            61.9465229
+          ],
+          [
+            23.3577348,
+            61.9458827
+          ],
+          [
+            23.3576606,
+            61.9457439
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013020,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013020",
+        "fromNodeId": 12965219364,
+        "toNodeId": 12952871452
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3576606,
+            61.9457439
+          ],
+          [
+            23.3574494,
+            61.945349
+          ],
+          [
+            23.3567413,
+            61.9448444
+          ],
+          [
+            23.3566239,
+            61.9446625
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013019,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013019",
+        "fromNodeId": 12952871452,
+        "toNodeId": 1870350668
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3566239,
+            61.9446625
+          ],
+          [
+            23.3567329,
+            61.9443607
+          ],
+          [
+            23.3566637,
+            61.9440907
+          ],
+          [
+            23.3564838,
+            61.9439361
+          ],
+          [
+            23.3564119,
+            61.943596
+          ],
+          [
+            23.3567896,
+            61.9431582
+          ],
+          [
+            23.3568112,
+            61.9428394
+          ],
+          [
+            23.3566133,
+            61.9424019
+          ],
+          [
+            23.3570541,
+            61.9420493
+          ],
+          [
+            23.3570624,
+            61.9418247
+          ],
+          [
+            23.3572113,
+            61.9416154
+          ],
+          [
+            23.3570771,
+            61.9414261
+          ],
+          [
+            23.3567225,
+            61.9411089
+          ],
+          [
+            23.3563183,
+            61.9409814
+          ],
+          [
+            23.3558543,
+            61.9408504
+          ],
+          [
+            23.3555602,
+            61.9405861
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013016,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013016",
+        "fromNodeId": 1870350668,
+        "toNodeId": 12965219363
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3555602,
+            61.9405861
+          ],
+          [
+            23.3555671,
+            61.9402988
+          ],
+          [
+            23.3558679,
+            61.9397831
+          ],
+          [
+            23.3563879,
+            61.9391907
+          ],
+          [
+            23.3567262,
+            61.9388842
+          ],
+          [
+            23.3571835,
+            61.9385659
+          ],
+          [
+            23.3576659,
+            61.9383007
+          ],
+          [
+            23.3578872,
+            61.9381206
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013017,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013017",
+        "fromNodeId": 12965219363,
+        "toNodeId": 521873228
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3578872,
+            61.9381206
+          ],
+          [
+            23.3582235,
+            61.9378468
+          ],
+          [
+            23.3587811,
+            61.9375078
+          ],
+          [
+            23.3597396,
+            61.9369832
+          ],
+          [
+            23.3604823,
+            61.9366023
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013018,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013018",
+        "fromNodeId": 521873228,
+        "toNodeId": 3861541775
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3604823,
+            61.9366023
+          ],
+          [
+            23.3610991,
+            61.9362611
+          ],
+          [
+            23.3615565,
+            61.9360548
+          ],
+          [
+            23.3619517,
+            61.935998
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382951238,
+        "sourceUrl": "https://www.openstreetmap.org/way/382951238",
+        "fromNodeId": 3861541775,
+        "toNodeId": 3861541788
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3619517,
+            61.935998
+          ],
+          [
+            23.362569,
+            61.9358026
+          ],
+          [
+            23.3628901,
+            61.9357488
+          ],
+          [
+            23.3632526,
+            61.935568
+          ],
+          [
+            23.3633921,
+            61.9353592
+          ],
+          [
+            23.3635227,
+            61.9351243
+          ],
+          [
+            23.3635814,
+            61.9347381
+          ],
+          [
+            23.3634468,
+            61.9345362
+          ],
+          [
+            23.363452,
+            61.9344171
+          ],
+          [
+            23.3636864,
+            61.9343194
+          ],
+          [
+            23.3639243,
+            61.9340843
+          ],
+          [
+            23.3641137,
+            61.9338259
+          ],
+          [
+            23.364346,
+            61.9337639
+          ],
+          [
+            23.3647531,
+            61.9337601
+          ],
+          [
+            23.3650642,
+            61.9337342
+          ],
+          [
+            23.3653005,
+            61.9336427
+          ],
+          [
+            23.3656099,
+            61.933461
+          ],
+          [
+            23.3660798,
+            61.9331927
+          ],
+          [
+            23.3664181,
+            61.9329363
+          ],
+          [
+            23.3666499,
+            61.9326061
+          ],
+          [
+            23.3669694,
+            61.9323438
+          ],
+          [
+            23.3670195,
+            61.9320932
+          ],
+          [
+            23.366956,
+            61.9319575
+          ],
+          [
+            23.3666866,
+            61.9317589
+          ],
+          [
+            23.3667324,
+            61.9316092
+          ],
+          [
+            23.3669193,
+            61.9314919
+          ],
+          [
+            23.3675172,
+            61.9312062
+          ],
+          [
+            23.3676711,
+            61.9310556
+          ],
+          [
+            23.3683101,
+            61.9307903
+          ],
+          [
+            23.3692704,
+            61.9306347
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382951237,
+        "sourceUrl": "https://www.openstreetmap.org/way/382951237",
+        "fromNodeId": 3861541788,
+        "toNodeId": 2424120945
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3692704,
+            61.9306347
+          ],
+          [
+            23.3694097,
+            61.9303425
+          ],
+          [
+            23.3694948,
+            61.9302155
+          ],
+          [
+            23.3695636,
+            61.9300275
+          ],
+          [
+            23.369538,
+            61.9298351
+          ],
+          [
+            23.3695168,
+            61.9295233
+          ],
+          [
+            23.3694646,
+            61.9293869
+          ],
+          [
+            23.369437,
+            61.9292567
+          ],
+          [
+            23.3694493,
+            61.9291238
+          ],
+          [
+            23.369644,
+            61.9288662
+          ],
+          [
+            23.3697559,
+            61.9288045
+          ],
+          [
+            23.3699762,
+            61.9286763
+          ],
+          [
+            23.3701331,
+            61.9285805
+          ],
+          [
+            23.3703015,
+            61.92836
+          ],
+          [
+            23.3704079,
+            61.9281903
+          ],
+          [
+            23.3705572,
+            61.9279652
+          ],
+          [
+            23.3707733,
+            61.9275469
+          ],
+          [
+            23.3708853,
+            61.927447
+          ],
+          [
+            23.3711862,
+            61.9273844
+          ],
+          [
+            23.3715572,
+            61.9272604
+          ],
+          [
+            23.3717188,
+            61.9271849
+          ],
+          [
+            23.3718412,
+            61.927082
+          ],
+          [
+            23.3720192,
+            61.9269858
+          ],
+          [
+            23.3723134,
+            61.9268251
+          ],
+          [
+            23.372535,
+            61.9266331
+          ],
+          [
+            23.3728197,
+            61.9263551
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689342063,
+        "sourceUrl": "https://www.openstreetmap.org/way/689342063",
+        "fromNodeId": 2424120945,
+        "toNodeId": 2424120930
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3728197,
+            61.9263551
+          ],
+          [
+            23.3729113,
+            61.9260397
+          ],
+          [
+            23.3727947,
+            61.9258586
+          ],
+          [
+            23.3727528,
+            61.925741
+          ],
+          [
+            23.3729072,
+            61.9255542
+          ],
+          [
+            23.3728439,
+            61.9253737
+          ],
+          [
+            23.3726204,
+            61.9252279
+          ],
+          [
+            23.372516,
+            61.9250786
+          ],
+          [
+            23.3724984,
+            61.9248866
+          ],
+          [
+            23.3725093,
+            61.9245578
+          ],
+          [
+            23.3723462,
+            61.924299
+          ],
+          [
+            23.3722524,
+            61.9242158
+          ],
+          [
+            23.3721301,
+            61.9240827
+          ],
+          [
+            23.3721315,
+            61.9239411
+          ],
+          [
+            23.3722214,
+            61.9238812
+          ],
+          [
+            23.3724057,
+            61.9238497
+          ],
+          [
+            23.3726519,
+            61.9236608
+          ],
+          [
+            23.3727933,
+            61.9234678
+          ],
+          [
+            23.3728325,
+            61.9232181
+          ],
+          [
+            23.3729034,
+            61.9228886
+          ],
+          [
+            23.3729617,
+            61.9227879
+          ],
+          [
+            23.3731123,
+            61.9227144
+          ],
+          [
+            23.3732332,
+            61.9226283
+          ],
+          [
+            23.373295,
+            61.9225184
+          ],
+          [
+            23.3736263,
+            61.9222999
+          ],
+          [
+            23.3739177,
+            61.9220309
+          ],
+          [
+            23.3745491,
+            61.9214349
+          ],
+          [
+            23.3748857,
+            61.9211716
+          ],
+          [
+            23.374985,
+            61.9209471
+          ],
+          [
+            23.3751032,
+            61.9208318
+          ],
+          [
+            23.3754456,
+            61.9204863
+          ],
+          [
+            23.3754563,
+            61.9203909
+          ],
+          [
+            23.375474,
+            61.9202027
+          ],
+          [
+            23.3753788,
+            61.920078
+          ],
+          [
+            23.3753634,
+            61.9199386
+          ],
+          [
+            23.3754313,
+            61.9194482
+          ],
+          [
+            23.3754452,
+            61.9193066
+          ],
+          [
+            23.3755326,
+            61.9191262
+          ],
+          [
+            23.3755345,
+            61.9190348
+          ],
+          [
+            23.3754648,
+            61.9189416
+          ],
+          [
+            23.3752469,
+            61.9188538
+          ],
+          [
+            23.3751871,
+            61.9187823
+          ],
+          [
+            23.375179,
+            61.9186959
+          ],
+          [
+            23.3752722,
+            61.9185299
+          ],
+          [
+            23.3752468,
+            61.9183146
+          ],
+          [
+            23.3752972,
+            61.9180938
+          ],
+          [
+            23.375394,
+            61.9180133
+          ],
+          [
+            23.3754932,
+            61.9178569
+          ],
+          [
+            23.375476,
+            61.9177332
+          ],
+          [
+            23.3754268,
+            61.917606
+          ],
+          [
+            23.375491,
+            61.9175244
+          ],
+          [
+            23.375625,
+            61.9174926
+          ],
+          [
+            23.3758442,
+            61.9174077
+          ],
+          [
+            23.3759579,
+            61.9172484
+          ],
+          [
+            23.3760624,
+            61.9169733
+          ],
+          [
+            23.3760566,
+            61.9165729
+          ],
+          [
+            23.3760636,
+            61.9163009
+          ],
+          [
+            23.3760355,
+            61.9160648
+          ],
+          [
+            23.3759085,
+            61.9159319
+          ],
+          [
+            23.3758651,
+            61.915805
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689342061,
+        "sourceUrl": "https://www.openstreetmap.org/way/689342061",
+        "fromNodeId": 2424120930,
+        "toNodeId": 2424120928
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3758651,
+            61.915805
+          ],
+          [
+            23.3758988,
+            61.9156978
+          ],
+          [
+            23.3759894,
+            61.9156455
+          ],
+          [
+            23.3762797,
+            61.9155546
+          ],
+          [
+            23.3766733,
+            61.9155145
+          ],
+          [
+            23.377124,
+            61.9155191
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382926169,
+        "sourceUrl": "https://www.openstreetmap.org/way/382926169",
+        "fromNodeId": 2424120928,
+        "toNodeId": 2424120921
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.377124,
+            61.9155191
+          ],
+          [
+            23.3773081,
+            61.9154591
+          ],
+          [
+            23.3776733,
+            61.9153689
+          ],
+          [
+            23.3780818,
+            61.9152553
+          ],
+          [
+            23.3783998,
+            61.9150243
+          ],
+          [
+            23.3785654,
+            61.9148341
+          ],
+          [
+            23.3786346,
+            61.9146467
+          ],
+          [
+            23.3785479,
+            61.9144692
+          ],
+          [
+            23.3785166,
+            61.9141819
+          ],
+          [
+            23.3786662,
+            61.9140389
+          ],
+          [
+            23.3786642,
+            61.9139162
+          ],
+          [
+            23.3786086,
+            61.9138067
+          ],
+          [
+            23.3786077,
+            61.9137176
+          ],
+          [
+            23.3788248,
+            61.9136364
+          ],
+          [
+            23.3791232,
+            61.9135505
+          ],
+          [
+            23.3793584,
+            61.9134487
+          ],
+          [
+            23.3794656,
+            61.9133684
+          ],
+          [
+            23.3796676,
+            61.9133349
+          ],
+          [
+            23.379855,
+            61.9133633
+          ],
+          [
+            23.379945,
+            61.9134269
+          ],
+          [
+            23.3800208,
+            61.9135417
+          ],
+          [
+            23.380138,
+            61.9136418
+          ],
+          [
+            23.3802876,
+            61.9136603
+          ],
+          [
+            23.3806452,
+            61.9136143
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382926168,
+        "sourceUrl": "https://www.openstreetmap.org/way/382926168",
+        "fromNodeId": 2424120921,
+        "toNodeId": 3861299964
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3806452,
+            61.9136143
+          ],
+          [
+            23.3810756,
+            61.9138563
+          ],
+          [
+            23.3814816,
+            61.9140325
+          ],
+          [
+            23.3819189,
+            61.914089
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382951240,
+        "sourceUrl": "https://www.openstreetmap.org/way/382951240",
+        "fromNodeId": 3861299964,
+        "toNodeId": 2424118404
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3819189,
+            61.914089
+          ],
+          [
+            23.3820292,
+            61.9141766
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382926560,
+        "sourceUrl": "https://www.openstreetmap.org/way/382926560",
+        "fromNodeId": 2424118404,
+        "toNodeId": 2424118397
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3820292,
+            61.9141766
+          ],
+          [
+            23.3822971,
+            61.9140916
+          ],
+          [
+            23.3823255,
+            61.9140826
+          ],
+          [
+            23.3825873,
+            61.9139995
+          ],
+          [
+            23.3826217,
+            61.9139977
+          ],
+          [
+            23.3829065,
+            61.913975
+          ],
+          [
+            23.3830937,
+            61.9139763
+          ],
+          [
+            23.3832583,
+            61.9139773
+          ],
+          [
+            23.3836866,
+            61.9141579
+          ],
+          [
+            23.3838965,
+            61.9141944
+          ],
+          [
+            23.3841302,
+            61.91425
+          ],
+          [
+            23.3846282,
+            61.914349
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705292,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705292",
+        "fromNodeId": 2424118397,
+        "toNodeId": 8993715176
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3846282,
+            61.914349
+          ],
+          [
+            23.3847362,
+            61.9143056
+          ],
+          [
+            23.3848243,
+            61.9142576
+          ],
+          [
+            23.3848821,
+            61.9141909
+          ],
+          [
+            23.3849059,
+            61.9141332
+          ],
+          [
+            23.3849346,
+            61.9140638
+          ],
+          [
+            23.3851577,
+            61.9137478
+          ],
+          [
+            23.3853305,
+            61.9135523
+          ],
+          [
+            23.3854423,
+            61.9134934
+          ],
+          [
+            23.3856435,
+            61.9134569
+          ],
+          [
+            23.3860613,
+            61.9134652
+          ],
+          [
+            23.3863462,
+            61.9135043
+          ],
+          [
+            23.3865699,
+            61.9135128
+          ],
+          [
+            23.3870163,
+            61.9134745
+          ],
+          [
+            23.3874426,
+            61.9134693
+          ],
+          [
+            23.3877693,
+            61.9134851
+          ],
+          [
+            23.3881664,
+            61.9135592
+          ],
+          [
+            23.3885605,
+            61.9136005
+          ],
+          [
+            23.3889342,
+            61.9137456
+          ],
+          [
+            23.3891971,
+            61.9137802
+          ],
+          [
+            23.3895431,
+            61.9137892
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705293,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705293",
+        "fromNodeId": 8993715176,
+        "toNodeId": 8911446187
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3895431,
+            61.9137892
+          ],
+          [
+            23.3896512,
+            61.9137883
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705294,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705294",
+        "fromNodeId": 8911446187,
+        "toNodeId": 2424118384
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3896512,
+            61.9137883
+          ],
+          [
+            23.3901421,
+            61.9138053
+          ],
+          [
+            23.3904095,
+            61.9137739
+          ],
+          [
+            23.3906456,
+            61.9137204
+          ],
+          [
+            23.3909938,
+            61.9135772
+          ],
+          [
+            23.3911108,
+            61.9135468
+          ],
+          [
+            23.3912397,
+            61.9135255
+          ],
+          [
+            23.3913697,
+            61.9135093
+          ],
+          [
+            23.3915956,
+            61.9134797
+          ],
+          [
+            23.3918724,
+            61.9134426
+          ],
+          [
+            23.3922111,
+            61.9132879
+          ],
+          [
+            23.3929127,
+            61.9130553
+          ],
+          [
+            23.3930806,
+            61.9130317
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705295,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705295",
+        "fromNodeId": 2424118384,
+        "toNodeId": 8993715177
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3930806,
+            61.9130317
+          ],
+          [
+            23.3931801,
+            61.9130066
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382327865,
+        "sourceUrl": "https://www.openstreetmap.org/way/382327865",
+        "fromNodeId": 8993715177,
+        "toNodeId": 2424118406
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3931801,
+            61.9130066
+          ],
+          [
+            23.393442,
+            61.9129183
+          ],
+          [
+            23.3941697,
+            61.9127706
+          ],
+          [
+            23.3944072,
+            61.9126817
+          ],
+          [
+            23.3945254,
+            61.9126104
+          ],
+          [
+            23.3947015,
+            61.9125212
+          ],
+          [
+            23.3947491,
+            61.9124458
+          ],
+          [
+            23.3947396,
+            61.9123362
+          ],
+          [
+            23.3946886,
+            61.9121629
+          ],
+          [
+            23.3946908,
+            61.9120321
+          ],
+          [
+            23.3947126,
+            61.9119635
+          ],
+          [
+            23.3948364,
+            61.9118896
+          ],
+          [
+            23.395164,
+            61.9117308
+          ],
+          [
+            23.3953929,
+            61.9116482
+          ],
+          [
+            23.3956183,
+            61.9115654
+          ],
+          [
+            23.3959891,
+            61.9114656
+          ],
+          [
+            23.3962014,
+            61.9113803
+          ],
+          [
+            23.3969231,
+            61.9108386
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705296,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705296",
+        "fromNodeId": 2424118406,
+        "toNodeId": 2424118412
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3969231,
+            61.9108386
+          ],
+          [
+            23.3971572,
+            61.9107094
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382327866,
+        "sourceUrl": "https://www.openstreetmap.org/way/382327866",
+        "fromNodeId": 2424118412,
+        "toNodeId": 2424118408
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3971572,
+            61.9107094
+          ],
+          [
+            23.3976861,
+            61.9106378
+          ],
+          [
+            23.3983349,
+            61.9106363
+          ],
+          [
+            23.3989297,
+            61.9106257
+          ],
+          [
+            23.399209,
+            61.9106149
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705298,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705298",
+        "fromNodeId": 2424118408,
+        "toNodeId": 8993715178
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.399209,
+            61.9106149
+          ],
+          [
+            23.3994533,
+            61.9106299
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705297,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705297",
+        "fromNodeId": 8993715178,
+        "toNodeId": 8993715179
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3994533,
+            61.9106299
+          ],
+          [
+            23.3999238,
+            61.9105551
+          ],
+          [
+            23.4002245,
+            61.9104918
+          ],
+          [
+            23.4005575,
+            61.9104318
+          ],
+          [
+            23.4009711,
+            61.9104239
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705299,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705299",
+        "fromNodeId": 8993715179,
+        "toNodeId": 3855210058
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4009711,
+            61.9104239
+          ],
+          [
+            23.4011986,
+            61.9104197
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382327867,
+        "sourceUrl": "https://www.openstreetmap.org/way/382327867",
+        "fromNodeId": 3855210058,
+        "toNodeId": 2424118372
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4011986,
+            61.9104197
+          ],
+          [
+            23.4014847,
+            61.910405
+          ],
+          [
+            23.4017343,
+            61.9103482
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 234111640,
+        "sourceUrl": "https://www.openstreetmap.org/way/234111640",
+        "fromNodeId": 2424118372,
+        "toNodeId": 519130903
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4017343,
+            61.9103482
+          ],
+          [
+            23.4022183,
+            61.910203
+          ],
+          [
+            23.4024409,
+            61.9101124
+          ],
+          [
+            23.4024782,
+            61.9100496
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382327869,
+        "sourceUrl": "https://www.openstreetmap.org/way/382327869",
+        "fromNodeId": 519130903,
+        "toNodeId": 519130869
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4024782,
+            61.9100496
+          ],
+          [
+            23.4024398,
+            61.9098533
+          ],
+          [
+            23.4023911,
+            61.9097503
+          ],
+          [
+            23.4024024,
+            61.9096332
+          ],
+          [
+            23.4024015,
+            61.9095444
+          ],
+          [
+            23.4024398,
+            61.9093653
+          ],
+          [
+            23.4022666,
+            61.9092479
+          ],
+          [
+            23.4022089,
+            61.9091054
+          ],
+          [
+            23.4022881,
+            61.9089549
+          ],
+          [
+            23.402211,
+            61.9088232
+          ],
+          [
+            23.4023446,
+            61.9086923
+          ],
+          [
+            23.4024052,
+            61.9086156
+          ],
+          [
+            23.4024342,
+            61.9085301
+          ],
+          [
+            23.4027671,
+            61.908439
+          ],
+          [
+            23.4031839,
+            61.9083342
+          ],
+          [
+            23.4034676,
+            61.9082157
+          ],
+          [
+            23.4036959,
+            61.9080656
+          ],
+          [
+            23.403999,
+            61.9079399
+          ],
+          [
+            23.4042886,
+            61.9077289
+          ],
+          [
+            23.4046806,
+            61.9074864
+          ],
+          [
+            23.4049579,
+            61.907419
+          ],
+          [
+            23.4052741,
+            61.9072954
+          ],
+          [
+            23.4055418,
+            61.9071881
+          ],
+          [
+            23.4058387,
+            61.90714
+          ],
+          [
+            23.4061243,
+            61.9070897
+          ],
+          [
+            23.4061713,
+            61.9070105
+          ],
+          [
+            23.4062297,
+            61.9068865
+          ],
+          [
+            23.4063572,
+            61.9067317
+          ],
+          [
+            23.4065745,
+            61.9065865
+          ],
+          [
+            23.406664,
+            61.9064706
+          ],
+          [
+            23.4067394,
+            61.9063281
+          ],
+          [
+            23.4067758,
+            61.9062666
+          ],
+          [
+            23.4068775,
+            61.9062147
+          ],
+          [
+            23.4070503,
+            61.9061501
+          ],
+          [
+            23.4073681,
+            61.9061379
+          ],
+          [
+            23.4076236,
+            61.906089
+          ],
+          [
+            23.4080468,
+            61.9060623
+          ],
+          [
+            23.408235,
+            61.9060985
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382327868,
+        "sourceUrl": "https://www.openstreetmap.org/way/382327868",
+        "fromNodeId": 519130869,
+        "toNodeId": 8993715186
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.408235,
+            61.9060985
+          ],
+          [
+            23.4084397,
+            61.9063433
+          ],
+          [
+            23.4085062,
+            61.9064248
+          ],
+          [
+            23.4084766,
+            61.9067007
+          ],
+          [
+            23.4086807,
+            61.906803
+          ],
+          [
+            23.4087081,
+            61.9069468
+          ],
+          [
+            23.4087092,
+            61.9070669
+          ],
+          [
+            23.4086722,
+            61.9071453
+          ],
+          [
+            23.4085848,
+            61.9072299
+          ],
+          [
+            23.4082291,
+            61.9072999
+          ],
+          [
+            23.4080253,
+            61.9074174
+          ],
+          [
+            23.4078107,
+            61.907651
+          ],
+          [
+            23.4077587,
+            61.9078343
+          ],
+          [
+            23.4080022,
+            61.9080903
+          ],
+          [
+            23.4080881,
+            61.9082426
+          ],
+          [
+            23.4082307,
+            61.9083964
+          ],
+          [
+            23.4083036,
+            61.9085047
+          ],
+          [
+            23.4085095,
+            61.9086753
+          ],
+          [
+            23.4084832,
+            61.9088177
+          ],
+          [
+            23.4084965,
+            61.9090024
+          ],
+          [
+            23.4085671,
+            61.9090511
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705302,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705302",
+        "fromNodeId": 8993715186,
+        "toNodeId": 8993715187
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4085671,
+            61.9090511
+          ],
+          [
+            23.4087589,
+            61.9091267
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705303,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705303",
+        "fromNodeId": 8993715187,
+        "toNodeId": 519130885
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4087589,
+            61.9091267
+          ],
+          [
+            23.4088462,
+            61.9091667
+          ],
+          [
+            23.4090889,
+            61.9093081
+          ],
+          [
+            23.4093574,
+            61.9093663
+          ],
+          [
+            23.4094188,
+            61.9094292
+          ],
+          [
+            23.4095356,
+            61.9095545
+          ],
+          [
+            23.4097386,
+            61.9096528
+          ],
+          [
+            23.4098664,
+            61.9097031
+          ],
+          [
+            23.4099274,
+            61.9098086
+          ],
+          [
+            23.4099012,
+            61.9099764
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705301,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705301",
+        "fromNodeId": 519130885,
+        "toNodeId": 519130891
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4099012,
+            61.9099764
+          ],
+          [
+            23.4097802,
+            61.9100732
+          ],
+          [
+            23.4095668,
+            61.9101411
+          ],
+          [
+            23.4095014,
+            61.9101891
+          ],
+          [
+            23.4095861,
+            61.9103338
+          ],
+          [
+            23.4094054,
+            61.9105478
+          ],
+          [
+            23.4093183,
+            61.9107469
+          ],
+          [
+            23.4090587,
+            61.910832
+          ],
+          [
+            23.4088766,
+            61.9109535
+          ],
+          [
+            23.4087025,
+            61.9111692
+          ],
+          [
+            23.4086458,
+            61.9113609
+          ],
+          [
+            23.4085332,
+            61.9114251
+          ],
+          [
+            23.4084834,
+            61.9115461
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705304,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705304",
+        "fromNodeId": 519130891,
+        "toNodeId": 8993715189
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4084834,
+            61.9115461
+          ],
+          [
+            23.4087207,
+            61.9115845
+          ],
+          [
+            23.4088979,
+            61.911596
+          ],
+          [
+            23.4090936,
+            61.911583
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 42038615,
+        "sourceUrl": "https://www.openstreetmap.org/way/42038615",
+        "fromNodeId": 8993715189,
+        "toNodeId": 8993715190
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4090936,
+            61.911583
+          ],
+          [
+            23.4093727,
+            61.9115834
+          ],
+          [
+            23.4098102,
+            61.9116457
+          ],
+          [
+            23.4099631,
+            61.9116904
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 971705305,
+        "sourceUrl": "https://www.openstreetmap.org/way/971705305",
+        "fromNodeId": 8993715190,
+        "toNodeId": 521872830
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4099631,
+            61.9116904
+          ],
+          [
+            23.4101919,
+            61.9117628
+          ],
+          [
+            23.4105054,
+            61.9119444
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689344116,
+        "sourceUrl": "https://www.openstreetmap.org/way/689344116",
+        "fromNodeId": 521872830,
+        "toNodeId": 521872768
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4105054,
+            61.9119444
+          ],
+          [
+            23.4109248,
+            61.9119038
+          ],
+          [
+            23.4110877,
+            61.9117792
+          ],
+          [
+            23.4113786,
+            61.9116745
+          ],
+          [
+            23.4115627,
+            61.9115642
+          ],
+          [
+            23.4117904,
+            61.9115092
+          ],
+          [
+            23.4125209,
+            61.9114376
+          ],
+          [
+            23.4129672,
+            61.9114416
+          ],
+          [
+            23.4135449,
+            61.9112894
+          ],
+          [
+            23.4139456,
+            61.9112289
+          ],
+          [
+            23.4145172,
+            61.9111153
+          ],
+          [
+            23.4146507,
+            61.9110239
+          ],
+          [
+            23.4148513,
+            61.9109727
+          ],
+          [
+            23.4150621,
+            61.9107447
+          ],
+          [
+            23.4153506,
+            61.9106172
+          ],
+          [
+            23.415693,
+            61.9105507
+          ],
+          [
+            23.41584,
+            61.9104933
+          ],
+          [
+            23.4160865,
+            61.9103569
+          ],
+          [
+            23.4162824,
+            61.9102909
+          ],
+          [
+            23.4166583,
+            61.9101906
+          ],
+          [
+            23.4172502,
+            61.9101546
+          ],
+          [
+            23.4175738,
+            61.9101562
+          ],
+          [
+            23.4178755,
+            61.9101155
+          ],
+          [
+            23.4182818,
+            61.9101777
+          ],
+          [
+            23.4189331,
+            61.9102154
+          ],
+          [
+            23.4196667,
+            61.9102564
+          ],
+          [
+            23.4204797,
+            61.9103182
+          ],
+          [
+            23.421043,
+            61.9103554
+          ],
+          [
+            23.4220727,
+            61.9104405
+          ],
+          [
+            23.4222647,
+            61.910443
+          ],
+          [
+            23.4225157,
+            61.9104811
+          ],
+          [
+            23.4226739,
+            61.9105547
+          ],
+          [
+            23.4228773,
+            61.9105499
+          ],
+          [
+            23.4235577,
+            61.9105328
+          ],
+          [
+            23.4238808,
+            61.9105362
+          ],
+          [
+            23.4244179,
+            61.9106599
+          ],
+          [
+            23.4246349,
+            61.9107979
+          ],
+          [
+            23.4249064,
+            61.9109067
+          ],
+          [
+            23.4250319,
+            61.9110503
+          ],
+          [
+            23.4250581,
+            61.9111826
+          ],
+          [
+            23.4252815,
+            61.9113854
+          ],
+          [
+            23.4256934,
+            61.9115332
+          ],
+          [
+            23.4261147,
+            61.9116303
+          ],
+          [
+            23.4268923,
+            61.9117768
+          ],
+          [
+            23.4271138,
+            61.911878
+          ],
+          [
+            23.427378,
+            61.9119893
+          ],
+          [
+            23.4277518,
+            61.9122753
+          ],
+          [
+            23.4279312,
+            61.9123745
+          ],
+          [
+            23.4283112,
+            61.9125689
+          ],
+          [
+            23.4284063,
+            61.9127121
+          ],
+          [
+            23.4282137,
+            61.9128701
+          ],
+          [
+            23.4280386,
+            61.9130403
+          ],
+          [
+            23.4278921,
+            61.9131908
+          ],
+          [
+            23.4279761,
+            61.9133649
+          ],
+          [
+            23.4281375,
+            61.9134881
+          ],
+          [
+            23.4283283,
+            61.9135957
+          ],
+          [
+            23.4287337,
+            61.9136712
+          ],
+          [
+            23.4290132,
+            61.9138034
+          ],
+          [
+            23.429436,
+            61.914005
+          ],
+          [
+            23.4297534,
+            61.914129
+          ],
+          [
+            23.429889,
+            61.9143463
+          ],
+          [
+            23.4301285,
+            61.9145322
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013004,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013004",
+        "fromNodeId": 521872768,
+        "toNodeId": 3855433962
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4301285,
+            61.9145322
+          ],
+          [
+            23.4301925,
+            61.9147008
+          ],
+          [
+            23.4304132,
+            61.9148037
+          ],
+          [
+            23.4307045,
+            61.9148436
+          ],
+          [
+            23.4310179,
+            61.9148815
+          ],
+          [
+            23.4311423,
+            61.9149314
+          ],
+          [
+            23.43128,
+            61.914957
+          ],
+          [
+            23.4315493,
+            61.9149449
+          ],
+          [
+            23.4316891,
+            61.9149151
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1431642580,
+        "sourceUrl": "https://www.openstreetmap.org/way/1431642580",
+        "fromNodeId": 3855433962,
+        "toNodeId": 3855433964
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4316891,
+            61.9149151
+          ],
+          [
+            23.4319872,
+            61.9148224
+          ],
+          [
+            23.4322057,
+            61.9147041
+          ],
+          [
+            23.4326205,
+            61.9146125
+          ],
+          [
+            23.4328702,
+            61.9145655
+          ],
+          [
+            23.4332817,
+            61.9144703
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1431642581,
+        "sourceUrl": "https://www.openstreetmap.org/way/1431642581",
+        "fromNodeId": 3855433964,
+        "toNodeId": 521872750
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4332817,
+            61.9144703
+          ],
+          [
+            23.4336502,
+            61.9144625
+          ],
+          [
+            23.4340129,
+            61.914537
+          ],
+          [
+            23.434277,
+            61.9145992
+          ],
+          [
+            23.4345995,
+            61.9146952
+          ],
+          [
+            23.4348049,
+            61.9147698
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1431642582,
+        "sourceUrl": "https://www.openstreetmap.org/way/1431642582",
+        "fromNodeId": 521872750,
+        "toNodeId": 13159299421
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4348049,
+            61.9147698
+          ],
+          [
+            23.4349309,
+            61.9148967
+          ],
+          [
+            23.4352436,
+            61.9149906
+          ],
+          [
+            23.4357215,
+            61.9149853
+          ],
+          [
+            23.4363755,
+            61.9150035
+          ],
+          [
+            23.4367626,
+            61.9149669
+          ],
+          [
+            23.4370613,
+            61.9149252
+          ],
+          [
+            23.4372628,
+            61.9149397
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013003,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013003",
+        "fromNodeId": 13159299421,
+        "toNodeId": 521872701
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4372628,
+            61.9149397
+          ],
+          [
+            23.4374166,
+            61.9149782
+          ],
+          [
+            23.4377819,
+            61.9151069
+          ],
+          [
+            23.4378938,
+            61.9151338
+          ],
+          [
+            23.4381576,
+            61.9151514
+          ],
+          [
+            23.4383646,
+            61.915199
+          ],
+          [
+            23.4386366,
+            61.9152497
+          ],
+          [
+            23.4389231,
+            61.9153379
+          ],
+          [
+            23.4392084,
+            61.9153766
+          ],
+          [
+            23.439449,
+            61.9153472
+          ],
+          [
+            23.4400282,
+            61.9152527
+          ],
+          [
+            23.4402736,
+            61.9151817
+          ],
+          [
+            23.4404759,
+            61.9151804
+          ],
+          [
+            23.4407655,
+            61.9150878
+          ],
+          [
+            23.4409559,
+            61.9150136
+          ],
+          [
+            23.4413543,
+            61.9149325
+          ],
+          [
+            23.4416728,
+            61.9148421
+          ],
+          [
+            23.4420122,
+            61.9147337
+          ],
+          [
+            23.4421659,
+            61.9145896
+          ],
+          [
+            23.4421987,
+            61.9144618
+          ],
+          [
+            23.4423887,
+            61.914345
+          ],
+          [
+            23.4429946,
+            61.9140715
+          ],
+          [
+            23.4432972,
+            61.9140026
+          ],
+          [
+            23.4434794,
+            61.9139162
+          ],
+          [
+            23.443768,
+            61.913815
+          ],
+          [
+            23.444037,
+            61.9137226
+          ],
+          [
+            23.4442901,
+            61.9136566
+          ],
+          [
+            23.4445379,
+            61.913645
+          ],
+          [
+            23.4448267,
+            61.9135644
+          ],
+          [
+            23.445224,
+            61.9134891
+          ],
+          [
+            23.4454444,
+            61.9134148
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496365,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496365",
+        "fromNodeId": 521872701,
+        "toNodeId": 13814433917
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4454444,
+            61.9134148
+          ],
+          [
+            23.4456525,
+            61.9134453
+          ],
+          [
+            23.4459579,
+            61.9134715
+          ],
+          [
+            23.4462391,
+            61.913507
+          ],
+          [
+            23.4464209,
+            61.913554
+          ],
+          [
+            23.4464471,
+            61.9135818
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496366,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496366",
+        "fromNodeId": 13814433917,
+        "toNodeId": 13814536451
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4464471,
+            61.9135818
+          ],
+          [
+            23.4465555,
+            61.9136967
+          ],
+          [
+            23.4465549,
+            61.9137504
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 42091513,
+        "sourceUrl": "https://www.openstreetmap.org/way/42091513",
+        "fromNodeId": 13814536451,
+        "toNodeId": 8993748707
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4465549,
+            61.9137504
+          ],
+          [
+            23.4465544,
+            61.9137959
+          ],
+          [
+            23.4465941,
+            61.9138597
+          ],
+          [
+            23.4466982,
+            61.9139188
+          ],
+          [
+            23.4467197,
+            61.9139585
+          ],
+          [
+            23.4467402,
+            61.9139965
+          ],
+          [
+            23.4466986,
+            61.9140673
+          ],
+          [
+            23.4466059,
+            61.9141711
+          ],
+          [
+            23.4465484,
+            61.9142674
+          ],
+          [
+            23.4466326,
+            61.9143544
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496362,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496362",
+        "fromNodeId": 8993748707,
+        "toNodeId": 13814522724
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4466326,
+            61.9143544
+          ],
+          [
+            23.4467783,
+            61.9144289
+          ],
+          [
+            23.4468152,
+            61.9144521
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496361,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496361",
+        "fromNodeId": 13814522724,
+        "toNodeId": 2424141534
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4468152,
+            61.9144521
+          ],
+          [
+            23.4469279,
+            61.9145231
+          ],
+          [
+            23.4471212,
+            61.9145747
+          ],
+          [
+            23.4472282,
+            61.9146483
+          ],
+          [
+            23.4473433,
+            61.9146977
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382348804,
+        "sourceUrl": "https://www.openstreetmap.org/way/382348804",
+        "fromNodeId": 2424141534,
+        "toNodeId": 3855433976
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4473433,
+            61.9146977
+          ],
+          [
+            23.4476458,
+            61.9146966
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496318,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496318",
+        "fromNodeId": 3855433976,
+        "toNodeId": 2424141541
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4476458,
+            61.9146966
+          ],
+          [
+            23.4482518,
+            61.9145616
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496360,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496360",
+        "fromNodeId": 2424141541,
+        "toNodeId": 3855433978
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4482518,
+            61.9145616
+          ],
+          [
+            23.4483541,
+            61.9146031
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 236091166,
+        "sourceUrl": "https://www.openstreetmap.org/way/236091166",
+        "fromNodeId": 3855433978,
+        "toNodeId": 13814415276
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4483541,
+            61.9146031
+          ],
+          [
+            23.4483761,
+            61.9149828
+          ],
+          [
+            23.448438,
+            61.9151364
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496317,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496317",
+        "fromNodeId": 13814415276,
+        "toNodeId": 13814537357
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.448438,
+            61.9151364
+          ],
+          [
+            23.4485469,
+            61.9154064
+          ],
+          [
+            23.4487612,
+            61.9156641
+          ],
+          [
+            23.4488827,
+            61.9158327
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496305,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496305",
+        "fromNodeId": 13814537357,
+        "toNodeId": 13814474675
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4488827,
+            61.9158327
+          ],
+          [
+            23.4490633,
+            61.9160834
+          ],
+          [
+            23.4492935,
+            61.9163313
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496295,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496295",
+        "fromNodeId": 13814474675,
+        "toNodeId": 13814527997
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4492935,
+            61.9163313
+          ],
+          [
+            23.4495062,
+            61.9165603
+          ],
+          [
+            23.44964,
+            61.9167043
+          ],
+          [
+            23.4496924,
+            61.9169674
+          ],
+          [
+            23.4497656,
+            61.9171358
+          ],
+          [
+            23.4497558,
+            61.9172327
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496294,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496294",
+        "fromNodeId": 13814527997,
+        "toNodeId": 13814423905
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4497558,
+            61.9172327
+          ],
+          [
+            23.4497197,
+            61.9175912
+          ],
+          [
+            23.4497838,
+            61.9180044
+          ],
+          [
+            23.4499076,
+            61.9182093
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496270,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496270",
+        "fromNodeId": 13814423905,
+        "toNodeId": 13814536450
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4499076,
+            61.9182093
+          ],
+          [
+            23.4499847,
+            61.9183369
+          ],
+          [
+            23.4502551,
+            61.9185408
+          ],
+          [
+            23.4504401,
+            61.918624
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496267,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496267",
+        "fromNodeId": 13814536450,
+        "toNodeId": 12946468604
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4504401,
+            61.918624
+          ],
+          [
+            23.4505842,
+            61.9186888
+          ],
+          [
+            23.4507595,
+            61.9187437
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496265,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496265",
+        "fromNodeId": 12946468604,
+        "toNodeId": 13814526763
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4507595,
+            61.9187437
+          ],
+          [
+            23.4509464,
+            61.9189077
+          ],
+          [
+            23.451212,
+            61.9190182
+          ],
+          [
+            23.4514097,
+            61.9192842
+          ],
+          [
+            23.451491,
+            61.9193539
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496264,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496264",
+        "fromNodeId": 13814526763,
+        "toNodeId": 13814531974
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.451491,
+            61.9193539
+          ],
+          [
+            23.4516214,
+            61.9194659
+          ],
+          [
+            23.4517104,
+            61.9194979
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511496263,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511496263",
+        "fromNodeId": 13814531974,
+        "toNodeId": 2424141519
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4517104,
+            61.9194979
+          ],
+          [
+            23.4518611,
+            61.9195522
+          ],
+          [
+            23.4522705,
+            61.9196098
+          ],
+          [
+            23.4528096,
+            61.9197876
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1431722577,
+        "sourceUrl": "https://www.openstreetmap.org/way/1431722577",
+        "fromNodeId": 2424141519,
+        "toNodeId": 2424141547
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4528096,
+            61.9197876
+          ],
+          [
+            23.4535266,
+            61.9200959
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1215944416,
+        "sourceUrl": "https://www.openstreetmap.org/way/1215944416",
+        "fromNodeId": 2424141547,
+        "toNodeId": 11266176265
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4535266,
+            61.9200959
+          ],
+          [
+            23.4535395,
+            61.9201601
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1215944417,
+        "sourceUrl": "https://www.openstreetmap.org/way/1215944417",
+        "fromNodeId": 11266176265,
+        "toNodeId": 11266176264
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4535395,
+            61.9201601
+          ],
+          [
+            23.4534673,
+            61.9202384
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1215944415,
+        "sourceUrl": "https://www.openstreetmap.org/way/1215944415",
+        "fromNodeId": 11266176264,
+        "toNodeId": 13814225289
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4534673,
+            61.9202384
+          ],
+          [
+            23.4534328,
+            61.9203683
+          ],
+          [
+            23.4536921,
+            61.9205368
+          ],
+          [
+            23.4539982,
+            61.920722
+          ],
+          [
+            23.4540865,
+            61.9209211
+          ],
+          [
+            23.4540694,
+            61.9210815
+          ],
+          [
+            23.454248,
+            61.9212047
+          ],
+          [
+            23.4541915,
+            61.9213882
+          ],
+          [
+            23.4541338,
+            61.9214924
+          ],
+          [
+            23.4538992,
+            61.9216255
+          ],
+          [
+            23.4537607,
+            61.9218938
+          ],
+          [
+            23.4538891,
+            61.9220862
+          ],
+          [
+            23.4538606,
+            61.9222402
+          ],
+          [
+            23.4536692,
+            61.9224126
+          ],
+          [
+            23.4534944,
+            61.9226736
+          ],
+          [
+            23.4534573,
+            61.9228538
+          ],
+          [
+            23.4536134,
+            61.9230068
+          ],
+          [
+            23.4538349,
+            61.9231094
+          ],
+          [
+            23.4539826,
+            61.9232896
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511471998,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511471998",
+        "fromNodeId": 13814225289,
+        "toNodeId": 13814404602
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4539826,
+            61.9232896
+          ],
+          [
+            23.4539923,
+            61.9233015
+          ],
+          [
+            23.4541855,
+            61.9234163
+          ],
+          [
+            23.4542736,
+            61.9234407
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1511471997,
+        "sourceUrl": "https://www.openstreetmap.org/way/1511471997",
+        "fromNodeId": 13814404602,
+        "toNodeId": 8633071512
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4542736,
+            61.9234407
+          ],
+          [
+            23.4547206,
+            61.9235646
+          ],
+          [
+            23.4550704,
+            61.9236421
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1136553919,
+        "sourceUrl": "https://www.openstreetmap.org/way/1136553919",
+        "fromNodeId": 8633071512,
+        "toNodeId": 2441574905
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4550704,
+            61.9236421
+          ],
+          [
+            23.4539652,
+            61.9245354
+          ],
+          [
+            23.4529567,
+            61.9250908
+          ],
+          [
+            23.4505317,
+            61.9256561
+          ],
+          [
+            23.4502058,
+            61.9257944
+          ],
+          [
+            23.4498385,
+            61.926053
+          ],
+          [
+            23.4494768,
+            61.9262432
+          ],
+          [
+            23.4491211,
+            61.926444
+          ],
+          [
+            23.4481321,
+            61.9272695
+          ],
+          [
+            23.4478666,
+            61.9275188
+          ],
+          [
+            23.4477226,
+            61.927818
+          ],
+          [
+            23.4477245,
+            61.9282191
+          ],
+          [
+            23.4480413,
+            61.9289811
+          ],
+          [
+            23.4483382,
+            61.9294779
+          ],
+          [
+            23.4492758,
+            61.9303515
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1377590814,
+        "sourceUrl": "https://www.openstreetmap.org/way/1377590814",
+        "fromNodeId": 2441574905,
+        "toNodeId": 6466720083
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4492758,
+            61.9303515
+          ],
+          [
+            23.4497854,
+            61.9308469
+          ],
+          [
+            23.4498056,
+            61.9311176
+          ],
+          [
+            23.4492675,
+            61.9321383
+          ],
+          [
+            23.4488172,
+            61.9325569
+          ],
+          [
+            23.4481274,
+            61.9331452
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 42089994,
+        "sourceUrl": "https://www.openstreetmap.org/way/42089994",
+        "fromNodeId": 6466720083,
+        "toNodeId": 12965358350
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4481274,
+            61.9331452
+          ],
+          [
+            23.4478249,
+            61.9335001
+          ],
+          [
+            23.4475238,
+            61.9339808
+          ],
+          [
+            23.4474977,
+            61.9345365
+          ],
+          [
+            23.4471868,
+            61.9347419
+          ],
+          [
+            23.4457806,
+            61.9353317
+          ],
+          [
+            23.4443745,
+            61.9359796
+          ],
+          [
+            23.4436088,
+            61.9363731
+          ],
+          [
+            23.4429287,
+            61.9365444
+          ],
+          [
+            23.4421818,
+            61.9365866
+          ],
+          [
+            23.4419315,
+            61.9365614
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424625,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424625",
+        "fromNodeId": 12965358350,
+        "toNodeId": 12966026405
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4419315,
+            61.9365614
+          ],
+          [
+            23.4417684,
+            61.9367015
+          ],
+          [
+            23.4410546,
+            61.9368572
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411034053,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411034053",
+        "fromNodeId": 12966026405,
+        "toNodeId": 13784323598
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4410546,
+            61.9368572
+          ],
+          [
+            23.4408449,
+            61.9369492
+          ],
+          [
+            23.4408006,
+            61.9372245
+          ],
+          [
+            23.440809,
+            61.9373481
+          ],
+          [
+            23.4406327,
+            61.9375523
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424624,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424624",
+        "fromNodeId": 13784323598,
+        "toNodeId": 13784323597
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4406327,
+            61.9375523
+          ],
+          [
+            23.4402887,
+            61.9379505
+          ],
+          [
+            23.4399939,
+            61.9382011
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424623,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424623",
+        "fromNodeId": 13784323597,
+        "toNodeId": 12965358353
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4399939,
+            61.9382011
+          ],
+          [
+            23.4396633,
+            61.9384821
+          ],
+          [
+            23.4393181,
+            61.938996
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424622,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424622",
+        "fromNodeId": 12965358353,
+        "toNodeId": 12966026413
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4393181,
+            61.938996
+          ],
+          [
+            23.4392495,
+            61.9391438
+          ],
+          [
+            23.4393141,
+            61.9393613
+          ],
+          [
+            23.4391592,
+            61.9395546
+          ],
+          [
+            23.4391059,
+            61.939808
+          ],
+          [
+            23.4390931,
+            61.9401751
+          ],
+          [
+            23.4391967,
+            61.9403561
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424621,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424621",
+        "fromNodeId": 12966026413,
+        "toNodeId": 13784323596
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4391967,
+            61.9403561
+          ],
+          [
+            23.4393602,
+            61.9405132
+          ],
+          [
+            23.439541,
+            61.9407868
+          ],
+          [
+            23.4397092,
+            61.9408559
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424620,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424620",
+        "fromNodeId": 13784323596,
+        "toNodeId": 12966026415
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4397092,
+            61.9408559
+          ],
+          [
+            23.4402415,
+            61.9410744
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424619,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424619",
+        "fromNodeId": 12966026415,
+        "toNodeId": 12966026416
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4402415,
+            61.9410744
+          ],
+          [
+            23.4406526,
+            61.9412719
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424618,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424618",
+        "fromNodeId": 12966026416,
+        "toNodeId": 12966026418
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4406526,
+            61.9412719
+          ],
+          [
+            23.4409869,
+            61.9415209
+          ],
+          [
+            23.4410581,
+            61.941663
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424617,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424617",
+        "fromNodeId": 12966026418,
+        "toNodeId": 12966026419
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4410581,
+            61.941663
+          ],
+          [
+            23.4416062,
+            61.9418136
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507424616,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507424616",
+        "fromNodeId": 12966026419,
+        "toNodeId": 1490535751
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4416062,
+            61.9418136
+          ],
+          [
+            23.4419057,
+            61.9420414
+          ],
+          [
+            23.4424513,
+            61.9421253
+          ],
+          [
+            23.4439538,
+            61.9424735
+          ],
+          [
+            23.444123,
+            61.9425972
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507423175,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507423175",
+        "fromNodeId": 1490535751,
+        "toNodeId": 12965358342
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.444123,
+            61.9425972
+          ],
+          [
+            23.4434206,
+            61.9433023
+          ],
+          [
+            23.4428244,
+            61.9434682
+          ],
+          [
+            23.4405782,
+            61.9437204
+          ],
+          [
+            23.4395061,
+            61.9435563
+          ],
+          [
+            23.4385702,
+            61.9435883
+          ],
+          [
+            23.4379595,
+            61.9438266
+          ],
+          [
+            23.4374909,
+            61.9442294
+          ],
+          [
+            23.4373455,
+            61.9446625
+          ],
+          [
+            23.4365376,
+            61.9455668
+          ],
+          [
+            23.4357539,
+            61.9476699
+          ],
+          [
+            23.4357454,
+            61.9481741
+          ],
+          [
+            23.4362985,
+            61.9486462
+          ],
+          [
+            23.4374301,
+            61.9489343
+          ],
+          [
+            23.4382894,
+            61.9493944
+          ],
+          [
+            23.4386151,
+            61.950187
+          ],
+          [
+            23.4387149,
+            61.9507308
+          ],
+          [
+            23.4384618,
+            61.9514788
+          ],
+          [
+            23.4386682,
+            61.9516684
+          ],
+          [
+            23.439761,
+            61.9522844
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751800,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751800",
+        "fromNodeId": 12965358342,
+        "toNodeId": 14077350001
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.439761,
+            61.9522844
+          ],
+          [
+            23.4394962,
+            61.9523048
+          ],
+          [
+            23.4388146,
+            61.9522563
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751798,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751798",
+        "fromNodeId": 14077350001,
+        "toNodeId": 14077320100
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4388146,
+            61.9522563
+          ],
+          [
+            23.4378205,
+            61.9521855
+          ],
+          [
+            23.4374946,
+            61.9521579
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751799,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751799",
+        "fromNodeId": 14077320100,
+        "toNodeId": 12966026401
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4374946,
+            61.9521579
+          ],
+          [
+            23.4372185,
+            61.9521345
+          ],
+          [
+            23.4368963,
+            61.9520197
+          ],
+          [
+            23.4367318,
+            61.9518548
+          ],
+          [
+            23.4365098,
+            61.9518279
+          ],
+          [
+            23.4358953,
+            61.9519258
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411034052,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411034052",
+        "fromNodeId": 12966026401,
+        "toNodeId": 12966005296
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4358953,
+            61.9519258
+          ],
+          [
+            23.4353623,
+            61.9519338
+          ],
+          [
+            23.4347515,
+            61.9519741
+          ],
+          [
+            23.4337951,
+            61.9520412
+          ],
+          [
+            23.4331354,
+            61.9520239
+          ],
+          [
+            23.4323648,
+            61.9520262
+          ],
+          [
+            23.4317962,
+            61.9521258
+          ],
+          [
+            23.4313454,
+            61.9521317
+          ],
+          [
+            23.4309837,
+            61.9520522
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751797,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751797",
+        "fromNodeId": 12966005296,
+        "toNodeId": 12965358343
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4309837,
+            61.9520522
+          ],
+          [
+            23.4304187,
+            61.9520619
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751796,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751796",
+        "fromNodeId": 12965358343,
+        "toNodeId": 14077320099
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4304187,
+            61.9520619
+          ],
+          [
+            23.4298669,
+            61.9520858
+          ],
+          [
+            23.4297115,
+            61.9520635
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751795,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751795",
+        "fromNodeId": 14077320099,
+        "toNodeId": 12965358341
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4297115,
+            61.9520635
+          ],
+          [
+            23.4291509,
+            61.9519829
+          ],
+          [
+            23.4283451,
+            61.9519221
+          ],
+          [
+            23.4278424,
+            61.9518339
+          ],
+          [
+            23.4273476,
+            61.9518181
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751794,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751794",
+        "fromNodeId": 12965358341,
+        "toNodeId": 1490535843
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4273476,
+            61.9518181
+          ],
+          [
+            23.4269438,
+            61.9517487
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 135772489,
+        "sourceUrl": "https://www.openstreetmap.org/way/135772489",
+        "fromNodeId": 1490535843,
+        "toNodeId": 12965358339
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4269438,
+            61.9517487
+          ],
+          [
+            23.4267137,
+            61.9522796
+          ],
+          [
+            23.4265451,
+            61.952951
+          ],
+          [
+            23.4264099,
+            61.9530727
+          ],
+          [
+            23.424701,
+            61.9535157
+          ],
+          [
+            23.4228313,
+            61.9557203
+          ],
+          [
+            23.4225914,
+            61.956338
+          ],
+          [
+            23.422783,
+            61.9569969
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507422639,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507422639",
+        "fromNodeId": 12965358339,
+        "toNodeId": 12965358337
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.422783,
+            61.9569969
+          ],
+          [
+            23.4219991,
+            61.9570969
+          ],
+          [
+            23.4217822,
+            61.9571949
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507422638,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507422638",
+        "fromNodeId": 12965358337,
+        "toNodeId": 12965358334
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4217822,
+            61.9571949
+          ],
+          [
+            23.4211246,
+            61.9574838
+          ],
+          [
+            23.4207134,
+            61.9575179
+          ],
+          [
+            23.4205175,
+            61.9576499
+          ],
+          [
+            23.4199064,
+            61.9577223
+          ],
+          [
+            23.4190519,
+            61.9578626
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411034051,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411034051",
+        "fromNodeId": 12965358334,
+        "toNodeId": 4624415576
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4190519,
+            61.9578626
+          ],
+          [
+            23.4187367,
+            61.9578155
+          ],
+          [
+            23.4184391,
+            61.957763
+          ],
+          [
+            23.4178974,
+            61.9576541
+          ],
+          [
+            23.4174563,
+            61.9576938
+          ],
+          [
+            23.4167036,
+            61.957828
+          ],
+          [
+            23.4161324,
+            61.9579213
+          ],
+          [
+            23.4156117,
+            61.9579141
+          ],
+          [
+            23.4151384,
+            61.9579451
+          ],
+          [
+            23.4143255,
+            61.9582292
+          ],
+          [
+            23.4132954,
+            61.9585405
+          ],
+          [
+            23.4129233,
+            61.958686
+          ],
+          [
+            23.4127148,
+            61.9589141
+          ],
+          [
+            23.4125047,
+            61.9589685
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 467837889,
+        "sourceUrl": "https://www.openstreetmap.org/way/467837889",
+        "fromNodeId": 4624415576,
+        "toNodeId": 4624415570
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4125047,
+            61.9589685
+          ],
+          [
+            23.4121633,
+            61.9587987
+          ],
+          [
+            23.4119159,
+            61.958634
+          ],
+          [
+            23.4117713,
+            61.9584496
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411034050,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411034050",
+        "fromNodeId": 4624415570,
+        "toNodeId": 12965303772
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.4117713,
+            61.9584496
+          ],
+          [
+            23.4115188,
+            61.9581097
+          ],
+          [
+            23.4111362,
+            61.9578797
+          ],
+          [
+            23.410986,
+            61.9576981
+          ],
+          [
+            23.4109002,
+            61.9574156
+          ],
+          [
+            23.4109431,
+            61.9570592
+          ],
+          [
+            23.4109502,
+            61.9567229
+          ],
+          [
+            23.4107643,
+            61.9564943
+          ],
+          [
+            23.4104782,
+            61.9563295
+          ],
+          [
+            23.4102552,
+            61.956151
+          ],
+          [
+            23.4101668,
+            61.9559437
+          ],
+          [
+            23.4101733,
+            61.9556144
+          ],
+          [
+            23.4101836,
+            61.955313
+          ],
+          [
+            23.4102564,
+            61.9550045
+          ],
+          [
+            23.4102207,
+            61.9546985
+          ],
+          [
+            23.4100275,
+            61.9544665
+          ],
+          [
+            23.4097558,
+            61.9542445
+          ],
+          [
+            23.4092694,
+            61.9540394
+          ],
+          [
+            23.4089261,
+            61.9538578
+          ],
+          [
+            23.408539,
+            61.953665
+          ],
+          [
+            23.407978,
+            61.9534828
+          ],
+          [
+            23.4074305,
+            61.9533808
+          ],
+          [
+            23.4064873,
+            61.9533337
+          ],
+          [
+            23.4059913,
+            61.9533362
+          ],
+          [
+            23.4051991,
+            61.9533166
+          ],
+          [
+            23.4048987,
+            61.9532359
+          ],
+          [
+            23.4042667,
+            61.9530711
+          ],
+          [
+            23.403842,
+            61.9529114
+          ],
+          [
+            23.4035494,
+            61.9528626
+          ],
+          [
+            23.403002,
+            61.9529247
+          ],
+          [
+            23.4026339,
+            61.9530312
+          ],
+          [
+            23.4020582,
+            61.9531732
+          ],
+          [
+            23.4018506,
+            61.9532841
+          ],
+          [
+            23.4016807,
+            61.9533196
+          ],
+          [
+            23.4012654,
+            61.9533241
+          ],
+          [
+            23.4005859,
+            61.9533241
+          ],
+          [
+            23.3997648,
+            61.9533773
+          ],
+          [
+            23.3991608,
+            61.9534173
+          ],
+          [
+            23.3987603,
+            61.9533578
+          ],
+          [
+            23.3983805,
+            61.9531968
+          ],
+          [
+            23.3979758,
+            61.9530299
+          ],
+          [
+            23.3977454,
+            61.9528601
+          ],
+          [
+            23.3974403,
+            61.9527137
+          ],
+          [
+            23.3970542,
+            61.9526346
+          ],
+          [
+            23.3967491,
+            61.9526668
+          ],
+          [
+            23.3964253,
+            61.9527342
+          ],
+          [
+            23.3961825,
+            61.9527312
+          ],
+          [
+            23.3957217,
+            61.9526522
+          ],
+          [
+            23.3954104,
+            61.9525175
+          ],
+          [
+            23.3950679,
+            61.9523536
+          ],
+          [
+            23.3947255,
+            61.952213
+          ],
+          [
+            23.3944889,
+            61.9520286
+          ],
+          [
+            23.3942585,
+            61.9519378
+          ],
+          [
+            23.3939401,
+            61.9518562
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507422218,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507422218",
+        "fromNodeId": 12965303772,
+        "toNodeId": 13159299436
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3939401,
+            61.9518562
+          ],
+          [
+            23.3936802,
+            61.9519587
+          ],
+          [
+            23.3921459,
+            61.9525843
+          ],
+          [
+            23.3913393,
+            61.9525766
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1507422217,
+        "sourceUrl": "https://www.openstreetmap.org/way/1507422217",
+        "fromNodeId": 13159299436,
+        "toNodeId": 13784412014
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3913393,
+            61.9525766
+          ],
+          [
+            23.3903115,
+            61.9527273
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1431642583,
+        "sourceUrl": "https://www.openstreetmap.org/way/1431642583",
+        "fromNodeId": 13784412014,
+        "toNodeId": 6466721993
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3903115,
+            61.9527273
+          ],
+          [
+            23.386649,
+            61.9532643
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013029,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013029",
+        "fromNodeId": 6466721993,
+        "toNodeId": 14077340124
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.386649,
+            61.9532643
+          ],
+          [
+            23.3852674,
+            61.9534616
+          ],
+          [
+            23.3837705,
+            61.9536918
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1547751067,
+        "sourceUrl": "https://www.openstreetmap.org/way/1547751067",
+        "fromNodeId": 14077340124,
+        "toNodeId": 6466721990
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3837705,
+            61.9536918
+          ],
+          [
+            23.3832055,
+            61.9537787
+          ],
+          [
+            23.3826547,
+            61.9538835
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013028,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013028",
+        "fromNodeId": 6466721990,
+        "toNodeId": 3861489613
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3826547,
+            61.9538835
+          ],
+          [
+            23.3820646,
+            61.9541862
+          ],
+          [
+            23.381496,
+            61.9546049
+          ],
+          [
+            23.381099,
+            61.954847
+          ],
+          [
+            23.3806913,
+            61.9551244
+          ],
+          [
+            23.3800944,
+            61.9553759
+          ],
+          [
+            23.3798223,
+            61.9555784
+          ],
+          [
+            23.3793931,
+            61.9557045
+          ],
+          [
+            23.3786169,
+            61.9557774
+          ],
+          [
+            23.3778444,
+            61.9559893
+          ],
+          [
+            23.377265,
+            61.9562314
+          ],
+          [
+            23.3770057,
+            61.9565242
+          ],
+          [
+            23.3768473,
+            61.9565786
+          ],
+          [
+            23.3766524,
+            61.956621
+          ],
+          [
+            23.3762504,
+            61.9565871
+          ],
+          [
+            23.3761242,
+            61.9565752
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013043,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013043",
+        "fromNodeId": 3861489613,
+        "toNodeId": 3861489622
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3761242,
+            61.9565752
+          ],
+          [
+            23.3754182,
+            61.9564996
+          ],
+          [
+            23.3750404,
+            61.9564402
+          ],
+          [
+            23.3744541,
+            61.9563705
+          ],
+          [
+            23.3737967,
+            61.9563512
+          ],
+          [
+            23.373403,
+            61.9562873
+          ],
+          [
+            23.3729815,
+            61.9562104
+          ],
+          [
+            23.3724325,
+            61.95611
+          ],
+          [
+            23.3717921,
+            61.956011
+          ],
+          [
+            23.3712431,
+            61.9559367
+          ],
+          [
+            23.3707763,
+            61.9558672
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013042,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013042",
+        "fromNodeId": 3861489622,
+        "toNodeId": 521873910
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3707763,
+            61.9558672
+          ],
+          [
+            23.3704006,
+            61.9558269
+          ],
+          [
+            23.3700279,
+            61.95582
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1064090759,
+        "sourceUrl": "https://www.openstreetmap.org/way/1064090759",
+        "fromNodeId": 521873910,
+        "toNodeId": 12965219376
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3700279,
+            61.95582
+          ],
+          [
+            23.3700647,
+            61.9559275
+          ],
+          [
+            23.3700157,
+            61.9561593
+          ],
+          [
+            23.3699177,
+            61.9562882
+          ],
+          [
+            23.3696839,
+            61.9564856
+          ],
+          [
+            23.3696371,
+            61.9566556
+          ],
+          [
+            23.3693328,
+            61.9568318
+          ],
+          [
+            23.3691502,
+            61.9570829
+          ],
+          [
+            23.3692657,
+            61.957272
+          ],
+          [
+            23.3694687,
+            61.9573731
+          ],
+          [
+            23.3694935,
+            61.9575062
+          ],
+          [
+            23.3694692,
+            61.9576574
+          ],
+          [
+            23.3691969,
+            61.9578463
+          ],
+          [
+            23.3690684,
+            61.9579361
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013041,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013041",
+        "fromNodeId": 12965219376,
+        "toNodeId": 3861489637
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3690684,
+            61.9579361
+          ],
+          [
+            23.3689399,
+            61.9580259
+          ],
+          [
+            23.3689298,
+            61.9583116
+          ],
+          [
+            23.3689723,
+            61.958644
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013040,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013040",
+        "fromNodeId": 3861489637,
+        "toNodeId": 12965219375
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3689723,
+            61.958644
+          ],
+          [
+            23.368842,
+            61.9588252
+          ],
+          [
+            23.3686646,
+            61.9588904
+          ],
+          [
+            23.3681723,
+            61.9588767
+          ],
+          [
+            23.3680702,
+            61.9589143
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013039,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013039",
+        "fromNodeId": 12965219375,
+        "toNodeId": 12965219374
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3680702,
+            61.9589143
+          ],
+          [
+            23.3678771,
+            61.9589855
+          ],
+          [
+            23.3678056,
+            61.9591004
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013038,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013038",
+        "fromNodeId": 12965219374,
+        "toNodeId": 3861489642
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3678056,
+            61.9591004
+          ],
+          [
+            23.3677914,
+            61.9591233
+          ],
+          [
+            23.3676986,
+            61.9592155
+          ],
+          [
+            23.3673768,
+            61.9592078
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013037,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013037",
+        "fromNodeId": 3861489642,
+        "toNodeId": 521873880
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3673768,
+            61.9592078
+          ],
+          [
+            23.3660249,
+            61.9591206
+          ],
+          [
+            23.3656519,
+            61.9590749
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013036,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013036",
+        "fromNodeId": 521873880,
+        "toNodeId": 521873869
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3656519,
+            61.9590749
+          ],
+          [
+            23.3654996,
+            61.9590945
+          ],
+          [
+            23.3653792,
+            61.9592057
+          ],
+          [
+            23.3651389,
+            61.9594609
+          ],
+          [
+            23.3650317,
+            61.9597396
+          ],
+          [
+            23.3650519,
+            61.9600848
+          ],
+          [
+            23.3650426,
+            61.9604328
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013035,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013035",
+        "fromNodeId": 521873869,
+        "toNodeId": 12952871420
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3650426,
+            61.9604328
+          ],
+          [
+            23.3648354,
+            61.9605807
+          ],
+          [
+            23.3642889,
+            61.9608398
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013034,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013034",
+        "fromNodeId": 12952871420,
+        "toNodeId": 521873852
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3642889,
+            61.9608398
+          ],
+          [
+            23.3641992,
+            61.9608536
+          ],
+          [
+            23.3640073,
+            61.9609432
+          ],
+          [
+            23.3638923,
+            61.9611054
+          ],
+          [
+            23.363979,
+            61.9612792
+          ],
+          [
+            23.3642231,
+            61.9614616
+          ],
+          [
+            23.3642162,
+            61.9615288
+          ],
+          [
+            23.3640647,
+            61.9616461
+          ],
+          [
+            23.3640322,
+            61.9618191
+          ],
+          [
+            23.3641466,
+            61.9621325
+          ],
+          [
+            23.3642263,
+            61.9623357
+          ],
+          [
+            23.3642252,
+            61.9625732
+          ],
+          [
+            23.3641614,
+            61.9629382
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 689341643,
+        "sourceUrl": "https://www.openstreetmap.org/way/689341643",
+        "fromNodeId": 521873852,
+        "toNodeId": 3861490967
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3641614,
+            61.9629382
+          ],
+          [
+            23.3641338,
+            61.9631258
+          ],
+          [
+            23.36419,
+            61.9633202
+          ],
+          [
+            23.364277,
+            61.963476
+          ],
+          [
+            23.3643059,
+            61.9636378
+          ],
+          [
+            23.3643706,
+            61.9637595
+          ],
+          [
+            23.3645333,
+            61.9638774
+          ],
+          [
+            23.364533,
+            61.9639904
+          ],
+          [
+            23.3644871,
+            61.9641403
+          ],
+          [
+            23.3643243,
+            61.9643306
+          ],
+          [
+            23.3641665,
+            61.9645156
+          ],
+          [
+            23.3640918,
+            61.9647034
+          ],
+          [
+            23.3641703,
+            61.9648906
+          ],
+          [
+            23.3641844,
+            61.9651074
+          ],
+          [
+            23.3642866,
+            61.9653393
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013033,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013033",
+        "fromNodeId": 3861490967,
+        "toNodeId": 3861490970
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3642866,
+            61.9653393
+          ],
+          [
+            23.3644021,
+            61.9654449
+          ],
+          [
+            23.3645467,
+            61.9656768
+          ],
+          [
+            23.3646722,
+            61.965852
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013032,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013032",
+        "fromNodeId": 3861490970,
+        "toNodeId": 3861490977
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3646722,
+            61.965852
+          ],
+          [
+            23.3646819,
+            61.9660441
+          ],
+          [
+            23.3645516,
+            61.9663324
+          ],
+          [
+            23.364602,
+            61.9665176
+          ],
+          [
+            23.3646815,
+            61.966668
+          ],
+          [
+            23.3646672,
+            61.966843
+          ],
+          [
+            23.3647466,
+            61.9670412
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013031,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013031",
+        "fromNodeId": 3861490977,
+        "toNodeId": 3861490983
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3647466,
+            61.9670412
+          ],
+          [
+            23.3646998,
+            61.9673183
+          ],
+          [
+            23.3647928,
+            61.9675344
+          ],
+          [
+            23.3648259,
+            61.9676678
+          ],
+          [
+            23.3647523,
+            61.967803
+          ],
+          [
+            23.3645429,
+            61.9679471
+          ],
+          [
+            23.3642318,
+            61.9681218
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1411013030,
+        "sourceUrl": "https://www.openstreetmap.org/way/1411013030",
+        "fromNodeId": 3861490983,
+        "toNodeId": 3861490993
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3642318,
+            61.9681218
+          ],
+          [
+            23.3640362,
+            61.9682003
+          ],
+          [
+            23.3639434,
+            61.9683379
+          ],
+          [
+            23.3638599,
+            61.9685167
+          ],
+          [
+            23.3637485,
+            61.9687046
+          ],
+          [
+            23.3636559,
+            61.9688027
+          ],
+          [
+            23.3634237,
+            61.9689249
+          ],
+          [
+            23.3631451,
+            61.9692086
+          ],
+          [
+            23.3629408,
+            61.9693046
+          ],
+          [
+            23.3628015,
+            61.9693374
+          ],
+          [
+            23.3625972,
+            61.9693505
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382946542,
+        "sourceUrl": "https://www.openstreetmap.org/way/382946542",
+        "fromNodeId": 3861490993,
+        "toNodeId": 3861490997
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3625972,
+            61.9693505
+          ],
+          [
+            23.3624393,
+            61.9693592
+          ],
+          [
+            23.3623,
+            61.9693243
+          ],
+          [
+            23.362156,
+            61.9692806
+          ],
+          [
+            23.361772,
+            61.9692305
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 1136148925,
+        "sourceUrl": "https://www.openstreetmap.org/way/1136148925",
+        "fromNodeId": 3861490997,
+        "toNodeId": 3861522329
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.361772,
+            61.9692305
+          ],
+          [
+            23.3615291,
+            61.9692086
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382949928,
+        "sourceUrl": "https://www.openstreetmap.org/way/382949928",
+        "fromNodeId": 3861522329,
+        "toNodeId": 3861522327
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3615291,
+            61.9692086
+          ],
+          [
+            23.3614011,
+            61.9691946
+          ],
+          [
+            23.3612505,
+            61.9691781
+          ],
+          [
+            23.3610647,
+            61.9695403
+          ],
+          [
+            23.3610428,
+            61.9696524
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "riiuureitti",
+        "parentSlug": "seitsemisen-kansallispuisto",
+        "osmWayId": 382949926,
+        "sourceUrl": "https://www.openstreetmap.org/way/382949926",
+        "fromNodeId": 3861522327,
+        "toNodeId": 521873738
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.3610428,
+            61.9696524
+          ],
+          [
+            23.3599497,
+            61.9696889
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 36879155,
+        "sourceUrl": "https://www.openstreetmap.org/way/36879155",
+        "fromNodeId": 998286657,
+        "toNodeId": 202528112,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5171094,
+            60.3097414
+          ],
+          [
+            24.5169863,
+            60.3096843
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 435606414,
+        "sourceUrl": "https://www.openstreetmap.org/way/435606414",
+        "fromNodeId": 202528112,
+        "toNodeId": 303076795,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5169863,
+            60.3096843
+          ],
+          [
+            24.5165675,
+            60.309825
+          ],
+          [
+            24.5164758,
+            60.309846
+          ],
+          [
+            24.5163203,
+            60.3098811
+          ],
+          [
+            24.5161157,
+            60.3099138
+          ],
+          [
+            24.5159181,
+            60.3099289
+          ],
+          [
+            24.5156882,
+            60.3099276
+          ],
+          [
+            24.515384,
+            60.3099194
+          ],
+          [
+            24.5150835,
+            60.3098997
+          ],
+          [
+            24.5149076,
+            60.3098788
+          ],
+          [
+            24.5147406,
+            60.3098587
+          ],
+          [
+            24.5146578,
+            60.3098377
+          ],
+          [
+            24.5145561,
+            60.3097852
+          ],
+          [
+            24.5144142,
+            60.3096929
+          ],
+          [
+            24.5143659,
+            60.3096341
+          ],
+          [
+            24.5143195,
+            60.3095078
+          ],
+          [
+            24.5142723,
+            60.3094355
+          ],
+          [
+            24.5142021,
+            60.3093563
+          ],
+          [
+            24.5140751,
+            60.309263
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 435606414,
+        "sourceUrl": "https://www.openstreetmap.org/way/435606414",
+        "fromNodeId": 303076795,
+        "toNodeId": 202528106,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5140751,
+            60.309263
+          ],
+          [
+            24.5135742,
+            60.3090114
+          ],
+          [
+            24.5132258,
+            60.308841
+          ],
+          [
+            24.5129052,
+            60.308731
+          ],
+          [
+            24.5125527,
+            60.308556
+          ],
+          [
+            24.5124579,
+            60.3085283
+          ],
+          [
+            24.5122955,
+            60.3084808
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 30216223,
+        "sourceUrl": "https://www.openstreetmap.org/way/30216223",
+        "fromNodeId": 202528106,
+        "toNodeId": 619302365,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5122955,
+            60.3084808
+          ],
+          [
+            24.5120733,
+            60.3084746
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 48810887,
+        "sourceUrl": "https://www.openstreetmap.org/way/48810887",
+        "fromNodeId": 619302365,
+        "toNodeId": 332997054,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5120733,
+            60.3084746
+          ],
+          [
+            24.5118401,
+            60.3084771
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 1102378192,
+        "sourceUrl": "https://www.openstreetmap.org/way/1102378192",
+        "fromNodeId": 332997054,
+        "toNodeId": 332997073,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5118401,
+            60.3084771
+          ],
+          [
+            24.5116572,
+            60.3084805
+          ],
+          [
+            24.5115481,
+            60.308498
+          ],
+          [
+            24.511469,
+            60.308526
+          ],
+          [
+            24.5114339,
+            60.3085707
+          ],
+          [
+            24.5114307,
+            60.3086593
+          ],
+          [
+            24.5114156,
+            60.3087939
+          ],
+          [
+            24.5112118,
+            60.3089459
+          ],
+          [
+            24.5101697,
+            60.3092697
+          ],
+          [
+            24.5098654,
+            60.3093584
+          ],
+          [
+            24.5094959,
+            60.3094695
+          ],
+          [
+            24.5086864,
+            60.3094649
+          ],
+          [
+            24.5082098,
+            60.3095333
+          ],
+          [
+            24.507489,
+            60.3095956
+          ],
+          [
+            24.5068723,
+            60.3095837
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 977681654,
+        "sourceUrl": "https://www.openstreetmap.org/way/977681654",
+        "fromNodeId": 332997073,
+        "toNodeId": 9046600251,
+        "routeSection": "main route"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5068723,
+            60.3095837
+          ],
+          [
+            24.5066714,
+            60.3096726
+          ],
+          [
+            24.5064076,
+            60.3097671
+          ],
+          [
+            24.5063137,
+            60.3098665
+          ],
+          [
+            24.5063462,
+            60.3099763
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 27601022,
+        "sourceUrl": "https://www.openstreetmap.org/way/27601022",
+        "fromNodeId": 303076795,
+        "toNodeId": 303076793,
+        "routeSection": "optional island loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5140751,
+            60.309263
+          ],
+          [
+            24.5136926,
+            60.3093157
+          ],
+          [
+            24.5135128,
+            60.3093598
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 27601012,
+        "sourceUrl": "https://www.openstreetmap.org/way/27601012",
+        "fromNodeId": 303076793,
+        "toNodeId": 303076611,
+        "routeSection": "optional island loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5135128,
+            60.3093598
+          ],
+          [
+            24.513075,
+            60.3095143
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 48810888,
+        "sourceUrl": "https://www.openstreetmap.org/way/48810888",
+        "fromNodeId": 303076611,
+        "toNodeId": 10587883015,
+        "routeSection": "optional island loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.513075,
+            60.3095143
+          ],
+          [
+            24.5127581,
+            60.3095126
+          ],
+          [
+            24.5125328,
+            60.3095271
+          ],
+          [
+            24.5123688,
+            60.3095581
+          ],
+          [
+            24.5122549,
+            60.3095989
+          ],
+          [
+            24.5122119,
+            60.3096424
+          ],
+          [
+            24.5122308,
+            60.3097238
+          ],
+          [
+            24.5123305,
+            60.3098504
+          ],
+          [
+            24.5124479,
+            60.3099673
+          ],
+          [
+            24.5125404,
+            60.3100061
+          ],
+          [
+            24.5126149,
+            60.310015
+          ],
+          [
+            24.5126894,
+            60.3100046
+          ],
+          [
+            24.5128056,
+            60.3099742
+          ],
+          [
+            24.512892,
+            60.3099073
+          ],
+          [
+            24.5129182,
+            60.3098158
+          ],
+          [
+            24.5129046,
+            60.3097036
+          ],
+          [
+            24.5129261,
+            60.3096247
+          ],
+          [
+            24.5129846,
+            60.3095678
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanholman-reitti",
+        "parentSlug": "nuuksion-kansallispuisto",
+        "osmWayId": 48810888,
+        "sourceUrl": "https://www.openstreetmap.org/way/48810888",
+        "fromNodeId": 10587883015,
+        "toNodeId": 303076611,
+        "routeSection": "optional island loop"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            24.5129846,
+            60.3095678
+          ],
+          [
+            24.513075,
+            60.3095143
+          ]
         ]
       }
     }

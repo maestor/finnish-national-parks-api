@@ -1,0 +1,107 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kalkkiruukki",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Visitor grounds around the Kalkkiruukki shelter, campsite, fire site, woodshed, tables and toilets.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 16 m margin around each group.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukki-taukopaikka-3cb3d7eb-c92a-483b-889b-d7de8d04357f",
+    "reference_urls": [
+      "https://www.matkallaluonnossa.fi/wp-content/uploads/2025/01/sipoonkorpi_kartta.pdf"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/538389742",
+        "https://www.openstreetmap.org/way/538389743",
+        "https://www.openstreetmap.org/way/769073629",
+        "https://www.openstreetmap.org/node/1365136263",
+        "https://www.openstreetmap.org/node/14202143199",
+        "https://www.openstreetmap.org/node/14202143198"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukki-taukopaikka-3cb3d7eb-c92a-483b-889b-d7de8d04357f",
+        "coordinates": [25.157668704347, 60.296328016364]
+      },
+      {
+        "name": "Laavu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukki-laavu-laavu-135022",
+        "coordinates": [25.157746721824, 60.29623921867]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukki-telttailualue-telttailupaikka-232132",
+        "coordinates": [25.157668704347, 60.296328016364]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukin-laavun-puuliiteri-puuvaja-143562",
+        "coordinates": [25.157972023057, 60.29653353173]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukin-laavun-kaymala-kaymala-144687",
+        "coordinates": [25.157810872643, 60.296017521256]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukin-laavun-kuivakaymala-kaymala-204774",
+        "coordinates": [25.157652498334, 60.29593928381]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukin-laavun-poytapenkki-levahdyspaikka-204775",
+        "coordinates": [25.157522156229223, 60.2961575441735]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiruukin-laavun-karttataulu-opastustaulu-212457",
+        "coordinates": [25.15771714234, 60.296288393812]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 4243.83
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.157807249, 60.295817901],
+            [25.157682103, 60.295796394],
+            [25.157550757, 60.295804809],
+            [25.157440717, 60.295841385],
+            [25.157375026, 60.295898462],
+            [25.157244682, 60.296116722],
+            [25.157255967, 60.296213916],
+            [25.157402513, 60.296384389],
+            [25.157435234, 60.296412901],
+            [25.157738552, 60.296618417],
+            [25.157843785, 60.296662304],
+            [25.157977945, 60.296677145],
+            [25.158110768, 60.296659592],
+            [25.158212296, 60.296613605],
+            [25.158259627, 60.296549556],
+            [25.158297903, 60.296380325],
+            [25.158299212, 60.296355883],
+            [25.158260809, 60.296031183],
+            [25.158221216, 60.295966658],
+            [25.15812665, 60.295918217],
+            [25.157807249, 60.295817901]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Haukanholma",
+    "initial_parent_slug": "nuuksion-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Haukanholma’s own camping and visitor grounds on Haukkalampi, including the two cooking shelters, fire sites, accessible toilet, woodshed and dock. The remainder of the lake is covered by the separate Haukkalampi area.",
+    "geometry_processing": "Approximate visitor grounds derived from verified facility locations and mapped features, with separate margins around distinct facility groups. The footprint is clipped to the Haukkalampi shoreline except for the dock and its 5 m margin.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/haukanholma-taukopaikka-1170b974-76a8-4982-a604-b3be3ae4ae8c",
+    "reference_urls": [
+      "https://www.matkallaluonnossa.fi/wp-content/uploads/2025/01/nuuksio_kartta.pdf#page=1"
+    ],
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.64609",
+        "source_name": "Haukkalampi",
+        "jarvitunnus": "81.057.1.052",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&featureID=Ranta10_Jarvi.64609"
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/977681655",
+        "https://www.openstreetmap.org/way/977681656",
+        "https://www.openstreetmap.org/way/1550410162",
+        "https://www.openstreetmap.org/way/1550410163",
+        "https://www.openstreetmap.org/way/1556178866",
+        "https://www.openstreetmap.org/node/1167723560",
+        "https://www.openstreetmap.org/node/1167723729"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Taukopaikan karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholma-taukopaikka-1170b974-76a8-4982-a604-b3be3ae4ae8c",
+        "coordinates": [24.507248885982, 60.309832018994]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-keittokatos-keittokatos-12104",
+        "coordinates": [24.506258855794, 60.310028366229]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-esteeton-keittokatos-keittokatos-227618",
+        "coordinates": [24.506691792385, 60.309484620663]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-tulentekopaikka-tulentekopaikka-5104",
+        "coordinates": [24.506310281459, 60.309723882069]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-2-tulentekopaikka-tulentekopaikka-227616",
+        "coordinates": [24.506022873304, 60.310062510276]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-telttailualue-telttailupaikka-61972",
+        "coordinates": [24.507248885982, 60.309832018994]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-polttopuuvaja-puuvaja-5109",
+        "coordinates": [24.506581181912, 60.309546631598]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-esteeton-kaymala-kaymala-227615",
+        "coordinates": [24.506937653958, 60.309527263966]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-penkkipoyta-levahdyspaikka-206026",
+        "coordinates": [24.50618914599, 60.309719435253]
+      },
+      {
+        "name": "Laituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-laituri-laituri-8813",
+        "coordinates": [24.505905704447, 60.309859443344]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/haukanholman-infotaulu-opastustaulu-49661",
+        "coordinates": [24.506583114944, 60.309659462383]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 6115.78
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.50667398, 60.309331936],
+            [24.506492486, 60.309362226],
+            [24.506350386, 60.309419826],
+            [24.506321563, 60.309433369],
+            [24.506071906, 60.309569193],
+            [24.50607188, 60.30957055],
+            [24.50604806, 60.30961583],
+            [24.50602927, 60.30966246],
+            [24.50602325, 60.30970934],
+            [24.50600198, 60.30975466],
+            [24.5059833, 60.30980004],
+            [24.505967586, 60.309819868],
+            [24.505953689, 60.309817101],
+            [24.505916517, 60.309814881],
+            [24.505870159, 60.309818169],
+            [24.505833325, 60.309832517],
+            [24.505815885, 60.309854079],
+            [24.505822512, 60.309877079],
+            [24.505851431, 60.309895353],
+            [24.505894892, 60.309904005],
+            [24.505932064, 60.309906225],
+            [24.505932888, 60.309906167],
+            [24.5059186, 60.30998297],
+            [24.50590501, 60.31002844],
+            [24.50585809, 60.31007457],
+            [24.50583427, 60.31011985],
+            [24.5058258, 60.3101654],
+            [24.505824987, 60.310176413],
+            [24.505916965, 60.310210986],
+            [24.506032871, 60.310223142],
+            [24.506101871, 60.310222742],
+            [24.506194315, 60.310214119],
+            [24.506387616, 60.310178018],
+            [24.506406106, 60.310174173],
+            [24.507362995, 60.309954191],
+            [24.507472642, 60.309908225],
+            [24.507519694, 60.30984094],
+            [24.507490987, 60.30977116],
+            [24.507179753, 60.309466406],
+            [24.50706912, 60.309409465],
+            [24.506851567, 60.309349701],
+            [24.506729879, 60.309332936],
+            [24.50667398, 60.309331936]
+          ]
+        ]
+      }
+    }
+  ]
+}
