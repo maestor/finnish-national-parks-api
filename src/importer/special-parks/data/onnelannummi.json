@@ -1,0 +1,98 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Onnelannummi",
+    "initial_parent_slug": "teijon-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "The Onnelannummi grounds around the reservable cooking shelter and fire site, woodshed, toilets and picnic seating.",
+    "geometry_processing": "Verified facility pins and mapped footprints are enclosed by approximate local margins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/onnelannummi-taukopaikka-48cf9925-e8de-486a-a252-3c90e893b3fc",
+    "reference_urls": ["https://www.luontoon.fi/fi/kohteet/teijon-kansallispuisto"],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/521979235",
+        "https://www.openstreetmap.org/way/521979236"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnelannummi-taukopaikka-48cf9925-e8de-486a-a252-3c90e893b3fc",
+        "coordinates": [23.004348849867, 60.268401686638]
+      },
+      {
+        "name": "Varauskeittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnelannummen-keittokatos-varauskeittokatos-30483",
+        "coordinates": [23.004348849867, 60.268401686638]
+      },
+      {
+        "name": "Varaustulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnelannummen-tulentekopaikka-varaustulentekopaikka-30482",
+        "coordinates": [23.004045522074, 60.268803572968]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnelannummen-puuvarasto-puuvaja-153303",
+        "coordinates": [23.004219108574, 60.268441020197]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnelannummen-kaymala-1-kaymala-150997",
+        "coordinates": [23.004180149776, 60.268495907127]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnelannummen-kaymala-2-kaymala-153297",
+        "coordinates": [23.004132901271, 60.268544740301]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/onnellannummen-pitkat-poytapenkit-5-kpl-levahdyspaikka-177280",
+        "coordinates": [23.004675829284, 60.268540790631]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 4563.34
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.004462182, 60.268242757],
+            [23.004316717, 60.268218539],
+            [23.004166795, 60.268234714],
+            [23.004054658, 60.268286726],
+            [23.003939358, 60.268379925],
+            [23.003908163, 60.268414851],
+            [23.003855464, 60.268504491],
+            [23.003847855, 60.268520994],
+            [23.003760473, 60.268779826],
+            [23.003768255, 60.268844115],
+            [23.003831827, 60.268900246],
+            [23.004041605, 60.269014673],
+            [23.004183993, 60.269057138],
+            [23.004320794, 60.269074438],
+            [23.004461655, 60.269074657],
+            [23.004585995, 60.269041776],
+            [23.004664282, 60.268983604],
+            [23.004948008, 60.268589094],
+            [23.004959633, 60.268513618],
+            [23.004892369, 60.268445694],
+            [23.00465694, 60.268313404],
+            [23.004601682, 60.268289356],
+            [23.004462182, 60.268242757]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Sorsakolu",
+    "initial_parent_slug": "evon-retkeilyalue",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "The Sorsakolu shelter and woodshed grounds on the Sorsajärvi outlet, including the bridge across the canal.",
+    "geometry_processing": "Verified facility pins and mapped footprints are enclosed by approximate local margins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/sorsakolu-taukopaikka-e92f17a9-e2f9-44b8-9b5a-f6ea6e770467",
+    "reference_urls": ["https://www.luontoon.fi/fi/kohteet/evon-retkeilyalue"],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/133530624",
+        "https://www.openstreetmap.org/way/704842468",
+        "https://www.openstreetmap.org/way/704842469"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/sorsakolu-taukopaikka-e92f17a9-e2f9-44b8-9b5a-f6ea6e770467",
+        "coordinates": [25.170715567556, 61.238031202518]
+      },
+      {
+        "name": "Laavu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/sorsakolu-laavu-laavu-5721",
+        "coordinates": [25.170715567556, 61.238031202518]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/sorsakolu-puuvaja-puuvaja-40357",
+        "coordinates": [25.169505524342, 61.238511778652]
+      },
+      {
+        "name": "Silta",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/sorsakolu-silta-silta-40364",
+        "coordinates": [25.170084264069, 61.238324068702]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 5000.58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.17046719, 61.237776956],
+            [25.170342394, 61.237757997],
+            [25.170214199, 61.237770638],
+            [25.170114886, 61.237811697],
+            [25.169202183, 61.238443496],
+            [25.169156702, 61.238502879],
+            [25.169177056, 61.238565414],
+            [25.169258081, 61.238615234],
+            [25.169350881, 61.238649335],
+            [25.169453587, 61.238672201],
+            [25.169566722, 61.238671954],
+            [25.169668993, 61.238648639],
+            [25.170187394, 61.238454539],
+            [25.170200876, 61.23844913],
+            [25.170394877, 61.23836583],
+            [25.170406811, 61.238360371],
+            [25.170900978, 61.238119573],
+            [25.170969081, 61.238060645],
+            [25.170964153, 61.237993236],
+            [25.170887614, 61.237936764],
+            [25.170631647, 61.237828461],
+            [25.17059789, 61.237816356],
+            [25.17046719, 61.237776956]
+          ]
+        ]
+      }
+    }
+  ]
+}

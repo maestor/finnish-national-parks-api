@@ -23,7 +23,8 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Matildanjärvi',
     slug: 'matildanjarvi',
     initialParentSlug: 'teijon-kansallispuisto',
-    parkUrl: 'https://www.eraluvat.fi/en/areas/6515-matildanjarvi-523',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/teijon-luontokeskus-kohdekokonaisuus-1e9879bb-d886-404a-accd-2ba3c185e41e',
     syntheticLipasId: 9002608,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -43,7 +44,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     slug: 'tervajarvi',
     initialParentSlug: 'repoveden-kansallispuisto',
     parkUrl:
-      'https://www.luontoon.fi/fi/kohteet/repoveden-kansallispuisto/palvelu/tervajarvi-pysakointialue-pysakointi-15999',
+      'https://www.luontoon.fi/fi/palvelut/tervajarvi-pysakointialue-kohdekokonaisuus-e7317dcd-4a92-409c-aedb-f07c452c4153',
     syntheticLipasId: 9002610,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -929,6 +930,144 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     syntheticLipasId: 9002707,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Telttailualue'
+  },
+  {
+    name: 'Kuutinkanava',
+    slug: 'kuutinkanava',
+    initialParentSlug: 'repoveden-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kuutinkanava-taukopaikka-202ba2c7-e0ed-4c5e-9205-978a48af7c68',
+    syntheticLipasId: 9002708,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Retkeilyalue'
+  },
+  {
+    name: 'Lojukoski',
+    slug: 'lojukoski',
+    initialParentSlug: 'repoveden-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/lojukoski-taukopaikka-62dd0368-7a2e-4ac7-972d-66ece8a56a3e',
+    syntheticLipasId: 9002709,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka'
+  },
+  {
+    name: 'Jurmo',
+    slug: 'jurmo',
+    initialParentSlug: 'saaristomeren-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/jurmo-retkisatama-retkisatama-2ce5d321-32db-46ee-9735-535b5350d02e',
+    syntheticLipasId: 9002710,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Berghamn',
+    slug: 'berghamn',
+    initialParentSlug: 'saaristomeren-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/berghamn-nauvo-retkisatama-retkisatama-ee61ff95-178a-4c8b-bc90-e2cb0ef422cd',
+    syntheticLipasId: 9002711,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Nötö',
+    slug: 'noto',
+    initialParentSlug: 'saaristomeren-kansallispuisto',
+    parkUrl: 'https://www.visitsaaristo.net/fi/kohde/noto-noto-parainen-7758',
+    syntheticLipasId: 9002712,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Saari'
+  },
+  {
+    name: 'Onnelannummi',
+    slug: 'onnelannummi',
+    initialParentSlug: 'teijon-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/onnelannummi-taukopaikka-48cf9925-e8de-486a-a252-3c90e893b3fc',
+    syntheticLipasId: 9002713,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka'
+  },
+  {
+    name: 'Vaarinkorpi',
+    slug: 'vaarinkorpi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/vaarinkorpi-taukopaikka-930bf4da-c857-4c27-8272-c10d94034554',
+    syntheticLipasId: 9002714,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka'
+  },
+  {
+    name: 'Sorsakolu',
+    slug: 'sorsakolu',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/sorsakolu-taukopaikka-e92f17a9-e2f9-44b8-9b5a-f6ea6e770467',
+    syntheticLipasId: 9002715,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka'
+  },
+  {
+    name: 'Sorsajärvi',
+    slug: 'sorsajarvi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/evon-retkeilyalue/aktiviteetit-ja-reitit/retkeily-ja-ulkoilu',
+    syntheticLipasId: 9002716,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Evajärvi',
+    slug: 'evajarvi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/evon-retkeilyalue/aktiviteetit-ja-reitit/retkeily-ja-ulkoilu',
+    syntheticLipasId: 9002717,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Hakojärvi',
+    slug: 'hakojarvi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/evon-retkeilyalue/aktiviteetit-ja-reitit/retkeily-ja-ulkoilu',
+    syntheticLipasId: 9002718,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Haarajärvi',
+    slug: 'haarajarvi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/haarajarven-pysakointialue-pysakointi-193036',
+    syntheticLipasId: 9002719,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Niemisjärvi',
+    slug: 'niemisjarvi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/niemisjarvi-kohdekokonaisuus-78fca936-87c5-4740-83c5-cafb9fe14376',
+    syntheticLipasId: 9002720,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvialue'
+  },
+  {
+    name: 'Vähä-Koukkujärvi',
+    slug: 'vaha-koukkujarvi',
+    initialParentSlug: 'evon-retkeilyalue',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/vaha-koukkujarvi-taukopaikka-1bc4e752-5350-4ac9-b315-32ca77f0a573',
+    syntheticLipasId: 9002721,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
   }
 ];
 

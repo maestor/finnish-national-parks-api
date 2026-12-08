@@ -1,0 +1,78 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Vaarinkorpi",
+    "initial_parent_slug": "evon-retkeilyalue",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "The Vaarinkorpi shelter, woodshed and toilet grounds beside Sorsajärvi.",
+    "geometry_processing": "Verified facility pins and mapped footprints are enclosed by approximate local margins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/vaarinkorpi-taukopaikka-930bf4da-c857-4c27-8272-c10d94034554",
+    "reference_urls": ["https://www.luontoon.fi/fi/kohteet/evon-retkeilyalue"],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/699157656",
+        "https://www.openstreetmap.org/way/699157657"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaarinkorpi-taukopaikka-930bf4da-c857-4c27-8272-c10d94034554",
+        "coordinates": [25.166889520132, 61.24192203485]
+      },
+      {
+        "name": "Laavu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaarinkorpi-laavu-laavu-5859",
+        "coordinates": [25.166889525875, 61.241922032234]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaarinkorpi-puuvaja-puuvaja-40397",
+        "coordinates": [25.166298362844, 61.241734974527]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/vaarinkorpi-kaymala-kaymala-40399",
+        "coordinates": [25.166156708284, 61.241600449353]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 2699.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.166322571, 61.241503468],
+            [25.166208844, 61.241477315],
+            [25.166082944, 61.24147991],
+            [25.165974266, 61.241510647],
+            [25.165908182, 61.24156235],
+            [25.165900121, 61.241622948],
+            [25.165949912, 61.241754799],
+            [25.165988091, 61.24180098],
+            [25.166060444, 61.241836415],
+            [25.166765645, 61.242066116],
+            [25.166891691, 61.242087301],
+            [25.167022978, 61.242075658],
+            [25.167125112, 61.242034237],
+            [25.167182112, 61.241995137],
+            [25.167227798, 61.241937246],
+            [25.167210552, 61.24187587],
+            [25.167134562, 61.241825918],
+            [25.166322571, 61.241503468]
+          ]
+        ]
+      }
+    }
+  ]
+}
