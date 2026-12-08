@@ -672,7 +672,10 @@ areas stay in history.
 Curated special areas can set `initialParentSlug` to create a specific parent
 link on their first import, including when their boundary does not meet the
 automatic overlap threshold. Import the active parent first. Later special-area
-imports preserve admin link changes. A special park can also set
+imports preserve admin link changes. An area with an explicit initial parent may
+also set `initialIsRestStop: true` to opt in on that first membership insert;
+omitting it creates a regular area, and reimports preserve the admin's current
+classification. A special park can also set
 `initialDescription` to seed visitor guidance on insert. Reimports preserve the
 stored description so they respect edits made in admin.
 

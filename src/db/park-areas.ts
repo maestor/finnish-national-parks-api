@@ -46,12 +46,14 @@ const isActiveArea = (park: { catalogStatus: string; typeId: number }) =>
 const toLinkedArea = ({
   catalogStatus,
   typeId,
+  isRestStop,
   ...park
 }: Pick<
   typeof parks.$inferSelect,
   'id' | 'name' | 'slug' | 'removed' | 'catalogStatus' | 'typeId'
->) => ({
+> & { isRestStop?: boolean }) => ({
   ...park,
+  isRestStop: Boolean(isRestStop),
   active: isActiveArea({ catalogStatus, typeId })
 });
 
@@ -71,7 +73,7 @@ export const findVisitMainPark = async (database: DbClient, areaId: number) => {
 
 export const listParkAreas = async (database: DbClient, mainParkId: number) => {
   const rows = await database
-    .select(areaStatus)
+    .select({ ...areaStatus, isRestStop: parkAreaLinks.isRestStop })
     .from(parkAreaLinks)
     .innerJoin(parks, eq(parks.id, parkAreaLinks.areaId))
     .where(eq(parkAreaLinks.mainParkId, mainParkId))
@@ -84,6 +86,7 @@ export const listPublicParkAreas = async (database: DbClient, mainParkId: number
   const rows = await database
     .select({
       ...reference,
+      isRestStop: parkAreaLinks.isRestStop,
       areaKm2: parks.areaKm2,
       locationLabel: parks.locationLabel,
       postalCode: parks.postalCode,
@@ -101,7 +104,7 @@ export const listPublicParkAreas = async (database: DbClient, mainParkId: number
         activeAreaWhere()
       )
     )
-    .orderBy(asc(parks.name), asc(parks.id));
+    .orderBy(asc(parkAreaLinks.isRestStop), asc(parks.name), asc(parks.id));
   return rows.flatMap(({ boundary, locationLabel, postalCode, postalOffice, ...area }) => {
     const geometry = JSON.parse(boundary) as GeoJsonFeatureCollection;
     const features = geometry.features.filter(({ geometry }) => geometry.type === 'Polygon');
@@ -244,17 +247,38 @@ export const changeParkAreaLink = async (
     return toLinkedArea(area);
   });
 
+export const setParkAreaRestStop = async (
+  database: Database,
+  slug: string,
+  areaId: number,
+  isRestStop: boolean
+) =>
+  database.transaction(async (tx) => {
+    const main = await findParkForAreaLinks(tx, slug);
+    if (!main) return null;
+    const where = and(eq(parkAreaLinks.areaId, areaId), eq(parkAreaLinks.mainParkId, main.id));
+    const [membership] = await tx
+      .select({ ...areaStatus, isRestStop: parkAreaLinks.isRestStop })
+      .from(parkAreaLinks)
+      .innerJoin(parks, eq(parks.id, parkAreaLinks.areaId))
+      .where(where);
+    if (!membership) return null;
+    await tx.update(parkAreaLinks).set({ isRestStop }).where(where);
+    return toLinkedArea({ ...membership, isRestStop });
+  });
+
 export const getVisitAreas = async (database: DbClient, visitIds: number[]) => {
   const byVisit = new Map<number, AreaReference[]>();
   if (visitIds.length === 0) return byVisit;
   // Keep large histories inside the remote SQLite parameter limit.
   for (let offset = 0; offset < visitIds.length; offset += 500) {
     const rows = await database
-      .select({ ...reference, visitId: visitAreas.visitId })
+      .select({ ...reference, isRestStop: parkAreaLinks.isRestStop, visitId: visitAreas.visitId })
       .from(visitAreas)
       .innerJoin(parks, eq(parks.id, visitAreas.areaId))
+      .leftJoin(parkAreaLinks, eq(parkAreaLinks.areaId, visitAreas.areaId))
       .where(inArray(visitAreas.visitId, visitIds.slice(offset, offset + 500)))
-      .orderBy(asc(parks.name), asc(parks.id));
+      .orderBy(asc(parkAreaLinks.isRestStop), asc(parks.name), asc(parks.id));
     for (const { visitId, ...area } of rows) {
       const areas = byVisit.get(visitId) ?? [];
       areas.push(area);

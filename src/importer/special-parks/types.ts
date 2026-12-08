@@ -18,6 +18,7 @@ export type SpecialParkConfig = {
   ) => SpecialParkMetadata;
   filterFeatures?: (feature: { properties: { ely?: string | undefined; nimi: string } }) => boolean;
   initialDescription?: string;
+  initialIsRestStop?: boolean;
   initialParentSlug?: string;
   locationLabel: string;
   markerPoint?: {
@@ -73,6 +74,7 @@ export type MuseovirastoRkyAreaSeed = {
   displayTypeName: string | null;
   excludedSourceNames?: string[];
   initialParentSlug?: string;
+  initialIsRestStop?: boolean;
   locationLabel?: string;
   markerPoint?: {
     lat: number;

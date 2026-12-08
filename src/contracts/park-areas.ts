@@ -6,7 +6,13 @@ export const areaReferenceSchema = z.object({
   slug: z.string()
 });
 
+export const visitAreaReferenceSchema = areaReferenceSchema.extend({
+  isRestStop: z.boolean().optional()
+});
+export const reviewAreaReferenceSchema = visitAreaReferenceSchema;
+
 export const linkedParkAreaSchema = areaReferenceSchema.extend({
+  isRestStop: z.boolean(),
   active: z.boolean(),
   removed: z.boolean()
 });

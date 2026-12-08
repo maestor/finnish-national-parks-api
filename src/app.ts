@@ -18,7 +18,8 @@ import {
   listParkAreas,
   listPublicParkAreas,
   ParkAreaValidationError,
-  ParkAreaVisitConflictError
+  ParkAreaVisitConflictError,
+  setParkAreaRestStop
 } from './db/park-areas.js';
 import {
   AdminAlreadyEnrolledError,
@@ -213,7 +214,8 @@ import {
   addParkAreaRoute,
   listParkAreaCandidatesRoute,
   listParkAreasRoute,
-  removeParkAreaRoute
+  removeParkAreaRoute,
+  updateParkAreaRestStopRoute
 } from './routes/park-areas.js';
 import {
   completeVisitImageUploadRoute,
@@ -1749,6 +1751,13 @@ export const createApp = ({
         }
       });
     }
+    app.openapi(updateParkAreaRestStopRoute, async (context) => {
+      const { slug, areaId } = context.req.valid('param');
+      const { isRestStop } = context.req.valid('json');
+      const area = await setParkAreaRestStop(database, slug, areaId, isRestStop);
+      if (!area) return context.json(jsonNotFound('Park area membership not found.'), 404);
+      return context.json(area, 200);
+    });
 
     app.openapi(listVisitTrailChoicesRoute, async (context) => {
       const park = await findParkRecordBySlugIncludingRemoved(

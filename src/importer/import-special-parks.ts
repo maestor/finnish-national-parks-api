@@ -486,7 +486,12 @@ export const importSpecialParkCatalog = async ({
     await assertSyntheticLipasIdOwnership(tx, selectedConfigs);
     await syncParkTypes(tx);
     const newTrailLinks: { parentSlug: string; trailSlug: string; importRunId: number }[] = [];
-    const newAreaLinks: { areaLipasId: number; areaSlug: string; parentSlug: string }[] = [];
+    const newAreaLinks: {
+      areaLipasId: number;
+      areaSlug: string;
+      parentSlug: string;
+      isRestStop: boolean;
+    }[] = [];
     const existingLipasIds = new Set(
       (
         await tx
@@ -533,7 +538,8 @@ export const importSpecialParkCatalog = async ({
           newAreaLinks.push({
             areaLipasId: config.syntheticLipasId,
             areaSlug: config.slug,
-            parentSlug: config.initialParentSlug
+            parentSlug: config.initialParentSlug,
+            isRestStop: config.initialIsRestStop ?? false
           });
         }
       }
@@ -652,13 +658,13 @@ export const importSpecialParkCatalog = async ({
           )
         )
       });
-      const memberships = newAreaLinks.map(({ areaLipasId, areaSlug, parentSlug }) => {
+      const memberships = newAreaLinks.map(({ areaLipasId, areaSlug, parentSlug, isRestStop }) => {
         const parent = matchingParks.find(({ importedSlug }) => importedSlug === parentSlug);
         if (parent?.catalogStatus !== 'active' || parent.removed) {
           throw new Error(`Active parent area ${parentSlug} must exist before ${areaSlug}.`);
         }
         const area = matchingParks.find(({ lipasId }) => lipasId === areaLipasId)!;
-        return { mainParkId: parent.id, areaId: area.id };
+        return { mainParkId: parent.id, areaId: area.id, isRestStop };
       });
       await tx.insert(parkAreaLinks).values(memberships);
       newParkAreaLinks.push(

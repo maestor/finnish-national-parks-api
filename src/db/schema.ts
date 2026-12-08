@@ -119,7 +119,8 @@ export const parkAreaLinks = sqliteTable(
       .references(() => parks.id),
     mainParkId: integer('main_park_id')
       .notNull()
-      .references(() => parks.id)
+      .references(() => parks.id),
+    isRestStop: integer('is_rest_stop', { mode: 'boolean' }).notNull().default(false)
   },
   (table) => ({
     mainParkIndex: index('park_area_links_main_park_idx').on(table.mainParkId, table.areaId)
