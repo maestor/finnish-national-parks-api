@@ -1,0 +1,120 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Multiharju",
+    "initial_parent_slug": "seitsemisen-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Approximate extent of the Multiharju ridge and old-growth visitor area, based on the Aarnipolku loop, its parking approach, the Jaulintie parking area and the mapped ridge locality. This is a visitor area, not the statutory restricted-zone boundary.",
+    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 22 m margin around each group.",
+    "visitor_url": "https://www.luontoon.fi/fi/reitit/aarnipolku-ikaalinen-36945",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/04/seitseminenfin.pdf#page=2"
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/971705300",
+        "https://www.openstreetmap.org/node/8993721733",
+        "https://www.openstreetmap.org/relation/15406228"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "multiharju-kaymala-kaymala-202142",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-kaymala-kaymala-202142",
+        "coordinates": [23.409404185516, 61.905629902683]
+      },
+      {
+        "name": "multiharju-opaskartta-1-opastustaulu-205888",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-opaskartta-1-opastustaulu-205888",
+        "coordinates": [23.408093653088, 61.906171858748]
+      },
+      {
+        "name": "multiharju-opaskartta-2-opastustaulu-205920",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-opaskartta-2-opastustaulu-205920",
+        "coordinates": [23.402459442057, 61.910091015499]
+      },
+      {
+        "name": "multiharju-opastustaulu-opastustaulu-147285",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-opastustaulu-opastustaulu-147285",
+        "coordinates": [23.408859147535, 61.90566463057]
+      },
+      {
+        "name": "multiharju-pysakointialue-pysakointi-14326",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-pysakointialue-pysakointi-14326",
+        "coordinates": [23.408869666327, 61.905776702205]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-poytapenkki-levahdyspaikka-36950",
+        "coordinates": [23.408897490644, 61.905667014792]
+      },
+      {
+        "name": "Portaat",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/multiharju-maastoportaat-portaat-38528",
+        "coordinates": [23.401457764451, 61.910308142689]
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 254717.3
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.40982201, 61.905618267],
+            [23.409752295, 61.905520301],
+            [23.409587188, 61.90545237],
+            [23.409371932, 61.905433088],
+            [23.409210148, 61.905438985],
+            [23.409176472, 61.905440863],
+            [23.408793222, 61.905469693],
+            [23.408652131, 61.905493065],
+            [23.406843291, 61.905978532],
+            [23.406790296, 61.905995404],
+            [23.406617497, 61.906060004],
+            [23.406570107, 61.906080722],
+            [23.406468407, 61.906132622],
+            [23.406465385, 61.90613418],
+            [23.402123782, 61.908397671],
+            [23.402040243, 61.908463381],
+            [23.401817039, 61.908756481],
+            [23.40180389, 61.908777277],
+            [23.401050636, 61.910262218],
+            [23.401056092, 61.910363735],
+            [23.401167847, 61.91045054],
+            [23.405340184, 61.912339306],
+            [23.405415589, 61.912366418],
+            [23.40557589, 61.912411518],
+            [23.405692482, 61.912433926],
+            [23.405826482, 61.912449126],
+            [23.405979221, 61.912452901],
+            [23.406501025, 61.912420401],
+            [23.406592172, 61.912409713],
+            [23.407435277, 61.912261812],
+            [23.407478383, 61.91225292],
+            [23.408286486, 61.912060019],
+            [23.408447277, 61.911992295],
+            [23.408607377, 61.911877394],
+            [23.40863352, 61.911855774],
+            [23.409694311, 61.910833671],
+            [23.409712584, 61.910813228],
+            [23.410295476, 61.910042726],
+            [23.410318682, 61.909990895],
+            [23.41034488, 61.909823095],
+            [23.410345281, 61.909796963],
+            [23.40982201, 61.905618267]
+          ]
+        ]
+      }
+    }
+  ]
+}
