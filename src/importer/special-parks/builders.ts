@@ -157,6 +157,7 @@ export const createMuseovirastoRkyAreaConfig = ({
   displayTypeName,
   excludedSourceNames,
   initialParentSlug,
+  initialIsRestStop,
   locationLabel,
   markerPoint,
   parkUrl,
@@ -178,6 +179,7 @@ export const createMuseovirastoRkyAreaConfig = ({
       ? { extractMetadata: extractGeoJsonAreaM2Metadata }
       : {}),
   ...(initialParentSlug ? { initialParentSlug } : {}),
+  ...(initialIsRestStop !== undefined ? { initialIsRestStop } : {}),
   locationLabel: locationLabel ?? name,
   ...(markerPoint ? { markerPoint } : {}),
   parkUrl,

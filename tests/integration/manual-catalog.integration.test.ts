@@ -449,7 +449,8 @@ describe('manual catalog imports', () => {
     });
     await expect(database.select().from(parkAreaLinks)).resolves.toContainEqual({
       mainParkId: parent!.id,
-      areaId: area!.id
+      areaId: area!.id,
+      isRestStop: false
     });
 
     await changeParkAreaLink(database, parentSlug, area!.id, 'unlink');
@@ -1235,7 +1236,8 @@ describe('manual catalog imports', () => {
       expect(area).toMatchObject({ areaKm2, slug });
       expect(await database.select().from(parkAreaLinks)).toContainEqual({
         areaId: area!.id,
-        mainParkId: parent!.id
+        mainParkId: parent!.id,
+        isRestStop: false
       });
     }
 
@@ -1469,7 +1471,11 @@ describe('manual catalog imports', () => {
       const parent = initialParentSlug ? parkBySlug.get(initialParentSlug) : undefined;
       expect(area).toMatchObject({ slug, catalogStatus: 'active', removed: false });
       expect(parent).toBeDefined();
-      expect(storedLinks).toContainEqual({ areaId: area!.id, mainParkId: parent!.id });
+      expect(storedLinks).toContainEqual({
+        areaId: area!.id,
+        mainParkId: parent!.id,
+        isRestStop: false
+      });
     }
     const readImportedPark = (slug: string) =>
       getParkBySlugIncludingRemoved(testDatabase.database, slug);

@@ -348,7 +348,9 @@ npm run db:backup -- before-import
 
 Park-area membership is created by catalog imports or an admin action. Use the private
 `/api/admin/parks/:slug/subareas` and `/subarea-candidates` reads and
-`PUT` or `DELETE /api/admin/parks/:slug/subareas/:areaId`. Active areas can
+`PUT`, `DELETE` or `PATCH /api/admin/parks/:slug/subareas/:areaId`. PATCH
+requires `{ "isRestStop": boolean }` and changes only the membership's
+Taukopaikka designation, including when visits reference it. Active areas can
 belong to one main park and can occupy one role at a time. The API reports
 blocking draft and published visits in a private `409` response. Membership
 suppresses standalone publication. On unlink, the saved visibility preference
@@ -366,8 +368,9 @@ references. Published review snapshots retain their saved references until
 refreshed or republished.
 
 The boundary-enabled park response includes `linkedAreas` polygons, formatted
-addresses, sizes in square kilometres and official URLs for active members.
-These fields contribute to the parent ETag. Older cached responses can omit the
+addresses, sizes in square kilometres, official URLs and `isRestStop` for active
+members. Regular areas sort before rest stops, then by name and ID. These fields
+contribute to the parent ETag. Older cached responses can omit the
 address, size and URL. Admin edits to these fields revalidate the parent's park
 detail. Linked subareas are excluded from
 standalone detail, weather, protected media, the catalog, map, search results,

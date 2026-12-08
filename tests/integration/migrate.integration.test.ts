@@ -105,7 +105,8 @@ describe('migrateDatabase', () => {
       '0054_park_areas.sql',
       '0055_park_area_auto_link_exclusions.sql',
       '0056_catalog_link_revision.sql',
-      '0057_visit_additional_locations.sql'
+      '0057_visit_additional_locations.sql',
+      '0058_linked_area_rest_stops.sql'
     ]);
     expect(parkTypes.rows.map((row) => String(row.slug))).toEqual([
       'outdoor-recreation-area',
@@ -376,7 +377,8 @@ describe('migrateDatabase', () => {
       '0054_park_areas.sql',
       '0055_park_area_auto_link_exclusions.sql',
       '0056_catalog_link_revision.sql',
-      '0057_visit_additional_locations.sql'
+      '0057_visit_additional_locations.sql',
+      '0058_linked_area_rest_stops.sql'
     ]);
     expect(schemaMigrationTableBeforeApply.rows).toEqual([]);
     expect(pendingAfterApply).toEqual([]);

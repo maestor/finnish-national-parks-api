@@ -1,7 +1,7 @@
 import { z } from '@hono/zod-openapi';
 
 import { supportedParkCategorySlugs, supportedParkTypeSlugs } from '../parks/park-types.js';
-import { areaReferenceSchema } from './park-areas.js';
+import { areaReferenceSchema, visitAreaReferenceSchema } from './park-areas.js';
 import { trailLinkedAreaSchema } from './trail-areas.js';
 
 export const parkTypeSchema = z.object({
@@ -161,6 +161,7 @@ export const parkDetailSchema = parkListItemSchema.extend({
   linkedAreas: z
     .array(
       areaReferenceSchema.extend({
+        isRestStop: z.boolean().optional(),
         address: parkListItemSchema.shape.address.optional(),
         areaKm2: parkListItemSchema.shape.areaKm2.optional(),
         parkUrl: parkListItemSchema.shape.parkUrl.optional(),
@@ -326,7 +327,7 @@ const additionalVisitLocationInputSchema = z.array(z.string().trim().min(1).max(
 
 export const visitSchema = z.object({
   ...additionalVisitLocationsSchema.shape,
-  areas: z.array(areaReferenceSchema).optional(),
+  areas: z.array(visitAreaReferenceSchema).optional(),
   author: z.string().nullable(),
   createdAt: z.string(),
   excludeFromRoute: z.boolean(),
@@ -370,7 +371,7 @@ export const visitParkSchema = z.object({
 
 export const tripItineraryVisitSchema = z.object({
   ...additionalVisitLocationsSchema.shape,
-  areas: z.array(areaReferenceSchema).optional(),
+  areas: z.array(visitAreaReferenceSchema).optional(),
   author: z.string().nullable(),
   createdAt: z.string().datetime(),
   excludeFromRoute: z.boolean(),
@@ -536,7 +537,7 @@ export const publicCategoryProgressSchema = z.object({
 
 export const standaloneVisitPreviewSchema = z.object({
   ...additionalVisitLocationsSchema.shape,
-  areas: z.array(areaReferenceSchema).optional(),
+  areas: z.array(visitAreaReferenceSchema).optional(),
   id: z.number().int(),
   park: visitParkSchema,
   visitedOn: visitDateSchema,
@@ -619,7 +620,7 @@ export const visitTimelineParkSchema = visitParkSchema.extend({
 
 export const visitTimelineEntrySchema = z.object({
   ...additionalVisitLocationsSchema.shape,
-  areas: z.array(areaReferenceSchema).optional(),
+  areas: z.array(visitAreaReferenceSchema).optional(),
   featuredImage: z.object({ url: z.string().url() }).nullable(),
   createdAt: z.string().datetime(),
   id: z.number().int(),

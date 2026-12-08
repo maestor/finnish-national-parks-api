@@ -96,3 +96,19 @@ const mutation = {
 
 export const addParkAreaRoute = createRoute({ ...mutation, method: 'put' });
 export const removeParkAreaRoute = createRoute({ ...mutation, method: 'delete' });
+export const updateParkAreaRestStopRoute = createRoute({
+  ...common,
+  method: 'patch',
+  path: '/api/admin/parks/{slug}/subareas/{areaId}',
+  request: {
+    params: linkParams,
+    body: { content: { 'application/json': { schema: z.object({ isRestStop: z.boolean() }) } } }
+  },
+  responses: {
+    200: {
+      description: 'Updated linked-area designation',
+      content: { 'application/json': { schema: linkedParkAreaSchema } }
+    },
+    ...errors
+  }
+});

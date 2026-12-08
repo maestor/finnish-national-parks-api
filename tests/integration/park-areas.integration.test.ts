@@ -11,9 +11,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { createApp } from '../../src/app.js';
 import {
   parkDetailSchema,
+  parkVisitsResponseSchema,
   publicHomeSummaryResponseSchema,
   visitSchema
 } from '../../src/contracts/parks.js';
+import { setParkAreaRestStop } from '../../src/db/park-areas.js';
 import { createTrip, reassignParkVisits } from '../../src/db/repositories.js';
 import {
   importRuns,
@@ -31,6 +33,7 @@ import {
   SpecialParkLinkReconciliationError
 } from '../../src/importer/import-special-parks.js';
 import { reconcileParkAreas } from '../../src/importer/reconcile-park-areas.js';
+import { specialParkConfigs } from '../../src/importer/special-parks/index.js';
 import { createLipasPark } from '../fixtures/lipas.js';
 import { importPublishedParkFixtures } from '../helpers/import-published-park-fixtures.js';
 import { createTestDatabase } from '../helpers/test-db.js';
@@ -84,6 +87,12 @@ afterEach(async () => {
 
 const link = (slug: string, id: number, method = 'PUT') =>
   app.request(`${appUrl(slug)}/subareas/${id}`, { method, headers });
+const setRestStop = (slug: string, id: number, isRestStop: boolean, requestHeaders = headers) =>
+  app.request(`${appUrl(slug)}/subareas/${id}`, {
+    method: 'PATCH',
+    headers: requestHeaders,
+    body: JSON.stringify({ isRestStop })
+  });
 
 it('publishes Repovesi as one destination with three mapped subareas after reimport', async () => {
   const lipasId = 606228;
@@ -258,6 +267,107 @@ it('publishes linked area details and changes the parent ETag after edits', asyn
   expect(parkDetailSchema.parse(await after.json()).linkedAreas).toMatchObject([
     { slug: aulanko.slug, address: 'Aulangontie 1, 13220 Hämeenlinna', areaKm2: 0.0125, parkUrl }
   ]);
+});
+
+it('classifies a linked area without changing its visit assignment', async () => {
+  expect((await link(main, aulanko.id)).status).toBe(200);
+  expect((await link(main, reserve.id)).status).toBe(200);
+  const parent = (await db.database.query.parks.findFirst({ where: eq(parks.slug, main) }))!;
+  const [visit] = await db.database
+    .insert(parkVisits)
+    .values({
+      parkId: parent.id,
+      visitedOn: '2026-11-28',
+      status: 'published',
+      createdAt: '2026-11-28T10:00:00Z',
+      updatedAt: '2026-11-28T10:00:00Z'
+    })
+    .returning();
+  await db.database.insert(visitAreas).values([
+    { visitId: visit!.id, areaId: aulanko.id },
+    { visitId: visit!.id, areaId: reserve.id }
+  ]);
+  const visitPath = `/api/parks/${main}/visits`;
+  const firstVisitResponse = parkVisitsResponseSchema.parse(
+    await (await app.request(visitPath)).json()
+  );
+  expect(firstVisitResponse.visits[0]?.areas).toHaveLength(2);
+  expect(firstVisitResponse.visits[0]?.areas?.every(({ isRestStop }) => !isRestStop)).toBe(true);
+  const boundaryPath = `/api/parks/${main}?includeBoundary=true`;
+  const originalBoundary = await app.request(boundaryPath);
+  const originalEtag = originalBoundary.headers.get('etag');
+
+  expect(
+    (await setRestStop(main, aulanko.id, true, { 'content-type': 'application/json' })).status
+  ).toBe(401);
+  expect((await setRestStop('missing-parent', aulanko.id, true)).status).toBe(404);
+  expect((await setRestStop(aulanko.slug, aulanko.id, true)).status).toBe(404);
+  expect(await (await setRestStop(main, aulanko.id, true)).json()).toMatchObject({
+    id: aulanko.id,
+    isRestStop: true
+  });
+  const updatedBoundary = await app.request(boundaryPath, {
+    ...(originalEtag ? { headers: { 'If-None-Match': originalEtag } } : {})
+  });
+  expect(updatedBoundary.status).toBe(200);
+  expect(updatedBoundary.headers.get('etag')).not.toBe(originalEtag);
+  expect(parkDetailSchema.parse(await updatedBoundary.json()).linkedAreas).toMatchObject([
+    { id: reserve.id, isRestStop: false },
+    { id: aulanko.id, isRestStop: true }
+  ]);
+  const updatedVisitResponse = parkVisitsResponseSchema.parse(
+    await (await app.request(visitPath)).json()
+  );
+  expect(updatedVisitResponse.visits[0]?.areas).toMatchObject([
+    { id: reserve.id, isRestStop: false },
+    { id: aulanko.id, isRestStop: true }
+  ]);
+
+  expect(await (await setRestStop(main, aulanko.id, false)).json()).toMatchObject({
+    id: aulanko.id,
+    isRestStop: false
+  });
+  expect(await db.database.query.parkAreaLinks.findFirst()).toMatchObject({
+    areaId: aulanko.id,
+    mainParkId: parent.id,
+    isRestStop: false
+  });
+  expect(await db.database.query.visitAreas.findFirst()).toMatchObject({
+    visitId: visit!.id,
+    areaId: aulanko.id
+  });
+});
+
+it('applies the curated rest-stop opt-in on first import and preserves later edits', async () => {
+  const slug = 'aarnikotkan-metsan-luonnonsuojelualue';
+  const config = specialParkConfigs.find((candidate) => candidate.slug === slug)!;
+  const originalValue = config.initialIsRestStop;
+  const originalParentSlug = config.initialParentSlug;
+  config.initialIsRestStop = true;
+  config.initialParentSlug = main;
+  try {
+    const options = { database: db.database, includeSlugs: [slug] };
+    await importSpecialParks(options);
+    const area = (await db.database.query.parks.findFirst({ where: eq(parks.slug, slug) }))!;
+    expect(
+      await db.database.query.parkAreaLinks.findFirst({
+        where: eq(parkAreaLinks.areaId, area.id)
+      })
+    ).toMatchObject({ isRestStop: true });
+
+    await setParkAreaRestStop(db.database, main, area.id, false);
+    await importSpecialParks(options);
+    expect(
+      await db.database.query.parkAreaLinks.findFirst({
+        where: eq(parkAreaLinks.areaId, area.id)
+      })
+    ).toMatchObject({ isRestStop: false });
+  } finally {
+    if (originalValue === undefined) delete config.initialIsRestStop;
+    else config.initialIsRestStop = originalValue;
+    if (originalParentSlug === undefined) delete config.initialParentSlug;
+    else config.initialParentSlug = originalParentSlug;
+  }
 });
 
 it.each([
