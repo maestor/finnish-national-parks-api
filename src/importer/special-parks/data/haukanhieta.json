@@ -1,0 +1,146 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Haukanhieta",
+    "initial_parent_slug": "helvetinjarven-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Mapped Haukanhieta campground, joined to the Hiedanmaja buildings by a 12 m corridor around the mapped access track. The cabin grounds use a 12 m margin around the mapped buildings and verified hut and sauna locations. Clipped to the dry side of the official Haukkajärvi shoreline.",
+    "visitor_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/haukanhieta-telttailualue-telttailupaikka-59038",
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.5572",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=Ranta10_Jarvi.5572",
+        "source_name": "Haukkajärvi",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "35.363.1.001",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/360036787",
+        "https://www.openstreetmap.org/way/81012958",
+        "https://www.openstreetmap.org/way/972046266",
+        "https://www.openstreetmap.org/way/972046267",
+        "https://www.openstreetmap.org/way/972046268",
+        "https://www.openstreetmap.org/way/972046269"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Hiedanmaja",
+        "coordinates": [23.800313817314, 62.028898913158],
+        "reference_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/hiedanmaja-vuokratupa-vuokratupa-700"
+      },
+      {
+        "name": "Hiedanmajan sauna",
+        "coordinates": [23.800395652715, 62.029147942879],
+        "reference_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/hiedan-majan-sauna-varaussauna-701"
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 19530.77
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.802797697, 62.029544959],
+            [23.8018477, 62.0297113],
+            [23.8011315, 62.0297937],
+            [23.8011651, 62.029827],
+            [23.8012026, 62.0298798],
+            [23.8013086, 62.0300811],
+            [23.8013555, 62.0301931],
+            [23.8013689, 62.0302736],
+            [23.8013582, 62.0303491],
+            [23.8013193, 62.0305239],
+            [23.801275, 62.030661],
+            [23.8018316, 62.0307491],
+            [23.8022713, 62.0308103],
+            [23.8025907, 62.0308472],
+            [23.8035057, 62.0308928],
+            [23.8034168, 62.0307265],
+            [23.803331, 62.0305441],
+            [23.8032504, 62.0303258],
+            [23.8032049, 62.0301792],
+            [23.8031352, 62.0298547],
+            [23.8031352, 62.0297163],
+            [23.803148159, 62.029603535],
+            [23.803150377, 62.029603917],
+            [23.803238759, 62.029610388],
+            [23.803325686, 62.02960048],
+            [23.803397923, 62.029575701],
+            [23.803444474, 62.029539824],
+            [23.803458251, 62.02949831],
+            [23.803437157, 62.029457479],
+            [23.803384404, 62.029423549],
+            [23.803308022, 62.029401683],
+            [23.803139924, 62.029372773],
+            [23.803015921, 62.029350768],
+            [23.802998575, 62.029348055],
+            [23.802818175, 62.029323556],
+            [23.802813198, 62.029322908],
+            [23.802388443, 62.029270061],
+            [23.801833277, 62.02918967],
+            [23.801753414, 62.029173336],
+            [23.801634789, 62.029139299],
+            [23.801337483, 62.029034402],
+            [23.801334949, 62.029033521],
+            [23.801002027, 62.028919386],
+            [23.80116952, 62.028788901],
+            [23.801201627, 62.028742386],
+            [23.801186629, 62.028693997],
+            [23.80112762, 62.028653713],
+            [23.80106642, 62.028627513],
+            [23.800989084, 62.028605689],
+            [23.80089981, 62.028599571],
+            [23.800812423, 62.028610108],
+            [23.800631424, 62.028651107],
+            [23.800613122, 62.028655745],
+            [23.800201923, 62.028771545],
+            [23.800144047, 62.028794762],
+            [23.800066847, 62.028838062],
+            [23.800021975, 62.028877948],
+            [23.800015825, 62.028922968],
+            [23.800094924, 62.029173968],
+            [23.800129176, 62.029216658],
+            [23.800197986, 62.029248856],
+            [23.800271386, 62.029270956],
+            [23.800354516, 62.029286281],
+            [23.800443804, 62.029285523],
+            [23.800525702, 62.029268799],
+            [23.800587781, 62.029238645],
+            [23.800654481, 62.029190044],
+            [23.800658122, 62.029187302],
+            [23.800764367, 62.029104533],
+            [23.801063377, 62.029207042],
+            [23.801368217, 62.029314598],
+            [23.801386395, 62.029320393],
+            [23.801527896, 62.029360993],
+            [23.801555879, 62.029367828],
+            [23.80166198, 62.029389528],
+            [23.801685962, 62.029393702],
+            [23.802257763, 62.029476503],
+            [23.8022666, 62.029477692],
+            [23.802693305, 62.029530781],
+            [23.802797697, 62.029544959]
+          ]
+        ]
+      }
+    }
+  ]
+}

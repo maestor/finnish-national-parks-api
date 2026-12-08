@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Heinälahti",
+    "initial_parent_slug": "helvetinjarven-kansallispuisto",
+    "retrieved_at": "2026-12-08",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "geometry_processing": "Approximate land footprint of the signed Heinälahti endpoint, including the mapped and official fire site positions, camping area and toilet. A 15 m margin around the facility grounds extends to the official Haukkajärvi shoreline.",
+    "visitor_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/heinalahti-tulentekopaikka-tulentekopaikka-9423",
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.5572",
+        "url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=Ranta10_Jarvi.5572",
+        "source_name": "Haukkajärvi",
+        "publisher": "Suomen ympäristökeskus",
+        "attribution": "Syke and Maanmittauslaitos",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "jarvitunnus": "35.363.1.001",
+        "muutospvm": "2022-03-15Z"
+      }
+    ],
+    "osm_sources": {
+      "urls": ["https://www.openstreetmap.org/node/844947658"],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "review_anchors": [
+      {
+        "name": "Tulentekopaikka",
+        "coordinates": [23.782223662508, 62.022798708751],
+        "reference_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/heinalahti-tulentekopaikka-tulentekopaikka-9423"
+      },
+      {
+        "name": "Telttailualue",
+        "coordinates": [23.782249997721, 62.02266271483],
+        "reference_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/heinalahti-telttailualue-telttailupaikka-59019"
+      },
+      {
+        "name": "Käymälä",
+        "coordinates": [23.782360803699, 62.021997741338],
+        "reference_url": "https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/heinalahti-lokasailiokaymala-kaymala-202200"
+      },
+      {
+        "name": "OSM campsite/firepit",
+        "coordinates": [23.7817329, 62.0228186],
+        "reference_url": "https://www.openstreetmap.org/node/844947658"
+      }
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 6288.42
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.782646766, 62.02198957],
+            [23.782618576, 62.021939003],
+            [23.782551509, 62.021897294],
+            [23.782455681, 62.021870735],
+            [23.782345544, 62.021863331],
+            [23.782237709, 62.021876198],
+            [23.782148438, 62.021907395],
+            [23.782091195, 62.021952219],
+            [23.781463285, 62.022773076],
+            [23.781446667, 62.022824399],
+            [23.781472627, 62.022874859],
+            [23.781537301, 62.022916951],
+            [23.781631072, 62.022944413],
+            [23.782326363, 62.023068623],
+            [23.78238359, 62.02303798],
+            [23.78248445, 62.02295286],
+            [23.78261781, 62.02301812],
+            [23.782636053, 62.023064248],
+            [23.78269656, 62.023043343],
+            [23.782754718, 62.022997523],
+            [23.782770421, 62.022944688],
+            [23.782646766, 62.02198957]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -2040,6 +2040,506 @@
       "referenceUrl": "https://www.luontoon.fi/fi/reitit/koivukongas-pirunkirkko-posio-192352",
       "accessGuidanceUrl": "https://www.luontoon.fi/fi/kohteet/korouoma/ohjeet-ja-saannot",
       "selectionPolicy": "End at Pirunkirkko lean-to shelter on the near bank. Metsähallitus asks visitors to avoid the Pirunkirkko area from 1 May to 31 July."
+    },
+    {
+      "selectionKey": "haukanhieta-helvetinkolu",
+      "name": "Haukanhieta–Helvetinkolu",
+      "parentName": "Helvetinjärven kansallispuisto",
+      "parentSlug": "helvetinjarven-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        31711917,
+        59413910,
+        295558695,
+        295560837,
+        367783307,
+        367783309,
+        367783310,
+        367783311,
+        367783312,
+        700187497,
+        700187498,
+        700194612,
+        700194613,
+        700196565,
+        700196566,
+        965551345,
+        972046276,
+        972046277,
+        972046278,
+        972046279,
+        972046280,
+        972046281,
+        972046282,
+        972046283,
+        972046284,
+        972046285,
+        972046286,
+        972046287,
+        972046288,
+        972046289,
+        972046290,
+        972046291,
+        972052118,
+        972052119,
+        972052120,
+        972052121,
+        972052122,
+        972052123,
+        972052124,
+        972052125,
+        972052131,
+        972052132,
+        972052133,
+        972061628,
+        972061629,
+        972061630,
+        972061631,
+        972061632,
+        972061633,
+        972061634,
+        972061635,
+        972061636,
+        972061637,
+        972061638,
+        972061644,
+        972061646,
+        972061649,
+        972061655,
+        1033805037,
+        1095674720,
+        1332806138,
+        1579456609,
+        1579470878,
+        1579470879,
+        1579470880,
+        1579470881,
+        1579470882,
+        1579470883
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/31711917",
+        "https://www.openstreetmap.org/way/59413910",
+        "https://www.openstreetmap.org/way/295558695",
+        "https://www.openstreetmap.org/way/295560837",
+        "https://www.openstreetmap.org/way/367783307",
+        "https://www.openstreetmap.org/way/367783309",
+        "https://www.openstreetmap.org/way/367783310",
+        "https://www.openstreetmap.org/way/367783311",
+        "https://www.openstreetmap.org/way/367783312",
+        "https://www.openstreetmap.org/way/700187497",
+        "https://www.openstreetmap.org/way/700187498",
+        "https://www.openstreetmap.org/way/700194612",
+        "https://www.openstreetmap.org/way/700194613",
+        "https://www.openstreetmap.org/way/700196565",
+        "https://www.openstreetmap.org/way/700196566",
+        "https://www.openstreetmap.org/way/965551345",
+        "https://www.openstreetmap.org/way/972046276",
+        "https://www.openstreetmap.org/way/972046277",
+        "https://www.openstreetmap.org/way/972046278",
+        "https://www.openstreetmap.org/way/972046279",
+        "https://www.openstreetmap.org/way/972046280",
+        "https://www.openstreetmap.org/way/972046281",
+        "https://www.openstreetmap.org/way/972046282",
+        "https://www.openstreetmap.org/way/972046283",
+        "https://www.openstreetmap.org/way/972046284",
+        "https://www.openstreetmap.org/way/972046285",
+        "https://www.openstreetmap.org/way/972046286",
+        "https://www.openstreetmap.org/way/972046287",
+        "https://www.openstreetmap.org/way/972046288",
+        "https://www.openstreetmap.org/way/972046289",
+        "https://www.openstreetmap.org/way/972046290",
+        "https://www.openstreetmap.org/way/972046291",
+        "https://www.openstreetmap.org/way/972052118",
+        "https://www.openstreetmap.org/way/972052119",
+        "https://www.openstreetmap.org/way/972052120",
+        "https://www.openstreetmap.org/way/972052121",
+        "https://www.openstreetmap.org/way/972052122",
+        "https://www.openstreetmap.org/way/972052123",
+        "https://www.openstreetmap.org/way/972052124",
+        "https://www.openstreetmap.org/way/972052125",
+        "https://www.openstreetmap.org/way/972052131",
+        "https://www.openstreetmap.org/way/972052132",
+        "https://www.openstreetmap.org/way/972052133",
+        "https://www.openstreetmap.org/way/972061628",
+        "https://www.openstreetmap.org/way/972061629",
+        "https://www.openstreetmap.org/way/972061630",
+        "https://www.openstreetmap.org/way/972061631",
+        "https://www.openstreetmap.org/way/972061632",
+        "https://www.openstreetmap.org/way/972061633",
+        "https://www.openstreetmap.org/way/972061634",
+        "https://www.openstreetmap.org/way/972061635",
+        "https://www.openstreetmap.org/way/972061636",
+        "https://www.openstreetmap.org/way/972061637",
+        "https://www.openstreetmap.org/way/972061638",
+        "https://www.openstreetmap.org/way/972061644",
+        "https://www.openstreetmap.org/way/972061646",
+        "https://www.openstreetmap.org/way/972061649",
+        "https://www.openstreetmap.org/way/972061655",
+        "https://www.openstreetmap.org/way/1033805037",
+        "https://www.openstreetmap.org/way/1095674720",
+        "https://www.openstreetmap.org/way/1332806138",
+        "https://www.openstreetmap.org/way/1579456609",
+        "https://www.openstreetmap.org/way/1579470878",
+        "https://www.openstreetmap.org/way/1579470879",
+        "https://www.openstreetmap.org/way/1579470880",
+        "https://www.openstreetmap.org/way/1579470881",
+        "https://www.openstreetmap.org/way/1579470882",
+        "https://www.openstreetmap.org/way/1579470883"
+      ],
+      "sourceTimestamp": "2026-12-08T13:50:12Z",
+      "geometrySha256": "3f883c821529249ec5123c0d85d4c8a71803808a8f698a15d1997ad37c87b322",
+      "featureCount": 68,
+      "requestedLengthKm": 5.7,
+      "measuredUniqueLengthKm": 5.718147372321865,
+      "walkLengthKm": 5.718147372321865,
+      "initialDisplayLengthKm": 5.7,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/haukanhieta-helvetinkolu-reitti-ruovesi-18482",
+      "selectionPolicy": "Continuous mapped alignment from Haukanhieta to the Helvetinkolu day hut. Uses the shared Pirkan taival sections where they coincide and keeps the OSM trail and stair alignment at Helvetinkolu."
+    },
+    {
+      "selectionKey": "haukanhieta-haukkajoki",
+      "name": "Haukanhieta–Haukkajoki",
+      "parentName": "Helvetinjärven kansallispuisto",
+      "parentSlug": "helvetinjarven-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        70872650,
+        160398055,
+        972046270,
+        1359903868,
+        1359903869,
+        1378919119
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/70872650",
+        "https://www.openstreetmap.org/way/160398055",
+        "https://www.openstreetmap.org/way/972046270",
+        "https://www.openstreetmap.org/way/1359903868",
+        "https://www.openstreetmap.org/way/1359903869",
+        "https://www.openstreetmap.org/way/1378919119"
+      ],
+      "sourceTimestamp": "2026-12-08T13:50:12Z",
+      "geometrySha256": "ebc7c639e258064ae3542d1529107d86de0dd6666462a0923063c5b69f883cbe",
+      "featureCount": 6,
+      "requestedLengthKm": 2.1,
+      "measuredUniqueLengthKm": 1.9651112656179386,
+      "walkLengthKm": 1.9651112656179386,
+      "initialDisplayLengthKm": 2.1,
+      "displayLengthBasis": "Nominal walking distance shown by Luontoon.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/haukanhieta-haukkajoki-reitti-ruovesi-17839",
+      "selectionPolicy": "Continuous mapped alignment from Haukanhieta to the Heinälahti campsite by Haukkajoki. The Finnish and English visitor pages share route ID 17839."
+    },
+    {
+      "selectionKey": "tuskien-taival",
+      "name": "Tuskien taival",
+      "parentName": "Helvetinjärven kansallispuisto",
+      "parentSlug": "helvetinjarven-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        31711917,
+        133284176,
+        160406450,
+        160481171,
+        160481181,
+        160481186,
+        190276486,
+        367783310,
+        371547857,
+        485843554,
+        700187497,
+        700187498,
+        700194612,
+        700194613,
+        700196565,
+        700196566,
+        700208913,
+        700208914,
+        700212283,
+        700212284,
+        700212285,
+        700212286,
+        700887928,
+        799542903,
+        800489400,
+        800489851,
+        822832673,
+        965551345,
+        972046270,
+        972046275,
+        972046276,
+        972046277,
+        972046278,
+        972046279,
+        972046280,
+        972046281,
+        972046282,
+        972046283,
+        972046284,
+        972046285,
+        972046286,
+        972046287,
+        972046288,
+        972046289,
+        972046290,
+        972046291,
+        972052118,
+        972052119,
+        972052120,
+        972052121,
+        972052122,
+        972052123,
+        972052124,
+        972052125,
+        972052131,
+        972052132,
+        980135303,
+        1033805037,
+        1095674720,
+        1095728599,
+        1098910066,
+        1098912157,
+        1098915850,
+        1098919928,
+        1098919929,
+        1098922195,
+        1098922196,
+        1098922197,
+        1098922198,
+        1293512714,
+        1307324207,
+        1361962948,
+        1445803019,
+        1445803020,
+        1445803021,
+        1445803022,
+        1445803023,
+        1445803024,
+        1445803025,
+        1445803026,
+        1445803027,
+        1445803028,
+        1445803029,
+        1445803030,
+        1445803031,
+        1445803032,
+        1445803033,
+        1445803034,
+        1445803035,
+        1445803036,
+        1445805386,
+        1446029847,
+        1446029848,
+        1515389952,
+        1515390051,
+        1515390052,
+        1553637476,
+        1579456609,
+        1579456610,
+        1579456611,
+        1579456612,
+        1579456613,
+        1579456614,
+        1579456615,
+        1579458558,
+        1579458559,
+        1579458873,
+        1579460131,
+        1579460132,
+        1579460133,
+        1579460134,
+        1579460135,
+        1579460136,
+        1579460137,
+        1579460138,
+        1579470878,
+        1579470879,
+        1579470880,
+        1579470881,
+        1579470882,
+        1579470883,
+        1579470884,
+        1579470885,
+        1579470886,
+        1579470887,
+        1579470888,
+        1579470889,
+        1579470890,
+        1579470891,
+        1579470892,
+        1579470893,
+        1579470894,
+        1579470895,
+        1579470896,
+        1579470897,
+        1579470898,
+        1579470899,
+        1579470900,
+        1579470901,
+        1579470902,
+        1585504133,
+        1585504134,
+        1585504135
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/31711917",
+        "https://www.openstreetmap.org/way/133284176",
+        "https://www.openstreetmap.org/way/160406450",
+        "https://www.openstreetmap.org/way/160481171",
+        "https://www.openstreetmap.org/way/160481181",
+        "https://www.openstreetmap.org/way/160481186",
+        "https://www.openstreetmap.org/way/190276486",
+        "https://www.openstreetmap.org/way/367783310",
+        "https://www.openstreetmap.org/way/371547857",
+        "https://www.openstreetmap.org/way/485843554",
+        "https://www.openstreetmap.org/way/700187497",
+        "https://www.openstreetmap.org/way/700187498",
+        "https://www.openstreetmap.org/way/700194612",
+        "https://www.openstreetmap.org/way/700194613",
+        "https://www.openstreetmap.org/way/700196565",
+        "https://www.openstreetmap.org/way/700196566",
+        "https://www.openstreetmap.org/way/700208913",
+        "https://www.openstreetmap.org/way/700208914",
+        "https://www.openstreetmap.org/way/700212283",
+        "https://www.openstreetmap.org/way/700212284",
+        "https://www.openstreetmap.org/way/700212285",
+        "https://www.openstreetmap.org/way/700212286",
+        "https://www.openstreetmap.org/way/700887928",
+        "https://www.openstreetmap.org/way/799542903",
+        "https://www.openstreetmap.org/way/800489400",
+        "https://www.openstreetmap.org/way/800489851",
+        "https://www.openstreetmap.org/way/822832673",
+        "https://www.openstreetmap.org/way/965551345",
+        "https://www.openstreetmap.org/way/972046270",
+        "https://www.openstreetmap.org/way/972046275",
+        "https://www.openstreetmap.org/way/972046276",
+        "https://www.openstreetmap.org/way/972046277",
+        "https://www.openstreetmap.org/way/972046278",
+        "https://www.openstreetmap.org/way/972046279",
+        "https://www.openstreetmap.org/way/972046280",
+        "https://www.openstreetmap.org/way/972046281",
+        "https://www.openstreetmap.org/way/972046282",
+        "https://www.openstreetmap.org/way/972046283",
+        "https://www.openstreetmap.org/way/972046284",
+        "https://www.openstreetmap.org/way/972046285",
+        "https://www.openstreetmap.org/way/972046286",
+        "https://www.openstreetmap.org/way/972046287",
+        "https://www.openstreetmap.org/way/972046288",
+        "https://www.openstreetmap.org/way/972046289",
+        "https://www.openstreetmap.org/way/972046290",
+        "https://www.openstreetmap.org/way/972046291",
+        "https://www.openstreetmap.org/way/972052118",
+        "https://www.openstreetmap.org/way/972052119",
+        "https://www.openstreetmap.org/way/972052120",
+        "https://www.openstreetmap.org/way/972052121",
+        "https://www.openstreetmap.org/way/972052122",
+        "https://www.openstreetmap.org/way/972052123",
+        "https://www.openstreetmap.org/way/972052124",
+        "https://www.openstreetmap.org/way/972052125",
+        "https://www.openstreetmap.org/way/972052131",
+        "https://www.openstreetmap.org/way/972052132",
+        "https://www.openstreetmap.org/way/980135303",
+        "https://www.openstreetmap.org/way/1033805037",
+        "https://www.openstreetmap.org/way/1095674720",
+        "https://www.openstreetmap.org/way/1095728599",
+        "https://www.openstreetmap.org/way/1098910066",
+        "https://www.openstreetmap.org/way/1098912157",
+        "https://www.openstreetmap.org/way/1098915850",
+        "https://www.openstreetmap.org/way/1098919928",
+        "https://www.openstreetmap.org/way/1098919929",
+        "https://www.openstreetmap.org/way/1098922195",
+        "https://www.openstreetmap.org/way/1098922196",
+        "https://www.openstreetmap.org/way/1098922197",
+        "https://www.openstreetmap.org/way/1098922198",
+        "https://www.openstreetmap.org/way/1293512714",
+        "https://www.openstreetmap.org/way/1307324207",
+        "https://www.openstreetmap.org/way/1361962948",
+        "https://www.openstreetmap.org/way/1445803019",
+        "https://www.openstreetmap.org/way/1445803020",
+        "https://www.openstreetmap.org/way/1445803021",
+        "https://www.openstreetmap.org/way/1445803022",
+        "https://www.openstreetmap.org/way/1445803023",
+        "https://www.openstreetmap.org/way/1445803024",
+        "https://www.openstreetmap.org/way/1445803025",
+        "https://www.openstreetmap.org/way/1445803026",
+        "https://www.openstreetmap.org/way/1445803027",
+        "https://www.openstreetmap.org/way/1445803028",
+        "https://www.openstreetmap.org/way/1445803029",
+        "https://www.openstreetmap.org/way/1445803030",
+        "https://www.openstreetmap.org/way/1445803031",
+        "https://www.openstreetmap.org/way/1445803032",
+        "https://www.openstreetmap.org/way/1445803033",
+        "https://www.openstreetmap.org/way/1445803034",
+        "https://www.openstreetmap.org/way/1445803035",
+        "https://www.openstreetmap.org/way/1445803036",
+        "https://www.openstreetmap.org/way/1445805386",
+        "https://www.openstreetmap.org/way/1446029847",
+        "https://www.openstreetmap.org/way/1446029848",
+        "https://www.openstreetmap.org/way/1515389952",
+        "https://www.openstreetmap.org/way/1515390051",
+        "https://www.openstreetmap.org/way/1515390052",
+        "https://www.openstreetmap.org/way/1553637476",
+        "https://www.openstreetmap.org/way/1579456609",
+        "https://www.openstreetmap.org/way/1579456610",
+        "https://www.openstreetmap.org/way/1579456611",
+        "https://www.openstreetmap.org/way/1579456612",
+        "https://www.openstreetmap.org/way/1579456613",
+        "https://www.openstreetmap.org/way/1579456614",
+        "https://www.openstreetmap.org/way/1579456615",
+        "https://www.openstreetmap.org/way/1579458558",
+        "https://www.openstreetmap.org/way/1579458559",
+        "https://www.openstreetmap.org/way/1579458873",
+        "https://www.openstreetmap.org/way/1579460131",
+        "https://www.openstreetmap.org/way/1579460132",
+        "https://www.openstreetmap.org/way/1579460133",
+        "https://www.openstreetmap.org/way/1579460134",
+        "https://www.openstreetmap.org/way/1579460135",
+        "https://www.openstreetmap.org/way/1579460136",
+        "https://www.openstreetmap.org/way/1579460137",
+        "https://www.openstreetmap.org/way/1579460138",
+        "https://www.openstreetmap.org/way/1579470878",
+        "https://www.openstreetmap.org/way/1579470879",
+        "https://www.openstreetmap.org/way/1579470880",
+        "https://www.openstreetmap.org/way/1579470881",
+        "https://www.openstreetmap.org/way/1579470882",
+        "https://www.openstreetmap.org/way/1579470883",
+        "https://www.openstreetmap.org/way/1579470884",
+        "https://www.openstreetmap.org/way/1579470885",
+        "https://www.openstreetmap.org/way/1579470886",
+        "https://www.openstreetmap.org/way/1579470887",
+        "https://www.openstreetmap.org/way/1579470888",
+        "https://www.openstreetmap.org/way/1579470889",
+        "https://www.openstreetmap.org/way/1579470890",
+        "https://www.openstreetmap.org/way/1579470891",
+        "https://www.openstreetmap.org/way/1579470892",
+        "https://www.openstreetmap.org/way/1579470893",
+        "https://www.openstreetmap.org/way/1579470894",
+        "https://www.openstreetmap.org/way/1579470895",
+        "https://www.openstreetmap.org/way/1579470896",
+        "https://www.openstreetmap.org/way/1579470897",
+        "https://www.openstreetmap.org/way/1579470898",
+        "https://www.openstreetmap.org/way/1579470899",
+        "https://www.openstreetmap.org/way/1579470900",
+        "https://www.openstreetmap.org/way/1579470901",
+        "https://www.openstreetmap.org/way/1579470902",
+        "https://www.openstreetmap.org/way/1585504133",
+        "https://www.openstreetmap.org/way/1585504134",
+        "https://www.openstreetmap.org/way/1585504135"
+      ],
+      "sourceTimestamp": "2026-12-08T14:05:51.130Z",
+      "geometrySha256": "0dd1472fce31b6dcf4c3b9ebfaece00e0d5aaaea9315a4c80777a5701cc79edb",
+      "featureCount": 157,
+      "requestedLengthKm": 23.7,
+      "measuredUniqueLengthKm": 24.73516377186295,
+      "walkLengthKm": 24.73516377186295,
+      "initialDisplayLengthKm": 24.7,
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/tuskien-taival-ruovesi-199407",
+      "selectionPolicy": "Reviewed OSM alignment with a Haukkajoentie detour west of Iso Poikainlammi where the marked trail is missing from OpenStreetMap. Uses the mapped path south of Löyttyjärvi and a 3.5 m estimated connector between mapped endpoints at Haukkamaantie.",
+      "displayLengthBasis": "Rounded length of the mapped alignment with the Haukkajoentie detour. The official marked route is listed as 23.7 km by Luontoon."
     }
   ],
   "features": [
@@ -120723,6 +121223,5409 @@
             27.4639747,
             66.1775224
           ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 31711917,
+        "sourceUrl": "https://www.openstreetmap.org/way/31711917",
+        "fromNodeId": 8996608025,
+        "toNodeId": 8932320773
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8032442, 62.0294773],
+          [23.8032292, 62.0295028],
+          [23.803212, 62.0295395],
+          [23.8031908, 62.0297415],
+          [23.803189, 62.0298496],
+          [23.8032368, 62.0300143],
+          [23.803297, 62.0302575],
+          [23.8034333, 62.0306185],
+          [23.8034771, 62.0307173],
+          [23.8035507, 62.0308544],
+          [23.8036264, 62.0309786],
+          [23.803773, 62.0311416]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 965551345,
+        "sourceUrl": "https://www.openstreetmap.org/way/965551345",
+        "fromNodeId": 8932320773,
+        "toNodeId": 8996608062
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.803773, 62.0311416],
+          [23.8038673, 62.0312356],
+          [23.8039293, 62.0313179],
+          [23.8039995, 62.0314313]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046277,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046277",
+        "fromNodeId": 8996608062,
+        "toNodeId": 8996608063
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8039995, 62.0314313],
+          [23.8040111, 62.0314664]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046276,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046276",
+        "fromNodeId": 8996608063,
+        "toNodeId": 8996608064
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040111, 62.0314664],
+          [23.8040488, 62.0315572],
+          [23.8040573, 62.0316114],
+          [23.8040508, 62.0316391]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046279,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046279",
+        "fromNodeId": 8996608064,
+        "toNodeId": 8996608065
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040508, 62.0316391],
+          [23.8040376, 62.0316645]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046278,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046278",
+        "fromNodeId": 8996608065,
+        "toNodeId": 1724436259
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040376, 62.0316645],
+          [23.8039875, 62.0317085]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046280,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046280",
+        "fromNodeId": 1724436259,
+        "toNodeId": 8996608084
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8039875, 62.0317085],
+          [23.8038297, 62.0318368],
+          [23.8036475, 62.0319498],
+          [23.8033509, 62.0321009],
+          [23.80324, 62.0321701],
+          [23.8031994, 62.032215],
+          [23.8031197, 62.0323452],
+          [23.8030413, 62.0324387],
+          [23.8029467, 62.0325129],
+          [23.8027937, 62.0326005],
+          [23.8026778, 62.0326417],
+          [23.8024844, 62.0326982],
+          [23.8023549, 62.0327505],
+          [23.8022132, 62.032832],
+          [23.8021031, 62.0328889],
+          [23.8019841, 62.0329439],
+          [23.8017806, 62.0330134],
+          [23.8016762, 62.0330638],
+          [23.8015701, 62.0331655],
+          [23.8015381, 62.0332288],
+          [23.8015312, 62.0333039],
+          [23.801558, 62.0333945],
+          [23.8016452, 62.0335472],
+          [23.8017324, 62.033685],
+          [23.8018053, 62.0337668],
+          [23.8019058, 62.0338311],
+          [23.8021272, 62.0339531]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046281,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046281",
+        "fromNodeId": 8996608084,
+        "toNodeId": 8996608086
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8021272, 62.0339531],
+          [23.8023336, 62.0340655]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046282,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046282",
+        "fromNodeId": 8996608086,
+        "toNodeId": 8996608089
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8023336, 62.0340655],
+          [23.8023996, 62.0341288],
+          [23.8024311, 62.0341906],
+          [23.8024485, 62.0342649],
+          [23.8024409, 62.0343681],
+          [23.8024195, 62.0344394],
+          [23.8023502, 62.0345129],
+          [23.8021696, 62.0346479]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046283,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046283",
+        "fromNodeId": 8996608089,
+        "toNodeId": 8996608090
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8021696, 62.0346479],
+          [23.8020633, 62.034749]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700196566,
+        "sourceUrl": "https://www.openstreetmap.org/way/700196566",
+        "fromNodeId": 8996608090,
+        "toNodeId": 8996608150
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8020633, 62.034749],
+          [23.8020127, 62.0348139],
+          [23.801983, 62.0348888],
+          [23.8019454, 62.0349721],
+          [23.801913, 62.0350144],
+          [23.8018584, 62.0350573],
+          [23.8016335, 62.0351793],
+          [23.8014679, 62.035238],
+          [23.8011968, 62.0353089],
+          [23.8010765, 62.0353478],
+          [23.8009714, 62.0353892],
+          [23.8007064, 62.0355037],
+          [23.8005962, 62.0355432],
+          [23.8003757, 62.035595],
+          [23.8002289, 62.0356195],
+          [23.8000854, 62.0356441],
+          [23.7999697, 62.0356773],
+          [23.799859, 62.035723],
+          [23.7997761, 62.0357834],
+          [23.7996924, 62.0358618],
+          [23.7996605, 62.0359204],
+          [23.7996619, 62.035981],
+          [23.7996781, 62.0360057],
+          [23.7997383, 62.0360483],
+          [23.7997922, 62.0360736],
+          [23.8001108, 62.036142],
+          [23.8005335, 62.036221],
+          [23.8006581, 62.0362642],
+          [23.8007316, 62.0363042],
+          [23.800767, 62.036347],
+          [23.8007747, 62.0363993],
+          [23.8007815, 62.0369372],
+          [23.8007655, 62.0370095],
+          [23.8007148, 62.0370814],
+          [23.8006178, 62.0371743],
+          [23.8004474, 62.0373143],
+          [23.800415, 62.0373614],
+          [23.8004119, 62.0373972],
+          [23.800427, 62.0374428],
+          [23.8005235, 62.0375399]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046291,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046291",
+        "fromNodeId": 8996608150,
+        "toNodeId": 8996608151
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8005235, 62.0375399],
+          [23.8005744, 62.0376004]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046290,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046290",
+        "fromNodeId": 8996608151,
+        "toNodeId": 8996608131
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8005744, 62.0376004],
+          [23.8005919, 62.0376386],
+          [23.8006125, 62.0377537],
+          [23.8006351, 62.03783],
+          [23.8006481, 62.0378714],
+          [23.8006639, 62.0378986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046285,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046285",
+        "fromNodeId": 8996608131,
+        "toNodeId": 8996608132
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8006639, 62.0378986],
+          [23.800686, 62.0379209],
+          [23.800711, 62.0379369]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046284,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046284",
+        "fromNodeId": 8996608132,
+        "toNodeId": 8996608116
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.800711, 62.0379369],
+          [23.8007708, 62.0379632],
+          [23.8012031, 62.0381048],
+          [23.8014713, 62.0381767],
+          [23.8016952, 62.0382162],
+          [23.8019587, 62.0382505],
+          [23.8020608, 62.0382677],
+          [23.8021763, 62.0383071],
+          [23.8022631, 62.0383508]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046288,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046288",
+        "fromNodeId": 8996608116,
+        "toNodeId": 8996608135
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8022631, 62.0383508],
+          [23.8023649, 62.0384154]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046287,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046287",
+        "fromNodeId": 8996608135,
+        "toNodeId": 8996608134
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8023649, 62.0384154],
+          [23.8024858, 62.0385004]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046286,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046286",
+        "fromNodeId": 8996608134,
+        "toNodeId": 1724436301
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8024858, 62.0385004],
+          [23.8025555, 62.0385356],
+          [23.8026641, 62.0385709],
+          [23.8027324, 62.0386034],
+          [23.802763, 62.0386304],
+          [23.8027702, 62.0386574],
+          [23.8027575, 62.0387027],
+          [23.8027256, 62.038748],
+          [23.8026608, 62.0388385]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046289,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046289",
+        "fromNodeId": 1724436301,
+        "toNodeId": 8996608137
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8026608, 62.0388385],
+          [23.8026843, 62.0389198]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700196565,
+        "sourceUrl": "https://www.openstreetmap.org/way/700196565",
+        "fromNodeId": 8996608137,
+        "toNodeId": 8996657744
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8026843, 62.0389198],
+          [23.8027358, 62.0389639],
+          [23.8028503, 62.0390197],
+          [23.8033482, 62.0391893],
+          [23.8034231, 62.0392372]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052119,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052119",
+        "fromNodeId": 8996657744,
+        "toNodeId": 8996657745
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8034231, 62.0392372],
+          [23.8034578, 62.039282]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052118,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052118",
+        "fromNodeId": 8996657745,
+        "toNodeId": 6575349377
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8034578, 62.039282],
+          [23.8034757, 62.0393197],
+          [23.8034924, 62.0393787],
+          [23.8035504, 62.0396309]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700194613,
+        "sourceUrl": "https://www.openstreetmap.org/way/700194613",
+        "fromNodeId": 6575349377,
+        "toNodeId": 1724436380
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8035504, 62.0396309],
+          [23.8036173, 62.0397259],
+          [23.8036451, 62.0397923],
+          [23.8036437, 62.0398327],
+          [23.8036172, 62.0398667],
+          [23.8035219, 62.0399416],
+          [23.8035049, 62.0399695],
+          [23.8034885, 62.0400466],
+          [23.8034798, 62.0403308],
+          [23.8035017, 62.0405872],
+          [23.8035423, 62.0407343],
+          [23.8035288, 62.0408876],
+          [23.8035258, 62.0410031],
+          [23.8035454, 62.0410895],
+          [23.8035795, 62.0411684],
+          [23.8036356, 62.0414094],
+          [23.8037715, 62.0417455],
+          [23.803871, 62.0419382],
+          [23.8039474, 62.0420996],
+          [23.8040222, 62.0422239],
+          [23.8041249, 62.0423677],
+          [23.8041894, 62.0424444],
+          [23.8042386, 62.042501],
+          [23.8042729, 62.0425327]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052120,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052120",
+        "fromNodeId": 1724436380,
+        "toNodeId": 8996657772
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8042729, 62.0425327],
+          [23.8043071, 62.0425468],
+          [23.8043834, 62.042571]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700194612,
+        "sourceUrl": "https://www.openstreetmap.org/way/700194612",
+        "fromNodeId": 8996657772,
+        "toNodeId": 6575325905
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8043834, 62.042571],
+          [23.8044601, 62.0425693],
+          [23.8046321, 62.042603],
+          [23.804839, 62.0426281],
+          [23.8050086, 62.0426989],
+          [23.8052076, 62.0427666]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052122,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052122",
+        "fromNodeId": 6575325905,
+        "toNodeId": 8996657796
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8052076, 62.0427666],
+          [23.805336, 62.0428104],
+          [23.8054501, 62.0428412]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052121,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052121",
+        "fromNodeId": 8996657796,
+        "toNodeId": 1724436385
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8054501, 62.0428412],
+          [23.805782, 62.0428777],
+          [23.8059078, 62.0428994]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052123,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052123",
+        "fromNodeId": 1724436385,
+        "toNodeId": 8996657810
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8059078, 62.0428994],
+          [23.8059938, 62.0429096],
+          [23.8060903, 62.0429102],
+          [23.8062086, 62.0429034],
+          [23.8065523, 62.0428641],
+          [23.8069408, 62.042814],
+          [23.8070959, 62.042803],
+          [23.8072537, 62.0428002],
+          [23.8073454, 62.0428051],
+          [23.8074414, 62.0428216],
+          [23.8075976, 62.0428866],
+          [23.8077199, 62.0429543],
+          [23.8078042, 62.0429988],
+          [23.8082486, 62.043196],
+          [23.8083164, 62.0432157],
+          [23.8084191, 62.0432298],
+          [23.8086855, 62.0432474],
+          [23.80899, 62.043263],
+          [23.8092866, 62.0432781],
+          [23.8093955, 62.043278],
+          [23.8095492, 62.0432717],
+          [23.8096613, 62.0432736],
+          [23.8098007, 62.0432808],
+          [23.8100664, 62.0433141],
+          [23.8103006, 62.0433564],
+          [23.8104965, 62.0434039],
+          [23.8106961, 62.0434696],
+          [23.8108816, 62.0435635],
+          [23.8110153, 62.0436692],
+          [23.811295, 62.0439298],
+          [23.811364, 62.0440104]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052124,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052124",
+        "fromNodeId": 8996657810,
+        "toNodeId": 8996657811
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.811364, 62.0440104],
+          [23.8116821, 62.0442805]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052125,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052125",
+        "fromNodeId": 8996657811,
+        "toNodeId": 8996666717
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8116821, 62.0442805],
+          [23.8117939, 62.0443668],
+          [23.8118397, 62.04439]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 367783310,
+        "sourceUrl": "https://www.openstreetmap.org/way/367783310",
+        "fromNodeId": 8996666717,
+        "toNodeId": 14378509865
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8118397, 62.04439],
+          [23.8118928, 62.0444078],
+          [23.8120196, 62.044427],
+          [23.8121365, 62.0444317],
+          [23.8122625, 62.0444267],
+          [23.8124513, 62.0443964]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456609,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456609",
+        "fromNodeId": 14378509865,
+        "toNodeId": 14378509872
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8124513, 62.0443964],
+          [23.8128194, 62.0448975],
+          [23.8130769, 62.0459436],
+          [23.8132057, 62.0465639],
+          [23.8135847, 62.0466108],
+          [23.8139138, 62.046869],
+          [23.8143572, 62.046822],
+          [23.8154811, 62.0472331]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470879,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470879",
+        "fromNodeId": 14378509872,
+        "toNodeId": 14378668526
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8154811, 62.0472331],
+          [23.8157374, 62.0472574]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470880,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470880",
+        "fromNodeId": 14378668526,
+        "toNodeId": 14378668527
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8157374, 62.0472574],
+          [23.8160099, 62.0472957]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470881,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470881",
+        "fromNodeId": 14378668527,
+        "toNodeId": 14378509873
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8160099, 62.0472957],
+          [23.8162554, 62.0473046]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470882,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470882",
+        "fromNodeId": 14378509873,
+        "toNodeId": 14378668528
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8162554, 62.0473046],
+          [23.8165173, 62.0471405],
+          [23.8171896, 62.0473819],
+          [23.8173383, 62.0473685]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470883,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470883",
+        "fromNodeId": 14378668528,
+        "toNodeId": 14378668529
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8173383, 62.0473685],
+          [23.8177491, 62.0473302]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470878,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470878",
+        "fromNodeId": 14378668529,
+        "toNodeId": 14378509879
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8177491, 62.0473302],
+          [23.8181195, 62.0472981],
+          [23.818267, 62.0477195],
+          [23.8186774, 62.0478882],
+          [23.8189443, 62.0481983]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1095674720,
+        "sourceUrl": "https://www.openstreetmap.org/way/1095674720",
+        "fromNodeId": 14378509879,
+        "toNodeId": 2992922302
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8189443, 62.0481983],
+          [23.8190813, 62.0481259]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1033805037,
+        "sourceUrl": "https://www.openstreetmap.org/way/1033805037",
+        "fromNodeId": 2992922302,
+        "toNodeId": 1821619769
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8190813, 62.0481259],
+          [23.819223, 62.0479744],
+          [23.819325, 62.0479065],
+          [23.8194054, 62.0478625],
+          [23.8194966, 62.0478298],
+          [23.8195851, 62.0478034],
+          [23.8196656, 62.0477757],
+          [23.8197058, 62.0477405],
+          [23.8197246, 62.047694],
+          [23.81973, 62.0476638],
+          [23.8197702, 62.0476223],
+          [23.81984, 62.0475821],
+          [23.8199767, 62.0475205],
+          [23.8202842, 62.0473918],
+          [23.8204622, 62.0472954],
+          [23.8206419, 62.0472087],
+          [23.8211328, 62.0470226],
+          [23.8213313, 62.0469384],
+          [23.8215485, 62.0468227],
+          [23.821802, 62.0466423],
+          [23.821916, 62.0465819],
+          [23.8220447, 62.046531],
+          [23.822085, 62.0465153],
+          [23.822148, 62.0464964],
+          [23.8221681, 62.0464788],
+          [23.8221788, 62.0464562],
+          [23.8221681, 62.0464311],
+          [23.822152, 62.0464015],
+          [23.8221386, 62.0463713],
+          [23.8221332, 62.0463443],
+          [23.8221467, 62.0463116],
+          [23.8221842, 62.0462789],
+          [23.8223183, 62.0461953],
+          [23.8223961, 62.0461438],
+          [23.8225007, 62.0460344],
+          [23.8225892, 62.0459552],
+          [23.8226885, 62.0458885],
+          [23.8230083, 62.045729]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700187498,
+        "sourceUrl": "https://www.openstreetmap.org/way/700187498",
+        "fromNodeId": 1821619769,
+        "toNodeId": 2992922239
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8230083, 62.045729],
+          [23.8230468, 62.0457279],
+          [23.8230939, 62.0457131],
+          [23.8234221, 62.0455533],
+          [23.8235695, 62.0454636],
+          [23.8237672, 62.0453276],
+          [23.8238732, 62.0452701],
+          [23.8242039, 62.0451272],
+          [23.824301, 62.0450738],
+          [23.8244639, 62.0449519],
+          [23.8247334, 62.0447896],
+          [23.8249172, 62.0446857],
+          [23.825133, 62.0445921],
+          [23.8253546, 62.0445168],
+          [23.8257408, 62.0443903],
+          [23.825841, 62.0443489],
+          [23.8259231, 62.0443224],
+          [23.826035, 62.0442999],
+          [23.8261579, 62.0442892],
+          [23.8265992, 62.0442822],
+          [23.8267975, 62.0442672],
+          [23.8270148, 62.0442326],
+          [23.8271937, 62.0441825],
+          [23.8273367, 62.0441358],
+          [23.8276653, 62.0439428],
+          [23.8277419, 62.0439065],
+          [23.8277905, 62.0438906],
+          [23.8278651, 62.0438817],
+          [23.8281172, 62.0438881],
+          [23.8281956, 62.0438809],
+          [23.8282688, 62.0438667],
+          [23.828354, 62.0438356],
+          [23.8283935, 62.0438076],
+          [23.8285049, 62.0436929],
+          [23.8285545, 62.0436467],
+          [23.8287416, 62.0435102],
+          [23.8288599, 62.0434395],
+          [23.8292116, 62.0432348],
+          [23.8295455, 62.0430655],
+          [23.8296727, 62.0429933],
+          [23.82975, 62.0429655],
+          [23.8298574, 62.0429429],
+          [23.8300552, 62.0429316],
+          [23.8302206, 62.0429171],
+          [23.8304177, 62.0428881],
+          [23.8305251, 62.0428706],
+          [23.830634, 62.0428617],
+          [23.8307884, 62.0428609],
+          [23.8309273, 62.042869],
+          [23.8310747, 62.04287],
+          [23.8311412, 62.0428662],
+          [23.8312055, 62.0428472],
+          [23.8312392, 62.0428268],
+          [23.8313098, 62.042726],
+          [23.8313686, 62.0426506],
+          [23.8313994, 62.0425869],
+          [23.831431, 62.042487],
+          [23.83146, 62.0424357],
+          [23.831506, 62.0424017],
+          [23.8315835, 62.0423742],
+          [23.8316883, 62.0423541],
+          [23.8318265, 62.0423399],
+          [23.8320407, 62.0423429],
+          [23.8323073, 62.0423699],
+          [23.8324021, 62.042376],
+          [23.8324941, 62.0423718],
+          [23.8327353, 62.0423484]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700187497,
+        "sourceUrl": "https://www.openstreetmap.org/way/700187497",
+        "fromNodeId": 2992922239,
+        "toNodeId": 8996666838
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8327353, 62.0423484],
+          [23.83298, 62.0423504],
+          [23.833108, 62.042359],
+          [23.8332054, 62.0423713],
+          [23.8332674, 62.0423883],
+          [23.8333117, 62.0424076],
+          [23.8333547, 62.0424559]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052131,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052131",
+        "fromNodeId": 8996666838,
+        "toNodeId": 2992922246
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8333547, 62.0424559],
+          [23.8333716, 62.0424929],
+          [23.8334264, 62.0425628],
+          [23.8334941, 62.0425891],
+          [23.8335326, 62.0426254],
+          [23.8335917, 62.0426572]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052132,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052132",
+        "fromNodeId": 2992922246,
+        "toNodeId": 8996666850
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8335917, 62.0426572],
+          [23.8337188, 62.0427375],
+          [23.8338223, 62.0428029],
+          [23.8338974, 62.0428519],
+          [23.8339564, 62.0428922],
+          [23.834157, 62.0430436],
+          [23.8341973, 62.0430864]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052133,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052133",
+        "fromNodeId": 8996666850,
+        "toNodeId": 8996666851
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8341973, 62.0430864],
+          [23.8343958, 62.0432778],
+          [23.8346369, 62.0434915],
+          [23.8347568, 62.0435806]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061628,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061628",
+        "fromNodeId": 8996666851,
+        "toNodeId": 8996746775
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8347568, 62.0435806],
+          [23.8348866, 62.0436893],
+          [23.834927, 62.0437709],
+          [23.8349445, 62.043989],
+          [23.8349823, 62.0440383],
+          [23.83504, 62.0440911],
+          [23.8353225, 62.0442152],
+          [23.8353773, 62.0442666],
+          [23.835467, 62.044392],
+          [23.8355802, 62.0445172],
+          [23.8355414, 62.0447613],
+          [23.8353083, 62.0449368],
+          [23.8351798, 62.0450319],
+          [23.835123, 62.0451878],
+          [23.8350985, 62.0453048],
+          [23.8351226, 62.0453412],
+          [23.8352077, 62.0453991],
+          [23.8353075, 62.0454856],
+          [23.835405, 62.0456095],
+          [23.8354457, 62.0456822],
+          [23.835411, 62.0460759],
+          [23.8352913, 62.0464353],
+          [23.8351002, 62.0466817]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061629,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061629",
+        "fromNodeId": 8996746775,
+        "toNodeId": 2992922296
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8351002, 62.0466817],
+          [23.8350855, 62.0467005],
+          [23.8349923, 62.0469276]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061630,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061630",
+        "fromNodeId": 2992922296,
+        "toNodeId": 8996746798
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8349923, 62.0469276],
+          [23.8349756, 62.0471079],
+          [23.8348354, 62.0472822],
+          [23.8347981, 62.0473741],
+          [23.8348635, 62.0475482],
+          [23.834898, 62.0476931],
+          [23.8349516, 62.0477355],
+          [23.8351423, 62.0478356],
+          [23.8353133, 62.0479373],
+          [23.8355607, 62.0480141],
+          [23.8356627, 62.0480513],
+          [23.8358406, 62.0481304],
+          [23.8358694, 62.0482085],
+          [23.8358515, 62.0483116],
+          [23.8357907, 62.0484164],
+          [23.8357321, 62.0485118],
+          [23.8355381, 62.048721]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061631,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061631",
+        "fromNodeId": 8996746798,
+        "toNodeId": 2992922313
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8355381, 62.048721],
+          [23.8351436, 62.0491466],
+          [23.8349792, 62.0493035],
+          [23.8349329, 62.0493638],
+          [23.8348513, 62.0496503],
+          [23.8348042, 62.049767],
+          [23.8347435, 62.0498392],
+          [23.8346514, 62.0499203]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061632,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061632",
+        "fromNodeId": 2992922313,
+        "toNodeId": 8996746799
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8346514, 62.0499203],
+          [23.8345383, 62.0500077]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061633,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061633",
+        "fromNodeId": 8996746799,
+        "toNodeId": 8996746806
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8345383, 62.0500077],
+          [23.8344867, 62.0500554],
+          [23.8344533, 62.0501157],
+          [23.8344723, 62.050217],
+          [23.8345245, 62.0502823],
+          [23.8347524, 62.0505216],
+          [23.83489, 62.050616],
+          [23.8349991, 62.0506551],
+          [23.8351343, 62.0506894]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061634,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061634",
+        "fromNodeId": 8996746806,
+        "toNodeId": 8996746816
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8351343, 62.0506894],
+          [23.8351914, 62.0507156],
+          [23.8352303, 62.0507559],
+          [23.8352054, 62.0508427]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061635,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061635",
+        "fromNodeId": 8996746816,
+        "toNodeId": 8996753617
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8352054, 62.0508427],
+          [23.8351956, 62.0508768],
+          [23.8351442, 62.050956],
+          [23.8351006, 62.0510004]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 367783311,
+        "sourceUrl": "https://www.openstreetmap.org/way/367783311",
+        "fromNodeId": 8996753617,
+        "toNodeId": 8996753621
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8351006, 62.0510004],
+          [23.8350283, 62.0510742],
+          [23.834928, 62.0511389],
+          [23.8347514, 62.0512105]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061637,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061637",
+        "fromNodeId": 8996753621,
+        "toNodeId": 2992922320
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8347514, 62.0512105],
+          [23.8346086, 62.0512683]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061636,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061636",
+        "fromNodeId": 2992922320,
+        "toNodeId": 1724538395
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8346086, 62.0512683],
+          [23.8344339, 62.0513797],
+          [23.8343775, 62.051439],
+          [23.8343583, 62.0515198],
+          [23.8343841, 62.0515729]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 367783309,
+        "sourceUrl": "https://www.openstreetmap.org/way/367783309",
+        "fromNodeId": 1724538395,
+        "toNodeId": 2992922321
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8343841, 62.0515729],
+          [23.8344101, 62.0516136],
+          [23.8344139, 62.0516554],
+          [23.834399, 62.0516786],
+          [23.8342729, 62.0517896],
+          [23.8342517, 62.0518324],
+          [23.8342125, 62.0519413],
+          [23.8341625, 62.0520592],
+          [23.8341689, 62.0520842],
+          [23.8342196, 62.0521187],
+          [23.8343779, 62.0521961]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 367783312,
+        "sourceUrl": "https://www.openstreetmap.org/way/367783312",
+        "fromNodeId": 2992922321,
+        "toNodeId": 1724538412
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8343779, 62.0521961],
+          [23.8344161, 62.052215],
+          [23.8347375, 62.0523934],
+          [23.8348262, 62.0525079],
+          [23.8348188, 62.0526017],
+          [23.8347908, 62.0526508],
+          [23.8347106, 62.052719],
+          [23.8345454, 62.052816],
+          [23.8340405, 62.0530341],
+          [23.8338934, 62.0530759],
+          [23.8335534, 62.0531556],
+          [23.8333626, 62.0532123]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 367783307,
+        "sourceUrl": "https://www.openstreetmap.org/way/367783307",
+        "fromNodeId": 1724538412,
+        "toNodeId": 2992897766
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8333626, 62.0532123],
+          [23.8328576, 62.0533709],
+          [23.832811, 62.05339],
+          [23.8327227, 62.0534297],
+          [23.8325933, 62.0535074],
+          [23.8324718, 62.0536589],
+          [23.8322763, 62.0537865],
+          [23.8322117, 62.0539036]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 295560837,
+        "sourceUrl": "https://www.openstreetmap.org/way/295560837",
+        "fromNodeId": 2992897766,
+        "toNodeId": 2992897772
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8322117, 62.0539036],
+          [23.8321487, 62.0539848],
+          [23.831726, 62.0542497],
+          [23.83165, 62.0543291]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061638,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061638",
+        "fromNodeId": 2992897772,
+        "toNodeId": 8996753768
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.83165, 62.0543291],
+          [23.831639, 62.0543353],
+          [23.8315328, 62.0543819],
+          [23.831301, 62.0544371],
+          [23.8311771, 62.0544891]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061655,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061655",
+        "fromNodeId": 8996753768,
+        "toNodeId": 8996753767
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8311771, 62.0544891],
+          [23.831118, 62.0545178]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 295558695,
+        "sourceUrl": "https://www.openstreetmap.org/way/295558695",
+        "fromNodeId": 8996753767,
+        "toNodeId": 8996753766
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.831118, 62.0545178],
+          [23.8311008, 62.0545145]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061649,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061649",
+        "fromNodeId": 8996753766,
+        "toNodeId": 2992877518
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8311008, 62.0545145],
+          [23.8310899, 62.0545133],
+          [23.8309721, 62.0545089]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 59413910,
+        "sourceUrl": "https://www.openstreetmap.org/way/59413910",
+        "fromNodeId": 2992877518,
+        "toNodeId": 8996753764
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8309721, 62.0545089],
+          [23.830892, 62.0545421],
+          [23.8302737, 62.0546488],
+          [23.8299133, 62.054778]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061646,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061646",
+        "fromNodeId": 8996753764,
+        "toNodeId": 8996753741
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8299133, 62.054778],
+          [23.829859, 62.0547974]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972061644,
+        "sourceUrl": "https://www.openstreetmap.org/way/972061644",
+        "fromNodeId": 8996753741,
+        "toNodeId": 736801654
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.829859, 62.0547974],
+          [23.8297508, 62.0548191]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-helvetinkolu",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1332806138,
+        "sourceUrl": "https://www.openstreetmap.org/way/1332806138",
+        "fromNodeId": 736801654,
+        "toNodeId": 12330415256
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8297508, 62.0548191],
+          [23.8292507, 62.0549168],
+          [23.8291339, 62.0549251],
+          [23.8290702, 62.0549234],
+          [23.8290136, 62.0549085],
+          [23.8288897, 62.0548156],
+          [23.8286435, 62.0545183]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-haukkajoki",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046270,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046270",
+        "fromNodeId": 8996608025,
+        "toNodeId": 1724436246
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8032442, 62.0294773],
+          [23.8030332, 62.0293666],
+          [23.8028334, 62.0292257],
+          [23.8026269, 62.0290275],
+          [23.802356, 62.0287703],
+          [23.8023064, 62.0287074],
+          [23.8022768, 62.0286476],
+          [23.8022613, 62.0285909],
+          [23.8022594, 62.0285344],
+          [23.8022567, 62.0284551],
+          [23.8022487, 62.0283646],
+          [23.8022286, 62.0283042],
+          [23.8021924, 62.028252],
+          [23.802132, 62.0282023],
+          [23.8020636, 62.0281589],
+          [23.8020341, 62.0281281],
+          [23.80201, 62.0280884],
+          [23.8020086, 62.0280425],
+          [23.8020261, 62.0279846],
+          [23.8021213, 62.0278601],
+          [23.8022044, 62.0277393],
+          [23.8022671, 62.0276354]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-haukkajoki",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1359903869,
+        "sourceUrl": "https://www.openstreetmap.org/way/1359903869",
+        "fromNodeId": 1724436246,
+        "toNodeId": 12588210683
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8022671, 62.0276354],
+          [23.8023372, 62.0275009],
+          [23.8023624, 62.0274064],
+          [23.8023707, 62.0273197],
+          [23.8024002, 62.0272543],
+          [23.8024941, 62.0271625],
+          [23.8025719, 62.0271134],
+          [23.8026389, 62.0270253],
+          [23.8026792, 62.0269184],
+          [23.8026845, 62.026824],
+          [23.8026497, 62.0267498],
+          [23.8025665, 62.0266643],
+          [23.8024673, 62.0266014],
+          [23.8023975, 62.0265309],
+          [23.8023654, 62.026473],
+          [23.8023493, 62.0263221],
+          [23.8023627, 62.0260717],
+          [23.8023975, 62.0259773],
+          [23.8024566, 62.0259056],
+          [23.802529, 62.025844],
+          [23.8026819, 62.0257609],
+          [23.8028294, 62.0256741],
+          [23.803052, 62.0254955],
+          [23.8031432, 62.0253772],
+          [23.8031781, 62.0252979],
+          [23.8031861, 62.025235],
+          [23.8031924, 62.0251374],
+          [23.8031908, 62.0250575],
+          [23.8032181, 62.025008],
+          [23.8032581, 62.0249616],
+          [23.8037156, 62.0246922],
+          [23.8040385, 62.0245401],
+          [23.8042143, 62.0244375],
+          [23.8042758, 62.0243787],
+          [23.8043008, 62.0243238],
+          [23.8042857, 62.0242777],
+          [23.8042112, 62.0242188],
+          [23.8041208, 62.0241771]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-haukkajoki",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1359903868,
+        "sourceUrl": "https://www.openstreetmap.org/way/1359903868",
+        "fromNodeId": 12588210683,
+        "toNodeId": 12588210684
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8041208, 62.0241771],
+          [23.8040049, 62.0241545]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-haukkajoki",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160398055,
+        "sourceUrl": "https://www.openstreetmap.org/way/160398055",
+        "fromNodeId": 12588210684,
+        "toNodeId": 844947904
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040049, 62.0241545],
+          [23.8038889, 62.0241467],
+          [23.8037252, 62.0241517],
+          [23.8035294, 62.0241643],
+          [23.8034222, 62.0241781],
+          [23.8033256, 62.0242033],
+          [23.8032317, 62.024236],
+          [23.8031325, 62.0242624],
+          [23.8029876, 62.0242813],
+          [23.8028911, 62.0242964],
+          [23.8027543, 62.0243316],
+          [23.8025773, 62.0243996],
+          [23.8024244, 62.0244675],
+          [23.8023439, 62.0245166],
+          [23.8022125, 62.0245644],
+          [23.8020757, 62.0245845],
+          [23.8018745, 62.0245858],
+          [23.8013193, 62.0245543],
+          [23.8008714, 62.0245166],
+          [23.8003108, 62.0244927],
+          [23.7991145, 62.0244725],
+          [23.7988061, 62.0244826],
+          [23.7984681, 62.0245254],
+          [23.7982267, 62.0245581],
+          [23.7979612, 62.024577],
+          [23.7976715, 62.0245682],
+          [23.7974676, 62.0245531],
+          [23.7972236, 62.0245216],
+          [23.7968159, 62.0244285],
+          [23.7965369, 62.0243429],
+          [23.7962928, 62.0242599],
+          [23.7960541, 62.0241655],
+          [23.7958556, 62.0240674],
+          [23.7956786, 62.0239969],
+          [23.7951314, 62.0238585],
+          [23.7947479, 62.0237717],
+          [23.7944743, 62.0236975],
+          [23.7941927, 62.0236031],
+          [23.793793, 62.023515],
+          [23.7934792, 62.0234685],
+          [23.7932566, 62.0234483],
+          [23.7929293, 62.0234496],
+          [23.7927899, 62.0234471],
+          [23.7925941, 62.0234332],
+          [23.7923312, 62.023393],
+          [23.7916768, 62.0232772],
+          [23.7912288, 62.0232256],
+          [23.7908801, 62.0232005],
+          [23.7905663, 62.0231753],
+          [23.7903625, 62.0231564],
+          [23.7901211, 62.0231136],
+          [23.7898985, 62.0230709],
+          [23.7897429, 62.0230218],
+          [23.7895954, 62.0229652],
+          [23.7894666, 62.0228985],
+          [23.7893486, 62.0228217],
+          [23.7892064, 62.0227576],
+          [23.7890321, 62.0227009],
+          [23.7888122, 62.0226556],
+          [23.7884957, 62.0226116],
+          [23.7881282, 62.0225562],
+          [23.7880102, 62.0225223],
+          [23.7878519, 62.0224682],
+          [23.7877312, 62.0224065],
+          [23.7876213, 62.0223323],
+          [23.7875703, 62.0222744],
+          [23.7875193, 62.0222014],
+          [23.7874496, 62.0221485],
+          [23.787294, 62.0220756],
+          [23.787117, 62.0220189],
+          [23.7869105, 62.0219799],
+          [23.7866154, 62.0219535],
+          [23.7863821, 62.0219422],
+          [23.7861273, 62.0219107],
+          [23.7858617, 62.0218717],
+          [23.7856901, 62.0218516],
+          [23.785454, 62.0218503],
+          [23.7851188, 62.021883],
+          [23.7848747, 62.0219258],
+          [23.7844375, 62.0220384],
+          [23.7837412, 62.0221986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-haukkajoki",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 70872650,
+        "sourceUrl": "https://www.openstreetmap.org/way/70872650",
+        "fromNodeId": 844947904,
+        "toNodeId": 844947908
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.7837412, 62.0221986],
+          [23.7828131, 62.0224244],
+          [23.7820909, 62.0228385]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "haukanhieta-haukkajoki",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1378919119,
+        "sourceUrl": "https://www.openstreetmap.org/way/1378919119",
+        "fromNodeId": 844947908,
+        "toNodeId": 12770634495
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.7820909, 62.0228385],
+          [23.7821349, 62.0227262]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 31711917,
+        "sourceUrl": "https://www.openstreetmap.org/way/31711917",
+        "fromNodeId": 354795578,
+        "toNodeId": 8932320773
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8042718, 62.0278073],
+          [23.8042109, 62.0279136],
+          [23.8038984, 62.0284006],
+          [23.8037641, 62.0286099],
+          [23.8034007, 62.0292156],
+          [23.803346, 62.0293077],
+          [23.8032442, 62.0294773],
+          [23.8032292, 62.0295028],
+          [23.803212, 62.0295395],
+          [23.8031908, 62.0297415],
+          [23.803189, 62.0298496],
+          [23.8032368, 62.0300143],
+          [23.803297, 62.0302575],
+          [23.8034333, 62.0306185],
+          [23.8034771, 62.0307173],
+          [23.8035507, 62.0308544],
+          [23.8036264, 62.0309786],
+          [23.803773, 62.0311416]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160406450,
+        "sourceUrl": "https://www.openstreetmap.org/way/160406450",
+        "fromNodeId": 12696209570,
+        "toNodeId": 1724538307
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8861955, 62.0353691],
+          [23.8868513, 62.0356011]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160481181,
+        "sourceUrl": "https://www.openstreetmap.org/way/160481181",
+        "fromNodeId": 1724538307,
+        "toNodeId": 1725381988
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8868513, 62.0356011],
+          [23.8879412, 62.0356711],
+          [23.8888693, 62.0358321],
+          [23.8895827, 62.0361666],
+          [23.890484, 62.036393],
+          [23.8920343, 62.0365137],
+          [23.8944161, 62.0365741],
+          [23.8954568, 62.0370093],
+          [23.8960522, 62.0370369],
+          [23.8974363, 62.0367301],
+          [23.8981121, 62.0363782],
+          [23.8998424, 62.0362919],
+          [23.9012253, 62.0366976]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 190276486,
+        "sourceUrl": "https://www.openstreetmap.org/way/190276486",
+        "fromNodeId": 1724538307,
+        "toNodeId": 14378510664
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8868513, 62.0356011],
+          [23.884065, 62.0365051],
+          [23.8837241, 62.0370681]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 367783310,
+        "sourceUrl": "https://www.openstreetmap.org/way/367783310",
+        "fromNodeId": 14378509865,
+        "toNodeId": 8996666717
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8124513, 62.0443964],
+          [23.8122625, 62.0444267],
+          [23.8121365, 62.0444317],
+          [23.8120196, 62.044427],
+          [23.8118928, 62.0444078],
+          [23.8118397, 62.04439]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 371547857,
+        "sourceUrl": "https://www.openstreetmap.org/way/371547857",
+        "fromNodeId": 1725381988,
+        "toNodeId": 2008735005
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9012253, 62.0366976],
+          [23.901239, 62.0363207],
+          [23.9023444, 62.0353168],
+          [23.9030311, 62.0350048],
+          [23.9037606, 62.0326502],
+          [23.9041254, 62.0320464]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700187497,
+        "sourceUrl": "https://www.openstreetmap.org/way/700187497",
+        "fromNodeId": 8996666838,
+        "toNodeId": 2992922239
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8333547, 62.0424559],
+          [23.8333117, 62.0424076],
+          [23.8332674, 62.0423883],
+          [23.8332054, 62.0423713],
+          [23.833108, 62.042359],
+          [23.83298, 62.0423504],
+          [23.8327353, 62.0423484]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700187498,
+        "sourceUrl": "https://www.openstreetmap.org/way/700187498",
+        "fromNodeId": 2992922239,
+        "toNodeId": 1821619769
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8327353, 62.0423484],
+          [23.8324941, 62.0423718],
+          [23.8324021, 62.042376],
+          [23.8323073, 62.0423699],
+          [23.8320407, 62.0423429],
+          [23.8318265, 62.0423399],
+          [23.8316883, 62.0423541],
+          [23.8315835, 62.0423742],
+          [23.831506, 62.0424017],
+          [23.83146, 62.0424357],
+          [23.831431, 62.042487],
+          [23.8313994, 62.0425869],
+          [23.8313686, 62.0426506],
+          [23.8313098, 62.042726],
+          [23.8312392, 62.0428268],
+          [23.8312055, 62.0428472],
+          [23.8311412, 62.0428662],
+          [23.8310747, 62.04287],
+          [23.8309273, 62.042869],
+          [23.8307884, 62.0428609],
+          [23.830634, 62.0428617],
+          [23.8305251, 62.0428706],
+          [23.8304177, 62.0428881],
+          [23.8302206, 62.0429171],
+          [23.8300552, 62.0429316],
+          [23.8298574, 62.0429429],
+          [23.82975, 62.0429655],
+          [23.8296727, 62.0429933],
+          [23.8295455, 62.0430655],
+          [23.8292116, 62.0432348],
+          [23.8288599, 62.0434395],
+          [23.8287416, 62.0435102],
+          [23.8285545, 62.0436467],
+          [23.8285049, 62.0436929],
+          [23.8283935, 62.0438076],
+          [23.828354, 62.0438356],
+          [23.8282688, 62.0438667],
+          [23.8281956, 62.0438809],
+          [23.8281172, 62.0438881],
+          [23.8278651, 62.0438817],
+          [23.8277905, 62.0438906],
+          [23.8277419, 62.0439065],
+          [23.8276653, 62.0439428],
+          [23.8273367, 62.0441358],
+          [23.8271937, 62.0441825],
+          [23.8270148, 62.0442326],
+          [23.8267975, 62.0442672],
+          [23.8265992, 62.0442822],
+          [23.8261579, 62.0442892],
+          [23.826035, 62.0442999],
+          [23.8259231, 62.0443224],
+          [23.825841, 62.0443489],
+          [23.8257408, 62.0443903],
+          [23.8253546, 62.0445168],
+          [23.825133, 62.0445921],
+          [23.8249172, 62.0446857],
+          [23.8247334, 62.0447896],
+          [23.8244639, 62.0449519],
+          [23.824301, 62.0450738],
+          [23.8242039, 62.0451272],
+          [23.8238732, 62.0452701],
+          [23.8237672, 62.0453276],
+          [23.8235695, 62.0454636],
+          [23.8234221, 62.0455533],
+          [23.8230939, 62.0457131],
+          [23.8230468, 62.0457279],
+          [23.8230083, 62.045729]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700194612,
+        "sourceUrl": "https://www.openstreetmap.org/way/700194612",
+        "fromNodeId": 6575325905,
+        "toNodeId": 8996657772
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8052076, 62.0427666],
+          [23.8050086, 62.0426989],
+          [23.804839, 62.0426281],
+          [23.8046321, 62.042603],
+          [23.8044601, 62.0425693],
+          [23.8043834, 62.042571]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700194613,
+        "sourceUrl": "https://www.openstreetmap.org/way/700194613",
+        "fromNodeId": 1724436380,
+        "toNodeId": 6575349377
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8042729, 62.0425327],
+          [23.8042386, 62.042501],
+          [23.8041894, 62.0424444],
+          [23.8041249, 62.0423677],
+          [23.8040222, 62.0422239],
+          [23.8039474, 62.0420996],
+          [23.803871, 62.0419382],
+          [23.8037715, 62.0417455],
+          [23.8036356, 62.0414094],
+          [23.8035795, 62.0411684],
+          [23.8035454, 62.0410895],
+          [23.8035258, 62.0410031],
+          [23.8035288, 62.0408876],
+          [23.8035423, 62.0407343],
+          [23.8035017, 62.0405872],
+          [23.8034798, 62.0403308],
+          [23.8034885, 62.0400466],
+          [23.8035049, 62.0399695],
+          [23.8035219, 62.0399416],
+          [23.8036172, 62.0398667],
+          [23.8036437, 62.0398327],
+          [23.8036451, 62.0397923],
+          [23.8036173, 62.0397259],
+          [23.8035504, 62.0396309]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700196565,
+        "sourceUrl": "https://www.openstreetmap.org/way/700196565",
+        "fromNodeId": 8996657744,
+        "toNodeId": 8996608137
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8034231, 62.0392372],
+          [23.8033482, 62.0391893],
+          [23.8028503, 62.0390197],
+          [23.8027358, 62.0389639],
+          [23.8026843, 62.0389198]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700196566,
+        "sourceUrl": "https://www.openstreetmap.org/way/700196566",
+        "fromNodeId": 8996608150,
+        "toNodeId": 8996608090
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8005235, 62.0375399],
+          [23.800427, 62.0374428],
+          [23.8004119, 62.0373972],
+          [23.800415, 62.0373614],
+          [23.8004474, 62.0373143],
+          [23.8006178, 62.0371743],
+          [23.8007148, 62.0370814],
+          [23.8007655, 62.0370095],
+          [23.8007815, 62.0369372],
+          [23.8007747, 62.0363993],
+          [23.800767, 62.036347],
+          [23.8007316, 62.0363042],
+          [23.8006581, 62.0362642],
+          [23.8005335, 62.036221],
+          [23.8001108, 62.036142],
+          [23.7997922, 62.0360736],
+          [23.7997383, 62.0360483],
+          [23.7996781, 62.0360057],
+          [23.7996619, 62.035981],
+          [23.7996605, 62.0359204],
+          [23.7996924, 62.0358618],
+          [23.7997761, 62.0357834],
+          [23.799859, 62.035723],
+          [23.7999697, 62.0356773],
+          [23.8000854, 62.0356441],
+          [23.8002289, 62.0356195],
+          [23.8003757, 62.035595],
+          [23.8005962, 62.0355432],
+          [23.8007064, 62.0355037],
+          [23.8009714, 62.0353892],
+          [23.8010765, 62.0353478],
+          [23.8011968, 62.0353089],
+          [23.8014679, 62.035238],
+          [23.8016335, 62.0351793],
+          [23.8018584, 62.0350573],
+          [23.801913, 62.0350144],
+          [23.8019454, 62.0349721],
+          [23.801983, 62.0348888],
+          [23.8020127, 62.0348139],
+          [23.8020633, 62.034749]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700208913,
+        "sourceUrl": "https://www.openstreetmap.org/way/700208913",
+        "fromNodeId": 2008735034,
+        "toNodeId": 2008735006
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9222786, 62.0154276],
+          [23.9231847, 62.0147191]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700208914,
+        "sourceUrl": "https://www.openstreetmap.org/way/700208914",
+        "fromNodeId": 2008735068,
+        "toNodeId": 2008735034
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9221864, 62.0161625],
+          [23.9222786, 62.0154276]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700212283,
+        "sourceUrl": "https://www.openstreetmap.org/way/700212283",
+        "fromNodeId": 2008735032,
+        "toNodeId": 2008735068
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9174936, 62.0203608],
+          [23.9179442, 62.0200286],
+          [23.9185664, 62.0197971],
+          [23.9189956, 62.0197266],
+          [23.919296, 62.019485],
+          [23.9202831, 62.0181661],
+          [23.9203689, 62.0178641],
+          [23.9204976, 62.0177433],
+          [23.9208624, 62.0175218],
+          [23.9214418, 62.0172701],
+          [23.9217422, 62.0169882],
+          [23.9221864, 62.0161625]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700212284,
+        "sourceUrl": "https://www.openstreetmap.org/way/700212284",
+        "fromNodeId": 6575479343,
+        "toNodeId": 2008735032
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9170024, 62.021778],
+          [23.9174936, 62.0203608]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700212285,
+        "sourceUrl": "https://www.openstreetmap.org/way/700212285",
+        "fromNodeId": 2008735005,
+        "toNodeId": 2008735011
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9041254, 62.0320464],
+          [23.9050052, 62.0314326],
+          [23.9067433, 62.0307684],
+          [23.9075801, 62.030557],
+          [23.9079449, 62.0302954],
+          [23.9085672, 62.0300337],
+          [23.9091894, 62.0298324],
+          [23.9097688, 62.0295808],
+          [23.9101121, 62.0292085],
+          [23.9104125, 62.0286952],
+          [23.9105842, 62.0283127],
+          [23.9104222, 62.0278161],
+          [23.9105413, 62.027417],
+          [23.9109061, 62.0270949],
+          [23.9118287, 62.0267225],
+          [23.9137599, 62.0259576],
+          [23.9152834, 62.0247497],
+          [23.9155195, 62.0240049],
+          [23.9157984, 62.0233909],
+          [23.9166353, 62.0228372]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700212286,
+        "sourceUrl": "https://www.openstreetmap.org/way/700212286",
+        "fromNodeId": 2008735011,
+        "toNodeId": 6575479343
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9166353, 62.0228372],
+          [23.9170024, 62.021778]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 700887928,
+        "sourceUrl": "https://www.openstreetmap.org/way/700887928",
+        "fromNodeId": 470011704,
+        "toNodeId": 14378510648
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8677896, 62.0402999],
+          [23.8687374, 62.0400736],
+          [23.8688885, 62.03992],
+          [23.8695016, 62.0397861],
+          [23.8697871, 62.039794],
+          [23.8703414, 62.0396326],
+          [23.8705262, 62.0395459],
+          [23.8707949, 62.0395144],
+          [23.8710049, 62.0395617],
+          [23.871408, 62.0395538],
+          [23.8716851, 62.0395459],
+          [23.8718027, 62.0394239],
+          [23.8721134, 62.0393491],
+          [23.8723737, 62.0392742],
+          [23.8725837, 62.0392034],
+          [23.8728356, 62.0390419],
+          [23.873138, 62.0391128],
+          [23.8739778, 62.0389041],
+          [23.8743977, 62.038912],
+          [23.8751703, 62.0390419],
+          [23.8760941, 62.039097],
+          [23.8767659, 62.0392703],
+          [23.8771271, 62.0393746]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 799542903,
+        "sourceUrl": "https://www.openstreetmap.org/way/799542903",
+        "fromNodeId": 7477670745,
+        "toNodeId": 2008735034
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9221543, 62.0140559],
+          [23.9217994, 62.0144723],
+          [23.9218078, 62.0146323],
+          [23.9218181, 62.0148273],
+          [23.9219955, 62.0152042],
+          [23.9222786, 62.0154276]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 965551345,
+        "sourceUrl": "https://www.openstreetmap.org/way/965551345",
+        "fromNodeId": 8932320773,
+        "toNodeId": 8996608062
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.803773, 62.0311416],
+          [23.8038673, 62.0312356],
+          [23.8039293, 62.0313179],
+          [23.8039995, 62.0314313]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046270,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046270",
+        "fromNodeId": 8996608025,
+        "toNodeId": 12609898026
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8032442, 62.0294773],
+          [23.8030332, 62.0293666]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046275,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046275",
+        "fromNodeId": 1724436257,
+        "toNodeId": 8996608055
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8035507, 62.0308544],
+          [23.8038904, 62.0308595]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046276,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046276",
+        "fromNodeId": 8996608063,
+        "toNodeId": 8996608064
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040111, 62.0314664],
+          [23.8040488, 62.0315572],
+          [23.8040573, 62.0316114],
+          [23.8040508, 62.0316391]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046277,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046277",
+        "fromNodeId": 8996608062,
+        "toNodeId": 8996608063
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8039995, 62.0314313],
+          [23.8040111, 62.0314664]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046278,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046278",
+        "fromNodeId": 8996608065,
+        "toNodeId": 1724436259
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040376, 62.0316645],
+          [23.8039875, 62.0317085]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046279,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046279",
+        "fromNodeId": 8996608064,
+        "toNodeId": 8996608065
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8040508, 62.0316391],
+          [23.8040376, 62.0316645]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046280,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046280",
+        "fromNodeId": 8996608084,
+        "toNodeId": 1724436259
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8021272, 62.0339531],
+          [23.8019058, 62.0338311],
+          [23.8018053, 62.0337668],
+          [23.8017324, 62.033685],
+          [23.8016452, 62.0335472],
+          [23.801558, 62.0333945],
+          [23.8015312, 62.0333039],
+          [23.8015381, 62.0332288],
+          [23.8015701, 62.0331655],
+          [23.8016762, 62.0330638],
+          [23.8017806, 62.0330134],
+          [23.8019841, 62.0329439],
+          [23.8021031, 62.0328889],
+          [23.8022132, 62.032832],
+          [23.8023549, 62.0327505],
+          [23.8024844, 62.0326982],
+          [23.8026778, 62.0326417],
+          [23.8027937, 62.0326005],
+          [23.8029467, 62.0325129],
+          [23.8030413, 62.0324387],
+          [23.8031197, 62.0323452],
+          [23.8031994, 62.032215],
+          [23.80324, 62.0321701],
+          [23.8033509, 62.0321009],
+          [23.8036475, 62.0319498],
+          [23.8038297, 62.0318368],
+          [23.8039875, 62.0317085]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046281,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046281",
+        "fromNodeId": 8996608086,
+        "toNodeId": 8996608084
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8023336, 62.0340655],
+          [23.8021272, 62.0339531]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046282,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046282",
+        "fromNodeId": 8996608089,
+        "toNodeId": 8996608086
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8021696, 62.0346479],
+          [23.8023502, 62.0345129],
+          [23.8024195, 62.0344394],
+          [23.8024409, 62.0343681],
+          [23.8024485, 62.0342649],
+          [23.8024311, 62.0341906],
+          [23.8023996, 62.0341288],
+          [23.8023336, 62.0340655]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046283,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046283",
+        "fromNodeId": 8996608090,
+        "toNodeId": 8996608089
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8020633, 62.034749],
+          [23.8021696, 62.0346479]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046284,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046284",
+        "fromNodeId": 8996608116,
+        "toNodeId": 8996608132
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8022631, 62.0383508],
+          [23.8021763, 62.0383071],
+          [23.8020608, 62.0382677],
+          [23.8019587, 62.0382505],
+          [23.8016952, 62.0382162],
+          [23.8014713, 62.0381767],
+          [23.8012031, 62.0381048],
+          [23.8007708, 62.0379632],
+          [23.800711, 62.0379369]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046285,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046285",
+        "fromNodeId": 8996608132,
+        "toNodeId": 8996608131
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.800711, 62.0379369],
+          [23.800686, 62.0379209],
+          [23.8006639, 62.0378986]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046286,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046286",
+        "fromNodeId": 1724436301,
+        "toNodeId": 8996608134
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8026608, 62.0388385],
+          [23.8027256, 62.038748],
+          [23.8027575, 62.0387027],
+          [23.8027702, 62.0386574],
+          [23.802763, 62.0386304],
+          [23.8027324, 62.0386034],
+          [23.8026641, 62.0385709],
+          [23.8025555, 62.0385356],
+          [23.8024858, 62.0385004]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046287,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046287",
+        "fromNodeId": 8996608134,
+        "toNodeId": 8996608135
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8024858, 62.0385004],
+          [23.8023649, 62.0384154]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046288,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046288",
+        "fromNodeId": 8996608135,
+        "toNodeId": 8996608116
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8023649, 62.0384154],
+          [23.8022631, 62.0383508]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046289,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046289",
+        "fromNodeId": 8996608137,
+        "toNodeId": 1724436301
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8026843, 62.0389198],
+          [23.8026608, 62.0388385]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046290,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046290",
+        "fromNodeId": 8996608131,
+        "toNodeId": 8996608151
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8006639, 62.0378986],
+          [23.8006481, 62.0378714],
+          [23.8006351, 62.03783],
+          [23.8006125, 62.0377537],
+          [23.8005919, 62.0376386],
+          [23.8005744, 62.0376004]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972046291,
+        "sourceUrl": "https://www.openstreetmap.org/way/972046291",
+        "fromNodeId": 8996608151,
+        "toNodeId": 8996608150
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8005744, 62.0376004],
+          [23.8005235, 62.0375399]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052118,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052118",
+        "fromNodeId": 6575349377,
+        "toNodeId": 8996657745
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8035504, 62.0396309],
+          [23.8034924, 62.0393787],
+          [23.8034757, 62.0393197],
+          [23.8034578, 62.039282]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052119,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052119",
+        "fromNodeId": 8996657745,
+        "toNodeId": 8996657744
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8034578, 62.039282],
+          [23.8034231, 62.0392372]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052120,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052120",
+        "fromNodeId": 8996657772,
+        "toNodeId": 1724436380
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8043834, 62.042571],
+          [23.8043071, 62.0425468],
+          [23.8042729, 62.0425327]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052121,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052121",
+        "fromNodeId": 1724436385,
+        "toNodeId": 8996657796
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8059078, 62.0428994],
+          [23.805782, 62.0428777],
+          [23.8054501, 62.0428412]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052122,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052122",
+        "fromNodeId": 8996657796,
+        "toNodeId": 6575325905
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8054501, 62.0428412],
+          [23.805336, 62.0428104],
+          [23.8052076, 62.0427666]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052123,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052123",
+        "fromNodeId": 8996657810,
+        "toNodeId": 1724436385
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.811364, 62.0440104],
+          [23.811295, 62.0439298],
+          [23.8110153, 62.0436692],
+          [23.8108816, 62.0435635],
+          [23.8106961, 62.0434696],
+          [23.8104965, 62.0434039],
+          [23.8103006, 62.0433564],
+          [23.8100664, 62.0433141],
+          [23.8098007, 62.0432808],
+          [23.8096613, 62.0432736],
+          [23.8095492, 62.0432717],
+          [23.8093955, 62.043278],
+          [23.8092866, 62.0432781],
+          [23.80899, 62.043263],
+          [23.8086855, 62.0432474],
+          [23.8084191, 62.0432298],
+          [23.8083164, 62.0432157],
+          [23.8082486, 62.043196],
+          [23.8078042, 62.0429988],
+          [23.8077199, 62.0429543],
+          [23.8075976, 62.0428866],
+          [23.8074414, 62.0428216],
+          [23.8073454, 62.0428051],
+          [23.8072537, 62.0428002],
+          [23.8070959, 62.042803],
+          [23.8069408, 62.042814],
+          [23.8065523, 62.0428641],
+          [23.8062086, 62.0429034],
+          [23.8060903, 62.0429102],
+          [23.8059938, 62.0429096],
+          [23.8059078, 62.0428994]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052124,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052124",
+        "fromNodeId": 8996657811,
+        "toNodeId": 8996657810
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8116821, 62.0442805],
+          [23.811364, 62.0440104]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052125,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052125",
+        "fromNodeId": 8996666717,
+        "toNodeId": 8996657811
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8118397, 62.04439],
+          [23.8117939, 62.0443668],
+          [23.8116821, 62.0442805]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052131,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052131",
+        "fromNodeId": 2992922246,
+        "toNodeId": 8996666838
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8335917, 62.0426572],
+          [23.8335326, 62.0426254],
+          [23.8334941, 62.0425891],
+          [23.8334264, 62.0425628],
+          [23.8333716, 62.0424929],
+          [23.8333547, 62.0424559]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 972052132,
+        "sourceUrl": "https://www.openstreetmap.org/way/972052132",
+        "fromNodeId": 10061967330,
+        "toNodeId": 2992922246
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8338223, 62.0428029],
+          [23.8337188, 62.0427375],
+          [23.8335917, 62.0426572]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 980135303,
+        "sourceUrl": "https://www.openstreetmap.org/way/980135303",
+        "fromNodeId": 2992922302,
+        "toNodeId": 9066911843
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8190813, 62.0481259],
+          [23.8196298, 62.0483595]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1033805037,
+        "sourceUrl": "https://www.openstreetmap.org/way/1033805037",
+        "fromNodeId": 1821619769,
+        "toNodeId": 2992922302
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8230083, 62.045729],
+          [23.8226885, 62.0458885],
+          [23.8225892, 62.0459552],
+          [23.8225007, 62.0460344],
+          [23.8223961, 62.0461438],
+          [23.8223183, 62.0461953],
+          [23.8221842, 62.0462789],
+          [23.8221467, 62.0463116],
+          [23.8221332, 62.0463443],
+          [23.8221386, 62.0463713],
+          [23.822152, 62.0464015],
+          [23.8221681, 62.0464311],
+          [23.8221788, 62.0464562],
+          [23.8221681, 62.0464788],
+          [23.822148, 62.0464964],
+          [23.822085, 62.0465153],
+          [23.8220447, 62.046531],
+          [23.821916, 62.0465819],
+          [23.821802, 62.0466423],
+          [23.8215485, 62.0468227],
+          [23.8213313, 62.0469384],
+          [23.8211328, 62.0470226],
+          [23.8206419, 62.0472087],
+          [23.8204622, 62.0472954],
+          [23.8202842, 62.0473918],
+          [23.8199767, 62.0475205],
+          [23.81984, 62.0475821],
+          [23.8197702, 62.0476223],
+          [23.81973, 62.0476638],
+          [23.8197246, 62.047694],
+          [23.8197058, 62.0477405],
+          [23.8196656, 62.0477757],
+          [23.8195851, 62.0478034],
+          [23.8194966, 62.0478298],
+          [23.8194054, 62.0478625],
+          [23.819325, 62.0479065],
+          [23.819223, 62.0479744],
+          [23.8190813, 62.0481259]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1095674720,
+        "sourceUrl": "https://www.openstreetmap.org/way/1095674720",
+        "fromNodeId": 2992922302,
+        "toNodeId": 14378509879
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8190813, 62.0481259],
+          [23.8189443, 62.0481983]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1095728599,
+        "sourceUrl": "https://www.openstreetmap.org/way/1095728599",
+        "fromNodeId": 10034970756,
+        "toNodeId": 10034970755
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8108816, 62.0435635],
+          [23.8105863, 62.0437674]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098910066,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098910066",
+        "fromNodeId": 10061967329,
+        "toNodeId": 14378509880
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8337188, 62.0427375],
+          [23.8339296, 62.0424785],
+          [23.8342273, 62.042188],
+          [23.8343709, 62.042046]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1293512714,
+        "sourceUrl": "https://www.openstreetmap.org/way/1293512714",
+        "fromNodeId": 12609898093,
+        "toNodeId": 354795578
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8043626, 62.027665],
+          [23.8042718, 62.0278073]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1361962948,
+        "sourceUrl": "https://www.openstreetmap.org/way/1361962948",
+        "fromNodeId": 12609898009,
+        "toNodeId": 12609898008
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8032368, 62.0300143],
+          [23.8028857, 62.0300245]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1515389952,
+        "sourceUrl": "https://www.openstreetmap.org/way/1515389952",
+        "fromNodeId": 14378510647,
+        "toNodeId": 470011683
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8584964, 62.042888],
+          [23.8586498, 62.0428564]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1515390051,
+        "sourceUrl": "https://www.openstreetmap.org/way/1515390051",
+        "fromNodeId": 470011683,
+        "toNodeId": 470011703
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8586498, 62.0428564],
+          [23.8590628, 62.0428218],
+          [23.8594239, 62.0426879],
+          [23.8598186, 62.0425029],
+          [23.8600789, 62.0424241],
+          [23.8603729, 62.0424359],
+          [23.8607508, 62.0424517],
+          [23.8613219, 62.0422903],
+          [23.8622121, 62.0421013],
+          [23.8625228, 62.041995],
+          [23.8631862, 62.0417076],
+          [23.8641184, 62.0414831],
+          [23.8646559, 62.0412705],
+          [23.8653026, 62.0409752],
+          [23.8656637, 62.040798],
+          [23.8661256, 62.0405421],
+          [23.8664195, 62.0403807],
+          [23.8669906, 62.0402626],
+          [23.8674567, 62.0402965]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1515390052,
+        "sourceUrl": "https://www.openstreetmap.org/way/1515390052",
+        "fromNodeId": 470011703,
+        "toNodeId": 470011704
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8674567, 62.0402965],
+          [23.8677896, 62.0402999]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456609,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456609",
+        "fromNodeId": 14378509865,
+        "toNodeId": 14378509872
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8124513, 62.0443964],
+          [23.8128194, 62.0448975],
+          [23.8130769, 62.0459436],
+          [23.8132057, 62.0465639],
+          [23.8135847, 62.0466108],
+          [23.8139138, 62.046869],
+          [23.8143572, 62.046822],
+          [23.8154811, 62.0472331]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456610,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456610",
+        "fromNodeId": 2992922239,
+        "toNodeId": 10061967326
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8327353, 62.0423484],
+          [23.8345972, 62.0418222]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456611,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456611",
+        "fromNodeId": 14378668532,
+        "toNodeId": 14378510628
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8389682, 62.0422051],
+          [23.8391183, 62.0421522],
+          [23.8394545, 62.0420013],
+          [23.8401447, 62.0417598],
+          [23.8403807, 62.0417749],
+          [23.8413964, 62.0413423],
+          [23.8417826, 62.0413541],
+          [23.8418506, 62.041349],
+          [23.842083, 62.0412602],
+          [23.8423763, 62.0412233],
+          [23.8428162, 62.0408242],
+          [23.8432596, 62.040779],
+          [23.8435457, 62.0408293],
+          [23.843864, 62.0407773],
+          [23.8442395, 62.040794],
+          [23.8444863, 62.0407337],
+          [23.8447795, 62.0406968],
+          [23.8455162, 62.0405912],
+          [23.8461063, 62.0406046],
+          [23.8465712, 62.0405509],
+          [23.8469575, 62.0406264],
+          [23.8473545, 62.0405258],
+          [23.8477765, 62.0405912],
+          [23.8480196, 62.0407119],
+          [23.8483808, 62.040789],
+          [23.8487242, 62.0407706],
+          [23.8487385, 62.0408259],
+          [23.8486705, 62.0409014],
+          [23.8488064, 62.0409718],
+          [23.8491354, 62.0410724],
+          [23.8497291, 62.0409433],
+          [23.8500081, 62.0411093],
+          [23.8502334, 62.0411076],
+          [23.850355, 62.0412048],
+          [23.850824, 62.041404]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456612,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456612",
+        "fromNodeId": 14378668536,
+        "toNodeId": 14378510664
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8822707, 62.0381367],
+          [23.8826855, 62.0379566],
+          [23.8828965, 62.0378778],
+          [23.8829966, 62.0377705],
+          [23.8832505, 62.0376732],
+          [23.8834043, 62.0373463],
+          [23.8835044, 62.037192],
+          [23.8837241, 62.0370681]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456613,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456613",
+        "fromNodeId": 14378510669,
+        "toNodeId": 12696208363
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9198109, 62.0140163],
+          [23.9198935, 62.0136789],
+          [23.9191783, 62.0134238],
+          [23.9185059, 62.0134842],
+          [23.9181287, 62.0130981]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456614,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456614",
+        "fromNodeId": 14378509891,
+        "toNodeId": 14378510673
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.837769, 62.0424076],
+          [23.8380776, 62.0423064],
+          [23.8383623, 62.0422796]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579456615,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579456615",
+        "fromNodeId": 14378510673,
+        "toNodeId": 14378510674
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8383623, 62.0422796],
+          [23.8384166, 62.0422863]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458873,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458873",
+        "fromNodeId": 14378535183,
+        "toNodeId": 14378535190
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.812466, 62.028627],
+          [23.8114467, 62.0286735],
+          [23.8111022, 62.0286226],
+          [23.8099413, 62.0289811],
+          [23.8095969, 62.028959],
+          [23.809611, 62.0287532],
+          [23.8089692, 62.0284588],
+          [23.8089503, 62.0283434]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460135,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460135",
+        "fromNodeId": 14378562942,
+        "toNodeId": 14378535196
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8068013, 62.0284189],
+          [23.8065532, 62.0285274],
+          [23.8058217, 62.0284632],
+          [23.8049865, 62.0285517],
+          [23.804406, 62.0285495],
+          [23.8038984, 62.0284006]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460136,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460136",
+        "fromNodeId": 14378535190,
+        "toNodeId": 14378535191
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8089503, 62.0283434],
+          [23.8077976, 62.0280651]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460137,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460137",
+        "fromNodeId": 14378535191,
+        "toNodeId": 14378562941
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8077976, 62.0280651],
+          [23.8075305, 62.0280999],
+          [23.8070075, 62.0283287]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460138,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460138",
+        "fromNodeId": 14378562941,
+        "toNodeId": 14378562942
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8070075, 62.0283287],
+          [23.8068013, 62.0284189]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470878,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470878",
+        "fromNodeId": 14378668529,
+        "toNodeId": 14378509879
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8177491, 62.0473302],
+          [23.8181195, 62.0472981],
+          [23.818267, 62.0477195],
+          [23.8186774, 62.0478882],
+          [23.8189443, 62.0481983]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470879,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470879",
+        "fromNodeId": 14378509872,
+        "toNodeId": 14378668526
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8154811, 62.0472331],
+          [23.8157374, 62.0472574]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470880,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470880",
+        "fromNodeId": 14378668526,
+        "toNodeId": 14378668527
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8157374, 62.0472574],
+          [23.8160099, 62.0472957]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470881,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470881",
+        "fromNodeId": 14378668527,
+        "toNodeId": 14378509873
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8160099, 62.0472957],
+          [23.8162554, 62.0473046]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470882,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470882",
+        "fromNodeId": 14378509873,
+        "toNodeId": 14378668528
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8162554, 62.0473046],
+          [23.8165173, 62.0471405],
+          [23.8171896, 62.0473819],
+          [23.8173383, 62.0473685]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470883,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470883",
+        "fromNodeId": 14378668528,
+        "toNodeId": 14378668529
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8173383, 62.0473685],
+          [23.8177491, 62.0473302]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470884,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470884",
+        "fromNodeId": 14378509880,
+        "toNodeId": 14378509884
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8343709, 62.042046],
+          [23.8347266, 62.0421019],
+          [23.8350163, 62.0420298],
+          [23.8351164, 62.0418889],
+          [23.8355479, 62.0418867]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470885,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470885",
+        "fromNodeId": 14378509884,
+        "toNodeId": 14378668530
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8355479, 62.0418867],
+          [23.835656, 62.0419038]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470886,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470886",
+        "fromNodeId": 14378668530,
+        "toNodeId": 14378509887
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.835656, 62.0419038],
+          [23.8360677, 62.0419694],
+          [23.8367901, 62.0420415],
+          [23.8369305, 62.0421324]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470887,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470887",
+        "fromNodeId": 14378509887,
+        "toNodeId": 14378509888
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8369305, 62.0421324],
+          [23.837053, 62.0422314]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470888,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470888",
+        "fromNodeId": 14378509888,
+        "toNodeId": 14378668531
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.837053, 62.0422314],
+          [23.8370834, 62.0422364],
+          [23.8372121, 62.0422477],
+          [23.8374556, 62.0423218]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470889,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470889",
+        "fromNodeId": 14378668531,
+        "toNodeId": 14378509891
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8374556, 62.0423218],
+          [23.837769, 62.0424076]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470890,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470890",
+        "fromNodeId": 14378510674,
+        "toNodeId": 14378668532
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8384166, 62.0422863],
+          [23.8385139, 62.0422745],
+          [23.8386999, 62.0422997],
+          [23.8389682, 62.0422051]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470891,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470891",
+        "fromNodeId": 14378510636,
+        "toNodeId": 14378510647
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8543278, 62.0430794],
+          [23.8545427, 62.0430256],
+          [23.8548181, 62.0430726],
+          [23.8550578, 62.0431246],
+          [23.8553991, 62.04304],
+          [23.8557584, 62.0428747],
+          [23.8560377, 62.0428563],
+          [23.8563238, 62.0428094],
+          [23.8567958, 62.0425696],
+          [23.8577686, 62.0424942],
+          [23.8582764, 62.0428228],
+          [23.8584964, 62.042888]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470892,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470892",
+        "fromNodeId": 14378510628,
+        "toNodeId": 14378510629
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.850824, 62.041404],
+          [23.8511336, 62.0415441]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470893,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470893",
+        "fromNodeId": 14378510629,
+        "toNodeId": 14378668533
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8511336, 62.0415441],
+          [23.8515673, 62.0421957],
+          [23.8518677, 62.0422595],
+          [23.8520859, 62.0424187],
+          [23.8523827, 62.0425931],
+          [23.8533447, 62.0428463],
+          [23.8537417, 62.0428647],
+          [23.8540109, 62.0429633]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470894,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470894",
+        "fromNodeId": 14378668533,
+        "toNodeId": 14378510636
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8540109, 62.0429633],
+          [23.8543278, 62.0430794]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470895,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470895",
+        "fromNodeId": 14378510648,
+        "toNodeId": 14378510652
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8771271, 62.0393746],
+          [23.8782688, 62.0392143],
+          [23.8790877, 62.0390432],
+          [23.879406, 62.0389644],
+          [23.8797967, 62.038776]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470896,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470896",
+        "fromNodeId": 14378510652,
+        "toNodeId": 14378668534
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8797967, 62.038776],
+          [23.879928, 62.0387473]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470897,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470897",
+        "fromNodeId": 14378668534,
+        "toNodeId": 14378510655
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.879928, 62.0387473],
+          [23.8802965, 62.0387397],
+          [23.8805361, 62.0386676],
+          [23.8810874, 62.0387261]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470898,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470898",
+        "fromNodeId": 14378510655,
+        "toNodeId": 14378668535
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8810874, 62.0387261],
+          [23.8815023, 62.0386115]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470899,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470899",
+        "fromNodeId": 14378668535,
+        "toNodeId": 14378510657
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8815023, 62.0386115],
+          [23.8816698, 62.0385653],
+          [23.882171, 62.03818]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470900,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470900",
+        "fromNodeId": 14378510657,
+        "toNodeId": 14378668536
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.882171, 62.03818],
+          [23.8822707, 62.0381367]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470901,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470901",
+        "fromNodeId": 14378510665,
+        "toNodeId": 14378510668
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9218078, 62.0146323],
+          [23.9210522, 62.0146321],
+          [23.920523, 62.0142293],
+          [23.9200123, 62.0141979]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579470902,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579470902",
+        "fromNodeId": 14378510668,
+        "toNodeId": 14378510669
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9200123, 62.0141979],
+          [23.9198109, 62.0140163]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458558,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458558",
+        "fromNodeId": 12684102028,
+        "toNodeId": 14378535605
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9181039, 62.0130689],
+          [23.9181288, 62.0129922],
+          [23.9183835, 62.0129238],
+          [23.9184883, 62.0127792],
+          [23.918741, 62.0126471],
+          [23.9187861, 62.0125613],
+          [23.9186074, 62.012516],
+          [23.9185869, 62.0124197],
+          [23.9186752, 62.012357],
+          [23.9184534, 62.0119453],
+          [23.9180899, 62.0114791],
+          [23.917854, 62.0111469],
+          [23.9179578, 62.0106464],
+          [23.9175331, 62.0103851],
+          [23.9176086, 62.0102832],
+          [23.9182598, 62.0099554],
+          [23.9181182, 62.0096764],
+          [23.9190809, 62.0087506]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 133284176,
+        "sourceUrl": "https://www.openstreetmap.org/way/133284176",
+        "fromNodeId": 7486873256,
+        "toNodeId": 13267387629
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8433463, 61.9991068],
+          [23.8435842, 61.9995273],
+          [23.8437438, 61.9997916],
+          [23.8440549, 62.0001492],
+          [23.844291, 62.0004262],
+          [23.8442159, 62.0007939],
+          [23.8440549, 62.0011213],
+          [23.8440013, 62.001358],
+          [23.8441837, 62.0015142],
+          [23.844645, 62.0015998],
+          [23.8452136, 62.0016653],
+          [23.8454068, 62.001766],
+          [23.845396, 62.0019725],
+          [23.8452458, 62.0021739],
+          [23.8453853, 62.0023956],
+          [23.8456857, 62.0026524],
+          [23.8460719, 62.0029798],
+          [23.8463509, 62.0032417],
+          [23.8466084, 62.0035187],
+          [23.8470054, 62.003836],
+          [23.847338, 62.0041986],
+          [23.8474774, 62.0044856],
+          [23.8474238, 62.0047374],
+          [23.847338, 62.0048885],
+          [23.8468659, 62.0052209],
+          [23.8464796, 62.0054173],
+          [23.8463187, 62.0056792],
+          [23.8463294, 62.0058957],
+          [23.846426, 62.0061123],
+          [23.8469624, 62.0063036],
+          [23.8472092, 62.0064899],
+          [23.8472199, 62.0066813],
+          [23.8473809, 62.0068727],
+          [23.8476276, 62.0070741],
+          [23.8476491, 62.0072856],
+          [23.8475203, 62.0075323],
+          [23.8474545, 62.0076204]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1307324207,
+        "sourceUrl": "https://www.openstreetmap.org/way/1307324207",
+        "fromNodeId": 10207178143,
+        "toNodeId": 1724435758
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.84597, 62.009111],
+          [23.8465601, 62.0088642]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1446029847,
+        "sourceUrl": "https://www.openstreetmap.org/way/1446029847",
+        "fromNodeId": 13267387628,
+        "toNodeId": 1724435758
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8474233, 62.0076621],
+          [23.8473058, 62.0078194],
+          [23.846941, 62.008187],
+          [23.8466746, 62.0083728],
+          [23.846544, 62.0084639],
+          [23.8464689, 62.0086855],
+          [23.8465601, 62.0088642]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1446029848,
+        "sourceUrl": "https://www.openstreetmap.org/way/1446029848",
+        "fromNodeId": 13267387629,
+        "toNodeId": 13267387628
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8474545, 62.0076204],
+          [23.8474233, 62.0076621]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160481171,
+        "sourceUrl": "https://www.openstreetmap.org/way/160481171",
+        "fromNodeId": 1725381133,
+        "toNodeId": 12684101937
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9206186, 62.004089],
+          [23.9198957, 62.0040973],
+          [23.9191058, 62.0040752],
+          [23.9187037, 62.0040618],
+          [23.9184608, 62.0040387],
+          [23.9182408, 62.0039984],
+          [23.9180665, 62.0039505],
+          [23.9179337, 62.0038744],
+          [23.917821, 62.0037623],
+          [23.9177339, 62.003632],
+          [23.9176065, 62.0033827],
+          [23.9174482, 62.0029924],
+          [23.9173155, 62.0027317],
+          [23.9172967, 62.0026423],
+          [23.917294, 62.0025523],
+          [23.9173168, 62.0024428],
+          [23.9174013, 62.002298],
+          [23.9176132, 62.0020631],
+          [23.9176615, 62.0019133],
+          [23.9177084, 62.0018002],
+          [23.9177446, 62.0017521],
+          [23.9177942, 62.0017181],
+          [23.917864, 62.0017037]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1553637476,
+        "sourceUrl": "https://www.openstreetmap.org/way/1553637476",
+        "fromNodeId": 14135141802,
+        "toNodeId": 12684101937
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9041779, 61.9990451],
+          [23.90483, 61.999132],
+          [23.90698, 61.9991361],
+          [23.9076585, 61.9994423],
+          [23.9079141, 61.9996202],
+          [23.9088569, 61.9998187],
+          [23.9095354, 61.9997691],
+          [23.9107074, 61.9997567],
+          [23.9114035, 61.9997856],
+          [23.9120468, 61.9997277],
+          [23.9124962, 61.9998932],
+          [23.912364, 62.0001083],
+          [23.9125314, 62.0002945],
+          [23.9124433, 62.0003979],
+          [23.9125755, 62.0005344],
+          [23.9127781, 62.0007206],
+          [23.9142056, 62.000886],
+          [23.9149458, 62.0008612],
+          [23.9151397, 62.0010432],
+          [23.9150516, 62.0013121],
+          [23.9154128, 62.0014197],
+          [23.9160561, 62.001399],
+          [23.9165672, 62.0015893],
+          [23.9172897, 62.0015768],
+          [23.9177127, 62.0015851],
+          [23.917864, 62.0017037]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160481186,
+        "sourceUrl": "https://www.openstreetmap.org/way/160481186",
+        "fromNodeId": 944496183,
+        "toNodeId": 1725381420
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8285007, 62.0248364],
+          [23.8295981, 62.0244818],
+          [23.8310932, 62.0239986],
+          [23.8325448, 62.0239698],
+          [23.8337284, 62.0239463],
+          [23.8353179, 62.0235866],
+          [23.8369492, 62.0234361],
+          [23.841492, 62.0220173],
+          [23.8422056, 62.0217944],
+          [23.8444783, 62.0215393],
+          [23.8456774, 62.0210618],
+          [23.8486472, 62.0203422],
+          [23.849651, 62.0197797],
+          [23.8504876, 62.0186414],
+          [23.8503342, 62.0183274],
+          [23.8499578, 62.0181246],
+          [23.8483125, 62.0180134],
+          [23.8467788, 62.0177256],
+          [23.8449105, 62.0168882],
+          [23.8434326, 62.0157041]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 485843554,
+        "sourceUrl": "https://www.openstreetmap.org/way/485843554",
+        "fromNodeId": 1724436219,
+        "toNodeId": 944496183
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8287753, 62.0255329],
+          [23.8286884, 62.0252277],
+          [23.8285007, 62.0248364]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098912157,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098912157",
+        "fromNodeId": 1724436219,
+        "toNodeId": 10061983238
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8287753, 62.0255329],
+          [23.8283318, 62.0255445],
+          [23.8277092, 62.0255875],
+          [23.8269532, 62.0257785]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445805386,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445805386",
+        "fromNodeId": 10061983238,
+        "toNodeId": 14378535171
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8269532, 62.0257785],
+          [23.8238945, 62.0265738],
+          [23.8207626, 62.0265686],
+          [23.8202091, 62.0266733]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458873,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458873",
+        "fromNodeId": 14378535181,
+        "toNodeId": 14378535182
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8142921, 62.0280299],
+          [23.8131927, 62.028202]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460131,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460131",
+        "fromNodeId": 14378535171,
+        "toNodeId": 14378562937
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8202091, 62.0266733],
+          [23.8191078, 62.0263665],
+          [23.8188503, 62.02639],
+          [23.817502, 62.026962],
+          [23.817409, 62.0271432],
+          [23.8172052, 62.0272556],
+          [23.8171444, 62.0273529],
+          [23.8166902, 62.0274367],
+          [23.8165108, 62.0274852]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460132,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460132",
+        "fromNodeId": 14378562937,
+        "toNodeId": 14378562938
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8165108, 62.0274852],
+          [23.816156, 62.0275804]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460133,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460133",
+        "fromNodeId": 14378562938,
+        "toNodeId": 14378562939
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.816156, 62.0275804],
+          [23.8155238, 62.0277505],
+          [23.8147263, 62.027839],
+          [23.814522, 62.0278974]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579460134,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579460134",
+        "fromNodeId": 14378562939,
+        "toNodeId": 14378535181
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.814522, 62.0278974],
+          [23.8142921, 62.0280299]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 800489400,
+        "sourceUrl": "https://www.openstreetmap.org/way/800489400",
+        "fromNodeId": 13265353837,
+        "toNodeId": 7486873276
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8573026, 61.9981658],
+          [23.8578612, 61.998157],
+          [23.8587765, 61.9980649],
+          [23.8598412, 61.9979421],
+          [23.8609153, 61.9978457]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098922195,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098922195",
+        "fromNodeId": 7486873282,
+        "toNodeId": 7486880889
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8679588, 61.9977213],
+          [23.8687044, 61.9975652],
+          [23.8697666, 61.9974846],
+          [23.8706732, 61.9974241],
+          [23.871451, 61.9973083],
+          [23.8720304, 61.9971723],
+          [23.8727599, 61.996938],
+          [23.8733286, 61.9968751]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098922196,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098922196",
+        "fromNodeId": 13265353840,
+        "toNodeId": 13265353841
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8648765, 61.997602],
+          [23.8655662, 61.9975853],
+          [23.8668323, 61.9976231],
+          [23.8671631, 61.9976519]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098922198,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098922198",
+        "fromNodeId": 7486880889,
+        "toNodeId": 7486880890
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8733286, 61.9968751],
+          [23.8740045, 61.9967668]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803019,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803019",
+        "fromNodeId": 7486873257,
+        "toNodeId": 13265353835
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.843824, 61.9991822],
+          [23.8446413, 61.9991691],
+          [23.8457145, 61.9990997],
+          [23.8472918, 61.9990464],
+          [23.8484838, 61.9989463],
+          [23.8495112, 61.9988192],
+          [23.8504359, 61.9987183],
+          [23.8510803, 61.9986175],
+          [23.8517215, 61.9983745]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803020,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803020",
+        "fromNodeId": 13265353835,
+        "toNodeId": 7486873265
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8517215, 61.9983745],
+          [23.8517482, 61.9983643]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803021,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803021",
+        "fromNodeId": 7486873265,
+        "toNodeId": 13265353836
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8517482, 61.9983643],
+          [23.8526273, 61.9983334],
+          [23.8533515, 61.9983132],
+          [23.8539469, 61.9982956],
+          [23.8549551, 61.9982444],
+          [23.8559178, 61.9981677],
+          [23.8566962, 61.9981291],
+          [23.8570206, 61.9981702],
+          [23.8572481, 61.9981666]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803022,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803022",
+        "fromNodeId": 13265353836,
+        "toNodeId": 13265353837
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8572481, 61.9981666],
+          [23.8573026, 61.9981658]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803023,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803023",
+        "fromNodeId": 13265353838,
+        "toNodeId": 7486873279
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8610129, 61.9978379],
+          [23.8621202, 61.9977492],
+          [23.8633718, 61.9976659],
+          [23.8643163, 61.9976156]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803024,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803024",
+        "fromNodeId": 7486873276,
+        "toNodeId": 13265353838
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8609153, 61.9978457],
+          [23.8610129, 61.9978379]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803025,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803025",
+        "fromNodeId": 7486873279,
+        "toNodeId": 13265353839
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8643163, 61.9976156],
+          [23.8647843, 61.9976043]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803026,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803026",
+        "fromNodeId": 13265353839,
+        "toNodeId": 13265353840
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8647843, 61.9976043],
+          [23.8648765, 61.997602]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803027,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803027",
+        "fromNodeId": 13265353842,
+        "toNodeId": 7486873282
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.86738, 61.9976708],
+          [23.8679588, 61.9977213]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803028,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803028",
+        "fromNodeId": 13265353841,
+        "toNodeId": 13265353842
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8671631, 61.9976519],
+          [23.86738, 61.9976708]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803029,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803029",
+        "fromNodeId": 7486880890,
+        "toNodeId": 7486880891
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8740045, 61.9967668],
+          [23.874734, 61.9966509]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 800489851,
+        "sourceUrl": "https://www.openstreetmap.org/way/800489851",
+        "fromNodeId": 7486883734,
+        "toNodeId": 3716634868
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8849558, 61.997867],
+          [23.8853749, 61.9980175],
+          [23.885683, 61.99822],
+          [23.886065, 61.9984051],
+          [23.8863532, 61.9984297]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098915850,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098915850",
+        "fromNodeId": 13265353850,
+        "toNodeId": 14135135695
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8948275, 61.9972585],
+          [23.8963594, 61.9973692],
+          [23.8980897, 61.9977018],
+          [23.8997564, 61.9975477]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098919928,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098919928",
+        "fromNodeId": 7486883731,
+        "toNodeId": 7486883732
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8835722, 61.9978468],
+          [23.88402, 61.9977812]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098919929,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098919929",
+        "fromNodeId": 7486880902,
+        "toNodeId": 7486883731
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8823032, 61.9980538],
+          [23.8827498, 61.9980233],
+          [23.8835722, 61.9978468]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098922197,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098922197",
+        "fromNodeId": 7486880896,
+        "toNodeId": 13265353845
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8781756, 61.9969774],
+          [23.8788164, 61.9974292],
+          [23.8792616, 61.9975526],
+          [23.8801587, 61.9977392]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803031,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803031",
+        "fromNodeId": 7486880899,
+        "toNodeId": 7486880902
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8802057, 61.997749],
+          [23.8811392, 61.997885],
+          [23.8818072, 61.9979806],
+          [23.8823032, 61.9980538]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803032,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803032",
+        "fromNodeId": 13265353845,
+        "toNodeId": 7486880899
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8801587, 61.9977392],
+          [23.8801822, 61.9977441],
+          [23.8802057, 61.997749]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803033,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803033",
+        "fromNodeId": 7486883732,
+        "toNodeId": 13265353847
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.88402, 61.9977812],
+          [23.8843026, 61.997786],
+          [23.8848172, 61.9978498]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803034,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803034",
+        "fromNodeId": 13265353847,
+        "toNodeId": 7486883734
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8848172, 61.9978498],
+          [23.8849558, 61.997867]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803035,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803035",
+        "fromNodeId": 3716634868,
+        "toNodeId": 13265353849
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8863532, 61.9984297],
+          [23.8884449, 61.9978522],
+          [23.8889203, 61.997721],
+          [23.8903101, 61.9971836],
+          [23.8909777, 61.9971261],
+          [23.8916044, 61.9972412],
+          [23.8945882, 61.9972412],
+          [23.8947832, 61.9972553]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803036,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803036",
+        "fromNodeId": 13265353849,
+        "toNodeId": 13265353850
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8947832, 61.9972553],
+          [23.8948275, 61.9972585]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1553637476,
+        "sourceUrl": "https://www.openstreetmap.org/way/1553637476",
+        "fromNodeId": 14135135695,
+        "toNodeId": 14135135700
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8997564, 61.9975477],
+          [23.900759, 61.9979571],
+          [23.900944, 61.9982798],
+          [23.9001157, 61.9989748],
+          [23.9008559, 61.9992892],
+          [23.9020102, 61.9992768]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458558,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458558",
+        "fromNodeId": 14378535606,
+        "toNodeId": 14423923261
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9187506, 62.0084539],
+          [23.9188072, 62.0076299],
+          [23.9183743, 62.0074145]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1585504133,
+        "sourceUrl": "https://www.openstreetmap.org/way/1585504133",
+        "fromNodeId": 14423923263,
+        "toNodeId": 14378535616
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9182314, 62.0071674],
+          [23.9184014, 62.0070851],
+          [23.9189865, 62.006744],
+          [23.9198548, 62.0063232],
+          [23.9205343, 62.0063054],
+          [23.9208458, 62.0061592],
+          [23.9225823, 62.0058049],
+          [23.9241113, 62.0057473],
+          [23.9260177, 62.0060485]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1585504134,
+        "sourceUrl": "https://www.openstreetmap.org/way/1585504134",
+        "fromNodeId": 14423923261,
+        "toNodeId": 14423923262
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9183743, 62.0074145],
+          [23.9181482, 62.007308],
+          [23.9181592, 62.0072374]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1585504135,
+        "sourceUrl": "https://www.openstreetmap.org/way/1585504135",
+        "fromNodeId": 14423923262,
+        "toNodeId": 14423923263
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9181592, 62.0072374],
+          [23.9182314, 62.0071674]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458873,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458873",
+        "fromNodeId": 14378535182,
+        "toNodeId": 14378535183,
+        "connection": "Hietaslammi"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8131927, 62.028202],
+          [23.812466, 62.028627]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160481186,
+        "sourceUrl": "https://www.openstreetmap.org/way/160481186",
+        "fromNodeId": 1725381420,
+        "toNodeId": 1725381395,
+        "connection": "Iso-Poikainlammi detour"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8434326, 62.0157041],
+          [23.8417455, 62.0152199],
+          [23.8404488, 62.0144545]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 822832673,
+        "sourceUrl": "https://www.openstreetmap.org/way/822832673",
+        "fromNodeId": 1725381395,
+        "toNodeId": 1724435807,
+        "connection": "Iso-Poikainlammi detour"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8404488, 62.0144545],
+          [23.8405588, 62.0142271],
+          [23.8405577, 62.0138851],
+          [23.8405727, 62.0135856],
+          [23.8406854, 62.0132311],
+          [23.8408074, 62.012984],
+          [23.8409516, 62.0128631],
+          [23.8410168, 62.0127985],
+          [23.8410572, 62.0127547],
+          [23.8410661, 62.0127154],
+          [23.8411339, 62.0126393],
+          [23.841155, 62.0124525],
+          [23.8411367, 62.0123636]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1307324207,
+        "sourceUrl": "https://www.openstreetmap.org/way/1307324207",
+        "fromNodeId": 1724435807,
+        "toNodeId": 10207178143,
+        "connection": "Iso-Poikainlammi detour"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8411367, 62.0123636],
+          [23.842231, 62.0119055],
+          [23.8428587, 62.0115329],
+          [23.8434488, 62.0110369],
+          [23.8439369, 62.0104554],
+          [23.8444412, 62.0099796],
+          [23.8448971, 62.0096976],
+          [23.84597, 62.009111]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803019,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803019",
+        "fromNodeId": 7486873256,
+        "toNodeId": 7486873257,
+        "connection": "Southwest path"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8433463, 61.9991068],
+          [23.843824, 61.9991822]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803029,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803029",
+        "fromNodeId": 7486880891,
+        "toNodeId": 13265353843,
+        "connection": "Southern bridge"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.874734, 61.9966509],
+          [23.8752383, 61.9965527],
+          [23.8758016, 61.9964318],
+          [23.8768583, 61.9964821],
+          [23.8769952, 61.996511]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1445803030,
+        "sourceUrl": "https://www.openstreetmap.org/way/1445803030",
+        "fromNodeId": 13265353843,
+        "toNodeId": 13265353844,
+        "connection": "Southern bridge"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8769952, 61.996511],
+          [23.8770461, 61.9965218]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1098922197,
+        "sourceUrl": "https://www.openstreetmap.org/way/1098922197",
+        "fromNodeId": 13265353844,
+        "toNodeId": 7486880896,
+        "connection": "Southern bridge"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.8770461, 61.9965218],
+          [23.8775611, 61.9966307],
+          [23.8781756, 61.9969774]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1553637476,
+        "sourceUrl": "https://www.openstreetmap.org/way/1553637476",
+        "fromNodeId": 14135135700,
+        "toNodeId": 14135141802,
+        "connection": "Southern trail"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9020102, 61.9992768],
+          [23.9030236, 61.9992023],
+          [23.9041779, 61.9990451]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1585504133,
+        "sourceUrl": "https://www.openstreetmap.org/way/1585504133",
+        "fromNodeId": 14378535616,
+        "toNodeId": 14378535617,
+        "connection": "Löyttyjärvi southern connection"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9260177, 62.0060485],
+          [23.9263197, 62.0058492]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458559,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458559",
+        "fromNodeId": 14378535617,
+        "toNodeId": 14378535622,
+        "connection": "Löyttyjärvi southern connection"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9263197, 62.0058492],
+          [23.9262726, 62.005415],
+          [23.9255175, 62.0050695],
+          [23.92598, 62.0045511],
+          [23.9266595, 62.0042809],
+          [23.927439, 62.0035619]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 160481171,
+        "sourceUrl": "https://www.openstreetmap.org/way/160481171",
+        "fromNodeId": 14378535622,
+        "toNodeId": 1725381133,
+        "connection": "Löyttyjärvi southern connection"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.927439, 62.0035619],
+          [23.9264444, 62.0034935],
+          [23.925987, 62.0034696],
+          [23.9256732, 62.0034639],
+          [23.9254372, 62.0034733],
+          [23.9252307, 62.0034985],
+          [23.9247251, 62.0036131],
+          [23.9239781, 62.0037925],
+          [23.9236039, 62.0038404],
+          [23.9231989, 62.0038813],
+          [23.9224988, 62.0039467],
+          [23.9217813, 62.0040097],
+          [23.9206186, 62.004089]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "osmWayId": 1579458558,
+        "sourceUrl": "https://www.openstreetmap.org/way/1579458558",
+        "fromNodeId": 14378535605,
+        "toNodeId": 14378535606,
+        "connection": "Löyttyjärvi approach"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9190809, 62.0087506],
+          [23.9187506, 62.0084539]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "tuskien-taival",
+        "parentSlug": "helvetinjarven-kansallispuisto",
+        "fromNodeId": 12696208363,
+        "toNodeId": 12684102028,
+        "connection": "Approximate Haukkamaantie junction across a 3.5 m break between mapped OSM endpoints"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [23.9181287, 62.0130981],
+          [23.9181039, 62.0130689]
         ]
       }
     }

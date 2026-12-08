@@ -1380,6 +1380,43 @@ describe('manual catalog imports', () => {
     }
   });
 
+  it('publishes the five new Helvetinjärvi visitor areas through the national park', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'helvetinjarven-kansallispuisto';
+    const expectedAreas = [
+      ['haukanhieta', 'Haukanhieta'],
+      ['heinalahti', 'Heinälahti'],
+      ['loyttyjarvi', 'Löyttyjärvi'],
+      ['iso-poikainlammi', 'Iso-Poikainlammi'],
+      ['luomalahti', 'Luomalahti']
+    ] as const;
+    await importPublishedParkFixtures({
+      database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: [createLipasPark({ 'lipas-id': 606253, name: 'Helvetinjärven kansallispuisto' })]
+      })
+    });
+    await importSpecialParks({
+      database,
+      includeSlugs: expectedAreas.map(([slug]) => slug)
+    });
+
+    const parent = await findParkForAreaLinks(database, parentSlug);
+    const areas = await listPublicParkAreas(database, parent!.id);
+    for (const [slug, name] of expectedAreas) {
+      expect(areas.find((area) => area.slug === slug)).toMatchObject({
+        name,
+        boundaryGeoJson: {
+          features: [
+            expect.objectContaining({ geometry: expect.objectContaining({ type: 'Polygon' }) })
+          ]
+        }
+      });
+      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+    }
+  });
+
   it('seeds visitor guidance on import and preserves existing guidance on reimport', async () => {
     const { database } = testDatabase;
     await importSpecialParkParents(true);

@@ -744,6 +744,56 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     locationLabel: 'Knutersintie 667',
     postalCode: '00890',
     postalOffice: 'Helsinki'
+  },
+  {
+    name: 'Haukanhieta',
+    slug: 'haukanhieta',
+    initialParentSlug: 'helvetinjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/haukanhieta-telttailualue-telttailupaikka-59038',
+    syntheticLipasId: 9002689,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Retkeilyalue'
+  },
+  {
+    name: 'Heinälahti',
+    slug: 'heinalahti',
+    initialParentSlug: 'helvetinjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/heinalahti-tulentekopaikka-tulentekopaikka-9423',
+    syntheticLipasId: 9002690,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Telttailualue'
+  },
+  {
+    name: 'Löyttyjärvi',
+    slug: 'loyttyjarvi',
+    initialParentSlug: 'helvetinjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/loyttyjarvi-laavu-laavu-211826',
+    syntheticLipasId: 9002691,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Iso-Poikainlammi',
+    slug: 'iso-poikainlammi',
+    initialParentSlug: 'helvetinjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/iso-poikainlammi-laavu-laavu-202966',
+    syntheticLipasId: 9002692,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Luomalahti',
+    slug: 'luomalahti',
+    initialParentSlug: 'helvetinjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/kohteet/helvetinjarven-kansallispuisto/palvelu/luomanlahti-keittokatos-keittokatos-9393',
+    syntheticLipasId: 9002693,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi'
   }
 ];
 
