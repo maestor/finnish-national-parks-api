@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kokko",
+    "initial_parent_slug": "perameren-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kokko-kohdekokonaisuus-f7d7670d-a1f8-4c47-b12e-4182f777b29f",
+    "scope": "Kokko visitor grounds on Selkä-Sarvi, including the rental and wilderness huts, sauna and information board.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 9 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kokko-kohdekokonaisuus-f7d7670d-a1f8-4c47-b12e-4182f777b29f",
+        "coordinates": [24.19938065037, 65.606583660766]
+      },
+      {
+        "name": "Vuokratupa",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kokko-vuokratupa-vuokratupa-4215",
+        "coordinates": [24.199380654704, 65.606583660846]
+      },
+      {
+        "name": "Autiotupa",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalla-autiotupa-autiotupa-4214",
+        "coordinates": [24.198846689269, 65.606648089193]
+      },
+      {
+        "name": "Varaussauna",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kokon-sauna-varaussauna-5647",
+        "coordinates": [24.199855809417, 65.606648668155]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/poytapenkki-levahdyspaikka-68830",
+        "coordinates": [24.199384315481, 65.606536545625]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/selka-sarven-info-opastustaulu-186375",
+        "coordinates": [24.19911421654, 65.606467430988]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/1544220052",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1544220111",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1544220112",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/3581076932",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/3581076957",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 1901.82 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.19911056, 65.60638671],
+            [24.19902402, 65.60639583],
+            [24.19895635, 65.60641992],
+            [24.19883213, 65.60649049],
+            [24.19881807, 65.60649974],
+            [24.19867476, 65.60660983],
+            [24.19865146, 65.60664935],
+            [24.19867774, 65.60668856],
+            [24.19874694, 65.60671749],
+            [24.19884146, 65.60672879],
+            [24.19981818, 65.6067396],
+            [24.1998319, 65.60673956],
+            [24.1999429, 65.60673756],
+            [24.20003816, 65.60672529],
+            [24.20010632, 65.60669517],
+            [24.2001296, 65.60665506],
+            [24.200128, 65.60662606],
+            [24.20009661, 65.60658396],
+            [24.20001645, 65.60655495],
+            [24.19919786, 65.60639448],
+            [24.19911056, 65.60638671]
+          ]
+        ]
+      }
+    }
+  ]
+}

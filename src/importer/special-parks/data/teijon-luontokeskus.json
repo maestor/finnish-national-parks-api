@@ -1,0 +1,325 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Luontokeskus",
+    "initial_parent_slug": "teijon-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskus-kohdekokonaisuus-1e9879bb-d886-404a-accd-2ba3c185e41e",
+    "scope": "Teijo visitor centre grounds transferred from the earlier Matildanjärvi outline. Includes both parking areas, the campsite, kitchen shelter, toilets and nearby fire site.",
+    "geometry_processing": "Removed the full restored lake outline from the previously reviewed composite. Retained the existing visitor footprints and shore-side facilities.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskus-kohdekokonaisuus-1e9879bb-d886-404a-accd-2ba3c185e41e",
+        "coordinates": [22.93617172429, 60.210139989488]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/luontotalon-inva-pysakointi-pysakointi-233301",
+        "coordinates": [22.936078289752, 60.20941136471]
+      },
+      {
+        "name": "Luontokeskus",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskus-luontokeskus-14135",
+        "coordinates": [22.936168399661, 60.210166822833]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-keittokatos-keittokatos-55401",
+        "coordinates": [22.936154756251, 60.209859336621]
+      },
+      {
+        "name": "Telttailupaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildajarvi-telttailualue-telttailupaikka-233302",
+        "coordinates": [22.9356856834, 60.209919076956]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskuksen-puuvaja-puuvaja-55400",
+        "coordinates": [22.936034615439, 60.209954504534]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskuksen-poytapenkit-3-kpl-levahdyspaikka-208082",
+        "coordinates": [22.936199419979168, 60.210059536462495]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskuksen-poytapenkkiyhdistelma-levahdyspaikka-55402",
+        "coordinates": [22.936017450778, 60.209793274603]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskuksen-poyta-ja-penkit-3-kpl-levahdyspaikka-208083",
+        "coordinates": [22.93621008488567, 60.21001313818067]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskuksen-esteeton-poytapenkki-levahdyspaikka-208086",
+        "coordinates": [22.936240465326, 60.210037990323]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-luontokeskuksen-infotaulu-opastustaulu-55414",
+        "coordinates": [22.936290575617, 60.209738504586]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointialue-pysakointi-55419",
+        "coordinates": [22.938200768342, 60.209522148249]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointipaikan-kuivakaymala-kaymala-208108",
+        "coordinates": [22.938355790571, 60.209862627567]
+      },
+      {
+        "name": "Jätehuolto",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointialueen-septitankin-huuhteluvesi-jatehuolto-208112",
+        "coordinates": [22.939122563361, 60.209216483262]
+      },
+      {
+        "name": "Jätehuolto",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointialueen-tuhkan-tyhjennyspiste-jatehuolto-208111",
+        "coordinates": [22.939119336184, 60.209242550039]
+      },
+      {
+        "name": "Jätehuolto",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointialueen-septitankkien-tyhjennyspiste-jatehuolto-208110",
+        "coordinates": [22.939053258302, 60.209235766202]
+      },
+      {
+        "name": "Jätehuolto",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointialueen-syvakeraajat-jatehuolto-208109",
+        "coordinates": [22.938976307533167, 60.20924716053722]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-pysakointialueen-infotaulu-opastustaulu-55411",
+        "coordinates": [22.937797124758, 60.209894845561]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/matildanjarven-saunan-opastustaulu-opastustaulu-215584",
+        "coordinates": [22.936927632859, 60.211244020632]
+      },
+      {
+        "name": "Varaustulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-kalamajojen-tulentekopaikka-varaustulentekopaikka-208044",
+        "coordinates": [22.934441809926, 60.210573521889]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-kalamajojen-puuliiteri-puuvaja-207611",
+        "coordinates": [22.93449392333, 60.210664749173]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/teijon-kalamajojen-poytapenkit-levahdyspaikka-208043",
+        "coordinates": [22.934399749773, 60.210583318695]
+      }
+    ],
+    "osm_sources": {
+      "urls": [
+        "https://www.openstreetmap.org/way/675679756",
+        "https://www.openstreetmap.org/way/521858687",
+        "https://www.openstreetmap.org/way/521858688",
+        "https://www.openstreetmap.org/way/521858689",
+        "https://www.openstreetmap.org/way/35408565",
+        "https://www.openstreetmap.org/way/1058537389",
+        "https://www.openstreetmap.org/way/1093761246"
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.29172",
+        "source_name": "Matildajärvi",
+        "jarvitunnus": "82.020.1.001",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D29172"
+      }
+    ],
+    "reference_urls": [
+      "https://www.luontoon.fi/fi/palvelut/matildanjarven-venelaituri-vene-tai-kanoottilaituri-55963"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 54296.77 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [22.9393713, 60.20925027],
+            [22.93937452, 60.20922421],
+            [22.9393511, 60.20916313],
+            [22.93927169, 60.20911512],
+            [22.93915573, 60.20909195],
+            [22.93845867, 60.20904596],
+            [22.93827344, 60.20907022],
+            [22.93657091, 60.20970961],
+            [22.93656512, 60.20969438],
+            [22.93635283, 60.20936724],
+            [22.93626932, 60.20930377],
+            [22.93613246, 60.20927034],
+            [22.93598048, 60.20927629],
+            [22.93585581, 60.20931996],
+            [22.93399232, 60.21044319],
+            [22.93392686, 60.21052556],
+            [22.93391876, 60.21058946],
+            [22.93392406, 60.21062731],
+            [22.93414945, 60.21117501],
+            [22.93419068, 60.21116794],
+            [22.93425045, 60.2111623],
+            [22.93428349, 60.21115997],
+            [22.93429832, 60.21115893],
+            [22.93441775, 60.21115066],
+            [22.93456123, 60.21114172],
+            [22.93464254, 60.21114047],
+            [22.93468305, 60.21113934],
+            [22.93473492, 60.21113404],
+            [22.93478289, 60.21112406],
+            [22.93481794, 60.21111769],
+            [22.9348656, 60.21111306],
+            [22.93491488, 60.21111494],
+            [22.93505842, 60.21111666],
+            [22.9351008, 60.21111315],
+            [22.93515727, 60.21110501],
+            [22.93525041, 60.21108253],
+            [22.9352951, 60.21107255],
+            [22.93534484, 60.21107133],
+            [22.93539292, 60.21106907],
+            [22.93550525, 60.21105548],
+            [22.93554341, 60.21104965],
+            [22.93558457, 60.21104209],
+            [22.93563637, 60.2110273],
+            [22.93573326, 60.21100246],
+            [22.93576479, 60.21099333],
+            [22.93580517, 60.21098032],
+            [22.93585253, 60.21096979],
+            [22.93589049, 60.21096552],
+            [22.93594581, 60.21096814],
+            [22.93600105, 60.21097397],
+            [22.93604881, 60.21097199],
+            [22.93610436, 60.21096077],
+            [22.93618389, 60.21093906],
+            [22.93621999, 60.210927],
+            [22.9362527, 60.21091773],
+            [22.93627826, 60.2109165],
+            [22.93630976, 60.21092363],
+            [22.93633841, 60.2109364],
+            [22.93635391, 60.21094628],
+            [22.93637546, 60.21096078],
+            [22.93638656, 60.21097018],
+            [22.93639442, 60.21097627],
+            [22.93641098, 60.21098587],
+            [22.93647414, 60.21101201],
+            [22.93649989, 60.21102212],
+            [22.93652317, 60.21103406],
+            [22.93654465, 60.21104844],
+            [22.93655303, 60.21105918],
+            [22.93654358, 60.21107322],
+            [22.9365276, 60.21108866],
+            [22.93651173, 60.21110058],
+            [22.93645189, 60.21113273],
+            [22.93639528, 60.21116341],
+            [22.93636607, 60.21117938],
+            [22.93633936, 60.21119227],
+            [22.93625156, 60.21122076],
+            [22.93620357, 60.21123523],
+            [22.93618563, 60.21124229],
+            [22.93616762, 60.2112502],
+            [22.93615814, 60.21125751],
+            [22.93614422, 60.21127813],
+            [22.93613428, 60.21129382],
+            [22.93612611, 60.2113108],
+            [22.93612982, 60.21133245],
+            [22.93613622, 60.21135202],
+            [22.93613573, 60.21136835],
+            [22.93610682, 60.21140842],
+            [22.93609723, 60.21142247],
+            [22.93608572, 60.21144417],
+            [22.93606938, 60.21147477],
+            [22.93606702, 60.21148301],
+            [22.93606445, 60.21151046],
+            [22.93606216, 60.21155695],
+            [22.93605921, 60.21156852],
+            [22.93605525, 60.21158622],
+            [22.9360538, 60.21160373],
+            [22.93605762, 60.21161935],
+            [22.93606533, 60.21163354],
+            [22.93608038, 60.21164231],
+            [22.93609521, 60.21164758],
+            [22.93612179, 60.21165741],
+            [22.93614632, 60.21166943],
+            [22.93616179, 60.21168025],
+            [22.93617625, 60.21169446],
+            [22.93619361, 60.21171048],
+            [22.93620413, 60.21172989],
+            [22.9362081, 60.21174101],
+            [22.93621427, 60.21175259],
+            [22.93622144, 60.21176059],
+            [22.93623617, 60.21176644],
+            [22.93626314, 60.2117731],
+            [22.93628504, 60.21177636],
+            [22.93636866, 60.21177868],
+            [22.93643446, 60.21178233],
+            [22.93654937, 60.21178733],
+            [22.93655129, 60.21178733],
+            [22.93658224, 60.21178633],
+            [22.93663063, 60.21178084],
+            [22.93667729, 60.21176935],
+            [22.93675652, 60.21174838],
+            [22.93680654, 60.21174173],
+            [22.93684979, 60.21173953],
+            [22.93694483, 60.21174149],
+            [22.93698036, 60.21174159],
+            [22.93702276, 60.21174219],
+            [22.937058, 60.21174069],
+            [22.93707564, 60.21173559],
+            [22.93712085, 60.21170798],
+            [22.93714423, 60.21169843],
+            [22.93716892, 60.21168586],
+            [22.93719344, 60.21167661],
+            [22.93722267, 60.21166789],
+            [22.9372644, 60.2116557],
+            [22.93730402, 60.21164794],
+            [22.93734625, 60.2116357],
+            [22.93737688, 60.21162542],
+            [22.93742969, 60.21160298],
+            [22.93744818, 60.21159697],
+            [22.937462, 60.21159288],
+            [22.93749579, 60.21158169],
+            [22.93751808, 60.21156957],
+            [22.93754645, 60.21155363],
+            [22.93758274, 60.21154016],
+            [22.93760504, 60.21153013],
+            [22.93763156, 60.21152057],
+            [22.93765329, 60.21151737],
+            [22.93766983, 60.21151834],
+            [22.93771881, 60.21153296],
+            [22.93780025, 60.21155963],
+            [22.9378512, 60.21157447],
+            [22.93785585, 60.21157578],
+            [22.93791908, 60.21159059],
+            [22.93795828, 60.21159484],
+            [22.9380028, 60.21159613],
+            [22.93803278, 60.21159486],
+            [22.93807249, 60.21159325],
+            [22.93808689, 60.21159286],
+            [22.9393628, 60.20927575],
+            [22.9393713, 60.20925027]
+          ]
+        ]
+      }
+    }
+  ]
+}

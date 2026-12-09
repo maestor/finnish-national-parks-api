@@ -1,0 +1,76 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Virkkulan katselutasanne",
+    "initial_parent_slug": "liminganlahti",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/virkkulan-katselutasanne-liminka-500999",
+    "scope": "The mapped Virkkula birdwatching structure, including the lower viewing platform.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 4 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/virkkulan-katselutasanne-liminka-500999",
+        "coordinates": [25.310493245390255, 64.82915741952647]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/162762051",
+          "version": 6
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 239.92 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.31039911, 64.82911828],
+            [25.31036551, 64.82912108],
+            [25.31034166, 64.82912472],
+            [25.31031556, 64.82913072],
+            [25.3102948, 64.82913744],
+            [25.3102452, 64.82915944],
+            [25.31022577, 64.82917331],
+            [25.31022237, 64.82917781],
+            [25.31022116, 64.82919803],
+            [25.31024583, 64.82921533],
+            [25.31025253, 64.82921793],
+            [25.31028725, 64.82922604],
+            [25.31052465, 64.82925344],
+            [25.31052756, 64.82925375],
+            [25.31054166, 64.82925515],
+            [25.31055259, 64.82925592],
+            [25.31056699, 64.82925652],
+            [25.31061357, 64.82925275],
+            [25.310648, 64.82923888],
+            [25.3106543, 64.82923428],
+            [25.31066557, 64.82921366],
+            [25.31066357, 64.82920166],
+            [25.31065522, 64.82918844],
+            [25.31062642, 64.82916334],
+            [25.31061096, 64.82915401],
+            [25.31058616, 64.82914321],
+            [25.31057784, 64.82914003],
+            [25.31054518, 64.82912915],
+            [25.310506, 64.82912194],
+            [25.31045816, 64.82911882],
+            [25.31045065, 64.82911848],
+            [25.31042055, 64.82911768],
+            [25.31039911, 64.82911828]
+          ]
+        ]
+      }
+    }
+  ]
+}

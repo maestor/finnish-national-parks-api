@@ -1,0 +1,99 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Luontokeskus",
+    "initial_parent_slug": "liminganlahti",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/liminganlahden-luontokeskus-dce0bd49-5ad1-416f-8228-e8a21a3685aa",
+    "scope": "The nature centre grounds with the visitor parking and grill shelter.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 3 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/liminganlahden-luontokeskus-dce0bd49-5ad1-416f-8228-e8a21a3685aa",
+        "coordinates": [25.31059194138047, 64.82419775687165]
+      },
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/dfe4342c-2b79-432e-a8fe-d9af602f3a04-parking-spot",
+        "coordinates": [25.311937903345495, 64.8245193409062]
+      },
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/luontokeskuksen-nuotiopaikka-liminka-621284",
+        "coordinates": [25.311560692501402, 64.82468602515465]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/943959180",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/162761144",
+          "version": 7
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/162761140",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1443537585",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/1745888555",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 15906.08 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.31177154, 64.82377297],
+            [25.31174705, 64.82376676],
+            [25.31171865, 64.82376577],
+            [25.30938615, 64.82391117],
+            [25.30936165, 64.82391502],
+            [25.30932545, 64.82392472],
+            [25.30930159, 64.82393634],
+            [25.30928019, 64.82395634],
+            [25.3092745, 64.8239675],
+            [25.3092745, 64.8239909],
+            [25.30927642, 64.82399748],
+            [25.30977662, 64.82484238],
+            [25.30977739, 64.82484358],
+            [25.30981699, 64.82489948],
+            [25.30982868, 64.8249088],
+            [25.3098479, 64.82491548],
+            [25.3098696, 64.82492038],
+            [25.30989744, 64.82492351],
+            [25.31222334, 64.82495111],
+            [25.31223231, 64.82495094],
+            [25.31231411, 64.82494694],
+            [25.3123455, 64.82494151],
+            [25.3124219, 64.82491641],
+            [25.31243948, 64.82490743],
+            [25.31255818, 64.82480933],
+            [25.31256259, 64.82478935],
+            [25.31217839, 64.82423765],
+            [25.31217713, 64.82423603],
+            [25.31178713, 64.82378313],
+            [25.31177154, 64.82377297]
+          ]
+        ]
+      }
+    }
+  ]
+}

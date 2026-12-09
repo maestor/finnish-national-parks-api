@@ -1,0 +1,214 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Björköby",
+    "initial_parent_slug": "merenkurkun-maailmanperintoalue",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1679",
+    "scope": "Built-up Björköby village around Björkövägen and the road to Maria Church. Includes Björkö Handeln, Betania, the library, Maria Church and the Mårtes museum area.",
+    "geometry_processing": "Derived a concave outline from mapped village parcels and landmarks, with a 15 m margin. Ends south of Svedjehamn and Bodvattnetin kierros. The wider RKY heritage designation is a visitor reference.",
+    "source_name": "Björköby",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "source_url": "https://www.openstreetmap.org/node/1795809952",
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/154240904",
+          "version": 7
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/167520906",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/154240899",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/169037657",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/169038322",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220863741",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/216092476",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220044458",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220044461",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220129603",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/167307462",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/214343356",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220090803",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220090802",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220091298",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220108606",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220108605",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220108603",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220108604",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220091296",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220091299",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220091300",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220517711",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220517714",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/180174327",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/167308773",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220802023",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220802030",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220802038",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/220090800",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/219965762",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/167300905",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/1795809952",
+          "version": 24
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/12288744896",
+          "version": 2
+        }
+      ]
+    },
+    "reference_urls": [
+      "https://korsholm.fi/wp-content/uploads/2025/06/A2-Sommarkarta-2025.pdf#page=2",
+      "https://www.replotsforsamling.fi/kyrkor-och-lokaler/bjorko-kyrka"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 796958.5 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.31499653, 63.34565319],
+            [21.31663799, 63.34792678],
+            [21.32048794, 63.34910948],
+            [21.32064437, 63.34913259],
+            [21.32132567, 63.34914459],
+            [21.32151155, 63.3491196],
+            [21.32204432, 63.34876598],
+            [21.32213577, 63.34834227],
+            [21.32625666, 63.34679598],
+            [21.32794156, 63.34692777],
+            [21.33069991, 63.34741258],
+            [21.33260883, 63.34783998],
+            [21.3354733, 63.34833024],
+            [21.33627735, 63.34843971],
+            [21.33729475, 63.34841453],
+            [21.3400538, 63.34795873],
+            [21.34505224, 63.34813841],
+            [21.34522647, 63.34807406],
+            [21.34546544, 63.34784732],
+            [21.34408572, 63.34641997],
+            [21.34294772, 63.34622124],
+            [21.33812289, 63.34481321],
+            [21.33771516, 63.34466691],
+            [21.33399436, 63.34307938],
+            [21.33231948, 63.34260772],
+            [21.32849044, 63.34098604],
+            [21.32710319, 63.34076305],
+            [21.32689923, 63.34076513],
+            [21.32198171, 63.34162306],
+            [21.32055792, 63.34122964],
+            [21.31908505, 63.34087169],
+            [21.31885897, 63.34086088],
+            [21.3187561, 63.34088484],
+            [21.31864547, 63.34097408],
+            [21.3180537, 63.34343889],
+            [21.3150274, 63.34554105],
+            [21.31499653, 63.34565319]
+          ]
+        ]
+      }
+    }
+  ]
+}

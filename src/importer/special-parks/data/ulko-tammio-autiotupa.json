@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Ulko-Tammio autiotupa",
+    "initial_parent_slug": "itaisen-suomenlahden-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotupa-tupa-72d6e522-887f-473c-852e-324a93137c9c",
+    "scope": "The wilderness hut, fire site, outdoor seating and toilet.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 8 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotupa-tupa-72d6e522-887f-473c-852e-324a93137c9c",
+        "coordinates": [27.456513501303, 60.350978486922]
+      },
+      {
+        "name": "Autiotupa",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotupa-autiotupa-4931",
+        "coordinates": [27.456513501303, 60.350978486922]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotuvan-tulentekopaikka-tulentekopaikka-176191",
+        "coordinates": [27.45663227604, 60.350926211653]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotuvan-kaymala-kaymala-161611",
+        "coordinates": [27.456584677498, 60.351009800029]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotuvan-poytapenkki-levahdyspaikka-161409",
+        "coordinates": [27.456545554742, 60.350924246568]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/426457603",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/426479497",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/772289651",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/5248570459",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 812.92 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.45679995, 60.35080707],
+            [27.45670793, 60.35080292],
+            [27.45639343, 60.35084002],
+            [27.45633355, 60.35085499],
+            [27.45629367, 60.3508817],
+            [27.45628233, 60.35091445],
+            [27.45629003, 60.35097455],
+            [27.45629945, 60.35099585],
+            [27.45633035, 60.35103555],
+            [27.45638348, 60.35106889],
+            [27.45646535, 60.35108153],
+            [27.45658443, 60.35108163],
+            [27.45664637, 60.3510748],
+            [27.45669649, 60.35105552],
+            [27.45688201, 60.35094412],
+            [27.45691456, 60.35090496],
+            [27.45689692, 60.35086352],
+            [27.45686822, 60.35083792],
+            [27.45679995, 60.35080707]
+          ]
+        ]
+      }
+    }
+  ]
+}

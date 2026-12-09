@@ -1,0 +1,124 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Turasenlammit",
+    "initial_parent_slug": "leivonmaen-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/turasenlampi-penkki-levahdyspaikka-216840",
+    "scope": "The two adjacent Turasenlammit pond outlines and the bench and information stop on Luupään lenkki.",
+    "geometry_processing": "Retained the two Ranta10 lake outlines and added a local 13 m margin around the mapped viewpoint and bench.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/turasenlampi-penkki-levahdyspaikka-216840",
+        "coordinates": [26.005232100266, 61.891934248171]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/node/1801059006",
+          "version": 2
+        }
+      ]
+    },
+    "source_features": [
+      {
+        "feature_id": "Ranta10_Jarvi.52290",
+        "source_name": "Turasenlammi(e)",
+        "jarvitunnus": "14.236.1.066",
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D52290"
+      },
+      {
+        "feature_id": "Ranta10_Jarvi.52282",
+        "source_name": null,
+        "jarvitunnus": null,
+        "dataset": "Ranta10 – rantaviiva 1:10 000",
+        "attribution": "Syke ja Maanmittauslaitos",
+        "license": "CC BY 4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D52282"
+      }
+    ],
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/leivonmaki-luupaanlenkkifin.pdf#page=2"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 11120.72 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.00539102, 61.89184484],
+            [26.00527498, 61.89181932],
+            [26.00514745, 61.8918246],
+            [26.00504261, 61.89185926],
+            [26.00498853, 61.89191401],
+            [26.00498377, 61.89192677],
+            [26.00483985, 61.891904],
+            [26.0045788, 61.89198667],
+            [26.00438788, 61.89209703],
+            [26.00410873, 61.8922604],
+            [26.00380123, 61.89231788],
+            [26.00368743, 61.89240881],
+            [26.00358282, 61.89270878],
+            [26.00343983, 61.89296454],
+            [26.00361301, 61.89307978],
+            [26.00386171, 61.89315873],
+            [26.00411422, 61.89315685],
+            [26.00447051, 61.89317626],
+            [26.0047502, 61.89310276],
+            [26.0049789, 61.89299954],
+            [26.00521064, 61.89283118],
+            [26.00544894, 61.89262471],
+            [26.00561454, 61.89234335],
+            [26.00559951, 61.89215672],
+            [26.00541775, 61.89207173],
+            [26.00536808, 61.89205958],
+            [26.0054077, 61.89204649],
+            [26.00546177, 61.89199173],
+            [26.00547567, 61.89195448],
+            [26.00546448, 61.89189431],
+            [26.00539102, 61.89184484]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 2594.44 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.00272751, 61.89357835],
+            [26.00258789, 61.89371171],
+            [26.00257985, 61.89388237],
+            [26.00259583, 61.89404878],
+            [26.00283227, 61.89408492],
+            [26.00312054, 61.89403174],
+            [26.00338743, 61.89392666],
+            [26.00355711, 61.89376216],
+            [26.00351775, 61.89368762],
+            [26.00342634, 61.8936058],
+            [26.00325231, 61.89345797],
+            [26.00308157, 61.89344272],
+            [26.00295548, 61.89349085],
+            [26.00272751, 61.89357835]
+          ]
+        ]
+      }
+    }
+  ]
+}
