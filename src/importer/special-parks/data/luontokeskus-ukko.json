@@ -1,0 +1,140 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Luontokeskus Ukko",
+    "initial_parent_slug": "kolin-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/luontokeskus-ukko-kohdekokonaisuus-c2028f4d-5b73-44cc-952d-50be71fe0fc1",
+    "scope": "The Yläpiha terrace including Luontokeskus Ukko, Break Sokos Hotel Koli, their shared forecourt and the upper Kiskohissi arrival. Includes the adjacent scenic lift station.",
+    "geometry_processing": "Combined the mapped developed grounds, buildings, upper lift arrivals and their approaches into one visitor area with a 5 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/luontokeskus-ukko-kohdekokonaisuus-c2028f4d-5b73-44cc-952d-50be71fe0fc1",
+        "coordinates": [29.805701520031, 63.095943726091]
+      },
+      {
+        "name": "Luontokeskus",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kolin-luontokeskus-ukko-luontokeskus-63847",
+        "coordinates": [29.805736138181, 63.095945267959]
+      },
+      {
+        "name": "Jätehuolto",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kolin-luontokeskus-lajittelupiste-jatehuolto-73083",
+        "coordinates": [29.805445567753, 63.096268662402]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/167079817",
+          "version": 13
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/14077985736",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/167079816",
+          "version": 10
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/466205546",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1555423929",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/244985627",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/441911361",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/38331704",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/452616027",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/5377713543",
+          "version": 2
+        }
+      ]
+    },
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/koli_ukkokolinvaativaesteetonreitti.pdf#page=2",
+      "https://www.koli.fi/nae-koe/aktiviteetit/ukko-kolin-hissit/"
+    ]
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 10349.27 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [29.80407527, 63.09670883],
+            [29.8040692, 63.0967289],
+            [29.8041441, 63.0970988],
+            [29.80415464, 63.09711521],
+            [29.80417796, 63.09712865],
+            [29.80421069, 63.09713716],
+            [29.80483339, 63.09723356],
+            [29.80486914, 63.09723593],
+            [29.80490439, 63.09723234],
+            [29.80493445, 63.09722325],
+            [29.80495532, 63.09720989],
+            [29.80513962, 63.09702879],
+            [29.80514157, 63.09702673],
+            [29.80531597, 63.09683013],
+            [29.80531822, 63.09682734],
+            [29.80535441, 63.09677715],
+            [29.80604722, 63.09644944],
+            [29.80654124, 63.09645952],
+            [29.80657745, 63.0964572],
+            [29.80660932, 63.09644908],
+            [29.80663252, 63.09643627],
+            [29.80664388, 63.09642052],
+            [29.80664184, 63.09640398],
+            [29.80651384, 63.09616838],
+            [29.80650595, 63.09615876],
+            [29.80610985, 63.09580586],
+            [29.80610891, 63.09580504],
+            [29.80602635, 63.0957351],
+            [29.80600917, 63.09572459],
+            [29.80596646, 63.09570517],
+            [29.80594176, 63.09569698],
+            [29.80584346, 63.09567398],
+            [29.80582032, 63.09567013],
+            [29.80577265, 63.09566514],
+            [29.80574812, 63.095664],
+            [29.80553392, 63.0956662],
+            [29.80551193, 63.09566755],
+            [29.80546917, 63.09567244],
+            [29.80542988, 63.09568152],
+            [29.80539605, 63.09569434],
+            [29.80536938, 63.09571024],
+            [29.80535118, 63.09572844],
+            [29.80534434, 63.09573802],
+            [29.8051449, 63.09618243],
+            [29.80481458, 63.09638949],
+            [29.80410019, 63.09669202],
+            [29.80407527, 63.09670883]
+          ]
+        ]
+      }
+    }
+  ]
+}

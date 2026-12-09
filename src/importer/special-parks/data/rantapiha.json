@@ -1,0 +1,64 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Rantapiha",
+    "initial_parent_slug": "kurjenrahkan-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://nousiainen.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/nahtavyydet/",
+    "scope": "The mapped Nousiainen municipal recreation grounds and the named Rantapiha building beside the grounds. Linked for visits to Kurjenrahka.",
+    "geometry_processing": "Used the mapped recreation-ground outline and included the separately mapped Rantapiha building footprint.",
+    "review_anchors": [
+      {
+        "name": "Rantapiha",
+        "reference_url": "https://www.openstreetmap.org/node/6700359943",
+        "coordinates": [22.3898617, 60.7433733]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/592072321",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/157918310",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/6700359943",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 13620.23 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [22.3877066, 60.7437661],
+            [22.388047, 60.7440579],
+            [22.3899471, 60.7435858],
+            [22.3912707, 60.7432813],
+            [22.3912089, 60.7430992],
+            [22.3915866, 60.7427053],
+            [22.3905632, 60.742644],
+            [22.3903459, 60.7427816],
+            [22.3901582, 60.7429245],
+            [22.3896646, 60.7428445],
+            [22.3892841, 60.7430237],
+            [22.3886776, 60.7433597],
+            [22.3877066, 60.7437661]
+          ]
+        ]
+      }
+    }
+  ]
+}

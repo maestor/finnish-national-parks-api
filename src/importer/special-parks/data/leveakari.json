@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Leveäkari",
+    "initial_parent_slug": "selkameren-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/leveakari-luontotorni-kohdekokonaisuus-7f8aacaa-9174-402b-b31f-dcaf54e90457",
+    "scope": "The Leveäkari observation tower and the immediate access and viewing grounds.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 13 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/leveakari-luontotorni-kohdekokonaisuus-7f8aacaa-9174-402b-b31f-dcaf54e90457",
+        "coordinates": [21.596094568363, 61.532322956799]
+      },
+      {
+        "name": "Näkötorni",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/leveakari-luontotorni-nakotorni-154728",
+        "coordinates": [21.596094568363, 61.532322956799]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/node/5203958511",
+          "version": 1
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 596.19 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.59605139, 61.532456],
+            [21.59617728, 61.53246149],
+            [21.59629205, 61.5324362],
+            [21.59636496, 61.5323869],
+            [21.59637647, 61.5323268],
+            [21.59632348, 61.53227201],
+            [21.59628225, 61.53224836],
+            [21.59617898, 61.53221356],
+            [21.59605309, 61.53220806],
+            [21.59593832, 61.53223336],
+            [21.59586541, 61.53228266],
+            [21.5958539, 61.53234276],
+            [21.59590688, 61.53239755],
+            [21.59594812, 61.53242119],
+            [21.59605139, 61.532456]
+          ]
+        ]
+      }
+    }
+  ]
+}

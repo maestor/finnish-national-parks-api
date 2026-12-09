@@ -1,0 +1,105 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Maailmanperintöportti",
+    "initial_parent_slug": "merenkurkun-maailmanperintoalue",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.vaasa.fi/merenkurkun-saariston-maailmanperintokohde/maailmanperintoportti/",
+    "scope": "Visitor centre grounds north of Replotvägen, between the western access junction and the shore by the bridge.",
+    "geometry_processing": "Used the mapped shoreline for the north and east edges, the road for the south edge and the western service access for the cutoff.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/maailmanperintotaulu-berny-opastustaulu-61612",
+        "coordinates": [21.460615102687, 63.206841571839]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/841977133",
+          "version": 7
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1071331715",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/55983845",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/154189956",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1132435668",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/758563605",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/758563606",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1081079085",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1132435667",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1132435670",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/7197925539",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 11274.33 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.4584066, 63.2069738],
+            [21.4586816, 63.2070213],
+            [21.4590518, 63.2070202],
+            [21.4596559, 63.2070062],
+            [21.4602189, 63.2070062],
+            [21.4605711, 63.2070503],
+            [21.4608564, 63.2071105],
+            [21.4612138, 63.2072658],
+            [21.4615043, 63.20734],
+            [21.4617202, 63.207384],
+            [21.4620643, 63.2074591],
+            [21.4622643, 63.2074087],
+            [21.4622954, 63.2073909],
+            [21.4623443, 63.2073628],
+            [21.4623443, 63.2073153],
+            [21.462571, 63.2071608],
+            [21.4626715, 63.2070662],
+            [21.462766, 63.2068417],
+            [21.4628024, 63.2066843],
+            [21.462339, 63.2066821],
+            [21.4583986, 63.2066769],
+            [21.4584066, 63.2069738]
+          ]
+        ]
+      }
+    }
+  ]
+}

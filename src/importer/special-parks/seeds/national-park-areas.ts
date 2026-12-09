@@ -6,6 +6,7 @@ type NationalParkAreaSeed = Pick<
   SpecialParkConfig,
   | 'displayTypeName'
   | 'initialDescription'
+  | 'initialIsRestStop'
   | 'markerPoint'
   | 'name'
   | 'parkTypeSlug'
@@ -23,8 +24,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Matildanjärvi',
     slug: 'matildanjarvi',
     initialParentSlug: 'teijon-kansallispuisto',
-    parkUrl:
-      'https://www.luontoon.fi/fi/palvelut/teijon-luontokeskus-kohdekokonaisuus-1e9879bb-d886-404a-accd-2ba3c185e41e',
+    parkUrl: 'https://www.eraluvat.fi/kohteet/6515-matildanjarvi-523',
     syntheticLipasId: 9002608,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
@@ -1068,6 +1068,191 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     syntheticLipasId: 9002721,
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
+  },
+  {
+    name: 'Kokko',
+    slug: 'kokko',
+    initialParentSlug: 'perameren-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kokko-kohdekokonaisuus-f7d7670d-a1f8-4c47-b12e-4182f777b29f',
+    syntheticLipasId: 9002722,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 24.19938065, lat: 65.60658366 }
+  },
+  {
+    name: 'Leveäkari',
+    slug: 'leveakari',
+    initialParentSlug: 'selkameren-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/leveakari-luontotorni-kohdekokonaisuus-7f8aacaa-9174-402b-b31f-dcaf54e90457',
+    syntheticLipasId: 9002723,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Luontotorni',
+    markerPoint: { lon: 21.59609457, lat: 61.53232296 }
+  },
+  {
+    name: 'Ulkotammion telttailualue',
+    slug: 'ulkotammion-telttailualue',
+    initialParentSlug: 'itaisen-suomenlahden-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/ulkotammion-telttailualue-taukopaikka-5a6e5d2a-62e7-4c8e-a3ae-782b2feb8cf9',
+    syntheticLipasId: 9002724,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Telttailualue',
+    markerPoint: { lon: 27.45728696, lat: 60.34723917 }
+  },
+  {
+    name: 'Ulko-Tammio itälahti',
+    slug: 'ulko-tammio-italahti',
+    initialParentSlug: 'itaisen-suomenlahden-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahti-taukopaikka-99f4d076-bbd1-49d3-bfe1-e8a1844e8efa',
+    syntheticLipasId: 9002725,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 27.459164, lat: 60.34805846 }
+  },
+  {
+    name: 'Ulko-Tammio autiotupa',
+    slug: 'ulko-tammio-autiotupa',
+    initialParentSlug: 'itaisen-suomenlahden-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/ulko-tammio-autiotupa-tupa-72d6e522-887f-473c-852e-324a93137c9c',
+    syntheticLipasId: 9002726,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Autiotupa',
+    markerPoint: { lon: 27.4565135, lat: 60.35097849 }
+  },
+  {
+    name: 'Luontokeskus Ukko',
+    slug: 'luontokeskus-ukko',
+    initialParentSlug: 'kolin-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/luontokeskus-ukko-kohdekokonaisuus-c2028f4d-5b73-44cc-952d-50be71fe0fc1',
+    syntheticLipasId: 9002727,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Luontokeskus',
+    markerPoint: { lon: 29.80570152, lat: 63.09594373 }
+  },
+  {
+    name: 'Moronvuori päivätupa',
+    slug: 'moronvuori-paivatupa',
+    initialParentSlug: 'valkmusan-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/moronvuori-paivatupa-ja-polttopuusuoja-taukopaikka-8dc1984f-a516-404b-b471-0c852d216b8f',
+    syntheticLipasId: 9002728,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Päivätupa',
+    markerPoint: { lon: 26.75834059, lat: 60.56498694 }
+  },
+  {
+    name: 'Virkkulan katselutasanne',
+    slug: 'virkkulan-katselutasanne',
+    initialParentSlug: 'liminganlahti',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/virkkulan-katselutasanne-liminka-500999',
+    syntheticLipasId: 9002729,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Katselutasanne',
+    markerPoint: { lon: 25.31049325, lat: 64.82915742 }
+  },
+  {
+    name: 'Luontokeskus',
+    slug: 'liminganlahden-luontokeskus',
+    initialParentSlug: 'liminganlahti',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/liminganlahden-luontokeskus-dce0bd49-5ad1-416f-8228-e8a21a3685aa',
+    syntheticLipasId: 9002730,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Luontokeskus',
+    markerPoint: { lon: 25.31059194, lat: 64.82419776 }
+  },
+  {
+    name: 'Turasenlammit',
+    slug: 'turasenlammit',
+    initialParentSlug: 'leivonmaen-kansallispuisto',
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/turasenlampi-penkki-levahdyspaikka-216840',
+    syntheticLipasId: 9002731,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampialue',
+    markerPoint: { lon: 26.0052321, lat: 61.89193425 }
+  },
+  {
+    name: 'Luontokeskus',
+    slug: 'teijon-luontokeskus',
+    initialParentSlug: 'teijon-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/teijon-luontokeskus-kohdekokonaisuus-1e9879bb-d886-404a-accd-2ba3c185e41e',
+    syntheticLipasId: 9002732,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Luontokeskus',
+    markerPoint: { lon: 22.93617172, lat: 60.21013999 }
+  },
+  {
+    name: 'Maailmanperintöportti',
+    slug: 'maailmanperintoportti',
+    initialParentSlug: 'merenkurkun-maailmanperintoalue',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.vaasa.fi/merenkurkun-saariston-maailmanperintokohde/maailmanperintoportti/',
+    syntheticLipasId: 9002733,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Vierailukeskus',
+    markerPoint: { lon: 21.4620629, lat: 63.2072037 }
+  },
+  {
+    name: 'Rantapiha',
+    slug: 'rantapiha',
+    initialParentSlug: 'kurjenrahkan-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl: 'https://nousiainen.fi/vapaa-aika-ja-hyvinvointi/tapahtumat/nahtavyydet/',
+    syntheticLipasId: 9002734,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Virkistysalue',
+    markerPoint: { lon: 22.3898617, lat: 60.7433733 },
+    initialDescription:
+      'Rantapiha on Nousiaisten kunnan virkistysalue Savojärven rannalla, Kurjenrahkan kansallispuiston ulkopuolella.'
+  },
+  {
+    name: 'Svedjehamn',
+    slug: 'svedjehamn',
+    initialParentSlug: 'merenkurkun-maailmanperintoalue',
+    parkUrl:
+      'https://www.vaasa.fi/merenkurkun-saariston-maailmanperintokohde/koe-merenkurkku/merenkurkun-saariston-helmet/',
+    syntheticLipasId: 9002735,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Satama',
+    markerPoint: { lon: 21.2993335, lat: 63.359466 }
+  },
+  {
+    name: 'Björköby',
+    slug: 'bjorkoby',
+    initialParentSlug: 'merenkurkun-maailmanperintoalue',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1679',
+    syntheticLipasId: 9002736,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Kylä',
+    markerPoint: { lon: 21.3235398, lat: 63.3448024 }
+  },
+  {
+    name: 'Replot hamn',
+    slug: 'replot-hamn',
+    initialParentSlug: 'merenkurkun-maailmanperintoalue',
+    parkUrl:
+      'https://mustasaari.fi/asuminen-ja-yhteiskunta/liikenne-ja-infrastruktuuri/satamat-ja-laiturit',
+    syntheticLipasId: 9002737,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Satama',
+    markerPoint: { lon: 21.4435339, lat: 63.2356415 }
   }
 ];
 

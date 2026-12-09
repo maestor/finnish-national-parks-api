@@ -5,10 +5,10 @@
     "display_name": "Simonsaari",
     "initial_parent_slug": "valkmusan-kansallispuisto",
     "source_feature_ids": [217045927],
-    "retrieved_at": "2026-12-05",
-    "scope": "Dry-ground forest island, including the tower at the boardwalk edge.",
-    "geometry_processing": "Selected the dry-forest habitat parcel. Checked the footprint against the Maanmittauslaitos topographic map and the Metsähallitus visitor map.",
-    "stored_parent_overlap_pct": 100.0,
+    "retrieved_at": "2026-12-09",
+    "base_snapshot_retrieved_at": "2026-12-05",
+    "scope": "Simonsaari forest island and the separate trailhead parking area on Vastilantie with the information board.",
+    "geometry_processing": "Preserved the forest island. Added the mapped parking polygon and information board with a 3 m margin.",
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/valkmusaeng.pdf#page=1",
     "attribution": "Metsähallitus",
     "license": "Metsähallitus open-data attribution terms",
@@ -16,33 +16,94 @@
     "source_url": "https://www.metsa.fi/maat-ja-vedet/paikkatieto/suojelualueiden-biotooppikuviot/",
     "additional_sources": ["https://kartat.kapsi.fi/"],
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.52",
-    "published_parent_overlap_pct": 100.0
+    "measurement_crs": "EPSG:3067",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/valkmusa-simonsaari-pysakointialue-kohdekokonaisuus-4e90dd58-9744-4ada-88e7-67351e469a67",
+        "coordinates": [26.705018820745, 60.571964644679]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/valkmusa-simonsaaren-pysakointialue-pysakointi-8730",
+        "coordinates": [26.705021089214, 60.571961363538]
+      },
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/valkmusa-p-alueen-infotaulu-opastustaulu-22930",
+        "coordinates": [26.705402048307, 60.57188353457]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/53021213",
+          "version": 6
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/671560321",
+          "version": 5
+        }
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
-      "properties": {
-        "area_m2": 11675.04
-      },
+      "properties": { "area_m2": 11675.01 },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [26.7145691912319, 60.569617223915294],
-            [26.714818100025703, 60.57008154907851],
-            [26.7155834526873, 60.57011323189361],
-            [26.7161287279313, 60.569836313881396],
-            [26.7161406860268, 60.569795349533116],
-            [26.7163723343748, 60.56970788926349],
-            [26.7165171682533, 60.569375877272904],
-            [26.7170416050359, 60.56918427753752],
-            [26.7170416957025, 60.56917390302209],
-            [26.717023125218304, 60.569045468733485],
-            [26.7162377482373, 60.56891486551519],
-            [26.7157133225442, 60.56906235592649],
-            [26.7149892345433, 60.5689613774108],
-            [26.7145796634887, 60.56945427043411],
-            [26.7145691912319, 60.569617223915294]
+            [26.71558345, 60.57011323],
+            [26.71612873, 60.56983631],
+            [26.71614069, 60.56979535],
+            [26.71637233, 60.56970789],
+            [26.71651717, 60.56937588],
+            [26.71704161, 60.56918428],
+            [26.7170417, 60.5691739],
+            [26.71702313, 60.56904547],
+            [26.71623775, 60.56891487],
+            [26.71571332, 60.56906236],
+            [26.71498923, 60.56896138],
+            [26.71457966, 60.56945427],
+            [26.71456919, 60.56961722],
+            [26.7148181, 60.57008155],
+            [26.71558345, 60.57011323]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 2642.83 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.70473689, 60.57166082],
+            [26.70471782, 60.57167092],
+            [26.70441912, 60.57194632],
+            [26.70441268, 60.57195854],
+            [26.70441826, 60.57197086],
+            [26.70443465, 60.57198058],
+            [26.70482015, 60.57212228],
+            [26.70482744, 60.57212454],
+            [26.70513674, 60.57220454],
+            [26.70517764, 60.57220654],
+            [26.70544294, 60.57216814],
+            [26.70546262, 60.57216296],
+            [26.70547646, 60.57215434],
+            [26.70571316, 60.57192134],
+            [26.70571884, 60.57190776],
+            [26.70571004, 60.57189459],
+            [26.70568909, 60.57188531],
+            [26.70479099, 60.57165961],
+            [26.70476362, 60.57165669],
+            [26.70473689, 60.57166082]
           ]
         ]
       }

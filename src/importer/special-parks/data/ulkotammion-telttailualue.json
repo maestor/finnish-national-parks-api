@@ -1,0 +1,84 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Ulkotammion telttailualue",
+    "initial_parent_slug": "itaisen-suomenlahden-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/ulkotammion-telttailualue-taukopaikka-5a6e5d2a-62e7-4c8e-a3ae-782b2feb8cf9",
+    "scope": "The southern campsite, fire site, woodshed and picnic tables on Ulko-Tammio.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 15 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulkotammion-telttailualue-taukopaikka-5a6e5d2a-62e7-4c8e-a3ae-782b2feb8cf9",
+        "coordinates": [27.457286960366, 60.347239167548]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-telttailualueen-tulipaikka-tulentekopaikka-23070",
+        "coordinates": [27.457286960366, 60.347239167548]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-telttailualueen-polttopuusuoja-puuvaja-171300",
+        "coordinates": [27.457184803211, 60.34729875537]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-telttailualueen-poytapenkki-katoksella-levahdyspaikka-161410",
+        "coordinates": [27.457186666815, 60.347240947975]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-telttailualueen-poyta-penkki-levahdyspaikka-23073",
+        "coordinates": [27.457431756431, 60.347229686347]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/node/772289600",
+          "version": 6
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/5248570390",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 1256.28 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.45770264, 60.34724062],
+            [27.45767023, 60.34716509],
+            [27.45755943, 60.34711079],
+            [27.45740666, 60.34709558],
+            [27.45716158, 60.34710684],
+            [27.45703775, 60.34712829],
+            [27.45694861, 60.34717597],
+            [27.45691493, 60.3472388],
+            [27.45691306, 60.3472966],
+            [27.4569468, 60.34736378],
+            [27.45704343, 60.34741378],
+            [27.45717741, 60.34743339],
+            [27.45731334, 60.34741742],
+            [27.45755114, 60.34735417],
+            [27.45763684, 60.34731837],
+            [27.457646, 60.34731255],
+            [27.45770264, 60.34724062]
+          ]
+        ]
+      }
+    }
+  ]
+}

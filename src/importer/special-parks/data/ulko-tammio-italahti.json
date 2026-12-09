@@ -1,0 +1,111 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Ulko-Tammio itälahti",
+    "initial_parent_slug": "itaisen-suomenlahden-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahti-taukopaikka-99f4d076-bbd1-49d3-bfe1-e8a1844e8efa",
+    "scope": "The eastern bay cooking shelter, fire site, pier, woodshed and nearby toilet.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 8 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahti-taukopaikka-99f4d076-bbd1-49d3-bfe1-e8a1844e8efa",
+        "coordinates": [27.459164002924, 60.348058457393]
+      },
+      {
+        "name": "Vene- tai kanoottilaituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahden-laituri-vene-tai-kanoottilaituri-61810",
+        "coordinates": [27.459897861851, 60.347968817063]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahden-keittokatos-keittokatos-139498",
+        "coordinates": [27.459164002924, 60.348058457393]
+      },
+      {
+        "name": "Tulentekopaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahden-tulentekopaikka-tulentekopaikka-15126",
+        "coordinates": [27.459200549197, 60.348085249204]
+      },
+      {
+        "name": "Puuvaja",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahden-polttopuusuoja-puuvaja-14915",
+        "coordinates": [27.459201556808, 60.348157065528]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahden-kaymala-kaymala-139496",
+        "coordinates": [27.458190652298, 60.348393887333]
+      },
+      {
+        "name": "Levähdyspaikka",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/ulko-tammio-italahden-poyta-penkki-levahdyspaikka-15127",
+        "coordinates": [27.459309453008, 60.348093857593]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/426462125",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/542908326",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/5248570413",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/5248570414",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/772289499",
+          "version": 5
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 3115.45 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.45990667, 60.34786178],
+            [27.45982001, 60.34785689],
+            [27.45963751, 60.34787449],
+            [27.45961377, 60.34787784],
+            [27.45913147, 60.34796854],
+            [27.45910651, 60.34797465],
+            [27.45811981, 60.34827785],
+            [27.45807134, 60.34830241],
+            [27.45805143, 60.34833531],
+            [27.45804588, 60.3483903],
+            [27.45806076, 60.34842577],
+            [27.45810869, 60.34845313],
+            [27.45817746, 60.34846542],
+            [27.4582496, 60.34845951],
+            [27.45998545, 60.34807662],
+            [27.46004103, 60.34805503],
+            [27.46006942, 60.34802299],
+            [27.46006388, 60.3479881],
+            [27.46003525, 60.34794591],
+            [27.46002215, 60.34793185],
+            [27.45997198, 60.34789044],
+            [27.45990667, 60.34786178]
+          ]
+        ]
+      }
+    }
+  ]
+}

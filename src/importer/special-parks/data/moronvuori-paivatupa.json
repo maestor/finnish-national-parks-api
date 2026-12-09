@@ -1,0 +1,94 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Moronvuori päivätupa",
+    "initial_parent_slug": "valkmusan-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/moronvuori-paivatupa-ja-polttopuusuoja-taukopaikka-8dc1984f-a516-404b-b471-0c852d216b8f",
+    "scope": "The day hut, nearby cooking shelter, fire site and toilet. The wider Moronvuori area is a separate linked area.",
+    "geometry_processing": "Approximate visitor grounds drawn around the mapped features and checked facility locations with a 9 m margin.",
+    "review_anchors": [
+      {
+        "name": "Karttamerkintä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/moronvuori-paivatupa-ja-polttopuusuoja-taukopaikka-8dc1984f-a516-404b-b471-0c852d216b8f",
+        "coordinates": [26.758340589435, 60.564986935851]
+      },
+      {
+        "name": "Päivätupa",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/moronvuori-paivatupa-ja-polttopuusuoja-paivatupa-22931",
+        "coordinates": [26.758340589421, 60.564986937647]
+      },
+      {
+        "name": "Keittokatos",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/moronvuoren-tulentekopaikka-ja-keittokatos-keittokatos-171186",
+        "coordinates": [26.758325954637, 60.565130240911]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/valkmusa-moronvuori-kaymala-kaymala-69350",
+        "coordinates": [26.758202531999, 60.565160162206]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/234241177",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1288808470",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/3581077427",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/11951000969",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/11951000970",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": { "area_m2": 871.56 },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.75828522, 60.56486913],
+            [26.75821064, 60.56488907],
+            [26.75816624, 60.56492467],
+            [26.75812324, 60.56499587],
+            [26.75812219, 60.56499769],
+            [26.75804413, 60.56513895],
+            [26.75804346, 60.56518014],
+            [26.75808412, 60.56521613],
+            [26.75815555, 60.56523759],
+            [26.75823917, 60.56523893],
+            [26.75830094, 60.56523197],
+            [26.75836334, 60.56521764],
+            [26.758425, 60.56519468],
+            [26.75848581, 60.56514864],
+            [26.75856675, 60.56497819],
+            [26.7585649, 60.56493787],
+            [26.75852368, 60.56490301],
+            [26.75845336, 60.5648823],
+            [26.75837006, 60.5648702],
+            [26.75828522, 60.56486913]
+          ]
+        ]
+      }
+    }
+  ]
+}
