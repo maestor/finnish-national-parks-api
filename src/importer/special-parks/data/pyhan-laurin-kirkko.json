@@ -1,0 +1,65 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Pyhän Laurin kirkko",
+    "initial_parent_slug": "helsingin-pitajan-kirkonkyla",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Pyhän Laurin kirkko and its surrounding churchyard.",
+    "geometry_processing": "Used the complete closed OSM way in WGS84 and measured its area in EPSG:3067.",
+    "source_name": "Helsingin pitäjän kirkon hautausmaa",
+    "source_url": "https://www.openstreetmap.org/way/44860793",
+    "source_version": 13,
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Pyhän Laurin kirkko",
+        "area_m2": 119440.88
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.984825, 60.2828652],
+            [24.9843848, 60.2827055],
+            [24.9857362, 60.2814548],
+            [24.9881128, 60.2820391],
+            [24.9913133, 60.2828259],
+            [24.9911052, 60.2830418],
+            [24.9914315, 60.2831672],
+            [24.9914442, 60.2831727],
+            [24.9914786, 60.2832193],
+            [24.9949617, 60.2846902],
+            [24.9942676, 60.2852059],
+            [24.9944774, 60.285796],
+            [24.993558, 60.2856755],
+            [24.9918676, 60.2854492],
+            [24.9910734, 60.285126],
+            [24.9907239, 60.2849882],
+            [24.9903161, 60.2848273],
+            [24.989824, 60.2846332],
+            [24.989869, 60.2845909],
+            [24.9897826, 60.2845816],
+            [24.988523, 60.2844119],
+            [24.9884362, 60.2844011],
+            [24.9877895, 60.2843138],
+            [24.9878024, 60.2842892],
+            [24.9879119, 60.2840834],
+            [24.9879373, 60.2840425],
+            [24.9869725, 60.2839266],
+            [24.9854529, 60.2836126],
+            [24.9856818, 60.2832797],
+            [24.9855905, 60.2832464],
+            [24.9846398, 60.2831064],
+            [24.984825, 60.2828652]
+          ]
+        ]
+      }
+    }
+  ]
+}

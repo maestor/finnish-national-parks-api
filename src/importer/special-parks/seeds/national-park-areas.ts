@@ -1253,6 +1253,31 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Satama',
     markerPoint: { lon: 21.4435339, lat: 63.2356415 }
+  },
+  {
+    name: 'Pyhän Laurin kirkko',
+    slug: 'pyhan-laurin-kirkko',
+    initialParentSlug: 'helsingin-pitajan-kirkonkyla',
+    parkUrl:
+      'https://kirkkovantaalla.fi/kirkot-tilat-ja-hautausmaat/kirkot-ja-kappelit/vantaan-pyhan-laurin-kirkko/',
+    syntheticLipasId: 9002738,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Kirkko',
+    locationLabel: 'Kirkkotie 45',
+    postalCode: '01510',
+    postalOffice: 'Vantaa'
+  },
+  {
+    name: 'Kirkonkylän mylly',
+    slug: 'kirkonkylan-mylly',
+    initialParentSlug: 'helsingin-pitajan-kirkonkyla',
+    parkUrl: 'https://www.finna.fi/Record/vantaa.rakennus%3A101752333A?lng=fi',
+    syntheticLipasId: 9002739,
+    parkTypeSlug: 'cultural-history-area',
+    displayTypeName: 'Mylly',
+    locationLabel: 'Myllykuja 6',
+    postalCode: '01510',
+    postalOffice: 'Vantaa'
   }
 ];
 
