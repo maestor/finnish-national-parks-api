@@ -1305,6 +1305,36 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('publishes the northern Liesjärvi places with their requested classifications', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'liesjarven-kansallispuisto';
+    const places = [
+      ['peukalolamminkangas', 'Peukalolammikangas', true],
+      ['peukaloinen', 'Peukaloinen', true],
+      ['peukalolammi', 'Peukalolammi', false],
+      ['kaksvetinen', 'Kaksvetinen', false],
+      ['sikomaki', 'Sikomäki', true],
+      ['pikku-katavalammi', 'Pikku-Katavalammi', false]
+    ] as const;
+    await importPublishedParkFixtures({
+      database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: [createLipasPark({ 'lipas-id': 514901, name: 'Liesjärven kansallispuisto' })]
+      })
+    });
+    await importSpecialParks({ database, includeSlugs: places.map(([slug]) => slug) });
+
+    const parent = await findParkForAreaLinks(database, parentSlug);
+    const areas = await listPublicParkAreas(database, parent!.id);
+    for (const [slug, name, isRestStop] of places) {
+      expect(areas.filter((area) => area.slug === slug)).toEqual([
+        expect.objectContaining({ name, isRestStop })
+      ]);
+      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+    }
+  });
+
   it('links full national park visitor areas to their curated parents on import and rerun', async () => {
     const { database } = testDatabase;
     await importSpecialParkParents(true);

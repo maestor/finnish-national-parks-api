@@ -3094,6 +3094,95 @@
       "license": "ODbL 1.0",
       "licenseUrl": "https://www.openstreetmap.org/copyright",
       "selectionPolicy": "Use the mapped out-and-back approach from the Vähä-Koukkujärvi parking area and the complete boardwalk loop. Join the approach at the boardwalk junction and store the shared segments only once."
+    },
+    {
+      "selectionKey": "peukaloisen-polku",
+      "name": "Peukaloisen polku",
+      "parentName": "Liesjärven kansallispuisto",
+      "parentSlug": "liesjarven-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        28746985,
+        28746986,
+        28746991,
+        533140875,
+        967234731,
+        967234732,
+        967234733,
+        1462860941,
+        1462860942,
+        1551708486,
+        1551708487,
+        1551713833,
+        1551713834
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/28746985",
+        "https://www.openstreetmap.org/way/28746986",
+        "https://www.openstreetmap.org/way/28746991",
+        "https://www.openstreetmap.org/way/533140875",
+        "https://www.openstreetmap.org/way/967234731",
+        "https://www.openstreetmap.org/way/967234732",
+        "https://www.openstreetmap.org/way/967234733",
+        "https://www.openstreetmap.org/way/1462860941",
+        "https://www.openstreetmap.org/way/1462860942",
+        "https://www.openstreetmap.org/way/1551708486",
+        "https://www.openstreetmap.org/way/1551708487",
+        "https://www.openstreetmap.org/way/1551713833",
+        "https://www.openstreetmap.org/way/1551713834"
+      ],
+      "sourceTimestamp": "2026-12-09T20:01:00Z",
+      "geometrySha256": "83f6d1548907a5d89ba5da3dd76f6e810a826c43f14b08b6113de71f4e8181aa",
+      "featureCount": 14,
+      "requestedLengthKm": 4.2,
+      "measuredUniqueLengthKm": 4.05134,
+      "walkLengthKm": 4.10001,
+      "initialDisplayLengthKm": 4.2,
+      "displayLengthBasis": "Nominal walking distance displayed by Luontoon.",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "Keep the complete connected OSM loop and the mapped out-and-back spur to Kaksvetinen. The approximately 150 m one-way spur from Katavalammintie to Tittilammi appears in the Luontoon reference but has no matching line in the reviewed OSM, 2025 National Land Survey topographic snapshot or Digiroad network. The catalog geometry omits that spur.",
+      "referenceUrl": "https://www.luontoon.fi/fi/reitit/peukaloisen-polku-vaativa-esteeton-reitti-tammela-191852",
+      "referenceRouteId": 191852,
+      "referenceSourceLengthKm": 4.17,
+      "referenceMapUrl": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
+    },
+    {
+      "selectionKey": "peukalonlamminkangas-sikomaki",
+      "name": "Peukalonlamminkangas - Sikomäki",
+      "parentName": "Liesjärven kansallispuisto",
+      "parentSlug": "liesjarven-kansallispuisto",
+      "sourceKind": "osm-way-selection",
+      "osmRelationId": null,
+      "osmWayIds": [
+        28746992,
+        28746993,
+        533140875,
+        533374873,
+        533374874
+      ],
+      "sourceUrls": [
+        "https://www.openstreetmap.org/way/28746992",
+        "https://www.openstreetmap.org/way/28746993",
+        "https://www.openstreetmap.org/way/533140875",
+        "https://www.openstreetmap.org/way/533374873",
+        "https://www.openstreetmap.org/way/533374874"
+      ],
+      "sourceTimestamp": "2026-12-09T20:01:00Z",
+      "geometrySha256": "c2f371571c25560c34cb4fd701c5d3d54e2fbf4d116322c9531ed3534fe33e0d",
+      "featureCount": 5,
+      "requestedLengthKm": null,
+      "measuredUniqueLengthKm": 0.35045,
+      "walkLengthKm": 0.35045,
+      "initialDisplayLengthKm": 0.35,
+      "displayLengthBasis": "Measured one-way OSM geometry rounded to the nearest 0.01 km.",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "licenseUrl": "https://www.openstreetmap.org/copyright",
+      "selectionPolicy": "User-named connector between the two parking areas. Follow the short shared section of Katavalammintie to the trailhead junction, then mapped tracks, paths and the footbridge south to Sikomäki parking.",
+      "referenceMapUrl": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
     }
   ],
   "features": [
@@ -138642,6 +138731,1240 @@
           [
             25.021501,
             61.2244755
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 28746985,
+        "osmWayVersion": 9,
+        "sourceUrl": "https://www.openstreetmap.org/way/28746985",
+        "fromNodeId": 316073051,
+        "toNodeId": 316073061,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8720122,
+            60.7016053
+          ],
+          [
+            23.8722993,
+            60.7015528
+          ],
+          [
+            23.8727069,
+            60.70143
+          ],
+          [
+            23.8730029,
+            60.7013453
+          ],
+          [
+            23.8735726,
+            60.7011039
+          ],
+          [
+            23.8737784,
+            60.7010208
+          ],
+          [
+            23.8739517,
+            60.7009182
+          ],
+          [
+            23.8744294,
+            60.7008737
+          ],
+          [
+            23.8747218,
+            60.7007724
+          ],
+          [
+            23.8749691,
+            60.7006587
+          ],
+          [
+            23.875181,
+            60.7005797
+          ],
+          [
+            23.8756732,
+            60.700323
+          ],
+          [
+            23.8762206,
+            60.7000623
+          ],
+          [
+            23.8767355,
+            60.6999
+          ],
+          [
+            23.8772047,
+            60.6998375
+          ],
+          [
+            23.8774608,
+            60.6997745
+          ],
+          [
+            23.8777673,
+            60.6997686
+          ],
+          [
+            23.8780574,
+            60.6997124
+          ],
+          [
+            23.8783088,
+            60.6996193
+          ],
+          [
+            23.8784795,
+            60.699587
+          ],
+          [
+            23.8790723,
+            60.699316
+          ],
+          [
+            23.879683,
+            60.6990191
+          ],
+          [
+            23.8803533,
+            60.6985944
+          ],
+          [
+            23.880466,
+            60.6985084
+          ],
+          [
+            23.8806506,
+            60.6984754
+          ],
+          [
+            23.8811066,
+            60.6984267
+          ],
+          [
+            23.8814297,
+            60.6984092
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 28746986,
+        "osmWayVersion": 11,
+        "sourceUrl": "https://www.openstreetmap.org/way/28746986",
+        "fromNodeId": 316073061,
+        "toNodeId": 14114765649,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8814297,
+            60.6984092
+          ],
+          [
+            23.8816499,
+            60.698425
+          ],
+          [
+            23.8819294,
+            60.6983595
+          ],
+          [
+            23.8821473,
+            60.6983306
+          ],
+          [
+            23.882401,
+            60.698256
+          ],
+          [
+            23.8827962,
+            60.6982325
+          ],
+          [
+            23.8830098,
+            60.69825
+          ],
+          [
+            23.883164,
+            60.6982505
+          ],
+          [
+            23.8833417,
+            60.6982076
+          ],
+          [
+            23.8835577,
+            60.6981669
+          ],
+          [
+            23.883715,
+            60.6981769
+          ],
+          [
+            23.8839595,
+            60.698199
+          ],
+          [
+            23.8840944,
+            60.6982382
+          ],
+          [
+            23.884198,
+            60.6982456
+          ],
+          [
+            23.8843381,
+            60.6982966
+          ],
+          [
+            23.8845299,
+            60.6983142
+          ],
+          [
+            23.8846129,
+            60.698309
+          ],
+          [
+            23.8847244,
+            60.6983564
+          ],
+          [
+            23.8848893,
+            60.6984073
+          ],
+          [
+            23.8852832,
+            60.6985034
+          ],
+          [
+            23.8855906,
+            60.6986416
+          ],
+          [
+            23.8859212,
+            60.6987592
+          ],
+          [
+            23.8863403,
+            60.6989511
+          ],
+          [
+            23.8866184,
+            60.6989934
+          ],
+          [
+            23.8867528,
+            60.6990273
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 1551708487,
+        "osmWayVersion": 1,
+        "sourceUrl": "https://www.openstreetmap.org/way/1551708487",
+        "fromNodeId": 14114765649,
+        "toNodeId": 14114765650,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8867528,
+            60.6990273
+          ],
+          [
+            23.8868537,
+            60.6990875
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 1551708486,
+        "osmWayVersion": 2,
+        "sourceUrl": "https://www.openstreetmap.org/way/1551708486",
+        "fromNodeId": 14114765650,
+        "toNodeId": 5172742334,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8868537,
+            60.6990875
+          ],
+          [
+            23.8870497,
+            60.6991489
+          ],
+          [
+            23.8871569,
+            60.6992223
+          ],
+          [
+            23.8873052,
+            60.6992479
+          ],
+          [
+            23.8876365,
+            60.699263
+          ],
+          [
+            23.8878753,
+            60.6992287
+          ],
+          [
+            23.8883849,
+            60.6991695
+          ],
+          [
+            23.8886691,
+            60.6991896
+          ],
+          [
+            23.8888334,
+            60.6992057
+          ],
+          [
+            23.8890271,
+            60.6992153
+          ],
+          [
+            23.8891373,
+            60.6992084
+          ],
+          [
+            23.8894092,
+            60.6992645
+          ],
+          [
+            23.8895436,
+            60.6993195
+          ],
+          [
+            23.8896456,
+            60.6993601
+          ],
+          [
+            23.8898407,
+            60.6994113
+          ],
+          [
+            23.8900269,
+            60.6994278
+          ],
+          [
+            23.8902088,
+            60.699391
+          ],
+          [
+            23.8903744,
+            60.6993608
+          ],
+          [
+            23.8905414,
+            60.6993636
+          ],
+          [
+            23.8907292,
+            60.6993291
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 1462860941,
+        "osmWayVersion": 2,
+        "sourceUrl": "https://www.openstreetmap.org/way/1462860941",
+        "fromNodeId": 5172742334,
+        "toNodeId": 5172872589,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8907292,
+            60.6993291
+          ],
+          [
+            23.8907882,
+            60.6992802
+          ],
+          [
+            23.8908654,
+            60.6991949
+          ],
+          [
+            23.8910777,
+            60.698938
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 28746991,
+        "osmWayVersion": 13,
+        "sourceUrl": "https://www.openstreetmap.org/way/28746991",
+        "fromNodeId": 5172872589,
+        "toNodeId": 316073109,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8910777,
+            60.698938
+          ],
+          [
+            23.8912038,
+            60.6987565
+          ],
+          [
+            23.8914421,
+            60.6984721
+          ],
+          [
+            23.8916588,
+            60.6982087
+          ],
+          [
+            23.8918338,
+            60.6980249
+          ],
+          [
+            23.892103,
+            60.6976478
+          ],
+          [
+            23.8925115,
+            60.6972141
+          ],
+          [
+            23.8928527,
+            60.696925
+          ],
+          [
+            23.8932226,
+            60.6967172
+          ],
+          [
+            23.8937285,
+            60.6964966
+          ],
+          [
+            23.8943349,
+            60.6962378
+          ],
+          [
+            23.8947904,
+            60.6960675
+          ],
+          [
+            23.8952138,
+            60.6959281
+          ],
+          [
+            23.8953973,
+            60.6958017
+          ],
+          [
+            23.8954334,
+            60.6957195
+          ],
+          [
+            23.8954265,
+            60.6956367
+          ],
+          [
+            23.8954166,
+            60.6955758
+          ],
+          [
+            23.8952734,
+            60.695472
+          ],
+          [
+            23.8949858,
+            60.6953554
+          ],
+          [
+            23.8949115,
+            60.6952887
+          ],
+          [
+            23.8949022,
+            60.6952133
+          ],
+          [
+            23.8951277,
+            60.6946682
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 1462860942,
+        "osmWayVersion": 2,
+        "sourceUrl": "https://www.openstreetmap.org/way/1462860942",
+        "fromNodeId": 316073109,
+        "toNodeId": 316602116,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8951277,
+            60.6946682
+          ],
+          [
+            23.8951381,
+            60.6946388
+          ],
+          [
+            23.8951691,
+            60.6945616
+          ],
+          [
+            23.8952052,
+            60.6944917
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 533140875,
+        "osmWayVersion": 12,
+        "sourceUrl": "https://www.openstreetmap.org/way/533140875",
+        "fromNodeId": 316602116,
+        "toNodeId": 5172793367,
+        "routeSection": "Loop via Peukalolammi and Katavalammintie"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8952052,
+            60.6944917
+          ],
+          [
+            23.8947909,
+            60.6944303
+          ],
+          [
+            23.8947332,
+            60.6944217
+          ],
+          [
+            23.8928664,
+            60.6940173
+          ],
+          [
+            23.8918933,
+            60.6938124
+          ],
+          [
+            23.890447,
+            60.6935079
+          ],
+          [
+            23.8896584,
+            60.6933661
+          ],
+          [
+            23.8894117,
+            60.6933477
+          ],
+          [
+            23.8878935,
+            60.6933136
+          ],
+          [
+            23.8876522,
+            60.693332
+          ],
+          [
+            23.8872927,
+            60.6934291
+          ],
+          [
+            23.8869172,
+            60.6935893
+          ],
+          [
+            23.8865793,
+            60.6937968
+          ],
+          [
+            23.8862038,
+            60.6940698
+          ],
+          [
+            23.8853884,
+            60.6945425
+          ],
+          [
+            23.8851362,
+            60.694805
+          ],
+          [
+            23.885029,
+            60.6950886
+          ],
+          [
+            23.8848412,
+            60.6952698
+          ],
+          [
+            23.8844442,
+            60.6954562
+          ],
+          [
+            23.8841653,
+            60.69564
+          ],
+          [
+            23.8838488,
+            60.6957398
+          ],
+          [
+            23.883602,
+            60.6957765
+          ],
+          [
+            23.8833338,
+            60.695766
+          ],
+          [
+            23.8830066,
+            60.6957082
+          ],
+          [
+            23.8826847,
+            60.6956951
+          ],
+          [
+            23.8821483,
+            60.6957791
+          ],
+          [
+            23.8819981,
+            60.695871
+          ],
+          [
+            23.8817996,
+            60.6960653
+          ],
+          [
+            23.8816494,
+            60.6962596
+          ],
+          [
+            23.8814402,
+            60.6963436
+          ],
+          [
+            23.8812095,
+            60.6964066
+          ],
+          [
+            23.8809252,
+            60.6964224
+          ],
+          [
+            23.8802653,
+            60.696425
+          ],
+          [
+            23.8798737,
+            60.6964198
+          ],
+          [
+            23.8794714,
+            60.6963594
+          ],
+          [
+            23.8789886,
+            60.6963043
+          ],
+          [
+            23.878656,
+            60.6962491
+          ],
+          [
+            23.87842,
+            60.6961887
+          ],
+          [
+            23.8780123,
+            60.6960259
+          ],
+          [
+            23.8776046,
+            60.695913
+          ],
+          [
+            23.8774329,
+            60.6958815
+          ],
+          [
+            23.8768482,
+            60.6959235
+          ],
+          [
+            23.8757324,
+            60.6961546
+          ],
+          [
+            23.8749117,
+            60.6963095
+          ],
+          [
+            23.8741285,
+            60.6964408
+          ],
+          [
+            23.8738441,
+            60.6964644
+          ],
+          [
+            23.8735255,
+            60.6964896
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 967234732,
+        "osmWayVersion": 5,
+        "sourceUrl": "https://www.openstreetmap.org/way/967234732",
+        "fromNodeId": 5172793367,
+        "toNodeId": 8948469637,
+        "routeSection": "Loop via the Kaksvetinen access track"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8735255,
+            60.6964896
+          ],
+          [
+            23.8735185,
+            60.6966231
+          ],
+          [
+            23.8735961,
+            60.696807
+          ],
+          [
+            23.8740138,
+            60.6971129
+          ],
+          [
+            23.8742997,
+            60.6973757
+          ],
+          [
+            23.8743058,
+            60.6975467
+          ],
+          [
+            23.8743099,
+            60.6976613
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 967234733,
+        "osmWayVersion": 3,
+        "sourceUrl": "https://www.openstreetmap.org/way/967234733",
+        "fromNodeId": 8948469637,
+        "toNodeId": 8948469636,
+        "routeSection": "Loop via the Kaksvetinen access track"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8743099,
+            60.6976613
+          ],
+          [
+            23.8741691,
+            60.6980195
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 967234731,
+        "osmWayVersion": 6,
+        "sourceUrl": "https://www.openstreetmap.org/way/967234731",
+        "fromNodeId": 8948469636,
+        "toNodeId": 316073051,
+        "routeSection": "Loop via the Kaksvetinen access track"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8741691,
+            60.6980195
+          ],
+          [
+            23.8741932,
+            60.6981525
+          ],
+          [
+            23.8743731,
+            60.6982621
+          ],
+          [
+            23.874827,
+            60.6984071
+          ],
+          [
+            23.8749658,
+            60.6985166
+          ],
+          [
+            23.8748726,
+            60.698888
+          ],
+          [
+            23.8748966,
+            60.6989475
+          ],
+          [
+            23.8749789,
+            60.6990056
+          ],
+          [
+            23.8757253,
+            60.6993112
+          ],
+          [
+            23.8758325,
+            60.699405
+          ],
+          [
+            23.8758223,
+            60.6994697
+          ],
+          [
+            23.8757875,
+            60.6995029
+          ],
+          [
+            23.8757292,
+            60.6995366
+          ],
+          [
+            23.875548,
+            60.6995686
+          ],
+          [
+            23.8753212,
+            60.6996368
+          ],
+          [
+            23.8747743,
+            60.6997599
+          ],
+          [
+            23.8744161,
+            60.6998516
+          ],
+          [
+            23.8742466,
+            60.6999318
+          ],
+          [
+            23.8738951,
+            60.7000402
+          ],
+          [
+            23.8737277,
+            60.7001748
+          ],
+          [
+            23.8735343,
+            60.7003551
+          ],
+          [
+            23.8734364,
+            60.7004062
+          ],
+          [
+            23.87332,
+            60.7004291
+          ],
+          [
+            23.8728059,
+            60.7005234
+          ],
+          [
+            23.8723742,
+            60.7006516
+          ],
+          [
+            23.8721647,
+            60.7007751
+          ],
+          [
+            23.8721012,
+            60.700871
+          ],
+          [
+            23.8720626,
+            60.7009582
+          ],
+          [
+            23.8720539,
+            60.7011083
+          ],
+          [
+            23.8721096,
+            60.7012527
+          ],
+          [
+            23.8720996,
+            60.7013527
+          ],
+          [
+            23.8720122,
+            60.7016053
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 28746985,
+        "osmWayVersion": 9,
+        "sourceUrl": "https://www.openstreetmap.org/way/28746985",
+        "fromNodeId": 316073051,
+        "toNodeId": 316073050,
+        "routeSection": "Kaksvetinen visitor grounds spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8720122,
+            60.7016053
+          ],
+          [
+            23.871781,
+            60.701656
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 1551713833,
+        "osmWayVersion": 1,
+        "sourceUrl": "https://www.openstreetmap.org/way/1551713833",
+        "fromNodeId": 316073050,
+        "toNodeId": 316073040,
+        "routeSection": "Kaksvetinen visitor grounds spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.871781,
+            60.701656
+          ],
+          [
+            23.8715578,
+            60.7017035
+          ],
+          [
+            23.8712728,
+            60.7016839
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukaloisen-polku",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 1551713834,
+        "osmWayVersion": 1,
+        "sourceUrl": "https://www.openstreetmap.org/way/1551713834",
+        "fromNodeId": 316073040,
+        "toNodeId": 316073039,
+        "routeSection": "Kaksvetinen visitor grounds spur"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8712728,
+            60.7016839
+          ],
+          [
+            23.8711904,
+            60.7016506
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukalonlamminkangas-sikomaki",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 533140875,
+        "osmWayVersion": 12,
+        "sourceUrl": "https://www.openstreetmap.org/way/533140875",
+        "fromNodeId": 5172793885,
+        "toNodeId": 316602116,
+        "routeSection": "Peukalolamminkangas trailhead to Sikomäki trailhead"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8958322,
+            60.6945484
+          ],
+          [
+            23.8954176,
+            60.6945232
+          ],
+          [
+            23.8952052,
+            60.6944917
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukalonlamminkangas-sikomaki",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 28746992,
+        "osmWayVersion": 6,
+        "sourceUrl": "https://www.openstreetmap.org/way/28746992",
+        "fromNodeId": 316602116,
+        "toNodeId": 316073118,
+        "routeSection": "Peukalolamminkangas trailhead to Sikomäki trailhead"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8952052,
+            60.6944917
+          ],
+          [
+            23.8952115,
+            60.6944578
+          ],
+          [
+            23.8952692,
+            60.6944081
+          ],
+          [
+            23.8953032,
+            60.6942986
+          ],
+          [
+            23.8954567,
+            60.6941346
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukalonlamminkangas-sikomaki",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 533374874,
+        "osmWayVersion": 5,
+        "sourceUrl": "https://www.openstreetmap.org/way/533374874",
+        "fromNodeId": 316073118,
+        "toNodeId": 5174710093,
+        "routeSection": "Peukalolamminkangas trailhead to Sikomäki trailhead"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8954567,
+            60.6941346
+          ],
+          [
+            23.8954386,
+            60.6938033
+          ],
+          [
+            23.8953455,
+            60.6935637
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukalonlamminkangas-sikomaki",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 533374873,
+        "osmWayVersion": 2,
+        "sourceUrl": "https://www.openstreetmap.org/way/533374873",
+        "fromNodeId": 5174710093,
+        "toNodeId": 5174710092,
+        "routeSection": "Peukalolamminkangas trailhead to Sikomäki trailhead"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8953455,
+            60.6935637
+          ],
+          [
+            23.8953495,
+            60.6935112
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "selectionKey": "peukalonlamminkangas-sikomaki",
+        "parentSlug": "liesjarven-kansallispuisto",
+        "osmWayId": 28746993,
+        "osmWayVersion": 7,
+        "sourceUrl": "https://www.openstreetmap.org/way/28746993",
+        "fromNodeId": 5174710092,
+        "toNodeId": 11755805912,
+        "routeSection": "Peukalolamminkangas trailhead to Sikomäki trailhead"
+      },
+      "geometry": {
+        "type": "LineString",
+        "coordinates": [
+          [
+            23.8953495,
+            60.6935112
+          ],
+          [
+            23.8955796,
+            60.693125
+          ],
+          [
+            23.8953983,
+            60.693005
+          ],
+          [
+            23.8956004,
+            60.692649
+          ],
+          [
+            23.8957696,
+            60.6925296
+          ],
+          [
+            23.8956488,
+            60.6923629
+          ],
+          [
+            23.8956839,
+            60.6922005
+          ],
+          [
+            23.8957859,
+            60.692096
+          ],
+          [
+            23.8958641,
+            60.6920295
+          ],
+          [
+            23.8959388,
+            60.691975
+          ],
+          [
+            23.8961121,
+            60.6918438
           ]
         ]
       }

@@ -1311,6 +1311,73 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Taukopaikka',
     markerPoint: { lon: 23.56787326, lat: 60.73015181 }
+  },
+  {
+    name: 'Peukalolammikangas',
+    slug: 'peukalolamminkangas',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/peukalolamminkangas-pysakointilalue-pysakointi-198414',
+    syntheticLipasId: 9002743,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 23.89587337, lat: 60.69450985 }
+  },
+  {
+    name: 'Peukaloinen',
+    slug: 'peukaloinen',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/peukaloinen-kohdekokonaisuus-3e5974f1-878a-472c-b403-8b7b95946ba5',
+    syntheticLipasId: 9002744,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 23.88959164, lat: 60.69742487 }
+  },
+  {
+    name: 'Peukalolammi',
+    slug: 'peukalolammi',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/peukalolampi-taukopaikka-a78cdbdc-8fd6-47dc-9959-68691de019b2',
+    syntheticLipasId: 9002745,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampi',
+    markerPoint: { lon: 23.8915343, lat: 60.69905755 }
+  },
+  {
+    name: 'Kaksvetinen',
+    slug: 'kaksvetinen',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kaksvetinen-taukopaikka-9d253db7-c32e-4a0f-a171-ab27d25bf711',
+    syntheticLipasId: 9002746,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi',
+    markerPoint: { lon: 23.87128853, lat: 60.70168464 }
+  },
+  {
+    name: 'Sikomäki',
+    slug: 'sikomaki',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/sikomaki-pysakointialue-pysakointi-140344',
+    syntheticLipasId: 9002748,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 23.89600176, lat: 60.69188554 }
+  },
+  {
+    name: 'Pikku-Katavalammi',
+    slug: 'pikku-katavalammi',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    parkUrl: 'https://www.openstreetmap.org/way/31180301',
+    syntheticLipasId: 9002749,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Lampi',
+    markerPoint: { lon: 23.89994902, lat: 60.6913657 }
   }
 ];
 

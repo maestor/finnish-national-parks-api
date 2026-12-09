@@ -1,0 +1,114 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Peukalolammikangas",
+    "initial_parent_slug": "liesjarven-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Car parking, bus parking and the entrance information board.",
+    "geometry_processing": "Combined both mapped parking footprints and the information board with a 5 m margin. Joined the facilities along the intervening trailhead road corridor.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/peukalolamminkangas-pysakointilalue-pysakointi-198414",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
+    ],
+    "name_note": "The catalog display name follows the requested spelling. Luontoon uses Peukalolamminkangas and its working car park URL contains the slug pysakointilalue.",
+    "review_anchors": [
+      {
+        "name": "Peukalolamminkangas pysäköintilalue",
+        "coordinates": [23.89587337113, 60.694509845563],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukalolamminkangas-pysakointilalue-pysakointi-198414"
+      },
+      {
+        "name": "Peukalolamminkangas pysäköintialue 1 linja-autot",
+        "coordinates": [23.895252124312, 60.694575403779],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukalolamminkangas-pysakointialue-1-linja-autot-pysakointi-140349"
+      },
+      {
+        "name": "Peukalolamminkangas opastustaulu",
+        "coordinates": [23.895116455517, 60.694596040608],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukalolamminkangas-opastustaulu-opastustaulu-12901"
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/1297261374",
+          "version": 8
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/28792675",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/533140875",
+          "version": 12
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/14114633083",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 2093.65
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.89582792, 60.69443316],
+            [23.89580494, 60.69444393],
+            [23.89579085, 60.6944579],
+            [23.89576621, 60.69449917],
+            [23.89543662, 60.69447914],
+            [23.8952317, 60.69444875],
+            [23.89519616, 60.69444704],
+            [23.8951929, 60.69444753],
+            [23.89519007, 60.69444744],
+            [23.89518093, 60.69444931],
+            [23.89516199, 60.69445214],
+            [23.89515665, 60.69445429],
+            [23.89515159, 60.69445533],
+            [23.89493989, 60.69453033],
+            [23.89491382, 60.69454461],
+            [23.89490229, 60.69456293],
+            [23.8949074, 60.69458194],
+            [23.89492823, 60.69459816],
+            [23.89507283, 60.69467026],
+            [23.8951173, 60.6946825],
+            [23.8953219, 60.6947059],
+            [23.89535694, 60.69470653],
+            [23.89538989, 60.69470065],
+            [23.89541592, 60.69468913],
+            [23.8954312, 60.69467366],
+            [23.89548568, 60.69457256],
+            [23.89582094, 60.69459293],
+            [23.89582145, 60.69459292],
+            [23.89582188, 60.69459299],
+            [23.89618879, 60.69461339],
+            [23.8969059, 60.69465319],
+            [23.89694378, 60.69465139],
+            [23.89697689, 60.69464219],
+            [23.89699951, 60.69462719],
+            [23.89700773, 60.69460898],
+            [23.89700913, 60.69452708],
+            [23.8970033, 60.69451094],
+            [23.89698604, 60.6944969],
+            [23.89695964, 60.69448684],
+            [23.89692764, 60.69448209],
+            [23.89588874, 60.69442589],
+            [23.89585702, 60.6944269],
+            [23.89582792, 60.69443316]
+          ]
+        ]
+      }
+    }
+  ]
+}

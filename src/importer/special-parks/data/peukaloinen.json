@@ -1,0 +1,91 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Peukaloinen",
+    "initial_parent_slug": "liesjarven-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Rental hut and its reservation fire site, woodshed, toilet and picnic furniture.",
+    "geometry_processing": "Enclosed the mapped hut footprint and verified facility locations with a 5 m margin.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/peukaloinen-kohdekokonaisuus-3e5974f1-878a-472c-b403-8b7b95946ba5",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
+    ],
+    "review_anchors": [
+      {
+        "name": "Peukaloinen vuokratupa",
+        "coordinates": [23.889584260514, 60.697442884118],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukaloinen-vuokratupa-vuokratupa-21142"
+      },
+      {
+        "name": "Peukaloinen vuokratuvan käymälä",
+        "coordinates": [23.889752664891, 60.697080130135],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukaloinen-vuokratuvan-kaymala-kaymala-21149"
+      },
+      {
+        "name": "Peukaloinen vuokratuvan liiteri",
+        "coordinates": [23.889855043402, 60.697380011318],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukaloinen-vuokratuvan-liiteri-puuvaja-21147"
+      },
+      {
+        "name": "Peukaloinen vuokratuvan maastokaluste",
+        "coordinates": [23.889481907866, 60.697491671844],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukaloinen-vuokratuvan-maastokaluste-levahdyspaikka-182923"
+      },
+      {
+        "name": "Peukaloinen vuokratuvan tulentekopaikka",
+        "coordinates": [23.889281518908, 60.697409903621],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/peukaloinen-vuokratuvan-tulentekopaikka-varaustulentekopaikka-182924"
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/533140873",
+          "version": 6
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 1378.23
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.88983023, 60.69705629],
+            [23.88980561, 60.69704352],
+            [23.88977287, 60.69703636],
+            [23.88973704, 60.69703591],
+            [23.8897036, 60.69704225],
+            [23.88967768, 60.69705439],
+            [23.88920654, 60.69738416],
+            [23.88919258, 60.69739928],
+            [23.88919078, 60.69741585],
+            [23.88920139, 60.6974316],
+            [23.88922295, 60.69744439],
+            [23.88942334, 60.69752616],
+            [23.88944997, 60.69753373],
+            [23.88948022, 60.69753654],
+            [23.88951065, 60.69753428],
+            [23.88965234, 60.69751131],
+            [23.88967998, 60.69750406],
+            [23.88991142, 60.69741537],
+            [23.88993311, 60.69740345],
+            [23.88994491, 60.69738857],
+            [23.88994533, 60.6973726],
+            [23.88984295, 60.69707272],
+            [23.88983023, 60.69705629]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Sikomäki",
+    "initial_parent_slug": "liesjarven-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Parking and the trailhead information board.",
+    "geometry_processing": "Kept the mapped parking footprint, which contains both official pins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/sikomaki-pysakointialue-pysakointi-140344",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
+    ],
+    "review_anchors": [
+      {
+        "name": "Sikomäki pysäköintialue",
+        "coordinates": [23.896001758909, 60.691885537417],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/sikomaki-pysakointialue-pysakointi-140344"
+      },
+      {
+        "name": "Sikomäki opastustaulu",
+        "coordinates": [23.895884249109, 60.69183561823],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/sikomaki-opastustaulu-opastustaulu-12899"
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/28746997",
+          "version": 8
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 383.71
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.8962037, 60.69187],
+            [23.8961121, 60.6918438],
+            [23.8959717, 60.6918038],
+            [23.8958246, 60.6917619],
+            [23.8957027, 60.6918692],
+            [23.8957908, 60.6919388],
+            [23.8959388, 60.691975],
+            [23.8960105, 60.6919929],
+            [23.8962037, 60.69187]
+          ]
+        ]
+      }
+    }
+  ]
+}
