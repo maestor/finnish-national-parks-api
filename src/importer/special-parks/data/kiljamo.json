@@ -5,11 +5,10 @@
     "display_name": "Kiljamo",
     "initial_parent_slug": "torronsuon-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "scope": "Kiljamo dry-ground island, bird tower, and the adjoining mire units around the short boardwalk loop.",
-    "geometry_processing": "Dissolved the island parcels and adjacent mire parcels at the road and boardwalk junctions in the visitor and management maps. The west-slope quarry feature 258461 is contextual. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "scope": "Kiljamo dry-ground island, bird tower, adjoining mire units around the short boardwalk loop, and the parking area beside Somerontie.",
+    "geometry_processing": "Dissolved the island parcels and adjacent mire parcels at the road and boardwalk junctions in the visitor and management maps. The west-slope quarry feature 258461 is contextual. Measured in EPSG:3067 and reprojected to WGS84 for import. Joined the two existing roadside vertices across the parking entrance to include the mapped parking lot.",
     "stored_parent_overlap_pct": 100.0,
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.50",
-    "published_parent_overlap_pct": 100.0,
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/torronsuofin.pdf#page=2",
     "source_feature_ids": [
       2101283475, 2101283514, 2101283525, 2101283526, 2101283529, 2101283530, 2101283533,
@@ -32,13 +31,30 @@
     "additional_sources": [
       "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/02/c53.pdf#page=45",
       "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000097104"
-    ]
+    ],
+    "parking_reference": {
+      "retrieved_at": "2026-12-09",
+      "visitor_url": "https://www.luontoon.fi/fi/kohteet/torronsuon-kansallispuisto/palvelu/kiljamo-pysakointialue-pysakointi-9118",
+      "osm_features": [
+        {
+          "url": "https://www.openstreetmap.org/way/533569567",
+          "version": 12
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/235548905",
+          "version": 15
+        }
+      ],
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright"
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 193329.13
+        "area_m2": 194929.85
       },
       "geometry": {
         "type": "Polygon",
@@ -125,23 +141,6 @@
             [23.577840978, 60.737310421],
             [23.576301005, 60.737411899],
             [23.576239262, 60.737381564],
-            [23.576442695, 60.737210534],
-            [23.577111367, 60.736983182],
-            [23.577102144, 60.736906111],
-            [23.576991092, 60.736914777],
-            [23.576929271, 60.736842113],
-            [23.576631118, 60.736860017],
-            [23.576374927, 60.736864794],
-            [23.576324004, 60.736824221],
-            [23.576323792, 60.736824486],
-            [23.576307631, 60.736786688],
-            [23.576299932, 60.736752162],
-            [23.57623365, 60.736773025],
-            [23.576067037, 60.736865554],
-            [23.576057062, 60.736959119],
-            [23.576101892, 60.736984529],
-            [23.576222923, 60.737037228],
-            [23.576413474, 60.737155778],
             [23.576178386, 60.737351701],
             [23.575999972, 60.737263925],
             [23.575911253, 60.737221488],
