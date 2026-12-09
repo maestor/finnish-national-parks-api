@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kirkonkylän mylly",
+    "initial_parent_slug": "helsingin-pitajan-kirkonkyla",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Kirkonkylän mylly and the surrounding mill grounds.",
+    "geometry_processing": "Used the complete closed OSM way in WGS84 and measured its area in EPSG:3067.",
+    "source_name": "Kirkonkylän mylly",
+    "source_url": "https://www.openstreetmap.org/way/383267973",
+    "source_version": 7,
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "name": "Kirkonkylän mylly",
+        "area_m2": 2871.58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.9853273, 60.2800368],
+            [24.9852635, 60.2801003],
+            [24.9847771, 60.2801389],
+            [24.9844838, 60.2801574],
+            [24.9839138, 60.2802217],
+            [24.9837783, 60.2801986],
+            [24.9841908, 60.2800099],
+            [24.983813, 60.2798877],
+            [24.983882, 60.2798208],
+            [24.9839973, 60.2798103],
+            [24.9840884, 60.2797776],
+            [24.9842033, 60.279783],
+            [24.9842634, 60.279764],
+            [24.9843864, 60.279753],
+            [24.9843901, 60.2797402],
+            [24.984397, 60.2797167],
+            [24.9846011, 60.2797314],
+            [24.9848229, 60.2797066],
+            [24.9848925, 60.2797104],
+            [24.9849428, 60.2797459],
+            [24.9849428, 60.2797762],
+            [24.9849428, 60.2797993],
+            [24.9849436, 60.2798114],
+            [24.9849488, 60.2798918],
+            [24.9850278, 60.2799225],
+            [24.9851183, 60.2799577],
+            [24.9851972, 60.2800026],
+            [24.9852464, 60.280029],
+            [24.9853273, 60.2800368]
+          ]
+        ]
+      }
+    }
+  ]
+}
