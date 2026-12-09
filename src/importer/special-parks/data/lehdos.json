@@ -1,0 +1,90 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Lehdos",
+    "initial_parent_slug": "liesjarven-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Lehdos trailhead parking, information board and picnic table.",
+    "geometry_processing": "Enclosed the mapped parking lot and verified nearby facility locations with a 5 m margin.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/lehdos-pysakointialue-pysakointi-2472",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
+    ],
+    "review_anchors": [
+      {
+        "name": "Opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lehdos-opastustaulu-opastustaulu-179855",
+        "coordinates": [23.878484155995, 60.652847820549]
+      },
+      {
+        "name": "Pöytä ja penkki",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lehdos-penkkipoyta-levahdyspaikka-2467",
+        "coordinates": [23.878435560595, 60.652869332225]
+      },
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/lehdos-pysakointialue-pysakointi-2472",
+        "coordinates": [23.878347406233, 60.652893795201]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/1301605351",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/9997661816",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/14160408284",
+          "version": 1
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 675.21
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.87843113, 60.65269893],
+            [23.87839742, 60.65269008],
+            [23.87835928, 60.65268877],
+            [23.87832338, 60.65269523],
+            [23.87829601, 60.65270833],
+            [23.87823891, 60.65275043],
+            [23.87823356, 60.65275492],
+            [23.87804246, 60.65293892],
+            [23.87803292, 60.65295494],
+            [23.87803596, 60.65297156],
+            [23.87805117, 60.65298648],
+            [23.87807643, 60.65299765],
+            [23.87810826, 60.65300351],
+            [23.87823146, 60.65301401],
+            [23.87826593, 60.65301371],
+            [23.87829772, 60.65300717],
+            [23.87849562, 60.65294257],
+            [23.87851758, 60.65293249],
+            [23.87853168, 60.65291945],
+            [23.87857084, 60.65286207],
+            [23.8785754, 60.65284504],
+            [23.87856657, 60.6528284],
+            [23.87845452, 60.65271378],
+            [23.87843113, 60.65269893]
+          ]
+        ]
+      }
+    }
+  ]
+}

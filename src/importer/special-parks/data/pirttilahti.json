@@ -1,0 +1,145 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Pirttilahti",
+    "initial_parent_slug": "liesjarven-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Pirttilahti trailhead parking, toilet, information board, picnic table and the nearby shore with a small strip of Liesjärvi.",
+    "geometry_processing": "Enclosed the parking lot and nearby facilities with a 5 m margin. Connected the picnic area to the nearby Ranta10 shoreline, then extended the outline up to 10 m into the water. Used the bay-name node for identification only.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/pirttilahti-pysakointialue-pysakointi-2475",
+    "reference_urls": [
+      "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
+    ],
+    "review_anchors": [
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/pirttilahti-pysakointialue-pysakointi-2475",
+        "coordinates": [23.843108833573, 60.683252105457]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/pirttilahti-umpisailiokaymala-kaymala-218511",
+        "coordinates": [23.843070820111, 60.683077367687]
+      },
+      {
+        "name": "Pöytä ja penkki",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/pirttilahti-poyta-penkki-levahdyspaikka-12867",
+        "coordinates": [23.843215379153, 60.682998921546]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/325377959",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1551718430",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/3024151341",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/4396583618",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/3024249446",
+          "version": 1
+        }
+      ]
+    },
+    "shoreline_source": {
+      "feature_id": "Ranta10_Jarvi.17696",
+      "source_name": "Liesjärvi",
+      "dataset": "Ranta10 – rantaviiva 1:10 000",
+      "attribution": "Syke ja Maanmittauslaitos",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/",
+      "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D17696"
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 3131.14
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.84396719, 60.68309888],
+            [23.84396737, 60.68308114],
+            [23.84394792, 60.68304042],
+            [23.84391984, 60.68301299],
+            [23.84389049, 60.68299224],
+            [23.84383803, 60.68296449],
+            [23.8437899, 60.68294631],
+            [23.84373163, 60.68293108],
+            [23.84371791, 60.68292784],
+            [23.84365443, 60.68291444],
+            [23.84364697, 60.68291298],
+            [23.84365504, 60.68289917],
+            [23.84366547, 60.68287159],
+            [23.84366778, 60.68286341],
+            [23.84367318, 60.68283451],
+            [23.84367217, 60.68281386],
+            [23.8436635, 60.68278353],
+            [23.84366271, 60.68278102],
+            [23.84366192, 60.68277872],
+            [23.84366582, 60.68277445],
+            [23.84368171, 60.68274031],
+            [23.84366976, 60.68270579],
+            [23.84363177, 60.68267614],
+            [23.84357355, 60.68265587],
+            [23.84350393, 60.68264807],
+            [23.84343354, 60.68265393],
+            [23.84343056, 60.68265485],
+            [23.84347815, 60.68267942],
+            [23.84350487, 60.6827081],
+            [23.8434995, 60.682737],
+            [23.84349878, 60.68273779],
+            [23.84324339, 60.68294044],
+            [23.84318325, 60.68289849],
+            [23.84315449, 60.68288553],
+            [23.84311734, 60.68287964],
+            [23.84307856, 60.68288188],
+            [23.84304521, 60.68289184],
+            [23.84258951, 60.68310524],
+            [23.84256629, 60.68312294],
+            [23.84256207, 60.68314389],
+            [23.84261577, 60.68333299],
+            [23.84262687, 60.68334899],
+            [23.84264924, 60.68336184],
+            [23.84267971, 60.68336972],
+            [23.84271397, 60.68337152],
+            [23.84279747, 60.68336812],
+            [23.84350183, 60.68333922],
+            [23.84353421, 60.68333486],
+            [23.84356121, 60.68332506],
+            [23.84357917, 60.68331115],
+            [23.8435857, 60.68329499],
+            [23.8435799, 60.68327877],
+            [23.84343437, 60.6830881],
+            [23.84378419, 60.68309842],
+            [23.84378406, 60.68311092],
+            [23.84379149, 60.68314062],
+            [23.84384869, 60.68315141],
+            [23.84390463, 60.68316221],
+            [23.84391168, 60.68316261],
+            [23.84391294, 60.68316221],
+            [23.84395291, 60.68313319],
+            [23.84396719, 60.68309888]
+          ]
+        ]
+      }
+    }
+  ]
+}

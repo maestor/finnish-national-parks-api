@@ -1278,6 +1278,28 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     locationLabel: 'Myllykuja 6',
     postalCode: '01510',
     postalOffice: 'Vantaa'
+  },
+  {
+    name: 'Lehdos',
+    slug: 'lehdos',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/lehdos-pysakointialue-pysakointi-2472',
+    syntheticLipasId: 9002740,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 23.87834741, lat: 60.6528938 }
+  },
+  {
+    name: 'Pirttilahti',
+    slug: 'pirttilahti',
+    initialParentSlug: 'liesjarven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/pirttilahti-pysakointialue-pysakointi-2475',
+    syntheticLipasId: 9002741,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 23.84310883, lat: 60.68325211 }
   }
 ];
 
