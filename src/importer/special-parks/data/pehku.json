@@ -1,0 +1,72 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Pehku",
+    "initial_parent_slug": "torronsuon-kansallispuisto",
+    "retrieved_at": "2026-12-09",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Pehku parking area and the adjacent public toilet.",
+    "geometry_processing": "Dissolved the mapped parking and toilet polygons into a single visitor area. Kept the mapped exterior, including the small toilet footprint beyond the parking edge.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/pehku-pysakointialue-pysakointi-212714",
+    "review_anchors": [
+      {
+        "name": "Pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/pehku-pysakointialue-pysakointi-212714",
+        "coordinates": [23.567873255887, 60.730151806953]
+      },
+      {
+        "name": "Käymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/pehku-kaymala-kaymala-217802",
+        "coordinates": [23.56816461295, 60.730424487272]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/1301505398",
+          "version": 7
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1551135175",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 5596.35
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [23.5684459, 60.7299258],
+            [23.5684421, 60.7298269],
+            [23.5682978, 60.7297602],
+            [23.567954, 60.7297246],
+            [23.5676267, 60.7296931],
+            [23.5674068, 60.7297744],
+            [23.5672921, 60.7301131],
+            [23.5671708, 60.7304983],
+            [23.5672646, 60.7306072],
+            [23.5673907, 60.7306478],
+            [23.5677823, 60.7306452],
+            [23.5680962, 60.7305952],
+            [23.5681455, 60.7305288],
+            [23.568202467052163, 60.730414448693566],
+            [23.5682735, 60.7304234],
+            [23.568298, 60.7303769],
+            [23.568225711074376, 60.73036779041994],
+            [23.5684459, 60.7299258]
+          ]
+        ]
+      }
+    }
+  ]
+}
