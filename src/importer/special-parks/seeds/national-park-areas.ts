@@ -1300,6 +1300,17 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Taukopaikka',
     markerPoint: { lon: 23.84310883, lat: 60.68325211 }
+  },
+  {
+    name: 'Pehku',
+    slug: 'pehku',
+    initialParentSlug: 'torronsuon-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/pehku-pysakointialue-pysakointi-212714',
+    syntheticLipasId: 9002742,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 23.56787326, lat: 60.73015181 }
   }
 ];
 
