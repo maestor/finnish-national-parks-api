@@ -7,9 +7,7 @@ import {
   listExistingParksByLipasIds,
   listParkRecordsIncludingRemoved,
   markMissingParksInactive,
-  syncParkTypes,
-  type UpsertCatalogParkInput,
-  upsertCatalogParks
+  syncParkTypes
 } from '../db/repositories.js';
 import { importRuns, parkImportNotifications, parks } from '../db/schema.js';
 import { listTrailAreas } from '../db/trail-areas.js';
@@ -26,6 +24,7 @@ import {
   qualifiesForVisibleParent,
   selectVisibleTrailParents
 } from './area-link-only-trails.js';
+import { createCatalogParkBatch } from './catalog-park-batch.js';
 import {
   createLipasTrailDuplicateCheck,
   describeTrailMatchSource
@@ -70,8 +69,6 @@ type ImportParksOptions = {
 };
 
 const RESPONSE_SHAPE_VERSION = 'catalog-v2';
-const IMPORT_BATCH_SIZE = 10;
-const IMPORT_BATCH_GEOMETRY_BYTES = 1024 * 1024;
 const LUONTOON_SITEMAP_URL = 'https://www.luontoon.fi/resources/sitemap/fi.xml';
 const SUPPORTED_LIPAS_TYPE_CODES = [
   103,
@@ -236,12 +233,11 @@ export const importParks = async ({
     mappedActiveParks.map((park) => park.lipasId)
   );
   const existingByLipasId = new Map(existingParks.map((park) => [park.lipasId, park]));
-  const existingLipasIds = new Set(existingParks.map((park) => park.lipasId));
   const existingImportedSlugByLipasId = new Map(
     existingParks.map((park) => [park.lipasId, park.importedSlug ?? park.slug])
   );
   let newParks = mappedActiveParks
-    .filter((park) => !existingLipasIds.has(park.lipasId))
+    .filter((park) => !existingByLipasId.has(park.lipasId))
     .map((park) => ({
       lipasId: park.lipasId,
       name: park.name,
@@ -380,13 +376,7 @@ export const importParks = async ({
         sourceUrl
       });
 
-      let batch: UpsertCatalogParkInput[] = [];
-      let batchGeometryBytes = 0;
-      const flushBatch = async () => {
-        await upsertCatalogParks(tx, batch);
-        batch = [];
-        batchGeometryBytes = 0;
-      };
+      const batch = createCatalogParkBatch(tx);
 
       const regularParks = importableParks.filter(
         (park) => !fitnessTrailLipasIds.has(park.lipasId)
@@ -401,7 +391,7 @@ export const importParks = async ({
 
         const areaLinkOnly = fitnessTrailLipasIds.has(lipasId);
         if (index === regularParks.length) {
-          if (batch.length) await flushBatch();
+          await batch.flush();
           visibleParents = await selectVisibleTrailParents(
             tx,
             (id) => areaLinkOnlyImport || activeIds.has(id)
@@ -481,11 +471,7 @@ export const importParks = async ({
               lat: previous?.importedMarkerLat ?? previous?.markerLat ?? 0
             };
         const boundaryGeojson = JSON.stringify(mapped.boundaryGeoJson);
-        const geometryBytes = Buffer.byteLength(boundaryGeojson);
-        if (batch.length > 0 && batchGeometryBytes + geometryBytes > IMPORT_BATCH_GEOMETRY_BYTES) {
-          await flushBatch();
-        }
-        batch.push({
+        await batch.add({
           areaKm2: mapped.areaKm2,
           areaLinkOnly,
           ...(areaLinkOnly ? { trailPublicationRole: 'area_member' as const } : {}),
@@ -523,11 +509,10 @@ export const importParks = async ({
           typeId: mapped.type.id,
           updatedAt: importedAt
         });
-        batchGeometryBytes += geometryBytes;
-        if (batch.length === IMPORT_BATCH_SIZE) await flushBatch();
+        if (batch.full) await batch.flush();
       }
 
-      if (batch.length > 0) await flushBatch();
+      await batch.flush();
 
       const appliedMerge = readyMerge
         ? await applyLipasTrailMerge(tx, readyMerge, previousMerge, importedAt)

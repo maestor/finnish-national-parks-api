@@ -1,49 +1,16 @@
-import { and, eq, inArray, notInArray, sql } from 'drizzle-orm';
+import { and, eq, notInArray } from 'drizzle-orm';
 import { alias } from 'drizzle-orm/sqlite-core';
 import type { DbClient } from '../db/database.js';
 import { parks, trailAreaLinks } from '../db/schema.js';
 import { trailTypeCodes } from '../parks/park-types.js';
 import type { GeoJsonFeatureCollection } from './geometry.js';
+import { loadParkGeometries, parkGeometryBytes } from './load-park-geometries.js';
 import type { MappedPark } from './map-lipas-park.js';
 import {
   isValidWgs84Coordinate,
   measureTrailAreaOverlap,
   qualifiesTrailAreaOverlap
 } from './trail-area-geometry.js';
-
-const MAX_GEOMETRY_BATCH_BYTES = 2 * 1024 * 1024;
-const MAX_GEOMETRY_BATCH_ROWS = 50;
-
-export const loadParkGeometries = async (
-  database: DbClient,
-  metadata: { id: number; geometryBytes: number }[]
-) => {
-  const geometries = new Map<number, string>();
-  let ids: number[] = [];
-  let bytes = 0;
-  const flushGeometryBatch = async () => {
-    const rows = await database
-      .select({ id: parks.id, geometry: parks.boundaryGeojson })
-      .from(parks)
-      .where(inArray(parks.id, ids));
-    for (const row of rows) geometries.set(row.id, row.geometry);
-    ids = [];
-    bytes = 0;
-  };
-  for (const park of metadata) {
-    if (
-      ids.length > 0 &&
-      (ids.length === MAX_GEOMETRY_BATCH_ROWS ||
-        bytes + park.geometryBytes > MAX_GEOMETRY_BATCH_BYTES)
-    ) {
-      await flushGeometryBatch();
-    }
-    ids.push(park.id);
-    bytes += park.geometryBytes;
-  }
-  if (ids.length > 0) await flushGeometryBatch();
-  return geometries;
-};
 
 export const selectVisibleTrailParents = async (
   database: DbClient,
@@ -58,7 +25,7 @@ export const selectVisibleTrailParents = async (
       bboxMinLat: parks.bboxMinLat,
       bboxMaxLon: parks.bboxMaxLon,
       bboxMaxLat: parks.bboxMaxLat,
-      geometryBytes: sql<number>`length(cast(${parks.boundaryGeojson} as blob))`
+      geometryBytes: parkGeometryBytes
     })
     .from(parks)
     .where(

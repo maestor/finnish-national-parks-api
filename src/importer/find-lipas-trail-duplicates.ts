@@ -1,9 +1,9 @@
-import { and, asc, eq, inArray, sql } from 'drizzle-orm';
+import { and, asc, eq, inArray } from 'drizzle-orm';
 import type { DbClient } from '../db/database.js';
 import { curatedTrailSources, osmTrailSources, parks } from '../db/schema.js';
 import { trailTypeCodes } from '../parks/park-types.js';
-import { loadParkGeometries } from './area-link-only-trails.js';
 import type { GeoJsonFeatureCollection } from './geometry.js';
+import { loadParkGeometries, parkGeometryBytes } from './load-park-geometries.js';
 import type { MappedPark } from './map-lipas-park.js';
 import { isValidWgs84Coordinate } from './trail-area-geometry.js';
 import { buildTrailProximity, measureTrailCoverage, nearbyTrailBounds } from './trail-proximity.js';
@@ -37,7 +37,7 @@ export const createLipasTrailDuplicateCheck = async (
         maxLon: parks.bboxMaxLon,
         maxLat: parks.bboxMaxLat
       },
-      geometryBytes: sql<number>`length(cast(${parks.boundaryGeojson} as blob))`,
+      geometryBytes: parkGeometryBytes,
       relationId: osmTrailSources.relationId,
       selectionKey: curatedTrailSources.selectionKey
     })

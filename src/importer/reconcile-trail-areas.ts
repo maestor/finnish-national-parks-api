@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 
-import { and, eq, notInArray, or, sql } from 'drizzle-orm';
+import { and, eq, notInArray, or } from 'drizzle-orm';
 import type { BatchItem } from 'drizzle-orm/batch';
 
 import type { DbClient } from '../db/database.js';
@@ -12,8 +12,8 @@ import {
   trailAreaLinks
 } from '../db/schema.js';
 import { isTrailTypeCode, isVisibleTrailParent, trailTypeCodes } from '../parks/park-types.js';
-import { loadParkGeometries } from './area-link-only-trails.js';
 import type { GeoJsonFeatureCollection } from './geometry.js';
+import { loadParkGeometries, parkGeometryBytes } from './load-park-geometries.js';
 import {
   createTrailAreaOverlapMeasurer,
   hasUsableLineLength,
@@ -59,7 +59,7 @@ export const planTrailAreaLinks = async (
       bboxMinLat: parks.bboxMinLat,
       bboxMaxLon: parks.bboxMaxLon,
       bboxMaxLat: parks.bboxMaxLat,
-      geometryBytes: sql<number>`length(cast(${parks.boundaryGeojson} as blob))`
+      geometryBytes: parkGeometryBytes
     })
     .from(parks)
     .where(
@@ -223,35 +223,28 @@ export const planTrailAreaLinks = async (
       )
         continue;
 
-      const hash = existingPairHash ?? fingerprint(trailJson, areaJson);
+      const measurementFields = {
+        automaticMatch: matches,
+        overlapMetres: measurement.overlapMetres,
+        routeMetres: measurement.routeMetres,
+        overlapRatio: measurement.ratio,
+        calculationMethod: method,
+        geometryFingerprint: existingPairHash ?? fingerprint(trailJson, areaJson),
+        geometryQuality,
+        updatedAt: timestamp
+      };
       statements.push(
         database
           .insert(trailAreaLinks)
           .values({
             trailId: trail.id,
             areaId: area.id,
-            automaticMatch: matches,
-            overlapMetres: measurement.overlapMetres,
-            routeMetres: measurement.routeMetres,
-            overlapRatio: measurement.ratio,
-            calculationMethod: method,
-            geometryFingerprint: hash,
-            geometryQuality,
-            createdAt: timestamp,
-            updatedAt: timestamp
+            ...measurementFields,
+            createdAt: timestamp
           })
           .onConflictDoUpdate({
             target: [trailAreaLinks.trailId, trailAreaLinks.areaId],
-            set: {
-              automaticMatch: matches,
-              overlapMetres: measurement.overlapMetres,
-              routeMetres: measurement.routeMetres,
-              overlapRatio: measurement.ratio,
-              calculationMethod: method,
-              geometryFingerprint: hash,
-              geometryQuality,
-              updatedAt: timestamp
-            }
+            set: measurementFields
           })
       );
     }

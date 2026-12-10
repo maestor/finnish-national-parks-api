@@ -1,6 +1,5 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
 import { and, eq, inArray, notExists, or, sql } from 'drizzle-orm';
 import type Geometry from 'jsts/org/locationtech/jts/geom/Geometry.js';
 import GeometryFactory from 'jsts/org/locationtech/jts/geom/GeometryFactory.js';
@@ -11,12 +10,7 @@ import IsValidOp from 'jsts/org/locationtech/jts/operation/valid/IsValidOp.js';
 import { z } from 'zod';
 
 import type { Database, Transaction } from '../db/database.js';
-import {
-  createImportRun,
-  syncParkTypes,
-  type UpsertCatalogParkInput,
-  upsertCatalogParks
-} from '../db/repositories.js';
+import { createImportRun, syncParkTypes } from '../db/repositories.js';
 import {
   catalogLinkRevision,
   curatedTrailSources,
@@ -30,16 +24,18 @@ import {
   hasMagnetByDefaultForTypeSlug,
   isTrailTypeCode
 } from '../parks/park-types.js';
+import { createCatalogParkBatch } from './catalog-park-batch.js';
 import type { GeoJsonFeatureCollection, LineStringGeometry, PolygonGeometry } from './geometry.js';
 import { deriveBoundingBox } from './geometry.js';
 import { planParkAreaLinks } from './reconcile-park-areas.js';
 import { planTrailAreaLinks } from './reconcile-trail-areas.js';
 import { extractHikingAreaMetadata } from './special-parks/builders.js';
 import { specialParkConfigs } from './special-parks/index.js';
-import type { BoundaryUnion, SpecialParkConfig } from './special-parks/types.js';
-
-const IMPORT_BATCH_SIZE = 10;
-const IMPORT_BATCH_GEOMETRY_BYTES = 1024 * 1024;
+import type {
+  BoundaryUnion,
+  SpecialParkConfig,
+  SpecialParkMetadata
+} from './special-parks/types.js';
 
 export const assertUniqueSyntheticLipasIds = (
   configs: readonly Pick<SpecialParkConfig, 'slug' | 'syntheticLipasId'>[]
@@ -85,6 +81,7 @@ const assertSyntheticLipasIdOwnership = async (
       );
     }
   }
+  return new Set(existingParks.map(({ lipasId }) => lipasId));
 };
 
 const coordinateSchema = z.tuple([z.number(), z.number()]).rest(z.number());
@@ -170,7 +167,7 @@ const defaultFetchSource = async (sourceUrl: string) => {
   if (sourceUrl.startsWith('special://')) {
     const slug = sourceUrl.slice('special://'.length);
     const fileUrl = new URL(`./special-parks/data/${slug}.json`, import.meta.url);
-    const content = await readFile(fileURLToPath(fileUrl), 'utf-8');
+    const content = await readFile(fileUrl, 'utf8');
     return JSON.parse(content);
   }
 
@@ -239,32 +236,6 @@ const dissolvePolygonBoundary = (
   } catch (cause) {
     throw new Error(`Invalid parcel geometry for ${parkName}.`, { cause });
   }
-};
-
-const toBoundaryGeoJson = (
-  features: Array<{
-    geometry: PolygonGeometry | LineStringGeometry;
-    sortKey?: string | null;
-  }>
-): GeoJsonFeatureCollection => ({
-  features: features
-    .slice()
-    .sort((a, b) => (a.sortKey ?? '').localeCompare(b.sortKey ?? ''))
-    .map((feature) => ({
-      geometry: feature.geometry,
-      type: 'Feature' as const
-    })),
-  type: 'FeatureCollection'
-});
-
-const parseGeoJsonFeatures = (payload: unknown) => {
-  const parsed = geoJsonFeatureCollectionSchema.parse(payload);
-  return parsed.features;
-};
-
-const parseSykeFeatures = (payload: unknown) => {
-  const parsed = sykeResponseSchema.parse(payload);
-  return parsed.features;
 };
 
 const parseWorldHeritageAreaFeatures = (payload: unknown, sourceFeatureId?: number) => {
@@ -396,7 +367,7 @@ export const importSpecialParkCatalog = async ({
   const prepared: Array<{
     config: (typeof selectedConfigs)[number];
     featureCount: number;
-    metadata: { areaKm2: number | null; establishmentYear: number | null };
+    metadata: SpecialParkMetadata;
     boundaryGeojson: string;
     boundingBox: ReturnType<typeof deriveBoundingBox>;
     parkType: ReturnType<typeof getSupportedParkTypeBySlug>;
@@ -406,10 +377,8 @@ export const importSpecialParkCatalog = async ({
 
     let sourceFeatures: Array<{
       geometry: { coordinates: unknown; type: string };
-      properties?: Record<string, unknown> | undefined;
-      type: string;
     }>;
-    let metadata: { areaKm2: number | null; establishmentYear: number | null };
+    let metadata: SpecialParkMetadata;
 
     if (config.sourceParser === 'world-heritage-area') {
       const features = parseWorldHeritageAreaFeatures(payload, config.sourceFeatureId);
@@ -425,7 +394,7 @@ export const importSpecialParkCatalog = async ({
       sourceFeatures = features;
       metadata = { areaKm2: null, establishmentYear: null };
     } else if (config.sourceParser === 'geojson' || config.sourceUrl.startsWith('special://')) {
-      const features = parseGeoJsonFeatures(payload);
+      const features = geoJsonFeatureCollectionSchema.parse(payload).features;
       if (features.length === 0) {
         throw new Error(`No features found for ${config.name} in the source.`);
       }
@@ -434,7 +403,7 @@ export const importSpecialParkCatalog = async ({
         ? config.extractMetadata(features)
         : { areaKm2: null, establishmentYear: null };
     } else {
-      const features = parseSykeFeatures(payload);
+      const features = sykeResponseSchema.parse(payload).features;
       const filteredFeatures = config.filterFeatures
         ? features.filter(config.filterFeatures)
         : features;
@@ -461,12 +430,10 @@ export const importSpecialParkCatalog = async ({
         )
       : sourceGeometries.flatMap(normalizeGeometry);
 
-    const boundaryGeoJson = toBoundaryGeoJson(
-      boundaryGeometries.map((geom) => ({
-        geometry: geom,
-        sortKey: config.slug === 'merenkurkun-maailmanperintoalue' ? null : config.name
-      }))
-    );
+    const boundaryGeoJson: GeoJsonFeatureCollection = {
+      features: boundaryGeometries.map((geometry) => ({ geometry, type: 'Feature' })),
+      type: 'FeatureCollection'
+    };
 
     const boundingBox = deriveBoundingBox(boundaryGeoJson);
     const parkType = getSupportedParkTypeBySlug(config.parkTypeSlug);
@@ -483,7 +450,7 @@ export const importSpecialParkCatalog = async ({
   const sourcePreparationMs = performance.now() - sourcePreparationStartedAt;
   const catalogWritingStartedAt = performance.now();
   await database.transaction(async (tx) => {
-    await assertSyntheticLipasIdOwnership(tx, selectedConfigs);
+    const existingLipasIds = await assertSyntheticLipasIdOwnership(tx, selectedConfigs);
     await syncParkTypes(tx);
     const newTrailLinks: { parentSlug: string; trailSlug: string; importRunId: number }[] = [];
     const newAreaLinks: {
@@ -492,26 +459,7 @@ export const importSpecialParkCatalog = async ({
       parentSlug: string;
       isRestStop: boolean;
     }[] = [];
-    const existingLipasIds = new Set(
-      (
-        await tx
-          .select({ lipasId: parks.lipasId })
-          .from(parks)
-          .where(
-            inArray(
-              parks.lipasId,
-              prepared.map(({ config }) => config.syntheticLipasId)
-            )
-          )
-      ).map(({ lipasId }) => lipasId)
-    );
-    let parkBatch: UpsertCatalogParkInput[] = [];
-    let batchGeometryBytes = 0;
-    const flushParkBatch = async () => {
-      await upsertCatalogParks(tx, parkBatch);
-      parkBatch = [];
-      batchGeometryBytes = 0;
-    };
+    const parkBatch = createCatalogParkBatch(tx);
     for (const {
       config,
       featureCount,
@@ -543,14 +491,7 @@ export const importSpecialParkCatalog = async ({
           });
         }
       }
-      const geometryBytes = Buffer.byteLength(boundaryGeojson);
-      if (
-        parkBatch.length &&
-        (parkBatch.length === IMPORT_BATCH_SIZE ||
-          batchGeometryBytes + geometryBytes > IMPORT_BATCH_GEOMETRY_BYTES)
-      )
-        await flushParkBatch();
-      parkBatch.push({
+      await parkBatch.add({
         areaKm2: metadata.areaKm2,
         bboxMaxLat: boundingBox.maxLat,
         bboxMaxLon: boundingBox.maxLon,
@@ -580,9 +521,8 @@ export const importSpecialParkCatalog = async ({
         typeId: parkType.id,
         updatedAt: importedAt
       });
-      batchGeometryBytes += geometryBytes;
       if (config.retiredSyntheticLipasId !== undefined || config.curatedOsmWays)
-        await flushParkBatch();
+        await parkBatch.flush();
       if (config.retiredSyntheticLipasId !== undefined) {
         const retired = await tx
           .update(parks)
@@ -637,7 +577,7 @@ export const importSpecialParkCatalog = async ({
       }
       results.push({ featureCount, importRunId, name: config.name, slug: config.slug });
     }
-    if (parkBatch.length) await flushParkBatch();
+    await parkBatch.flush();
 
     if (newAreaLinks.length) {
       const matchingParks = await tx.query.parks.findMany({

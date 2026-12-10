@@ -5,13 +5,11 @@ import type {
   SykeSpecialParkSeed
 } from './types.js';
 
-export const extractHikingAreaMetadata = (
-  features: Array<{
-    properties?: Record<string, unknown> | undefined;
-  }>
-) => {
+type MetadataFeature = { properties?: Record<string, unknown> | undefined };
+
+const extractAreaMetadata = (features: MetadataFeature[], field: 'shape_area' | 'area_m2') => {
   const totalAreaM2 = features.reduce(
-    (sum, f) => sum + ((f.properties?.shape_area as number | undefined) ?? 0),
+    (sum, feature) => sum + ((feature.properties?.[field] as number | undefined) ?? 0),
     0
   );
 
@@ -21,21 +19,11 @@ export const extractHikingAreaMetadata = (
   };
 };
 
-export const extractGeoJsonAreaM2Metadata = (
-  features: Array<{
-    properties?: Record<string, unknown> | undefined;
-  }>
-) => {
-  const totalAreaM2 = features.reduce(
-    (sum, f) => sum + ((f.properties?.area_m2 as number | undefined) ?? 0),
-    0
-  );
+export const extractHikingAreaMetadata = (features: MetadataFeature[]) =>
+  extractAreaMetadata(features, 'shape_area');
 
-  return {
-    areaKm2: totalAreaM2 > 0 ? Math.round((totalAreaM2 / 1_000_000) * 100) / 100 : null,
-    establishmentYear: null
-  };
-};
+export const extractGeoJsonAreaM2Metadata = (features: MetadataFeature[]) =>
+  extractAreaMetadata(features, 'area_m2');
 
 export const buildSykeProtectedSitesSourceUrl = (
   sourceName: string,

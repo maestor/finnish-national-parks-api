@@ -9,8 +9,8 @@ import IsValidOp from 'jsts/org/locationtech/jts/operation/valid/IsValidOp.js';
 import type { DbClient } from '../db/database.js';
 import { parkAreaAutoLinkExclusions, parkAreaLinks, parks } from '../db/schema.js';
 import { trailTypeCodes } from '../parks/park-types.js';
-import { loadParkGeometries } from './area-link-only-trails.js';
 import type { GeoJsonFeatureCollection } from './geometry.js';
+import { loadParkGeometries, parkGeometryBytes } from './load-park-geometries.js';
 import { projectedArea } from './trail-area-geometry.js';
 import { createTransactionKeepalive } from './transaction-keepalive.js';
 
@@ -69,7 +69,7 @@ export const planParkAreaLinks = async (
       bboxMaxLon: parks.bboxMaxLon,
       bboxMinLat: parks.bboxMinLat,
       bboxMaxLat: parks.bboxMaxLat,
-      geometryBytes: sql<number>`length(cast(${parks.boundaryGeojson} as blob))`,
+      geometryBytes: parkGeometryBytes,
       hasVisits: sql<boolean>`EXISTS (SELECT 1 FROM park_visits WHERE park_id = parks.id)`.mapWith(
         Boolean
       )
