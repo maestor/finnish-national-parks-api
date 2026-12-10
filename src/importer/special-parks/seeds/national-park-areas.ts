@@ -1378,6 +1378,51 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Lampi',
     markerPoint: { lon: 23.89994902, lat: 60.6913657 }
+  },
+  {
+    name: 'Kalkkiuunintie',
+    slug: 'kalkkiuunintie',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-p-alue-kohdekokonaisuus-f61331bc-32d4-4186-b2d4-d2f9baadca5b',
+    syntheticLipasId: 9002750,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 25.1483076, lat: 60.29377332 },
+    locationLabel: 'Kalkkiuunintie 8',
+    postalCode: '01200',
+    postalOffice: 'Vantaa'
+  },
+  {
+    name: 'Tasakallio',
+    slug: 'tasakallio',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/tasakallio-p-alue-kohdekokonaisuus-7fb8d7cc-b303-4c21-9ba7-a72bba25a78b',
+    syntheticLipasId: 9002751,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 25.15651758, lat: 60.28082961 },
+    locationLabel: 'Tasakalliontie 1',
+    postalCode: '01200',
+    postalOffice: 'Vantaa'
+  },
+  {
+    name: 'Källängen',
+    slug: 'kallangen',
+    initialParentSlug: 'sipoonkorven-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl:
+      'https://www.luontoon.fi/fi/palvelut/kallangen-kohdekokonaisuus-fa65ca4a-3412-4a57-b21a-c351310b0587',
+    syntheticLipasId: 9002752,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 25.19724749, lat: 60.35232607 },
+    locationLabel: 'Länsitie 152',
+    postalCode: '04130',
+    postalOffice: 'Sipoo'
   }
 ];
 
