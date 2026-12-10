@@ -1335,6 +1335,34 @@ describe('manual catalog imports', () => {
     }
   });
 
+  it('publishes the Sipoonkorpi parking areas as three linked rest stops', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'sipoonkorven-kansallispuisto';
+    const stops = [
+      ['kalkkiuunintie', 'Kalkkiuunintie', 'Kalkkiuunintie 8, 01200 Vantaa', 2],
+      ['tasakallio', 'Tasakallio', 'Tasakalliontie 1, 01200 Vantaa', 2],
+      ['kallangen', 'Källängen', 'Länsitie 152, 04130 Sipoo', 1]
+    ] as const;
+    await importPublishedParkFixtures({
+      database,
+      sourceUrl: 'https://example.test/lipas',
+      fetchSource: async () => ({
+        items: [createLipasPark({ 'lipas-id': 606250, name: 'Sipoonkorven kansallispuisto' })]
+      })
+    });
+    await importSpecialParks({ database, includeSlugs: stops.map(([slug]) => slug) });
+
+    const parent = await findParkForAreaLinks(database, parentSlug);
+    const areas = await listPublicParkAreas(database, parent!.id);
+    expect(areas).toHaveLength(stops.length);
+    for (const [slug, name, address, polygonCount] of stops) {
+      const area = areas.find((entry) => entry.slug === slug);
+      expect(area).toMatchObject({ name, address, isRestStop: true });
+      expect(area?.boundaryGeoJson.features).toHaveLength(polygonCount);
+      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+    }
+  });
+
   it('links full national park visitor areas to their curated parents on import and rerun', async () => {
     const { database } = testDatabase;
     await importSpecialParkParents(true);

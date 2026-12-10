@@ -1,0 +1,122 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Tasakallio",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "retrieved_at": "2026-12-10",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Both Tasakallio parking lots and the information board and dry toilet at Tasakallio I.",
+    "geometry_processing": "Used the mapped parking footprints. Added narrow, 2 m buffered connections to verified facility or listing pins just outside each affected lot. These connections are approximate. Kept the two lot polygons separate.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/tasakallio-p-alue-kohdekokonaisuus-7fb8d7cc-b303-4c21-9ba7-a72bba25a78b",
+    "reference_urls": [
+      "https://www.luontoon.fi/fi/palvelut/tasakallio-ii-p-alue-kohdekokonaisuus-c684d4d0-ac0d-43c5-97c4-98c9411661f1"
+    ],
+    "review_anchors": [
+      {
+        "name": "Tasakallio I",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/tasakallio-p-alue-kohdekokonaisuus-7fb8d7cc-b303-4c21-9ba7-a72bba25a78b",
+        "coordinates": [25.156512153274, 60.280925963949]
+      },
+      {
+        "name": "Tasakallio I pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/tasakallio-i-pysakointialue-pysakointi-139924",
+        "coordinates": [25.156517576923, 60.280829613927]
+      },
+      {
+        "name": "Tasakallio I opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/tasakallion-p-alueen-infotaulu-opastustaulu-154429",
+        "coordinates": [25.156123578423, 60.280900821869]
+      },
+      {
+        "name": "Tasakallio I kuivakäymälä",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/tasakallio-parkkipaikan-kuivakaymala-kaymala-182920",
+        "coordinates": [25.156272142306, 60.280596381482]
+      },
+      {
+        "name": "Tasakallio II",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/tasakallio-ii-p-alue-kohdekokonaisuus-c684d4d0-ac0d-43c5-97c4-98c9411661f1",
+        "coordinates": [25.161249959645, 60.279536075316]
+      },
+      {
+        "name": "Tasakallio II pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/tasakallio-ii-pysakointialue-pysakointi-197875",
+        "coordinates": [25.16124135312, 60.279534262298]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/627373411",
+          "version": 9
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/759049577",
+          "version": 3
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 1587.25
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.15625153, 60.28058163],
+            [25.15627857, 60.28057871],
+            [25.15630185, 60.28058614],
+            [25.15652596, 60.2807465],
+            [25.1569348, 60.2806056],
+            [25.1569863, 60.2807074],
+            [25.1569749, 60.2807658],
+            [25.15653658, 60.28091182],
+            [25.15654218, 60.28091596],
+            [25.15654763, 60.28092943],
+            [25.1565323, 60.28094087],
+            [25.15650516, 60.28094358],
+            [25.15648213, 60.28093597],
+            [25.15647653, 60.28093182],
+            [25.1558624, 60.2811364],
+            [25.155836, 60.2812037],
+            [25.1559266, 60.2812337],
+            [25.1559099, 60.2813151],
+            [25.15561, 60.2812627],
+            [25.1557188, 60.281051],
+            [25.1559163, 60.2809566],
+            [25.15646655, 60.28076697],
+            [25.15624244, 60.28060662],
+            [25.15623656, 60.28059319],
+            [25.15625153, 60.28058163]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 448.06
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.1609705, 60.2794898],
+            [25.1610231, 60.2794204],
+            [25.1610532, 60.2794284],
+            [25.1612144, 60.2794348],
+            [25.16151, 60.2795997],
+            [25.16134, 60.279706],
+            [25.1609705, 60.2794898]
+          ]
+        ]
+      }
+    }
+  ]
+}

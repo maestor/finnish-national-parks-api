@@ -1,0 +1,61 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Källängen",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "retrieved_at": "2026-12-10",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Källängen parking and its information board.",
+    "geometry_processing": "Kept the mapped parking footprint, which contains both the parking and information board pins.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kallangen-kohdekokonaisuus-fa65ca4a-3412-4a57-b21a-c351310b0587",
+    "review_anchors": [
+      {
+        "name": "Källängen",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kallangen-kohdekokonaisuus-fa65ca4a-3412-4a57-b21a-c351310b0587",
+        "coordinates": [25.197247492531, 60.352326065364]
+      },
+      {
+        "name": "Källängen pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kallangenin-pysakointialue-pysakointi-52224",
+        "coordinates": [25.197247492531, 60.352326065364]
+      },
+      {
+        "name": "Källängen opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kallangenin-pysakointialueen-opastustaulu-opastustaulu-52225",
+        "coordinates": [25.197199893452, 60.352304830273]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/33636461",
+          "version": 17
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 500.83
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.1974134, 60.35239],
+            [25.1970087, 60.3523869],
+            [25.1970168, 60.3521821],
+            [25.1972986, 60.3521938],
+            [25.1974323, 60.3521951],
+            [25.1974134, 60.35239]
+          ]
+        ]
+      }
+    }
+  ]
+}

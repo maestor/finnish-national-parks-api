@@ -1,0 +1,122 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Kalkkiuunintie",
+    "initial_parent_slug": "sipoonkorven-kansallispuisto",
+    "retrieved_at": "2026-12-10",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Both Kalkkiuunintie parking lots and their information boards.",
+    "geometry_processing": "Used the mapped parking footprints. Added narrow, 2 m buffered connections to verified facility or listing pins just outside each affected lot. These connections are approximate. Kept the two lot polygons separate.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-p-alue-kohdekokonaisuus-f61331bc-32d4-4186-b2d4-d2f9baadca5b",
+    "reference_urls": [
+      "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-ii-p-alue-kohdekokonaisuus-6e5b2d7f-fd12-4a8f-9d6f-240945e286c3"
+    ],
+    "review_anchors": [
+      {
+        "name": "Kalkkiuunintie I",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-p-alue-kohdekokonaisuus-f61331bc-32d4-4186-b2d4-d2f9baadca5b",
+        "coordinates": [25.148303122013, 60.29377611733]
+      },
+      {
+        "name": "Kalkkiuunintie I pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-i-pysakointialue-pysakointi-197890",
+        "coordinates": [25.14830759913, 60.293773321901]
+      },
+      {
+        "name": "Kalkkiuunintie I opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-8-p-alueen-infotaulu-opastustaulu-197894",
+        "coordinates": [25.148402255348, 60.29379205407]
+      },
+      {
+        "name": "Kalkkiuunintie II",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-ii-p-alue-kohdekokonaisuus-6e5b2d7f-fd12-4a8f-9d6f-240945e286c3",
+        "coordinates": [25.150371967384, 60.29579773491]
+      },
+      {
+        "name": "Kalkkiuunintie II pysäköinti",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkkiuunintie-ii-pysakointialue-pysakointi-197892",
+        "coordinates": [25.150370853125, 60.295799168969]
+      },
+      {
+        "name": "Kalkkiuunintie II opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/kalkinpolttajanpolku-kalkkiuunintien-12-infotalu-opastustaulu-197893",
+        "coordinates": [25.150426591251, 60.295784237673]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/1390200518",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1390200520",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 681.85
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.148373, 60.2935789],
+            [25.1483771, 60.2937647],
+            [25.14837731, 60.29377423],
+            [25.14840186, 60.2937741],
+            [25.14842755, 60.29377922],
+            [25.14843843, 60.29379186],
+            [25.14842811, 60.29380461],
+            [25.14840265, 60.29381001],
+            [25.1483781, 60.29381014],
+            [25.1483814, 60.2939593],
+            [25.1481418, 60.293962],
+            [25.1480854, 60.2939627],
+            [25.1480722, 60.2936444],
+            [25.1480562, 60.2936167],
+            [25.1482056, 60.2936013],
+            [25.148373, 60.2935789]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 419.49
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.1501277, 60.2955464],
+            [25.150237, 60.2956585],
+            [25.15035646, 60.29578112],
+            [25.15041084, 60.29576807],
+            [25.15043849, 60.29576728],
+            [25.15045916, 60.29577642],
+            [25.15046076, 60.29579014],
+            [25.15044234, 60.2958004],
+            [25.15038795, 60.29581345],
+            [25.15036031, 60.29581425],
+            [25.15035481, 60.29581181],
+            [25.1502117, 60.295846],
+            [25.1501775, 60.2958542],
+            [25.1499248, 60.2955949],
+            [25.1499578, 60.295587],
+            [25.1501277, 60.2955464]
+          ]
+        ]
+      }
+    }
+  ]
+}
