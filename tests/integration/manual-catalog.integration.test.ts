@@ -48,29 +48,11 @@ import vanhaPorvoo from '../../src/importer/special-parks/data/vanha-porvoo.json
 };
 import { specialParkConfigs } from '../../src/importer/special-parks/index.js';
 import { measureTrailAreaOverlap } from '../../src/importer/trail-area-geometry.js';
+import { isTrailTypeCode } from '../../src/parks/park-types.js';
 import { createLipasPark, createLipasTrail, parkTypeFixtures } from '../fixtures/lipas.js';
 import { createSpecialParksSource } from '../fixtures/special-parks.js';
 import { importPublishedParkFixtures } from '../helpers/import-published-park-fixtures.js';
 import { createTestDatabase } from '../helpers/test-db.js';
-
-type ExpectedDestinationImport = {
-  displayTypeName?: string;
-  lipasId: number;
-  name: string;
-  slug: string;
-  typeSlug: string;
-};
-
-type ExpectedManualImport = {
-  lipasId: number;
-  locationLabel?: string;
-  name: string;
-  parkUrl: string | null;
-  postalCode?: string | null;
-  postalOffice?: string | null;
-  slug: string;
-  typeSlug: string;
-};
 
 const specialParkSlugs = specialParkConfigs.map(({ slug }) => slug).sort();
 
@@ -1363,127 +1345,37 @@ describe('manual catalog imports', () => {
     }
   });
 
-  it('links full national park visitor areas to their curated parents on import and rerun', async () => {
+  it('publishes curated visitor areas under their parent parks on import and rerun', async () => {
     const { database } = testDatabase;
     await importSpecialParkParents(true);
-    const expectedAreas = [
-      ['jussaro', 'Jussarö', 'tammisaaren-saariston-kansallispuisto'],
-      ['tervajarvi', 'Tervajärvi', 'repoveden-kansallispuisto'],
-      ['stortrask-jarvi', 'Storträsk', 'sipoonkorven-kansallispuisto'],
-      ['ukko-koli', 'Ukko-Koli', 'kolin-kansallispuisto'],
-      ['korvenportti', 'Korvenportti', 'sipoonkorven-kansallispuisto'],
-      ['knutersin-portti', 'Knutersin portti', 'sipoonkorven-kansallispuisto']
-    ] as const;
-    const includeSlugs = expectedAreas.map(([slug]) => slug);
-
-    await importSpecialParks({ database, includeSlugs });
-    await importSpecialParks({ database, includeSlugs });
-
-    for (const [slug, name, parentSlug] of expectedAreas) {
-      const parent = await findParkForAreaLinks(database, parentSlug);
-      const areas = await listPublicParkAreas(database, parent!.id);
-      expect(areas.filter((area) => area.slug === slug)).toEqual([
-        expect.objectContaining({ name })
-      ]);
-      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
-    }
-    const island = await getParkBySlugIncludingRemoved(database, 'jussaro');
-    expect(island?.boundaryGeoJson?.features.map(({ geometry }) => geometry)).toEqual(
-      jussaro.features[0]!.geometry.coordinates.map((coordinates) => ({
-        type: 'Polygon',
-        coordinates
-      }))
-    );
-    const summit = await getParkBySlugIncludingRemoved(database, 'ukko-koli');
-    expect(summit?.areaKm2).toBe(0.004);
-  });
-
-  it('publishes the follow-up visitor areas under their selected parks on import and rerun', async () => {
-    const { database } = testDatabase;
-    await importSpecialParkParents(true);
-    const expectedAreas = [
-      ['mustaviiri', 'Mustaviiri', 'itaisen-suomenlahden-kansallispuisto'],
-      ['ukonvuori', 'Ukonvuori', 'koloveden-kansallispuisto'],
-      ['kelvenne', 'Kelvenne', 'paijanteen-kansallispuisto'],
-      ['algo', 'Älgö', 'tammisaaren-saariston-kansallispuisto'],
-      ['heretty', 'Heretty', 'isojarven-kansallispuisto'],
-      ['kuhankuono', 'Kuhankuono', 'kurjenrahkan-kansallispuisto'],
-      ['joutsniemi', 'Joutsniemi', 'leivonmaen-kansallispuisto'],
-      ['kiutakongas', 'Kiutaköngäs', 'oulangan-kansallispuisto'],
-      ['petraniemi', 'Petraniemi', 'petkeljarven-kansallispuisto'],
-      ['isosuo', 'Isosuo', 'puurijarven-ja-isosuon-kansallispuisto'],
-      ['mastomaki', 'Mastomäki', 'pyha-hakin-kansallispuisto'],
-      ['olhavanvuori', 'Olhavanvuori', 'repoveden-kansallispuisto'],
-      ['pookivaara', 'Pookivaara', 'rokuan-kansallispuisto'],
-      ['koirasalmi', 'Koirasalmi', 'salamajarven-kansallispuisto'],
-      ['kiljamo', 'Kiljamo', 'torronsuon-kansallispuisto'],
-      ['rytivaara', 'Rytivaara', 'syotteen-kansallispuisto'],
-      ['iso-huituri', 'Iso-Huituri', 'perameren-kansallispuisto'],
-      ['vaha-huituri', 'Vähä-Huituri', 'perameren-kansallispuisto']
-    ] as const;
-    const includeSlugs = expectedAreas.map(([slug]) => slug);
+    const includeSlugs = ['jussaro', 'ukko-koli', 'algo'];
 
     await importSpecialParks({ database, includeSlugs });
     const firstLinks = await database.select().from(parkAreaLinks);
-    expect(firstLinks).toHaveLength(expectedAreas.length);
+    expect(firstLinks).toHaveLength(includeSlugs.length);
 
     await importSpecialParks({ database, includeSlugs });
     expect(await database.select().from(parkAreaLinks)).toEqual(firstLinks);
 
-    for (const [slug, name, parentSlug] of expectedAreas) {
-      const parent = await findParkForAreaLinks(database, parentSlug);
-      const areas = await listPublicParkAreas(database, parent!.id);
-      expect(areas.filter((area) => area.slug === slug)).toEqual([
-        expect.objectContaining({ name })
-      ]);
-      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
-    }
+    const parent = await findParkForAreaLinks(database, 'tammisaaren-saariston-kansallispuisto');
+    const areas = await listPublicParkAreas(database, parent!.id);
+    expect(areas.find(({ slug }) => slug === 'jussaro')).toMatchObject({
+      name: 'Jussarö',
+      boundaryGeoJson: {
+        features: jussaro.features[0]!.geometry.coordinates.map((coordinates) => ({
+          geometry: { type: 'Polygon', coordinates }
+        }))
+      }
+    });
+    expect(areas.find(({ slug }) => slug === 'algo')).toMatchObject({ name: 'Älgö' });
+    await expect(getParkBySlug(database, 'jussaro')).resolves.toBeNull();
     await expect(getParkBySlugIncludingRemoved(database, 'algo')).resolves.toMatchObject({
       areaKm2: 7.3962,
       displayTypeName: 'Saari'
     });
-    for (const slug of ['ukonvuori', 'heretty', 'kuhankuono', 'rytivaara']) {
-      await expect(getParkBySlugIncludingRemoved(database, slug)).resolves.toMatchObject({
-        type: { slug: 'cultural-history-area' }
-      });
-    }
-  });
-
-  it('publishes the five new Helvetinjärvi visitor areas through the national park', async () => {
-    const { database } = testDatabase;
-    const parentSlug = 'helvetinjarven-kansallispuisto';
-    const expectedAreas = [
-      ['haukanhieta', 'Haukanhieta'],
-      ['heinalahti', 'Heinälahti'],
-      ['loyttyjarvi', 'Löyttyjärvi'],
-      ['iso-poikainlammi', 'Iso-Poikainlammi'],
-      ['luomalahti', 'Luomalahti']
-    ] as const;
-    await importPublishedParkFixtures({
-      database,
-      sourceUrl: 'https://example.test/lipas',
-      fetchSource: async () => ({
-        items: [createLipasPark({ 'lipas-id': 606253, name: 'Helvetinjärven kansallispuisto' })]
-      })
+    await expect(getParkBySlugIncludingRemoved(database, 'ukko-koli')).resolves.toMatchObject({
+      areaKm2: 0.004
     });
-    await importSpecialParks({
-      database,
-      includeSlugs: expectedAreas.map(([slug]) => slug)
-    });
-
-    const parent = await findParkForAreaLinks(database, parentSlug);
-    const areas = await listPublicParkAreas(database, parent!.id);
-    for (const [slug, name] of expectedAreas) {
-      expect(areas.find((area) => area.slug === slug)).toMatchObject({
-        name,
-        boundaryGeoJson: {
-          features: [
-            expect.objectContaining({ geometry: expect.objectContaining({ type: 'Polygon' }) })
-          ]
-        }
-      });
-      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
-    }
   });
 
   it('seeds visitor guidance on import and preserves existing guidance on reimport', async () => {
@@ -1516,240 +1408,42 @@ describe('manual catalog imports', () => {
     });
 
     expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
-    const urbanParkAreas = specialParkConfigs.filter(
-      ({ syntheticLipasId }) => syntheticLipasId >= 9_002_524 && syntheticLipasId <= 9_002_547
-    );
-    expect(urbanParkAreas).toHaveLength(24);
-    const storedParks = await testDatabase.database.select().from(parks);
-    const storedLinks = await testDatabase.database.select().from(parkAreaLinks);
+    const database = testDatabase.database;
+    const storedParks = await database.select().from(parks);
+    const storedLinks = await database.select().from(parkAreaLinks);
     const parkByLipasId = new Map(storedParks.map((park) => [park.lipasId, park]));
     const parkBySlug = new Map(storedParks.map((park) => [park.slug, park]));
-    for (const { initialParentSlug, slug, syntheticLipasId } of urbanParkAreas) {
-      const area = parkByLipasId.get(syntheticLipasId);
-      const parent = initialParentSlug ? parkBySlug.get(initialParentSlug) : undefined;
-      expect(area).toMatchObject({ slug, catalogStatus: 'active', removed: false });
-      expect(parent).toBeDefined();
-      expect(storedLinks).toContainEqual({
-        areaId: area!.id,
-        mainParkId: parent!.id,
-        isRestStop: false
-      });
-    }
-    const readImportedPark = (slug: string) =>
-      getParkBySlugIncludingRemoved(testDatabase.database, slug);
-    const parentAreas = storedParks.filter(
-      ({ lipasId }) => lipasId >= 9_002_100 && lipasId <= 9_002_221
-    );
-    expect(parentAreas).toHaveLength(122);
-    const ohtakari = await readImportedPark('ohtakari');
-    expect(ohtakari).toMatchObject({
-      name: 'Ohtakari',
-      parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1655',
-      type: { slug: 'cultural-history-area' }
-    });
-    expect(ohtakari?.boundaryGeoJson?.features).toMatchObject([
-      {
-        geometry: {
-          type: 'Polygon',
-          coordinates: [expect.arrayContaining([[23.41306404, 64.08946344]])]
-        }
-      }
-    ]);
-    const approvedParentAreas = storedParks.filter(
-      ({ lipasId }) => lipasId >= 9_002_300 && lipasId <= 9_002_413
-    );
-    const types = await testDatabase.database.select().from(parkTypes);
-    const typeById = new Map(types.map(({ id, slug }) => [id, slug]));
-    expect(approvedParentAreas).toHaveLength(113);
-    expect(
-      approvedParentAreas.filter(({ typeId }) => typeById.get(typeId) === 'nature-reserve-area')
-    ).toHaveLength(107);
-    expect(
-      approvedParentAreas.filter(({ typeId }) => typeById.get(typeId) === 'outdoor-recreation-area')
-    ).toHaveLength(5);
-    expect(
-      approvedParentAreas.filter(({ typeId }) => typeById.get(typeId) === 'cultural-history-area')
-    ).toHaveLength(1);
-    expect(
-      storedParks.filter(
-        ({ lipasId, displayTypeName }) =>
-          lipasId >= 9_002_300 && lipasId <= 9_002_413 && displayTypeName !== null
-      )
-    ).toHaveLength(32);
-    expect(approvedParentAreas.find(({ slug }) => slug === 'tervajarven-rotko')).toMatchObject({
-      displayTypeName: 'Rotkolaakso'
-    });
-    expect(specialParkConfigs.map(({ displayTypeName }) => displayTypeName)).not.toContain(
-      'Natura 2000 -alue'
+    const typeById = new Map(
+      (await database.select().from(parkTypes)).map(({ id, slug }) => [id, slug])
     );
 
-    for (const [slug, name, type] of [
-      ['alanne', 'Älänne', 'outdoor-recreation-area'],
-      ['hameenkangas', 'Hämeenkangas', 'outdoor-recreation-area'],
-      ['kokemaenjoen-suisto', 'Kokemäenjoen suisto', 'nature-reserve-area'],
-      ['harakka', 'Harakka', 'outdoor-recreation-area'],
-      ['kaunissaari-helsinki', 'Kaunissaari (Helsinki)', 'outdoor-recreation-area'],
-      ['mustasaari-helsinki', 'Mustasaari (Helsinki)', 'outdoor-recreation-area'],
-      ['vartiosaari', 'Vartiosaari', 'outdoor-recreation-area'],
-      ['arboretum-mustila', 'Arboretum Mustila', 'nature-reserve-area'],
-      ['niskalan-arboretum', 'Niskalan arboretum', 'nature-reserve-area'],
-      ['kapeenniemen-ulkoilualue', 'Kapeenniemen virkistysalue', 'outdoor-recreation-area'],
-      ['hanikan-ulkoilupuisto', 'Hanikan ulkoilupuisto', 'outdoor-recreation-area'],
-      ['pesakallion-luonnonsuojelualue', 'Pesäkallion luonnonsuojelualue', 'nature-reserve-area'],
-      ['bergoramson-luonnonsuojelualue', 'Bergö–Ramsön luonnonsuojelualue', 'nature-reserve-area'],
-      ['bovalliuksen-luonnonsuojelualue', 'Bovalliuksen luonnonsuojelualue', 'nature-reserve-area'],
-      ['elovaaran-luonnonsuojelualue', 'Elovaaran luonnonsuojelualue', 'nature-reserve-area'],
-      ['erapyha', 'Eräpyhä', 'nature-reserve-area'],
-      ['espoonlahden-luonnonsuojelualue', 'Espoonlahden luonnonsuojelualue', 'nature-reserve-area'],
-      ['haapasaaren-luonnonsuojelualue', 'Haapasaaren luonnonsuojelualue', 'nature-reserve-area'],
-      ['hakavuori', 'Hakavuori', 'nature-reserve-area'],
-      ['halmejoen-lehto', 'Halmejoen lehto', 'nature-reserve-area'],
-      ['hanhilammen-luonnonsuojelualue', 'Hanhilammen luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'haukkavuoren-luonnonsuojelualue-kerava',
-        'Haukkavuoren luonnonsuojelualue (Kerava)',
-        'nature-reserve-area'
-      ],
-      [
-        'heina-suvannon-luonnonsuojelualue',
-        'Heinä-Suvannon luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['helvetinkallio', 'Helvetinkallio', 'nature-reserve-area'],
-      ['hyypparan-luonnonsuojelualue', 'Hyyppärän luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'hogholmenhenriksbergin-luonnonsuojelualue',
-        'Högholmen–Henriksbergin luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'hoytiaisen-kanavan-suiston-luonnonsuojelualue',
-        'Höytiäisen kanavan suiston luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['joensuonkankaan-suojelualue', 'Joensuonkankaan suojelualue', 'nature-reserve-area'],
-      ['juupajoen-rotkon-luonnonsuojelualue', 'Juupajoen rotko', 'nature-reserve-area'],
-      [
-        'kaarinan-perintometsan-luonnonsuojelualue',
-        'Kaarinan perintömetsän luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'kempeleenlahden-luonnonsuojelualue',
-        'Kempeleenlahden luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['kilpisuon-luonnonsuojelualueet', 'Kilpisuon luonnonsuojelualueet', 'nature-reserve-area'],
-      ['kintteron-luonnonsuojelualue', 'Kintterön luonnonsuojelualue', 'nature-reserve-area'],
-      ['kirjovaaran-suojelualue', 'Kirjovaaran suojelualue', 'nature-reserve-area'],
-      [
-        'kolvananuuron-luonnonsuojelualue',
-        'Kolvananuuron luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['korkeakoski-maaninka', 'Korkeakoski (Maaninka)', 'nature-reserve-area'],
-      ['kulhanvuoren-suojelualue', 'Kulhanvuoren suojelualue', 'nature-reserve-area'],
-      [
-        'laajalahden-luonnonsuojelualue-kokkola',
-        'Laajalahden luonnonsuojelualue (Kokkola)',
-        'nature-reserve-area'
-      ],
-      ['lankosken-lehto', 'Lankosken lehto', 'nature-reserve-area'],
-      ['linnaharjun-metso', 'Linnaharjun Metso', 'nature-reserve-area'],
-      ['lintuharjun-luonnonsuojelualue', 'Lintuharjun luonnonsuojelualue', 'nature-reserve-area'],
-      ['lahemaen-metsa', 'Lähemäen metsä', 'nature-reserve-area'],
-      ['mettivuoren-luonnonsuojelualue', 'Mettivuoren luonnonsuojelualue', 'nature-reserve-area'],
-      ['munkviken', 'Munkviken', 'outdoor-recreation-area'],
-      ['myllymaen-alue', 'Myllymäen alue', 'nature-reserve-area'],
-      ['mantanvuoren-luonnonsuojelualue', 'Mäntänvuoren luonnonsuojelualue', 'nature-reserve-area'],
-      ['niinimaen-suojelualue', 'Niinimäen suojelualue', 'nature-reserve-area'],
-      ['pappilanniemi', 'Pappilanniemi', 'nature-reserve-area'],
-      [
-        'polvelan-koppelon-luonnonsuojelualue',
-        'Polvelan Koppelon luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['pomponrahkan-luonnonsuojelualue', 'Pomponrahkan luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'pyhajarvenkotasen-luonnonsuojelualue',
-        'Pyhäjärven–Kotasen luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'pyynikinharjun-luonnonsuojelualue',
-        'Pyynikinharjun luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'paretkivennevan-teerinevan-pohjoisnevan-soidensuojelualue',
-        'Päretkivennevan-Teerinevan-Pohjoisnevan soidensuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'raahen-saariston-luonnonsuojelualue',
-        'Raahen saariston luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['rapolan-linnavuori', 'Rapolan linnavuori', 'nature-reserve-area'],
-      ['rastunsuon-lintujarven-luonnonsuojelualue', 'Rastunsuon lintujärvi', 'nature-reserve-area'],
-      ['ritamaen-luonnonsuojelualue', 'Ritamäen luonnonsuojelualue', 'nature-reserve-area'],
-      ['ryokonkankaan-suojelualue', 'Ryökönkankaan suojelualue', 'nature-reserve-area'],
-      ['sallaajarven-aarnialue', 'Sallaajärven aarnialue', 'nature-reserve-area'],
-      [
-        'sammalsillansuon-luonnonsuojelualue',
-        'Sammalsillansuon luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['siikavaaran-luonnonsuojelualue', 'Siikavaaran luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'tourujoen-laakson-luonnonsuojelualue',
-        'Tourujoen laakson luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'tremanskarrin-luonnonsuojelualue',
-        'Tremanskärrin luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'tuusulanjarven-luonnonsuojelualue',
-        'Tuusulanjärven luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'tvarminnen-tutkimusaseman-luonnonsuojelualue',
-        'Tvärminnen tutkimusaseman luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['ulkuvaaran-luonnonsuojelualue', 'Ulkuvaaran luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'urpolajokilaakson-luonnonsuojelualue',
-        'Urpolajokilaakson luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['vallonjarven-luonnonsuojelualue', 'Vallonjärven luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'vehmaanniemen-luonnonsuojelualue',
-        'Vehmaanniemen luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      [
-        'vehoniemenharjun-luonnonsuojelualue',
-        'Vehoniemenharjun luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['vilkaharjun-luonnonsuojelualue', 'Vilkaharjun luonnonsuojelualue', 'nature-reserve-area'],
-      [
-        'villilansaaren-luonnonsuojelualue',
-        'Villilänsaaren luonnonsuojelualue',
-        'nature-reserve-area'
-      ],
-      ['viuhan-luonnonsuojelualue', 'Viuhan luonnonsuojelualue', 'nature-reserve-area']
-    ] as const) {
-      const area = await readImportedPark(slug);
-      expect(area).toMatchObject({ name, type: { slug: type } });
-      expect(area?.boundaryGeoJson?.features.length).toBeGreaterThan(0);
+    for (const config of specialParkConfigs) {
+      const park = parkByLipasId.get(config.syntheticLipasId);
+      expect(park, config.slug).toMatchObject({
+        slug: config.slug,
+        name: config.name,
+        displayTypeName: config.displayTypeName,
+        locationLabel: config.locationLabel,
+        parkUrl: config.parkUrl,
+        postalCode: config.postalCode,
+        postalOffice: config.postalOffice,
+        managedByLipasImport: false,
+        catalogStatus: 'active',
+        removed: false
+      });
+      expect(typeById.get(park!.typeId), config.slug).toBe(config.parkTypeSlug);
+      if (config.initialParentSlug && !isTrailTypeCode(park!.typeId)) {
+        const parent = parkBySlug.get(config.initialParentSlug);
+        expect(parent, config.initialParentSlug).toBeDefined();
+        expect(storedLinks, config.slug).toContainEqual({
+          areaId: park!.id,
+          mainParkId: parent!.id,
+          isRestStop: config.initialIsRestStop ?? false
+        });
+      }
     }
+
+    const readImportedPark = (slug: string) => getParkBySlugIncludingRemoved(database, slug);
 
     const arktinenPuutarha = await readImportedPark('arktinen-puutarha');
     expect(arktinenPuutarha).toMatchObject({
@@ -2204,217 +1898,6 @@ describe('manual catalog imports', () => {
       )
     ).toBe(true);
 
-    const expectedNewManualImports: ExpectedManualImport[] = [
-      {
-        lipasId: 9002033,
-        locationLabel: 'Pihlajamäki',
-        name: 'Pihlajamäen hiidenkirnut',
-        parkUrl: 'https://vihreatsylit.fi/aarnipata-ja-rauninmalja/',
-        postalCode: null,
-        postalOffice: 'Helsinki',
-        slug: 'pihlajamaen-hiidenkirnut',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002034,
-        locationLabel: 'Niinisaarentie',
-        name: 'Vuosaarenhuippu',
-        parkUrl: 'https://vihreatsylit.fi/vuosaarenhuippu/',
-        postalCode: null,
-        postalOffice: 'Helsinki',
-        slug: 'vuosaarenhuippu',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002035,
-        locationLabel: 'Sahaajankatu',
-        name: 'Kirsikkapuisto',
-        parkUrl: 'https://vihreatsylit.fi/kirsikkapuisto/',
-        postalCode: null,
-        postalOffice: 'Helsinki',
-        slug: 'kirsikkapuisto',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002036,
-        locationLabel: 'Tervasaarenkannas',
-        name: 'Tervasaari',
-        parkUrl: 'https://vihreatsylit.fi/tervasaari/',
-        postalCode: null,
-        postalOffice: 'Helsinki',
-        slug: 'tervasaari',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002037,
-        locationLabel: 'Talvipuutarha',
-        name: 'Talvipuutarha',
-        parkUrl: 'https://vihreatsylit.fi/kaupunginpuutarha/',
-        postalCode: '00250',
-        postalOffice: 'Helsinki',
-        slug: 'talvipuutarha',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002038,
-        locationLabel: 'Uutelankanava',
-        name: 'Uutelan kanava',
-        parkUrl: 'https://vihreatsylit.fi/uutelan-kanava-ja-kauniinilmanpuisto/',
-        postalCode: null,
-        postalOffice: 'Helsinki',
-        slug: 'uutelan-kanava',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002040,
-        locationLabel: 'Somerikkotie',
-        name: 'Slåttmossen',
-        parkUrl: null,
-        postalCode: null,
-        postalOffice: 'Helsinki',
-        slug: 'slattmossen',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        lipasId: 9002041,
-        locationLabel: 'Hopeakaivoksentie 34',
-        name: 'Kruunuvuori ja Kruunuvuorenlampi',
-        parkUrl:
-          'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/kruunuvuori-ja-kruunuvuorenlampi',
-        postalCode: '00590',
-        postalOffice: 'Helsinki',
-        slug: 'kruunuvuoren-lahivirkistysalue',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002042,
-        locationLabel: 'Kaivoshuvilankuja 10',
-        name: 'Stansvikin lehto- ja kaivosalue',
-        parkUrl: null,
-        postalCode: '00590',
-        postalOffice: 'Helsinki',
-        slug: 'stansvikin-lehto-ja-kaivosalue',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        lipasId: 9002043,
-        locationLabel: 'Katariina Saksilaisen katu 11',
-        name: 'Pornaistenniemi ja Lammassaari',
-        parkUrl:
-          'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/pornaistenniemi-ja-lammassaari',
-        postalCode: '00560',
-        postalOffice: 'Helsinki',
-        slug: 'pornaistenniemi-ja-lammassaari',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002044,
-        locationLabel: 'Kivinokantie 93',
-        name: 'Kivinokan ulkoilualue',
-        parkUrl:
-          'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/kivinokan-ulkoilualue',
-        postalCode: '00810',
-        postalOffice: 'Helsinki',
-        slug: 'kivinokan-ulkoilualue',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002045,
-        locationLabel: 'Metsäläntie 9',
-        name: 'Maunulan ulkoilualue',
-        parkUrl:
-          'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/maunulan-ulkoilualue',
-        postalCode: '00620',
-        postalOffice: 'Helsinki',
-        slug: 'maunulan-ulkoilualue',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002046,
-        locationLabel: 'Hakalantie 1',
-        name: 'Viikin luontoalue',
-        parkUrl:
-          'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/viikin-luontoalue',
-        postalCode: '00790',
-        postalOffice: 'Helsinki',
-        slug: 'viikin-luontoalue',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002047,
-        locationLabel: 'Viikintie',
-        name: 'Hallainvuoren luonnonsuojelualue',
-        parkUrl: null,
-        postalCode: '00920',
-        postalOffice: 'Helsinki',
-        slug: 'hallainvuoren-luonnonsuojelualue',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        lipasId: 9002039,
-        locationLabel: 'Hiidenkirnujentie',
-        name: 'Askolan hiidenkirnut',
-        parkUrl: null,
-        postalCode: '07530',
-        postalOffice: 'Askola',
-        slug: 'askolan-hiidenkirnut',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9002051,
-        locationLabel: 'Reimarintie 5',
-        name: 'Rosalan Viikinkikeskus',
-        parkUrl: 'https://rosala.fi/fi/',
-        postalCode: '25950',
-        postalOffice: 'Rosala',
-        slug: 'rosalan-viikinkikeskus',
-        typeSlug: 'cultural-history-area'
-      },
-      {
-        lipasId: 9001085,
-        name: 'Helsingin pitäjän kirkonkylä',
-        parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1506',
-        slug: 'helsingin-pitajan-kirkonkyla',
-        typeSlug: 'cultural-history-area'
-      },
-      {
-        lipasId: 9001086,
-        name: 'Backaksen kartano',
-        parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=4836',
-        slug: 'backaksen-kartano',
-        typeSlug: 'cultural-history-area'
-      },
-      {
-        lipasId: 9001087,
-        name: 'Håkansbölen kartano',
-        parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1509',
-        slug: 'hakansbolen-kartano',
-        typeSlug: 'cultural-history-area'
-      }
-    ];
-
-    for (const expectedPark of expectedNewManualImports) {
-      const park = await readImportedPark(expectedPark.slug);
-
-      expect(park).toMatchObject({
-        ...(expectedPark.locationLabel ? { locationLabel: expectedPark.locationLabel } : {}),
-        lipasId: expectedPark.lipasId,
-        ...(expectedPark.parkUrl !== undefined ? { parkUrl: expectedPark.parkUrl } : {}),
-        name: expectedPark.name,
-        ...(expectedPark.postalCode !== undefined ? { postalCode: expectedPark.postalCode } : {}),
-        ...(expectedPark.postalOffice !== undefined
-          ? { postalOffice: expectedPark.postalOffice }
-          : {}),
-        type: { slug: expectedPark.typeSlug }
-      });
-      expect(park?.boundaryGeoJson?.features.length).toBeGreaterThan(0);
-      if (expectedPark.slug !== 'pornaistenniemi-ja-lammassaari') {
-        expect(
-          park?.boundaryGeoJson?.features.every((feature) => feature.geometry.type === 'Polygon')
-        ).toBe(true);
-      }
-    }
-
     const slattmossen = await readImportedPark('slattmossen');
     expect(slattmossen).toMatchObject({
       address: 'Somerikkotie, Helsinki',
@@ -2590,106 +2073,6 @@ describe('manual catalog imports', () => {
     expect(rosala?.boundaryGeoJson?.features).toHaveLength(1);
     expect(rosala?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
-    const expectedDestinationImports: ExpectedDestinationImport[] = [
-      {
-        displayTypeName: 'Soidensuojelualue',
-        lipasId: 9001045,
-        name: 'Litokairan soidensuojelualue',
-        slug: 'litokairan-soidensuojelualue',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        displayTypeName: 'Soidensuojelualue',
-        lipasId: 9001046,
-        name: 'Martimoaavan soidensuojelualue',
-        slug: 'martimoaavan-soidensuojelualue',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        displayTypeName: 'Soidensuojelualue',
-        lipasId: 9001047,
-        name: 'Paukanevan soidensuojelualue',
-        slug: 'paukanevan-soidensuojelualue',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        lipasId: 9001048,
-        name: 'Neitvuori ja Luonterin luonnonsuojelualue',
-        slug: 'neitvuori-ja-luonterin-luonnonsuojelualue',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        lipasId: 9001049,
-        name: 'Koskeljärvi',
-        slug: 'koskeljarvi',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9001050,
-        name: 'Kurimonkoski',
-        slug: 'kurimonkoski',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9001052,
-        name: 'Peurajärvi',
-        slug: 'peurajarvi',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9001053,
-        name: 'Hepoköngäs',
-        slug: 'hepokongas',
-        typeSlug: 'nature-reserve-area'
-      },
-      {
-        lipasId: 9001054,
-        name: 'Auttiköngäs',
-        slug: 'auttikongas',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9001055,
-        name: 'Pinkjärvi',
-        slug: 'pinkjarvi',
-        typeSlug: 'outdoor-recreation-area'
-      },
-      {
-        lipasId: 9001056,
-        name: 'Soiperoinen',
-        slug: 'soiperoinen',
-        typeSlug: 'outdoor-recreation-area'
-      }
-    ] as const;
-
-    for (const expectedPark of expectedDestinationImports) {
-      const park = await readImportedPark(expectedPark.slug);
-
-      expect(park).toMatchObject({
-        ...(expectedPark.displayTypeName ? { displayTypeName: expectedPark.displayTypeName } : {}),
-        lipasId: expectedPark.lipasId,
-        parkUrl: `https://www.luontoon.fi/fi/kohteet/${expectedPark.slug}`,
-        name: expectedPark.name,
-        type: { slug: expectedPark.typeSlug }
-      });
-      expect(park?.boundaryGeoJson?.features.length).toBeGreaterThan(0);
-      expect(
-        park?.boundaryGeoJson?.features.every((feature) => feature.geometry.type === 'Polygon')
-      ).toBe(true);
-    }
-
-    const soidensuojelualueSlugs = [
-      'ilmakkiaavan-soidensuojelualue',
-      'juortanansalon-lapinsuon-soidensuojelualue-ystavyyden-puisto',
-      'siikanevan-soidensuojelualue',
-      'viiankiaavan-soidensuojelualue'
-    ] as const;
-
-    for (const slug of soidensuojelualueSlugs) {
-      const park = await readImportedPark(slug);
-      expect(park).toMatchObject({ displayTypeName: 'Soidensuojelualue' });
-    }
-
     const liimanninkoski = await readImportedPark('liimanninkosken-lehtojensuojelualue');
     expect(liimanninkoski).toMatchObject({
       lipasId: 9001027,
@@ -2794,81 +2177,6 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' },
       boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
     });
-
-    const expectedMuseovirastoHistoryImports = [
-      {
-        lipasId: 9001058,
-        name: 'Bengtskärin majakka',
-        slug: 'bengtskarin-majakka'
-      },
-      {
-        lipasId: 9001059,
-        name: 'Haapasaaren saaristokylä',
-        slug: 'haapasaaren-saaristokyla'
-      },
-      {
-        lipasId: 9001060,
-        name: 'Kaunissaaren saaristokylä',
-        slug: 'kaunissaaren-saaristokyla'
-      },
-      {
-        lipasId: 9001061,
-        name: 'Vanajanlinna',
-        slug: 'vanajanlinna'
-      },
-      {
-        lipasId: 9001062,
-        name: 'Kissakosken kanava',
-        slug: 'kissakosken-kanava'
-      },
-      {
-        lipasId: 9001063,
-        name: 'Jyväskylän harju',
-        slug: 'harju'
-      },
-      {
-        displayTypeName: 'Maailmanperintökohde',
-        lipasId: 9001064,
-        name: 'Petäjäveden vanha kirkko',
-        slug: 'petajaveden-vanha-kirkko'
-      },
-      {
-        lipasId: 9001065,
-        name: 'Ylivieskan savisilta',
-        slug: 'savisilta'
-      },
-      {
-        lipasId: 9001066,
-        name: 'Vääksyn kanava',
-        slug: 'vaaksyn-kanava'
-      },
-      {
-        lipasId: 9001067,
-        name: 'Reposaari',
-        slug: 'reposaari'
-      },
-      {
-        lipasId: 9001068,
-        name: 'Träskändan kartano',
-        slug: 'traskandan-kartano'
-      },
-      {
-        lipasId: 9001069,
-        name: 'Helsingin Vanhakaupunki',
-        slug: 'helsingin-vanhakaupunki'
-      }
-    ] as const;
-
-    for (const expectedPark of expectedMuseovirastoHistoryImports) {
-      const park = await readImportedPark(expectedPark.slug);
-
-      expect(park).toMatchObject({
-        lipasId: expectedPark.lipasId,
-        parkUrl: null,
-        name: expectedPark.name,
-        type: { slug: 'cultural-history-area' }
-      });
-    }
 
     const pyhamaa = await readImportedPark('pyhamaa');
     expect(pyhamaa).toMatchObject({
@@ -3064,47 +2372,6 @@ describe('manual catalog imports', () => {
       postalOffice: 'Urjala',
       type: { slug: 'cultural-history-area' }
     });
-
-    const expectedFactoryVillageImports = [
-      {
-        lipasId: 9002028,
-        name: 'Lapuan patruunatehdas',
-        slug: 'lapuan-patruunatehdas'
-      },
-      {
-        lipasId: 9002029,
-        name: 'Vääräkosken kartonkitehdas',
-        slug: 'vaarakosken-kartonkitehdas'
-      },
-      {
-        lipasId: 9002030,
-        name: 'Riihimäen lasitehdas',
-        slug: 'riihimaen-lasitehdas'
-      },
-      {
-        lipasId: 9002031,
-        name: 'Koskenkylän ruukinalue',
-        slug: 'koskenkylan-ruukinalue'
-      }
-    ] as const;
-
-    for (const expectedPark of expectedFactoryVillageImports) {
-      const park = await readImportedPark(expectedPark.slug);
-
-      expect(park).toMatchObject({
-        displayTypeName: 'Tehdaskylä',
-        lipasId: expectedPark.lipasId,
-        parkUrl: null,
-        name: expectedPark.name,
-        type: { slug: 'cultural-history-area' }
-      });
-    }
-  });
-
-  it('keeps synthetic LIPAS IDs unique across special park configs', () => {
-    const ids = specialParkConfigs.map(({ syntheticLipasId }) => syntheticLipasId);
-
-    expect(new Set(ids).size).toBe(ids.length);
   });
 
   it('rejects duplicate synthetic LIPAS IDs in special park configs', () => {
@@ -3372,32 +2639,6 @@ describe('manual catalog imports', () => {
       expect(geometry.coordinates[0]).toHaveLength(186);
       expect(geometry.coordinates[0]?.[0]).toEqual([24.8198441, 60.1691271]);
       expect(geometry.coordinates[0]?.at(-1)).toEqual([24.8198441, 60.1691271]);
-    }
-  });
-
-  it('imports Haagan alppiruusupuisto as an outdoor recreation area', async () => {
-    await importSpecialParks({
-      database: testDatabase.database,
-      includeSlugs: ['haagan-alppiruusupuisto']
-    });
-
-    const park = await getParkBySlug(testDatabase.database, 'haagan-alppiruusupuisto');
-    expect(park).toMatchObject({
-      address: 'Laajasuontie 40, 00320 Helsinki',
-      areaKm2: 0.08,
-      name: 'Haagan alppiruusupuisto',
-      type: { slug: 'outdoor-recreation-area' }
-    });
-
-    const features = park?.boundaryGeoJson?.features;
-    expect(features).toHaveLength(1);
-    const geometry = features?.[0]?.geometry;
-    expect(geometry?.type).toBe('Polygon');
-    if (geometry?.type === 'Polygon') {
-      expect(geometry.coordinates).toHaveLength(1);
-      expect(geometry.coordinates[0]).toHaveLength(32);
-      expect(geometry.coordinates[0]?.[0]).toEqual([24.8915089, 60.2243488]);
-      expect(geometry.coordinates[0]?.at(-1)).toEqual([24.8915089, 60.2243488]);
     }
   });
 

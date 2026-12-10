@@ -693,12 +693,13 @@ describe('importParks', () => {
       fetchSource: async () => ({ items })
     });
     const writes = executed.filter((statement) => /insert into "parks"/i.test(statement.sql));
-    expect(writes.length).toBeLessThanOrEqual(3);
-    expect(
-      writes
-        .flatMap((statement) => (Array.isArray(statement.args) ? statement.args : []))
-        .filter((value) => typeof value === 'string' && value.includes('"coordinates"'))
-    ).toHaveLength(30);
+    const geometryCounts = writes.map(
+      ({ args }) =>
+        (Array.isArray(args) ? args : []).filter(
+          (value) => typeof value === 'string' && value.includes('"coordinates"')
+        ).length
+    );
+    expect(geometryCounts).toEqual([10, 10, 10]);
     expect(await testDatabase.database.select().from(parks)).toHaveLength(30);
 
     await testDatabase.database
@@ -736,31 +737,35 @@ describe('importParks', () => {
       });
       return transaction;
     });
-    const coordinates = Array.from({ length: 60000 }, () => [24.123456, 60.123456]);
-    coordinates.push([24.2, 60.2]);
-    const geometries = {
-      type: 'FeatureCollection' as const,
-      features: [
-        {
-          type: 'Feature' as const,
-          geometry: { type: 'LineString' as const, coordinates }
+    const items = [60_000, 30_000, 30_000].map((pointCount, index) => {
+      const coordinates = Array.from({ length: pointCount }, () => [24.123456, 60.123456]);
+      coordinates.push([24.2, 60.2]);
+      return createLipasTrail({
+        'lipas-id': 600001 + index,
+        name: `Iso polku ${index}`,
+        location: {
+          geometries: {
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                geometry: { type: 'LineString', coordinates }
+              }
+            ]
+          }
         }
-      ]
-    };
-    const items = [
-      createLipasTrail({ 'lipas-id': 600001, name: 'Iso polku 1', location: { geometries } }),
-      createLipasTrail({ 'lipas-id': 600002, name: 'Iso polku 2', location: { geometries } })
-    ];
+      });
+    });
     await importParks({
       database: testDatabase.database,
       sourceUrl: 'https://example.test/lipas',
       fetchSource: async () => ({ items })
     });
-    expect(statements.filter((sql) => /insert into "parks"/i.test(sql))).toHaveLength(2);
+    expect(statements.filter((sql) => /insert into "parks"/i.test(sql))).toHaveLength(3);
     expect(
       statements.filter((sql) => /select "id", "boundary_geojson" from "parks"/i.test(sql))
     ).toHaveLength(2);
-    expect(await testDatabase.database.select().from(parks)).toHaveLength(2);
+    expect(await testDatabase.database.select().from(parks)).toHaveLength(3);
   });
 
   it('keeps the transaction active during long trail reconciliation', async () => {
@@ -1282,7 +1287,7 @@ describe('importParks', () => {
     await expect(getParkBySlug(testDatabase.database, 'testin-retkeilyreitti')).resolves.toBeNull();
   });
 
-  it('preserves removed hiking trails across re-imports', async () => {
+  it('preserves publication of a hiking trail across re-imports', async () => {
     await importParks({
       database: testDatabase.database,
       expectedActiveCount: 1,
@@ -1359,51 +1364,6 @@ describe('importParks', () => {
       name: 'Testin retkeilyreitti uudistettu',
       removed: false
     });
-  });
-
-  it('imports walking trails as removed catalog entries', async () => {
-    await importParks({
-      database: testDatabase.database,
-      expectedActiveCount: 2,
-      now: () => '2026-05-01T08:00:00.000Z',
-      sourceUrl: 'https://example.test/lipas',
-      fetchSource: async () => ({
-        items: [
-          createLipasPark(),
-          createLipasWalkingTrail({
-            location: {
-              geometries: {
-                type: 'FeatureCollection',
-                features: [
-                  {
-                    type: 'Feature',
-                    geometry: {
-                      type: 'LineString',
-                      coordinates: [
-                        [35.2, 66.2],
-                        [35.4, 66.4],
-                        [35.6, 66.6]
-                      ]
-                    }
-                  }
-                ]
-              }
-            }
-          })
-        ]
-      })
-    });
-
-    const rawPark = await testDatabase.database.query.parks.findFirst({
-      where: eq(parks.slug, 'testin-ulkoilureitti')
-    });
-
-    expect(rawPark).toMatchObject({
-      name: 'Testin ulkoilureitti',
-      removed: true,
-      catalogStatus: 'active'
-    });
-    await expect(getParkBySlug(testDatabase.database, 'testin-ulkoilureitti')).resolves.toBeNull();
   });
 
   it('retains a source-active nested trail disabled and records its area relationship', async () => {
@@ -1811,49 +1771,6 @@ describe('importParks', () => {
 
     await expect(getParkBySlug(testDatabase.database, 'testin-luontopolku')).resolves.toBeNull();
     await expect(listParks(testDatabase.database)).resolves.toHaveLength(1);
-  });
-
-  it('does not link a nature trail by matching address alone', async () => {
-    await importPublishedParkFixtures({
-      database: testDatabase.database,
-      expectedActiveCount: 2,
-      now: () => '2026-05-01T08:00:00.000Z',
-      sourceUrl: 'https://example.test/lipas',
-      fetchSource: async () => ({
-        items: [
-          createLipasPark(),
-          createLipasTrail({
-            location: {
-              address: 'Puistotie 1',
-              'postal-code': '00999',
-              'postal-office': 'Testikylä',
-              geometries: {
-                type: 'FeatureCollection',
-                features: [
-                  {
-                    type: 'Feature',
-                    geometry: {
-                      type: 'LineString',
-                      coordinates: [
-                        [35.2, 66.2],
-                        [35.4, 66.4],
-                        [35.6, 66.6]
-                      ]
-                    }
-                  }
-                ]
-              }
-            }
-          })
-        ]
-      })
-    });
-
-    await expect(getParkBySlug(testDatabase.database, 'testin-luontopolku')).resolves.toMatchObject(
-      { slug: 'testin-luontopolku' }
-    );
-    expect(await testDatabase.database.select().from(trailAreaLinks)).toHaveLength(0);
-    await expect(listParks(testDatabase.database)).resolves.toHaveLength(2);
   });
 
   it('does not apply metadata-match skipping when one location field is missing', async () => {

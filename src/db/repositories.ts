@@ -2788,7 +2788,7 @@ const resolveUpdatedTripStopOrder = async (
   return nextOrder;
 };
 
-const bumpPublicVisitDataVersion = async (database: DbClient, updatedAt: string) => {
+export const bumpPublicVisitDataVersion = async (database: DbClient, updatedAt: string) => {
   await database
     .insert(publicDataVersions)
     .values({

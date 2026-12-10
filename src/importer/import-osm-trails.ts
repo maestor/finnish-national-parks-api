@@ -1,15 +1,16 @@
-import { and, eq, getTableColumns, inArray, isNull, sql } from 'drizzle-orm';
+import { and, eq, getTableColumns, isNull, sql } from 'drizzle-orm';
 import type { Database } from '../db/database.js';
+import { bumpPublicVisitDataVersion } from '../db/repositories.js';
 import {
   curatedTrailSources,
   importRuns,
   osmTrailSources,
   parks,
-  publicDataVersions,
   trailAreaLinks
 } from '../db/schema.js';
 import { isTrailTypeCode } from '../parks/park-types.js';
 import { deriveBoundingBox, type GeoJsonFeatureCollection } from './geometry.js';
+import { loadParkGeometries, parkGeometryBytes } from './load-park-geometries.js';
 import { applyMergedTrailRefresh, prepareMergedTrailRefresh } from './refresh-merged-trails.js';
 import {
   measureTrailAreaOverlap,
@@ -31,6 +32,17 @@ const norm = (s: string) =>
     .normalize('NFKC')
     .toLocaleLowerCase('fi')
     .replace(/[^\p{L}\p{N}]+/gu, '');
+const readActivePark = (park: typeof parks.$inferSelect) => ({
+  park,
+  geometry: JSON.parse(park.boundaryGeojson) as GeoJsonFeatureCollection,
+  bounds: {
+    minLon: park.bboxMinLon,
+    minLat: park.bboxMinLat,
+    maxLon: park.bboxMaxLon,
+    maxLat: park.bboxMaxLat
+  }
+});
+
 export const importOsmTrails = async ({
   database,
   snapshot: incomingSnapshot,
@@ -57,35 +69,19 @@ export const importOsmTrails = async ({
     routes: incomingSnapshot.routes.filter((route) => !selectedByRelation.has(route.id))
   };
   const mergedRefresh = await prepareMergedTrailRefresh(database, snapshot);
-  const { boundaryGeojson: geometryColumn, ...columns } = getTableColumns(parks);
+  const { boundaryGeojson: _geometryColumn, ...columns } = getTableColumns(parks);
   const metadata = await database
-    .select({ ...columns, geometryBytes: sql<number>`length(cast(${geometryColumn} as blob))` })
+    .select({ ...columns, geometryBytes: parkGeometryBytes })
     .from(parks);
-  const geometries = new Map<number, string>();
-  let batch: number[] = [];
-  let bytes = 0;
-  const flush = async () => {
-    for (const row of await database
-      .select({ id: parks.id, geometry: parks.boundaryGeojson })
-      .from(parks)
-      .where(inArray(parks.id, batch)))
-      geometries.set(row.id, row.geometry);
-    batch = [];
-    bytes = 0;
-  };
-  for (const row of metadata) {
-    if (batch.length && (batch.length >= 50 || bytes + row.geometryBytes > 2 * 1024 * 1024))
-      await flush();
-    batch.push(row.id);
-    bytes += row.geometryBytes;
-  }
-  if (batch.length) await flush();
+  const geometries = await loadParkGeometries(database, metadata);
   const records = metadata.map(({ geometryBytes: _geometryBytes, ...row }) => ({
     ...row,
     boundaryGeojson: geometries.get(row.id)!
   }));
+  const recordsById = new Map(records.map((record) => [record.id, record]));
   const selectedWarnings = incomingSnapshot.routes.flatMap((route) => {
-    const trail = records.find((park) => park.id === selectedByRelation.get(route.id));
+    const trailId = selectedByRelation.get(route.id);
+    const trail = trailId === undefined ? undefined : recordsById.get(trailId);
     return trail && trail.boundaryGeojson !== JSON.stringify(route.geometry)
       ? [
           `${trail.slug}: OSM ${route.id} differs from the selected snapshot; retaining accepted geometry.`
@@ -94,32 +90,11 @@ export const importOsmTrails = async ({
   });
   const sources = await database.select().from(osmTrailSources);
   const byRelation = new Map(
-    sources.map((s) => [s.relationId, records.find((p) => p.id === s.trailId)!])
+    sources.map((source) => [source.relationId, recordsById.get(source.trailId)!])
   );
-  const areas = records
-    .filter((p) => p.catalogStatus === 'active' && !isTrailTypeCode(p.typeId))
-    .map((p) => ({
-      park: p,
-      geometry: JSON.parse(p.boundaryGeojson) as GeoJsonFeatureCollection,
-      bounds: {
-        minLon: p.bboxMinLon,
-        minLat: p.bboxMinLat,
-        maxLon: p.bboxMaxLon,
-        maxLat: p.bboxMaxLat
-      }
-    }));
-  const stored = records
-    .filter((p) => p.catalogStatus === 'active' && isTrailTypeCode(p.typeId))
-    .map((p) => ({
-      park: p,
-      geometry: JSON.parse(p.boundaryGeojson) as GeoJsonFeatureCollection,
-      bounds: {
-        minLon: p.bboxMinLon,
-        minLat: p.bboxMinLat,
-        maxLon: p.bboxMaxLon,
-        maxLat: p.bboxMaxLat
-      }
-    }));
+  const active = records.filter((park) => park.catalogStatus === 'active');
+  const areas = active.filter((park) => !isTrailTypeCode(park.typeId)).map(readActivePark);
+  const stored = active.filter((park) => isTrailTypeCode(park.typeId)).map(readActivePark);
   const excluded: { id: number; name: string; reason: string; containingTrails: string[] }[] = [];
   const imported: {
     id: number;
@@ -204,14 +179,9 @@ export const importOsmTrails = async ({
     const prior = byRelation.get(item.id);
     if (!prior) return true;
     const source = sources.find((s) => s.relationId === item.id)!;
-    const expectedName = prior.name === prior.importedName ? item.name : prior.name;
-    const expectedLength =
-      prior.lengthKm === prior.importedLengthKm ? item.route.reportedLengthKm : prior.lengthKm;
     if (
       prior.catalogStatus !== 'active' ||
-      prior.name !== expectedName ||
       prior.importedName !== item.name ||
-      prior.lengthKm !== expectedLength ||
       prior.importedLengthKm !== item.route.reportedLengthKm ||
       prior.boundaryGeojson !== JSON.stringify(item.route.geometry) ||
       source.sourceTimestamp !== snapshot.timestamp
@@ -356,40 +326,32 @@ export const importOsmTrails = async ({
             else await tx.delete(trailAreaLinks).where(and(pair, isNull(trailAreaLinks.override)));
           }
         }
-        for (const { area, overlap } of item.matches)
+        for (const { area, overlap } of item.matches) {
+          const measurement = {
+            automaticMatch: true,
+            overlapMetres: overlap.overlapMetres,
+            routeMetres: overlap.routeMetres,
+            overlapRatio: overlap.ratio,
+            updatedAt: timestamp
+          };
           await tx
             .insert(trailAreaLinks)
             .values({
               trailId: trailId!,
               areaId: area.park.id,
-              automaticMatch: true,
-              overlapMetres: overlap.overlapMetres,
-              routeMetres: overlap.routeMetres,
-              overlapRatio: overlap.ratio,
+              ...measurement,
               calculationMethod: 'jsts-wgs84-clip-epsg3067-v3',
               geometryQuality: 'valid',
-              createdAt: timestamp,
-              updatedAt: timestamp
+              createdAt: timestamp
             })
             .onConflictDoUpdate({
               target: [trailAreaLinks.trailId, trailAreaLinks.areaId],
-              set: {
-                automaticMatch: true,
-                overlapMetres: overlap.overlapMetres,
-                routeMetres: overlap.routeMetres,
-                overlapRatio: overlap.ratio,
-                updatedAt: timestamp
-              }
+              set: measurement
             });
+        }
       }
       await applyMergedTrailRefresh(tx, mergedRefresh, timestamp);
-      await tx
-        .insert(publicDataVersions)
-        .values({ key: 'public-visits', version: 1, updatedAt: timestamp })
-        .onConflictDoUpdate({
-          target: publicDataVersions.key,
-          set: { version: sql`${publicDataVersions.version}+1`, updatedAt: timestamp }
-        });
+      await bumpPublicVisitDataVersion(tx, timestamp);
     });
   }
   const affectedSlugs = [
@@ -402,7 +364,7 @@ export const importOsmTrails = async ({
           ...links
             .filter((link) => link.trailId === prior?.id)
             .flatMap((link) => {
-              const area = records.find((record) => record.id === link.areaId)!;
+              const area = recordsById.get(link.areaId)!;
               return [area.slug];
             })
         ];

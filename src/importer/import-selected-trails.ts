@@ -1,15 +1,15 @@
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
-import { eq, getTableColumns, sql } from 'drizzle-orm';
+import { eq, getTableColumns } from 'drizzle-orm';
 import { z } from 'zod';
 import type { Database, DbClient } from '../db/database.js';
+import { bumpPublicVisitDataVersion } from '../db/repositories.js';
 import {
   curatedTrailSources,
   importRuns,
   osmTrailSources,
   parks,
   parkVisits,
-  publicDataVersions,
   trailAreaLinks,
   trailMergeMembers
 } from '../db/schema.js';
@@ -415,13 +415,7 @@ export const importSelectedTrails = async ({
             set: { override: 'include', updatedAt: timestamp }
           });
       }
-      await tx
-        .insert(publicDataVersions)
-        .values({ key: 'public-visits', version: 1, updatedAt: timestamp })
-        .onConflictDoUpdate({
-          target: publicDataVersions.key,
-          set: { version: sql`${publicDataVersions.version} + 1`, updatedAt: timestamp }
-        });
+      await bumpPublicVisitDataVersion(tx, timestamp);
     });
   }
   return {
