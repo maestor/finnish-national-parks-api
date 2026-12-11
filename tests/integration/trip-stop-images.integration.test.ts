@@ -312,16 +312,30 @@ describe('Trip stop image routes', () => {
 
     const initResponse = await createDirectUploadPlan(stopId, file, app);
     const initBody = (await initResponse.json()) as {
+      expiresAt: string;
       headers: { 'content-type': string };
       key: string;
       method: string;
+      uploadUrl: string;
     };
 
     expect(initResponse.status).toBe(201);
+    expect(initResponse.headers.get('cache-control')).toBe('private, no-store');
     expect(initBody.method).toBe('PUT');
     expect(initBody.headers['content-type']).toBe('image/jpeg');
-    expect(initBody.key).toContain(`trip-stops/${stopId}/`);
-    expect(initBody.key).toContain('/staged/');
+    expect(initBody.key).toMatch(new RegExp(`^trip-stops/${stopId}/staged/[^/]+\\.jpg$`));
+    expect(initBody.uploadUrl).toContain(initBody.key);
+    await expect(
+      repositories.findMediaUploadByUploadKey(testDatabase.database, initBody.key)
+    ).resolves.toMatchObject({
+      expiresAt: initBody.expiresAt,
+      fullKey: expect.stringMatching(new RegExp(`^trip-stops/${stopId}/final/[^/]+-full\\.jpg$`)),
+      parentId: stopId,
+      parentType: 'trip-stop',
+      settledAt: null,
+      thumbKey: expect.stringMatching(new RegExp(`^trip-stops/${stopId}/final/[^/]+-thumb\\.jpg$`)),
+      uploadKey: initBody.key
+    });
 
     await storage.upload(initBody.key, buffer, file.type);
 
@@ -1187,23 +1201,32 @@ describe('Trip stop image routes', () => {
     ).resolves.toMatchObject({ created: false, row: { uploadKey } });
   });
 
-  it('rejects a seventh trip stop image', async () => {
+  it('counts declared multipart files against the trip stop limit before processing', async () => {
     const { stopId } = await createTripStopFixture();
+    const buffer = await createTestImageBuffer();
 
-    for (let index = 0; index < 6; index++) {
-      const response = await uploadImages(stopId, [
-        new File([await createTestImageBuffer()], `image-${index + 1}.jpg`, { type: 'image/jpeg' })
-      ]);
-      expect(response.status).toBe(201);
-    }
+    const initialResponse = await uploadImages(
+      stopId,
+      Array.from(
+        { length: 5 },
+        (_, index) => new File([buffer], `image-${index + 1}.jpg`, { type: 'image/jpeg' })
+      )
+    );
+    expect(initialResponse.status).toBe(201);
 
-    const seventhResponse = await uploadImages(stopId, [
-      new File([await createTestImageBuffer()], 'image-7.jpg', { type: 'image/jpeg' })
+    const sixthImage = new File([buffer], 'image-6.jpg', { type: 'image/jpeg' });
+    const overLimitResponse = await uploadImages(stopId, [
+      sixthImage,
+      new File(['not an image'], 'invalid.txt', { type: 'text/plain' })
     ]);
-    const seventhBody = (await seventhResponse.json()) as { error: string };
+    expect(overLimitResponse.status).toBe(422);
+    await expect(overLimitResponse.json()).resolves.toEqual({
+      error: 'Trip stop already has the maximum of 6 images.'
+    });
+    expect(storage.getStore().size).toBe(10);
 
-    expect(seventhResponse.status).toBe(422);
-    expect(seventhBody.error).toContain('maximum of 6 images');
+    const atLimitResponse = await uploadImages(stopId, [sixthImage]);
+    expect(atLimitResponse.status).toBe(201);
 
     const directUploadPlanResponse = await createDirectUploadPlan(
       stopId,
@@ -1374,14 +1397,14 @@ describe('Trip stop image routes', () => {
     expect(body.error).toBe('No images provided.');
   });
 
-  it('ignores non-file multipart trip stop image entries when a file is present', async () => {
+  it('keeps valid trip stop images in request order and reports invalid files', async () => {
     const { stopId } = await createTripStopFixture();
+    const buffer = await createTestImageBuffer();
     const formData = new FormData();
     formData.append('images', 'not-a-file');
-    formData.append(
-      'images',
-      new File([await createTestImageBuffer()], 'mixed.jpg', { type: 'image/jpeg' })
-    );
+    formData.append('images', new File([buffer], 'first.jpg', { type: 'image/jpeg' }));
+    formData.append('images', new File(['not a jpeg'], 'invalid.jpg', { type: 'image/jpeg' }));
+    formData.append('images', new File([buffer], 'last.jpg', { type: 'image/jpeg' }));
 
     const response = await requestAsAdmin(
       createAuthedApp({ storage }),
@@ -1391,13 +1414,13 @@ describe('Trip stop image routes', () => {
         method: 'POST'
       }
     );
-    const body = (await response.json()) as {
-      images: Array<{ originalName: string | null }>;
-    };
 
     expect(response.status).toBe(201);
-    expect(body.images).toHaveLength(1);
-    expect(body.images[0]?.originalName).toBe('mixed.jpg');
+    expect(response.headers.get('cache-control')).toBe('private, no-store');
+    await expect(response.json()).resolves.toMatchObject({
+      errors: [{ originalName: 'invalid.jpg', reason: 'Processing failed.' }],
+      images: [{ originalName: 'first.jpg' }, { originalName: 'last.jpg' }]
+    });
   });
 
   it('requires an admin session for reordering trip stop images', async () => {

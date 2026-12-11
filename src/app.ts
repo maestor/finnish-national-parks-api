@@ -29,7 +29,6 @@ import {
   completeVisitImage,
   countTripStopImages,
   createAdminInvitation,
-  createPendingMediaUpload,
   createPublicTripRouteFingerprint,
   createTrip,
   createTripRouteWaypoint,
@@ -181,8 +180,7 @@ import {
 import {
   ACCEPTED_VISIT_IMAGE_MIME_TYPES,
   claimAndFinalizeDirectImage,
-  createFinalImageKeys,
-  DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS,
+  createDirectImageUploadPlan,
   MAX_VISIT_IMAGE_FILE_SIZE,
   prepareDirectImageCompletion
 } from './media/direct-image-completion.js';
@@ -914,18 +912,6 @@ const buildPublicTripRouteState = async (
   }
 };
 
-const getVisitImageFileExtension = (contentType: string) => {
-  if (contentType === 'image/png') {
-    return 'png';
-  }
-
-  if (contentType === 'image/webp') {
-    return 'webp';
-  }
-
-  return 'jpg';
-};
-
 type PublicTripRouteErrorCode =
   | 'provider_unavailable'
   | 'route_not_found'
@@ -1092,6 +1078,86 @@ const toVisitImageResponse = async (
     thumbUrl: await storage.getPresignedUrl(row.thumbKey, 3600),
     thumbWidth: row.thumbWidth
   };
+};
+
+const getMultipartImageFiles = (images: unknown) => {
+  if (Array.isArray(images)) {
+    return images.filter((image) => image instanceof File);
+  }
+
+  return images instanceof File ? [images] : [];
+};
+
+type MultipartImageValues = Omit<Parameters<typeof createVisitImage>[1], 'visitId'>;
+
+const uploadMultipartImages = async (
+  storage: StorageClient,
+  files: File[],
+  parent: { id: number; prefix: 'trip-stops' | 'visits' },
+  insertImage: (values: MultipartImageValues) => Promise<Parameters<typeof toVisitImageResponse>[1]>
+) => {
+  const images: Awaited<ReturnType<typeof toVisitImageResponse>>[] = [];
+  const errors: { originalName: string; reason: string }[] = [];
+  const isTripStop = parent.prefix === 'trip-stops';
+
+  for (const file of files) {
+    if (!ACCEPTED_VISIT_IMAGE_MIME_TYPES.includes(file.type)) {
+      errors.push({ originalName: file.name, reason: 'Unsupported file type.' });
+      continue;
+    }
+
+    if (file.size > MAX_VISIT_IMAGE_FILE_SIZE) {
+      errors.push({ originalName: file.name, reason: 'File too large.' });
+      continue;
+    }
+
+    try {
+      const buffer = Buffer.from(await file.arrayBuffer());
+      const { processImage } = await import('./images/process-image.js');
+      const processed = await processImage(buffer);
+
+      const baseKey = `${parent.prefix}/${parent.id}/${randomUUID()}`;
+      const fullKey = `${baseKey}-full.jpg`;
+      const thumbKey = `${baseKey}-thumb.jpg`;
+
+      await storage.upload(fullKey, processed.fullBuffer, 'image/jpeg');
+      await storage.upload(thumbKey, processed.thumbBuffer, 'image/jpeg');
+
+      const timestamp = new Date().toISOString();
+      const row = await insertImage({
+        createdAt: timestamp,
+        displayOrder: 0,
+        fileSizeBytes: processed.fullBuffer.length,
+        fullHeight: processed.fullHeight,
+        fullKey,
+        fullWidth: processed.fullWidth,
+        mimeType: 'image/jpeg',
+        originalName: file.name,
+        thumbHeight: processed.thumbHeight,
+        thumbKey,
+        thumbWidth: processed.thumbWidth,
+        updatedAt: timestamp
+      });
+
+      images.push(await toVisitImageResponse(storage, row));
+    } catch (error) {
+      if (isTripStop && error instanceof RepositoryValidationError) {
+        return { body: { error: error.message }, status: 422 } as const;
+      }
+
+      logger.error(
+        { err: (error as Error).message, fileName: file.name },
+        isTripStop ? 'Trip stop image upload failed' : 'Image upload failed'
+      );
+      errors.push({ originalName: file.name, reason: 'Processing failed.' });
+    }
+  }
+
+  if (images.length === 0) {
+    return { body: { error: 'All uploads failed.', errors }, status: 422 } as const;
+  }
+
+  return { body: { images, errors }, status: 201 } as const;
 };
 
 export const createApp = ({
@@ -3418,37 +3484,13 @@ export const createApp = ({
           );
         }
 
-        const key = `trip-stops/${id}/staged/${randomUUID()}.${getVisitImageFileExtension(contentType)}`;
-        const finalKeys = createFinalImageKeys('trip-stops', id);
-        const expiresAt = new Date(
-          Date.now() + DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS * 1000
-        ).toISOString();
-        const uploadUrl = await storage.getPresignedUploadUrl(
-          key,
-          contentType,
-          DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS
+        const upload = await createDirectImageUploadPlan(
+          database,
+          storage,
+          { id, type: 'trip-stop' },
+          contentType
         );
-        await createPendingMediaUpload(database, {
-          ...finalKeys,
-          expiresAt,
-          parentId: id,
-          parentType: 'trip-stop',
-          timestamp: new Date().toISOString(),
-          uploadKey: key
-        });
-
-        return context.json(
-          {
-            expiresAt,
-            headers: {
-              'content-type': contentType
-            },
-            key,
-            method: 'PUT' as const,
-            uploadUrl
-          },
-          201
-        );
+        return context.json(upload, 201);
       });
 
       app.openapi(completeTripStopImageUploadRoute, async (context) => {
@@ -3528,18 +3570,7 @@ export const createApp = ({
 
         const { id } = context.req.valid('param');
         const body = await context.req.parseBody({ all: true });
-        const rawImages = body.images;
-        const files: File[] = [];
-
-        if (Array.isArray(rawImages)) {
-          for (const item of rawImages) {
-            if (item instanceof File) {
-              files.push(item);
-            }
-          }
-        } else if (rawImages instanceof File) {
-          files.push(rawImages);
-        }
+        const files = getMultipartImageFiles(body.images);
 
         if (files.length === 0) {
           return context.json({ error: 'No images provided.' }, 400);
@@ -3560,81 +3591,17 @@ export const createApp = ({
           );
         }
 
-        type UploadResult = {
-          createdAt: string;
-          displayOrder: number;
-          fullHeight: number | null;
-          fullUrl: string;
-          fullWidth: number | null;
-          id: number;
-          originalName: string | null;
-          thumbHeight: number | null;
-          thumbUrl: string;
-          thumbWidth: number | null;
-        };
-
-        const results: UploadResult[] = [];
-        const errors: { originalName: string; reason: string }[] = [];
-
-        for (const file of files) {
-          if (!ACCEPTED_VISIT_IMAGE_MIME_TYPES.includes(file.type)) {
-            errors.push({ originalName: file.name, reason: 'Unsupported file type.' });
-            continue;
-          }
-
-          if (file.size > MAX_VISIT_IMAGE_FILE_SIZE) {
-            errors.push({ originalName: file.name, reason: 'File too large.' });
-            continue;
-          }
-
-          try {
-            const buffer = Buffer.from(await file.arrayBuffer());
-            const { processImage } = await import('./images/process-image.js');
-            const processed = await processImage(buffer);
-
-            const baseKey = `trip-stops/${id}/${randomUUID()}`;
-            const fullKey = `${baseKey}-full.jpg`;
-            const thumbKey = `${baseKey}-thumb.jpg`;
-
-            await storage.upload(fullKey, processed.fullBuffer, 'image/jpeg');
-            await storage.upload(thumbKey, processed.thumbBuffer, 'image/jpeg');
-
-            const timestamp = new Date().toISOString();
-            const row = await createTripStopImage(database, {
-              createdAt: timestamp,
-              displayOrder: 0,
-              fileSizeBytes: processed.fullBuffer.length,
-              fullHeight: processed.fullHeight,
-              fullKey,
-              fullWidth: processed.fullWidth,
-              mimeType: 'image/jpeg',
-              originalName: file.name,
-              thumbHeight: processed.thumbHeight,
-              thumbKey,
-              thumbWidth: processed.thumbWidth,
-              tripStopId: id,
-              updatedAt: timestamp
-            });
-
-            results.push(await toVisitImageResponse(storage, row));
-          } catch (error) {
-            if (error instanceof RepositoryValidationError) {
-              return context.json({ error: error.message }, 422);
-            }
-
-            logger.error(
-              { err: (error as Error).message, fileName: file.name },
-              'Trip stop image upload failed'
-            );
-            errors.push({ originalName: file.name, reason: 'Processing failed.' });
-          }
+        const upload = await uploadMultipartImages(
+          storage,
+          files,
+          { id, prefix: 'trip-stops' },
+          (values) => createTripStopImage(database, { ...values, tripStopId: id })
+        );
+        if (upload.status === 422) {
+          return context.json(upload.body, 422);
         }
 
-        if (results.length === 0) {
-          return context.json({ error: 'All uploads failed.', errors }, 422);
-        }
-
-        return context.json({ images: results, errors }, 201);
+        return context.json(upload.body, 201);
       });
 
       app.openapi(deleteTripStopImageRoute, async (context) => {
@@ -3713,37 +3680,13 @@ export const createApp = ({
           return context.json({ error: 'File too large.' }, 413);
         }
 
-        const key = `visits/${id}/staged/${randomUUID()}.${getVisitImageFileExtension(contentType)}`;
-        const finalKeys = createFinalImageKeys('visits', id);
-        const expiresAt = new Date(
-          Date.now() + DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS * 1000
-        ).toISOString();
-        const uploadUrl = await storage.getPresignedUploadUrl(
-          key,
-          contentType,
-          DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS
+        const upload = await createDirectImageUploadPlan(
+          database,
+          storage,
+          { id, type: 'visit' },
+          contentType
         );
-        await createPendingMediaUpload(database, {
-          ...finalKeys,
-          expiresAt,
-          parentId: id,
-          parentType: 'visit',
-          timestamp: new Date().toISOString(),
-          uploadKey: key
-        });
-
-        return context.json(
-          {
-            expiresAt,
-            headers: {
-              'content-type': contentType
-            },
-            key,
-            method: 'PUT' as const,
-            uploadUrl
-          },
-          201
-        );
+        return context.json(upload, 201);
       });
 
       app.openapi(completeVisitImageUploadRoute, async (context) => {
@@ -3815,101 +3758,29 @@ export const createApp = ({
 
         const { id } = context.req.valid('param');
         const body = await context.req.parseBody({ all: true });
-        const rawImages = body.images;
-        const files: File[] = [];
-
-        if (Array.isArray(rawImages)) {
-          for (const item of rawImages) {
-            if (item instanceof File) {
-              files.push(item);
-            }
-          }
-        } else if (rawImages instanceof File) {
-          files.push(rawImages);
-        }
+        const files = getMultipartImageFiles(body.images);
 
         if (files.length === 0) {
           return context.json({ error: 'No images provided.' }, 400);
         }
 
-        // Verify visit exists
         const existingVisit = await findVisitRecordById(database, id);
 
         if (!existingVisit) {
           return context.json(jsonNotFound('Visit not found.'), 404);
         }
 
-        type UploadResult = {
-          createdAt: string;
-          displayOrder: number;
-          fullHeight: number | null;
-          fullUrl: string;
-          fullWidth: number | null;
-          id: number;
-          originalName: string | null;
-          thumbHeight: number | null;
-          thumbUrl: string;
-          thumbWidth: number | null;
-        };
-
-        const results: UploadResult[] = [];
-        const errors: { originalName: string; reason: string }[] = [];
-
-        for (const file of files) {
-          if (!ACCEPTED_VISIT_IMAGE_MIME_TYPES.includes(file.type)) {
-            errors.push({ originalName: file.name, reason: 'Unsupported file type.' });
-            continue;
-          }
-
-          if (file.size > MAX_VISIT_IMAGE_FILE_SIZE) {
-            errors.push({ originalName: file.name, reason: 'File too large.' });
-            continue;
-          }
-
-          try {
-            const buffer = Buffer.from(await file.arrayBuffer());
-            const { processImage } = await import('./images/process-image.js');
-            const processed = await processImage(buffer);
-
-            const baseKey = `visits/${id}/${randomUUID()}`;
-            const fullKey = `${baseKey}-full.jpg`;
-            const thumbKey = `${baseKey}-thumb.jpg`;
-
-            await storage.upload(fullKey, processed.fullBuffer, 'image/jpeg');
-            await storage.upload(thumbKey, processed.thumbBuffer, 'image/jpeg');
-
-            const timestamp = new Date().toISOString();
-            const row = await createVisitImage(database, {
-              createdAt: timestamp,
-              displayOrder: 0,
-              fileSizeBytes: processed.fullBuffer.length,
-              fullHeight: processed.fullHeight,
-              fullKey,
-              fullWidth: processed.fullWidth,
-              mimeType: 'image/jpeg',
-              originalName: file.name,
-              thumbHeight: processed.thumbHeight,
-              thumbKey,
-              thumbWidth: processed.thumbWidth,
-              updatedAt: timestamp,
-              visitId: id
-            });
-
-            results.push(await toVisitImageResponse(storage, row));
-          } catch (err) {
-            logger.error(
-              { err: (err as Error).message, fileName: file.name },
-              'Image upload failed'
-            );
-            errors.push({ originalName: file.name, reason: 'Processing failed.' });
-          }
+        const upload = await uploadMultipartImages(
+          storage,
+          files,
+          { id, prefix: 'visits' },
+          (values) => createVisitImage(database, { ...values, visitId: id })
+        );
+        if (upload.status === 422) {
+          return context.json(upload.body, 422);
         }
 
-        if (results.length === 0) {
-          return context.json({ error: 'All uploads failed.', errors }, 422);
-        }
-
-        return context.json({ images: results, errors }, 201);
+        return context.json(upload.body, 201);
       });
 
       app.openapi(deleteVisitImageRoute, async (context) => {
