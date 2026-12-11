@@ -1,8 +1,6 @@
 import { createHash, randomUUID } from 'node:crypto';
-
 import { OpenAPIHono } from '@hono/zod-openapi';
 import { cors } from 'hono/cors';
-
 import {
   buildDateRangeReviewStory,
   createDateRangeReviewSharePath,
@@ -185,6 +183,7 @@ import {
   prepareDirectImageCompletion
 } from './media/direct-image-completion.js';
 import { createSlug } from './parks/park-normalization.js';
+import type { ReviewStoryImageAsset, ReviewTimelineVisit } from './reviews/story-visits.js';
 import { createAdminInvitationRoute } from './routes/admin-invitations.js';
 import {
   deleteAdminUserRoute,
@@ -315,8 +314,7 @@ import { createWeatherReader } from './weather/park-weather.js';
 import {
   buildYearReviewStory,
   createYearReviewSharePath,
-  type YearReviewStory,
-  type YearReviewStoryImageAsset
+  type YearReviewStory
 } from './year-review/story.js';
 
 type AuthConfig = {
@@ -516,8 +514,8 @@ const buildAdminDateRangeReviewShare = ({
   };
 };
 
-const resolveYearReviewStoryImageAsset = async (
-  image: YearReviewStoryImageAsset | null,
+const resolveReviewStoryImageAsset = async (
+  image: ReviewStoryImageAsset | null,
   getImagePublicUrl: (key: string) => Promise<string>
 ) => {
   if (!image) {
@@ -544,6 +542,19 @@ const resolveYearReviewStoryImageAsset = async (
   };
 };
 
+const resolveReviewParkImages = <
+  ParkMoment extends { featuredImage: ReviewStoryImageAsset | null }
+>(
+  parks: ParkMoment[],
+  getImagePublicUrl: (key: string) => Promise<string>
+) =>
+  Promise.all(
+    parks.map(async (parkMoment) => ({
+      ...parkMoment,
+      featuredImage: await resolveReviewStoryImageAsset(parkMoment.featuredImage, getImagePublicUrl)
+    }))
+  );
+
 const resolveYearReviewStoryForResponse = async (
   story: YearReviewStory,
   getImagePublicUrl: (key: string) => Promise<string>
@@ -552,41 +563,16 @@ const resolveYearReviewStoryForResponse = async (
     story.cards.map(async (card) => {
       switch (card.kind) {
         case 'milestone':
-          return {
-            ...card,
-            featuredImage: await resolveYearReviewStoryImageAsset(
-              card.featuredImage,
-              getImagePublicUrl
-            )
-          };
         case 'photo-highlight':
-          return {
-            ...card,
-            featuredImage: await resolveYearReviewStoryImageAsset(
-              card.featuredImage,
-              getImagePublicUrl
-            )
-          };
         case 'trip-highlight':
           return {
             ...card,
-            featuredImage: await resolveYearReviewStoryImageAsset(
-              card.featuredImage,
-              getImagePublicUrl
-            )
+            featuredImage: await resolveReviewStoryImageAsset(card.featuredImage, getImagePublicUrl)
           };
         case 'new-parks':
           return {
             ...card,
-            parks: await Promise.all(
-              card.parks.map(async (parkMoment) => ({
-                ...parkMoment,
-                featuredImage: await resolveYearReviewStoryImageAsset(
-                  parkMoment.featuredImage,
-                  getImagePublicUrl
-                )
-              }))
-            )
+            parks: await resolveReviewParkImages(card.parks, getImagePublicUrl)
           };
         default:
           return card;
@@ -611,36 +597,17 @@ const resolveDateRangeReviewStoryForResponse = async (
         case 'trip-summary':
           return {
             ...card,
-            featuredImage: await resolveYearReviewStoryImageAsset(
-              card.featuredImage,
-              getImagePublicUrl
-            )
+            featuredImage: await resolveReviewStoryImageAsset(card.featuredImage, getImagePublicUrl)
           };
         case 'new-parks':
           return {
             ...card,
-            parks: await Promise.all(
-              card.parks.map(async (parkMoment) => ({
-                ...parkMoment,
-                featuredImage: await resolveYearReviewStoryImageAsset(
-                  parkMoment.featuredImage,
-                  getImagePublicUrl
-                )
-              }))
-            )
+            parks: await resolveReviewParkImages(card.parks, getImagePublicUrl)
           };
         case 'revisited-parks':
           return {
             ...card,
-            parks: await Promise.all(
-              card.parks.map(async (parkMoment) => ({
-                ...parkMoment,
-                featuredImage: await resolveYearReviewStoryImageAsset(
-                  parkMoment.featuredImage,
-                  getImagePublicUrl
-                )
-              }))
-            )
+            parks: await resolveReviewParkImages(card.parks, getImagePublicUrl)
           };
         default:
           return card;
@@ -654,6 +621,21 @@ const resolveDateRangeReviewStoryForResponse = async (
   };
 };
 
+const getReviewStoryImageAssets = async (
+  database: Database,
+  visitsInWindow: ReviewTimelineVisit[]
+) => {
+  const visitImagesByVisitId = await getYearReviewImageAssetsByVisitId(
+    database,
+    visitsInWindow.map((visit) => visit.id)
+  );
+  const tripFeaturedImagesByTripId = await getYearReviewTripFeaturedImageAssetsByTripId(database, [
+    ...new Set(visitsInWindow.flatMap((visit) => (visit.trip ? [visit.trip.id] : [])))
+  ]);
+
+  return { visitImagesByVisitId, tripFeaturedImagesByTripId };
+};
+
 const buildYearReviewStoryWithImageAssets = async ({
   database,
   trips,
@@ -662,25 +644,15 @@ const buildYearReviewStoryWithImageAssets = async ({
 }: {
   database: Database;
   trips: Awaited<ReturnType<typeof listTrips>>;
-  visits: Awaited<ReturnType<typeof listYearReviewTimelineVisits>>;
+  visits: ReviewTimelineVisit[];
   year: number;
 }) => {
-  const visitImagesByVisitId =
-    visits.length === 0
-      ? new Map()
-      : await getYearReviewImageAssetsByVisitId(
-          database,
-          visits.filter((visit) => visit.visitedOn.startsWith(`${year}-`)).map((visit) => visit.id)
-        );
   const yearVisits = visits.filter((visit) => visit.visitedOn.startsWith(`${year}-`));
-  const tripFeaturedImagesByTripId = await getYearReviewTripFeaturedImageAssetsByTripId(database, [
-    ...new Set(yearVisits.flatMap((visit) => (visit.trip ? [visit.trip.id] : [])))
-  ]);
+  const images = await getReviewStoryImageAssets(database, yearVisits);
 
   return buildYearReviewStory({
+    ...images,
     trips,
-    tripFeaturedImagesByTripId,
-    visitImagesByVisitId,
     visits,
     year
   });
@@ -699,31 +671,19 @@ const buildDateRangeReviewStoryWithImageAssets = async ({
   name: string;
   startDate: string;
   trips: Awaited<ReturnType<typeof listTrips>>;
-  visits: Awaited<ReturnType<typeof listYearReviewTimelineVisits>>;
+  visits: ReviewTimelineVisit[];
 }) => {
-  const rangeVisitIds = visits
-    .filter((visit) => visit.visitedOn >= startDate && visit.visitedOn <= endDate)
-    .map((visit) => visit.id);
-  const visitImagesByVisitId =
-    rangeVisitIds.length === 0
-      ? new Map()
-      : await getYearReviewImageAssetsByVisitId(database, rangeVisitIds);
-  const tripFeaturedImagesByTripId = await getYearReviewTripFeaturedImageAssetsByTripId(database, [
-    ...new Set(
-      visits
-        .filter((visit) => visit.visitedOn >= startDate && visit.visitedOn <= endDate)
-        .flatMap((visit) => (visit.trip ? [visit.trip.id] : []))
-    )
-  ]);
+  const rangeVisits = visits.filter(
+    (visit) => visit.visitedOn >= startDate && visit.visitedOn <= endDate
+  );
+  const images = await getReviewStoryImageAssets(database, rangeVisits);
 
   return buildDateRangeReviewStory({
+    ...images,
     endDate,
     name,
-    overviewSlug: createSlug(name, 'overview'),
     startDate,
-    tripFeaturedImagesByTripId,
     trips,
-    visitImagesByVisitId,
     visits
   });
 };

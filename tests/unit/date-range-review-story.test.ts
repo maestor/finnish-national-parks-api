@@ -1,13 +1,11 @@
 import { describe, expect, it } from 'vitest';
-
 import {
   buildDateRangeReviewStory,
-  createDateRangeReviewSharePath,
-  type DateRangeReviewTimelineVisit,
-  type DateRangeReviewTrip
+  createDateRangeReviewSharePath
 } from '../../src/date-range-review/story.js';
+import type { ReviewTimelineVisit, ReviewTrip } from '../../src/reviews/story-visits.js';
 
-const createTrip = (overrides: Partial<DateRangeReviewTrip> = {}): DateRangeReviewTrip => {
+const createTrip = (overrides: Partial<ReviewTrip> = {}): ReviewTrip => {
   return {
     dateRange: {
       end: '2026-07-03',
@@ -22,9 +20,7 @@ const createTrip = (overrides: Partial<DateRangeReviewTrip> = {}): DateRangeRevi
   };
 };
 
-const createVisit = (
-  overrides: Partial<DateRangeReviewTimelineVisit> = {}
-): DateRangeReviewTimelineVisit => {
+const createVisit = (overrides: Partial<ReviewTimelineVisit> = {}): ReviewTimelineVisit => {
   return {
     createdAt: '2026-06-10T09:00:00.000Z',
     id: 1,
@@ -58,7 +54,6 @@ describe('date range review story builder', () => {
     const story = buildDateRangeReviewStory({
       endDate: '2026-06-30',
       name: 'Quiet Month',
-      overviewSlug: 'quiet-month',
       trips: [],
       visits: [
         createVisit({
@@ -121,7 +116,6 @@ describe('date range review story builder', () => {
     const story = buildDateRangeReviewStory({
       endDate: '2026-07-15',
       name: 'Summer Vacation',
-      overviewSlug: 'summer-vacation',
       trips,
       visits: [
         createVisit({
@@ -343,7 +337,6 @@ describe('date range review story builder', () => {
     const story = buildDateRangeReviewStory({
       endDate: '2026-06-30',
       name: 'Edge Cases',
-      overviewSlug: 'edge-cases',
       trips: [],
       visits: [
         createVisit({
@@ -463,7 +456,6 @@ describe('date range review story builder', () => {
     const story = buildDateRangeReviewStory({
       endDate: '2026-06-30',
       name: 'Tie Breakers',
-      overviewSlug: 'tie-breakers',
       trips: [
         createTrip({
           id: 1,
@@ -724,7 +716,6 @@ describe('date range review story builder', () => {
     const story = buildDateRangeReviewStory({
       endDate: '2026-06-30',
       name: 'Magnet Mix',
-      overviewSlug: 'magnet-mix',
       trips: [],
       visits: [
         createVisit({

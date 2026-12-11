@@ -1,41 +1,14 @@
-import type { ReviewTrail, YearReviewStoryImageAsset } from '../year-review/story.js';
-
-export type DateRangeReviewTimelineVisit = {
-  createdAt: string;
-  id: number;
-  imageCount: number;
-  park: {
-    hasMagnet: boolean;
-    name: string;
-    slug: string;
-    typeLabel: string;
-    typeSlug: string;
-  };
-  route: string | null;
-  trip: {
-    id: number;
-    name: string;
-    slug: string;
-  } | null;
-  tripStopOrder: number | null;
-  additionalAreas?: string[] | undefined;
-  additionalTrails?: string[] | undefined;
-  areas?: ReviewTrail[] | undefined;
-  trails: ReviewTrail[];
-  visitedOn: string;
-};
-
-export type DateRangeReviewTrip = {
-  dateRange: {
-    end: string;
-    start: string;
-  } | null;
-  description: string | null;
-  id: number;
-  name: string;
-  slug: string;
-  visitCount: number;
-};
+import {
+  compareVisitsByNarrativeOrder,
+  getFeaturedImageForVisit,
+  isIncludedInNewParksDataset,
+  type ReviewStoryImageAsset,
+  type ReviewTimelineVisit,
+  type ReviewTrail,
+  type ReviewTrip,
+  type ReviewVisitReference,
+  toVisitReference
+} from '../reviews/story-visits.js';
 
 export type DateRangeReviewSummary = {
   distinctParkCount: number;
@@ -44,26 +17,6 @@ export type DateRangeReviewSummary = {
   revisitedParkCount: number;
   tripCount: number;
   visitCount: number;
-};
-
-export type DateRangeReviewVisitReference = {
-  id: number;
-  imageCount: number;
-  park: {
-    name: string;
-    slug: string;
-  };
-  route: string | null;
-  trip: {
-    id: number;
-    name: string;
-    slug: string;
-  } | null;
-  additionalAreas?: string[] | undefined;
-  additionalTrails?: string[] | undefined;
-  areas?: ReviewTrail[] | undefined;
-  trails?: ReviewTrail[];
-  visitedOn: string;
 };
 
 export type DateRangeReviewParkVisitSummary = {
@@ -95,15 +48,15 @@ export type DateRangeReviewCard =
       tripCount: number;
     }
   | {
-      featuredImage: YearReviewStoryImageAsset | null;
+      featuredImage: ReviewStoryImageAsset | null;
       kind: 'photo-highlight';
       totalImageCount: number;
-      visit: DateRangeReviewVisitReference | null;
+      visit: ReviewVisitReference | null;
     }
   | {
       kind: 'new-parks';
       parks: Array<{
-        featuredImage: YearReviewStoryImageAsset | null;
+        featuredImage: ReviewStoryImageAsset | null;
         park: {
           name: string;
           slug: string;
@@ -118,7 +71,7 @@ export type DateRangeReviewCard =
   | {
       kind: 'revisited-parks';
       parks: Array<{
-        featuredImage: YearReviewStoryImageAsset | null;
+        featuredImage: ReviewStoryImageAsset | null;
         park: {
           name: string;
           slug: string;
@@ -133,7 +86,7 @@ export type DateRangeReviewCard =
       }>;
     }
   | {
-      featuredImage: YearReviewStoryImageAsset | null;
+      featuredImage: ReviewStoryImageAsset | null;
       kind: 'trip-summary';
       trip: {
         dateRange: {
@@ -158,41 +111,7 @@ export type DateRangeReviewStory = {
   summary: DateRangeReviewSummary;
 };
 
-const NATIONAL_PARK_TYPE_SLUG = 'national-park';
-
-const isIncludedInNewParksDataset = (park: DateRangeReviewTimelineVisit['park']) =>
-  park.typeSlug === NATIONAL_PARK_TYPE_SLUG || park.hasMagnet;
-
-const compareVisitsByNarrativeOrder = (
-  left: DateRangeReviewTimelineVisit,
-  right: DateRangeReviewTimelineVisit
-) => {
-  return (
-    left.visitedOn.localeCompare(right.visitedOn) ||
-    left.createdAt.localeCompare(right.createdAt) ||
-    left.id - right.id
-  );
-};
-
-const toVisitReference = (visit: DateRangeReviewTimelineVisit): DateRangeReviewVisitReference => ({
-  id: visit.id,
-  imageCount: visit.imageCount,
-  park: {
-    name: visit.park.name,
-    slug: visit.park.slug
-  },
-  route: visit.route,
-  trip: visit.trip,
-  additionalAreas: visit.additionalAreas,
-  additionalTrails: visit.additionalTrails,
-  areas: visit.areas,
-  trails: visit.trails,
-  visitedOn: visit.visitedOn
-});
-
-const toParkVisitSummary = (
-  visit: DateRangeReviewTimelineVisit
-): DateRangeReviewParkVisitSummary => ({
+const toParkVisitSummary = (visit: ReviewTimelineVisit): DateRangeReviewParkVisitSummary => ({
   park: {
     name: visit.park.name,
     slug: visit.park.slug,
@@ -206,34 +125,10 @@ const toParkVisitSummary = (
   visitedOn: visit.visitedOn
 });
 
-const buildVisitFeaturedImageAlt = (visit: DateRangeReviewTimelineVisit) => {
-  return `Kuva käynniltä ${visit.park.name} ${visit.visitedOn}`;
-};
-
-const getFeaturedImageForVisit = (
-  visit: DateRangeReviewTimelineVisit | null,
-  visitImagesByVisitId: Map<number, YearReviewStoryImageAsset[]>
-) => {
-  if (!visit) {
-    return null;
-  }
-
-  const image = visitImagesByVisitId.get(visit.id)?.[0] ?? null;
-
-  if (!image) {
-    return null;
-  }
-
-  return {
-    ...image,
-    alt: buildVisitFeaturedImageAlt(visit)
-  };
-};
-
 const isWithinRange = (visitedOn: string, startDate: string, endDate: string) =>
   visitedOn >= startDate && visitedOn <= endDate;
 
-const buildEarliestVisitDateByPark = (visits: DateRangeReviewTimelineVisit[]) => {
+const buildEarliestVisitDateByPark = (visits: ReviewTimelineVisit[]) => {
   const earliestVisitDateByPark = new Map<string, string>();
 
   for (const visit of visits) {
@@ -247,10 +142,7 @@ const buildEarliestVisitDateByPark = (visits: DateRangeReviewTimelineVisit[]) =>
   return earliestVisitDateByPark;
 };
 
-const buildLatestPreviousVisitDateByPark = (
-  visits: DateRangeReviewTimelineVisit[],
-  startDate: string
-) => {
+const buildLatestPreviousVisitDateByPark = (visits: ReviewTimelineVisit[], startDate: string) => {
   const latestPreviousVisitDateByPark = new Map<string, string>();
 
   for (const visit of visits) {
@@ -274,21 +166,19 @@ export const createDateRangeReviewSharePath = (shareId: string) =>
 export const buildDateRangeReviewStory = ({
   endDate,
   name,
-  overviewSlug: _overviewSlug,
   startDate,
-  tripFeaturedImagesByTripId = new Map<number, YearReviewStoryImageAsset>(),
+  tripFeaturedImagesByTripId = new Map<number, ReviewStoryImageAsset>(),
   trips,
-  visitImagesByVisitId = new Map<number, YearReviewStoryImageAsset[]>(),
+  visitImagesByVisitId = new Map<number, ReviewStoryImageAsset[]>(),
   visits
 }: {
   endDate: string;
   name: string;
-  overviewSlug: string;
   startDate: string;
-  tripFeaturedImagesByTripId?: Map<number, YearReviewStoryImageAsset>;
-  trips: DateRangeReviewTrip[];
-  visitImagesByVisitId?: Map<number, YearReviewStoryImageAsset[]>;
-  visits: DateRangeReviewTimelineVisit[];
+  tripFeaturedImagesByTripId?: Map<number, ReviewStoryImageAsset>;
+  trips: ReviewTrip[];
+  visitImagesByVisitId?: Map<number, ReviewStoryImageAsset[]>;
+  visits: ReviewTimelineVisit[];
 }): DateRangeReviewStory => {
   const earliestVisitDateByPark = buildEarliestVisitDateByPark(visits);
   const latestPreviousVisitDateByPark = buildLatestPreviousVisitDateByPark(visits, startDate);
@@ -303,8 +193,8 @@ export const buildDateRangeReviewStory = ({
       firstVisitedOn: string;
       imageCount: number;
       lastVisitedOn: string;
-      trip: DateRangeReviewTrip;
-      visits: DateRangeReviewTimelineVisit[];
+      trip: ReviewTrip;
+      visits: ReviewTimelineVisit[];
       visitCount: number;
     }
   >();

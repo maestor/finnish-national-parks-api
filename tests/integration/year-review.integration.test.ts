@@ -350,7 +350,7 @@ describe('year review routes', () => {
     });
   });
 
-  it('resolves milestone, photo, trip, and new national park images to fresh public urls for preview and share reads', async () => {
+  it('resolves milestone, photo, trip, and new national park images to fresh public urls for preview and legacy share reads', async () => {
     const apiKey = 'test-secret-key';
     const storage = createMemoryStorage();
     const app = createAuthedApp({
@@ -533,6 +533,11 @@ describe('year review routes', () => {
       shareId: string;
     };
 
+    await testDatabase.client.execute({
+      sql: "UPDATE year_review_shares SET story_json = json_remove(story_json, '$.summary.tripCount') WHERE share_id = ?",
+      args: [publishBody.shareId]
+    });
+
     const shareResponse = await app.request(`/api/year-review/shares/${publishBody.shareId}`, {
       headers: {
         authorization: `Bearer ${apiKey}`,
@@ -568,6 +573,9 @@ describe('year review routes', () => {
     );
 
     expect(shareResponse.status).toBe(200);
+    expect(yearReviewShareResponseSchema.parse(shareBody).story.summary).not.toHaveProperty(
+      'tripCount'
+    );
     expect(shareFirstVisitCard?.featuredImage).toMatchObject({
       alt: 'Kuva käynniltä Äkäsmännyn kansallispuisto 2026-03-10',
       fullHeight: 800,

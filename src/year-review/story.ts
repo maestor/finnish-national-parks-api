@@ -1,43 +1,16 @@
-export type ReviewTrail = { id: number; name: string; slug: string };
+import {
+  compareVisitsByNarrativeOrder,
+  getFeaturedImageForVisit,
+  isIncludedInNewParksDataset,
+  type ReviewStoryImageAsset,
+  type ReviewTimelineVisit,
+  type ReviewTrail,
+  type ReviewTrip,
+  type ReviewVisitReference,
+  toVisitReference
+} from '../reviews/story-visits.js';
 
 export type YearReviewSeason = 'autumn' | 'spring' | 'summer' | 'winter';
-
-export type YearReviewTimelineVisit = {
-  createdAt: string;
-  id: number;
-  imageCount: number;
-  park: {
-    hasMagnet: boolean;
-    name: string;
-    slug: string;
-    typeLabel: string;
-    typeSlug: string;
-  };
-  route: string | null;
-  trip: {
-    id: number;
-    name: string;
-    slug: string;
-  } | null;
-  tripStopOrder: number | null;
-  additionalAreas?: string[] | undefined;
-  additionalTrails?: string[] | undefined;
-  areas?: ReviewTrail[] | undefined;
-  trails: ReviewTrail[];
-  visitedOn: string;
-};
-
-export type YearReviewTrip = {
-  dateRange: {
-    end: string;
-    start: string;
-  } | null;
-  description: string | null;
-  id: number;
-  name: string;
-  slug: string;
-  visitCount: number;
-};
 
 export type YearReviewSummary = {
   activeMonthCount: number;
@@ -50,36 +23,6 @@ export type YearReviewSummary = {
   visitsBySeason: Record<YearReviewSeason, number>;
 };
 
-export type YearReviewVisitReference = {
-  id: number;
-  imageCount: number;
-  park: {
-    name: string;
-    slug: string;
-  };
-  route: string | null;
-  trip: {
-    id: number;
-    name: string;
-    slug: string;
-  } | null;
-  additionalAreas?: string[] | undefined;
-  additionalTrails?: string[] | undefined;
-  areas?: ReviewTrail[] | undefined;
-  trails?: ReviewTrail[];
-  visitedOn: string;
-};
-
-export type YearReviewStoryImageAsset = {
-  alt: string | null;
-  fullHeight: number | null;
-  fullKey: string;
-  fullWidth: number | null;
-  thumbHeight: number | null;
-  thumbKey: string;
-  thumbWidth: number | null;
-};
-
 export type YearReviewCard =
   | {
       kind: 'intro';
@@ -90,16 +33,16 @@ export type YearReviewCard =
       year: number;
     }
   | {
-      featuredImage: YearReviewStoryImageAsset | null;
+      featuredImage: ReviewStoryImageAsset | null;
       kind: 'milestone';
       milestone: 'first-visit' | 'last-visit';
-      visit: YearReviewVisitReference;
+      visit: ReviewVisitReference;
     }
   | {
-      featuredImage: YearReviewStoryImageAsset | null;
+      featuredImage: ReviewStoryImageAsset | null;
       kind: 'photo-highlight';
       totalImageCount: number;
-      visit: YearReviewVisitReference | null;
+      visit: ReviewVisitReference | null;
     }
   | {
       busiestMonth: number | null;
@@ -114,7 +57,7 @@ export type YearReviewCard =
       topTypeLabel: string | null;
     }
   | {
-      featuredImage: YearReviewStoryImageAsset | null;
+      featuredImage: ReviewStoryImageAsset | null;
       kind: 'trip-highlight';
       trip: {
         dateRange: {
@@ -131,7 +74,7 @@ export type YearReviewCard =
   | {
       kind: 'new-parks';
       parks: Array<{
-        featuredImage: YearReviewStoryImageAsset | null;
+        featuredImage: ReviewStoryImageAsset | null;
         park: {
           name: string;
           slug: string;
@@ -181,67 +124,11 @@ const getSeason = (month: number): YearReviewSeason => {
   return 'winter';
 };
 
-const compareVisitsByNarrativeOrder = (
-  left: YearReviewTimelineVisit,
-  right: YearReviewTimelineVisit
-) => {
-  return (
-    left.visitedOn.localeCompare(right.visitedOn) ||
-    left.createdAt.localeCompare(right.createdAt) ||
-    left.id - right.id
-  );
-};
-
 const compareCountsAscendingKey = <Key extends string | number>(
   left: [Key, number],
   right: [Key, number]
 ) => {
   return right[1] - left[1] || String(left[0]).localeCompare(String(right[0]), 'fi');
-};
-
-const NATIONAL_PARK_TYPE_SLUG = 'national-park';
-
-const isIncludedInNewParksDataset = (park: YearReviewTimelineVisit['park']) =>
-  park.typeSlug === NATIONAL_PARK_TYPE_SLUG || park.hasMagnet;
-
-const toVisitReference = (visit: YearReviewTimelineVisit): YearReviewVisitReference => ({
-  id: visit.id,
-  imageCount: visit.imageCount,
-  park: {
-    name: visit.park.name,
-    slug: visit.park.slug
-  },
-  route: visit.route,
-  trip: visit.trip,
-  additionalAreas: visit.additionalAreas,
-  additionalTrails: visit.additionalTrails,
-  areas: visit.areas,
-  trails: visit.trails,
-  visitedOn: visit.visitedOn
-});
-
-const buildVisitFeaturedImageAlt = (visit: YearReviewTimelineVisit) => {
-  return `Kuva käynniltä ${visit.park.name} ${visit.visitedOn}`;
-};
-
-const getFeaturedImageForVisit = (
-  visit: YearReviewTimelineVisit | null,
-  visitImagesByVisitId: Map<number, YearReviewStoryImageAsset[]>
-) => {
-  if (!visit) {
-    return null;
-  }
-
-  const image = visitImagesByVisitId.get(visit.id)?.[0] ?? null;
-
-  if (!image) {
-    return null;
-  }
-
-  return {
-    ...image,
-    alt: buildVisitFeaturedImageAlt(visit)
-  };
 };
 
 const selectTripHighlightVisit = ({
@@ -251,7 +138,7 @@ const selectTripHighlightVisit = ({
 }: {
   excludedVisitIds: Set<number>;
   strongestTripId: number;
-  visits: YearReviewTimelineVisit[];
+  visits: ReviewTimelineVisit[];
 }) => {
   const preferredVisit =
     visits.find(
@@ -271,7 +158,7 @@ const selectTripHighlightVisit = ({
   return visits.find((visit) => visit.trip?.id === strongestTripId && visit.imageCount > 0) ?? null;
 };
 
-const buildEarliestVisitYearByPark = (visits: YearReviewTimelineVisit[]) => {
+const buildEarliestVisitYearByPark = (visits: ReviewTimelineVisit[]) => {
   const earliestVisitYearByPark = new Map<string, number>();
 
   for (const visit of visits) {
@@ -318,16 +205,16 @@ const buildHighlights = (
 export const createYearReviewSharePath = (shareId: string) => `/vuosikatsaus/jako/${shareId}`;
 
 export const buildYearReviewStory = ({
-  tripFeaturedImagesByTripId = new Map<number, YearReviewStoryImageAsset>(),
+  tripFeaturedImagesByTripId = new Map<number, ReviewStoryImageAsset>(),
   trips,
-  visitImagesByVisitId = new Map<number, YearReviewStoryImageAsset[]>(),
+  visitImagesByVisitId = new Map<number, ReviewStoryImageAsset[]>(),
   visits,
   year
 }: {
-  tripFeaturedImagesByTripId?: Map<number, YearReviewStoryImageAsset>;
-  trips: YearReviewTrip[];
-  visitImagesByVisitId?: Map<number, YearReviewStoryImageAsset[]>;
-  visits: YearReviewTimelineVisit[];
+  tripFeaturedImagesByTripId?: Map<number, ReviewStoryImageAsset>;
+  trips: ReviewTrip[];
+  visitImagesByVisitId?: Map<number, ReviewStoryImageAsset[]>;
+  visits: ReviewTimelineVisit[];
   year: number;
 }): YearReviewStory => {
   const earliestVisitYearByPark = buildEarliestVisitYearByPark(visits);
@@ -342,7 +229,7 @@ export const buildYearReviewStory = ({
   const visitsByWeekday = new Map<number, number>();
   const visitsByTrip = new Map<
     number,
-    { imageCount: number; trip: YearReviewTrip; visitCount: number }
+    { imageCount: number; trip: ReviewTrip; visitCount: number }
   >();
   const visitsBySeason: Record<YearReviewSeason, number> = {
     autumn: 0,

@@ -1,13 +1,9 @@
 import { describe, expect, it } from 'vitest';
 
-import {
-  buildYearReviewStory,
-  createYearReviewSharePath,
-  type YearReviewTimelineVisit,
-  type YearReviewTrip
-} from '../../src/year-review/story.js';
+import type { ReviewTimelineVisit, ReviewTrip } from '../../src/reviews/story-visits.js';
+import { buildYearReviewStory, createYearReviewSharePath } from '../../src/year-review/story.js';
 
-const createTrip = (overrides: Partial<YearReviewTrip> = {}): YearReviewTrip => {
+const createTrip = (overrides: Partial<ReviewTrip> = {}): ReviewTrip => {
   return {
     dateRange: {
       end: '2026-10-02',
@@ -22,7 +18,7 @@ const createTrip = (overrides: Partial<YearReviewTrip> = {}): YearReviewTrip => 
   };
 };
 
-const createVisit = (overrides: Partial<YearReviewTimelineVisit> = {}): YearReviewTimelineVisit => {
+const createVisit = (overrides: Partial<ReviewTimelineVisit> = {}): ReviewTimelineVisit => {
   return {
     createdAt: '2026-03-10T09:00:00.000Z',
     id: 1,
