@@ -9,7 +9,6 @@ import {
   inArray,
   isNull,
   lt,
-  lte,
   notExists,
   notInArray,
   or,
@@ -2547,74 +2546,37 @@ const normalizeTripStopOrder = (requestedOrder: number | undefined, maxOrder: nu
   return Math.min(Math.max(requestedOrder, 1), maxOrder);
 };
 
-const shiftTripStopOrdersUpFrom = async (
+const shiftTripStopOrders = async (
   database: DbClient,
   tripId: number,
-  fromOrder: number,
-  timestamp: string
+  timestamp: string,
+  { fromOrder, beforeOrder, delta }: { fromOrder: number; beforeOrder?: number; delta: 1 | -1 }
 ) => {
-  await Promise.all([
-    database
-      .update(parkVisits)
-      .set({
-        tripStopOrder: sql`${parkVisits.tripStopOrder} + 1`,
-        updatedAt: timestamp
-      })
-      .where(and(eq(parkVisits.tripId, tripId), gte(parkVisits.tripStopOrder, fromOrder))),
-    database
-      .update(tripStops)
-      .set({
-        tripStopOrder: sql`${tripStops.tripStopOrder} + 1`,
-        updatedAt: timestamp
-      })
-      .where(and(eq(tripStops.tripId, tripId), gte(tripStops.tripStopOrder, fromOrder))),
-    database
-      .update(tripRouteWaypoints)
-      .set({
-        tripStopOrder: sql`${tripRouteWaypoints.tripStopOrder} + 1`,
-        updatedAt: timestamp
-      })
-      .where(
-        and(eq(tripRouteWaypoints.tripId, tripId), gte(tripRouteWaypoints.tripStopOrder, fromOrder))
-      )
-  ]);
+  await Promise.all(
+    [parkVisits, tripStops, tripRouteWaypoints].map((table) =>
+      database
+        .update(table)
+        .set({
+          tripStopOrder: sql`${table.tripStopOrder} + ${delta}`,
+          updatedAt: timestamp
+        })
+        .where(
+          and(
+            eq(table.tripId, tripId),
+            gte(table.tripStopOrder, fromOrder),
+            beforeOrder === undefined ? undefined : lt(table.tripStopOrder, beforeOrder)
+          )
+        )
+    )
+  );
 };
 
-const closeTripStopOrderGap = async (
+const closeTripStopOrderGap = (
   database: DbClient,
   tripId: number,
   removedOrder: number,
   timestamp: string
-) => {
-  await Promise.all([
-    database
-      .update(parkVisits)
-      .set({
-        tripStopOrder: sql`${parkVisits.tripStopOrder} - 1`,
-        updatedAt: timestamp
-      })
-      .where(and(eq(parkVisits.tripId, tripId), gt(parkVisits.tripStopOrder, removedOrder))),
-    database
-      .update(tripStops)
-      .set({
-        tripStopOrder: sql`${tripStops.tripStopOrder} - 1`,
-        updatedAt: timestamp
-      })
-      .where(and(eq(tripStops.tripId, tripId), gt(tripStops.tripStopOrder, removedOrder))),
-    database
-      .update(tripRouteWaypoints)
-      .set({
-        tripStopOrder: sql`${tripRouteWaypoints.tripStopOrder} - 1`,
-        updatedAt: timestamp
-      })
-      .where(
-        and(
-          eq(tripRouteWaypoints.tripId, tripId),
-          gt(tripRouteWaypoints.tripStopOrder, removedOrder)
-        )
-      )
-  ]);
-};
+) => shiftTripStopOrders(database, tripId, timestamp, { fromOrder: removedOrder + 1, delta: -1 });
 
 const resolveCreateTripStopOrder = async (
   database: DbClient,
@@ -2634,7 +2596,7 @@ const resolveCreateTripStopOrder = async (
   const nextOrder = normalizeTripStopOrder(requestedOrder, tripItemCount + 1);
 
   if (nextOrder <= tripItemCount) {
-    await shiftTripStopOrdersUpFrom(database, tripId, nextOrder, timestamp);
+    await shiftTripStopOrders(database, tripId, timestamp, { fromOrder: nextOrder, delta: 1 });
   }
 
   return nextOrder;
@@ -2668,14 +2630,7 @@ const resolveUpdatedTripStopOrder = async (
       await closeTripStopOrderGap(database, currentTripId, currentOrder, timestamp);
     }
 
-    const nextTripItemCount = await getTripItemCount(database, nextTripId);
-    const nextOrder = normalizeTripStopOrder(requestedOrder, nextTripItemCount + 1);
-
-    if (nextOrder <= nextTripItemCount) {
-      await shiftTripStopOrdersUpFrom(database, nextTripId, nextOrder, timestamp);
-    }
-
-    return nextOrder;
+    return resolveCreateTripStopOrder(database, nextTripId, requestedOrder, timestamp);
   }
 
   if (requestedOrder === undefined) {
@@ -2691,7 +2646,7 @@ const resolveUpdatedTripStopOrder = async (
   const nextOrder = normalizeTripStopOrder(requestedOrder, tripItemCount);
 
   if (currentOrder === null) {
-    await shiftTripStopOrdersUpFrom(database, nextTripId, nextOrder, timestamp);
+    await shiftTripStopOrders(database, nextTripId, timestamp, { fromOrder: nextOrder, delta: 1 });
     return nextOrder;
   }
 
@@ -2700,89 +2655,17 @@ const resolveUpdatedTripStopOrder = async (
   }
 
   if (nextOrder < currentOrder) {
-    await Promise.all([
-      database
-        .update(parkVisits)
-        .set({
-          tripStopOrder: sql`${parkVisits.tripStopOrder} + 1`,
-          updatedAt: timestamp
-        })
-        .where(
-          and(
-            eq(parkVisits.tripId, nextTripId),
-            gte(parkVisits.tripStopOrder, nextOrder),
-            lt(parkVisits.tripStopOrder, currentOrder)
-          )
-        ),
-      database
-        .update(tripStops)
-        .set({
-          tripStopOrder: sql`${tripStops.tripStopOrder} + 1`,
-          updatedAt: timestamp
-        })
-        .where(
-          and(
-            eq(tripStops.tripId, nextTripId),
-            gte(tripStops.tripStopOrder, nextOrder),
-            lt(tripStops.tripStopOrder, currentOrder)
-          )
-        ),
-      database
-        .update(tripRouteWaypoints)
-        .set({
-          tripStopOrder: sql`${tripRouteWaypoints.tripStopOrder} + 1`,
-          updatedAt: timestamp
-        })
-        .where(
-          and(
-            eq(tripRouteWaypoints.tripId, nextTripId),
-            gte(tripRouteWaypoints.tripStopOrder, nextOrder),
-            lt(tripRouteWaypoints.tripStopOrder, currentOrder)
-          )
-        )
-    ]);
+    await shiftTripStopOrders(database, nextTripId, timestamp, {
+      fromOrder: nextOrder,
+      beforeOrder: currentOrder,
+      delta: 1
+    });
   } else {
-    await Promise.all([
-      database
-        .update(parkVisits)
-        .set({
-          tripStopOrder: sql`${parkVisits.tripStopOrder} - 1`,
-          updatedAt: timestamp
-        })
-        .where(
-          and(
-            eq(parkVisits.tripId, nextTripId),
-            gt(parkVisits.tripStopOrder, currentOrder),
-            lte(parkVisits.tripStopOrder, nextOrder)
-          )
-        ),
-      database
-        .update(tripStops)
-        .set({
-          tripStopOrder: sql`${tripStops.tripStopOrder} - 1`,
-          updatedAt: timestamp
-        })
-        .where(
-          and(
-            eq(tripStops.tripId, nextTripId),
-            gt(tripStops.tripStopOrder, currentOrder),
-            lte(tripStops.tripStopOrder, nextOrder)
-          )
-        ),
-      database
-        .update(tripRouteWaypoints)
-        .set({
-          tripStopOrder: sql`${tripRouteWaypoints.tripStopOrder} - 1`,
-          updatedAt: timestamp
-        })
-        .where(
-          and(
-            eq(tripRouteWaypoints.tripId, nextTripId),
-            gt(tripRouteWaypoints.tripStopOrder, currentOrder),
-            lte(tripRouteWaypoints.tripStopOrder, nextOrder)
-          )
-        )
-    ]);
+    await shiftTripStopOrders(database, nextTripId, timestamp, {
+      fromOrder: currentOrder + 1,
+      beforeOrder: nextOrder + 1,
+      delta: -1
+    });
   }
 
   return nextOrder;
