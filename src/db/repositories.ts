@@ -29,8 +29,9 @@ import {
   supportedParkTypes,
   trailTypeCodes
 } from '../parks/park-types.js';
+import type { ReviewStoryImageAsset } from '../reviews/story-visits.js';
 import type { TripPlannerParkCandidate } from '../trip-planner/types.js';
-import type { YearReviewStory, YearReviewStoryImageAsset } from '../year-review/story.js';
+import type { YearReviewStory } from '../year-review/story.js';
 import { toAddress } from './address.js';
 import type { Database, DbClient } from './database.js';
 import {
@@ -1918,7 +1919,7 @@ const buildVisitImagesByVisitId = async (
 
 export const getYearReviewImageAssetsByVisitId = async (database: Database, visitIds: number[]) => {
   const imageRows = await getImagesForVisitIds(database, visitIds);
-  const imageAssetsByVisitId = new Map<number, YearReviewStoryImageAsset[]>();
+  const imageAssetsByVisitId = new Map<number, ReviewStoryImageAsset[]>();
 
   for (const image of imageRows) {
     const assets = imageAssetsByVisitId.get(image.visitId) ?? [];
@@ -1941,7 +1942,7 @@ export const getYearReviewTripFeaturedImageAssetsByTripId = async (
   database: Database,
   tripIds: number[]
 ) => {
-  const assets = new Map<number, YearReviewStoryImageAsset>();
+  const assets = new Map<number, ReviewStoryImageAsset>();
   if (tripIds.length === 0) return assets;
 
   const selections = await database.query.tripFeaturedImages.findMany({

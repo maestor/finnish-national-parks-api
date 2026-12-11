@@ -915,14 +915,14 @@ describe('date range review routes', () => {
     const revisitResponse = await createVisit(app, 'akasmannyn-kansallispuisto', {
       tripId: trip.id,
       tripStopOrder: 1,
-      visitedOn: '2026-06-10'
+      visitedOn: '2026-06-01'
     });
     const revisitVisit = (await revisitResponse.json()) as { id: number };
 
     const photoVisitResponse = await createVisit(app, 'seitsemisen-kansallispuisto', {
       tripId: trip.id,
       tripStopOrder: 2,
-      visitedOn: '2026-06-12'
+      visitedOn: '2026-06-30'
     });
     const photoVisit = (await photoVisitResponse.json()) as { id: number };
 
@@ -934,7 +934,9 @@ describe('date range review routes', () => {
     const imageBuffer = await createTestImageBuffer();
     const firstImageFile = new File([imageBuffer], 'revisit.jpg', { type: 'image/jpeg' });
     const photoLeadImageFile = new File([imageBuffer], 'photo-lead.jpg', { type: 'image/jpeg' });
-    const photoExtraImageFile = new File([imageBuffer], 'photo-extra.jpg', { type: 'image/jpeg' });
+    const photoExtraImageFile = new File([await createTestImageBuffer(900)], 'photo-extra.jpg', {
+      type: 'image/jpeg'
+    });
     const thirdImageFile = new File([imageBuffer], 'third.jpg', { type: 'image/jpeg' });
 
     expect(await uploadImages(app, oldVisit.id, [firstImageFile])).toMatchObject({ status: 201 });
@@ -1035,14 +1037,18 @@ describe('date range review routes', () => {
         card.kind === 'other-visits'
     );
 
-    expect(previewPhotoCard?.featuredImage?.fullUrl).toContain('https://memory-storage.test/');
+    expect(previewPhotoCard?.featuredImage).toMatchObject({
+      fullUrl: expect.stringContaining('https://memory-storage.test/'),
+      fullWidth: 1200
+    });
     expect(previewNewParksCard?.parks[0]?.featuredImage?.thumbUrl).toContain(
       'https://memory-storage.test/'
     );
     expect(previewRevisitedCard?.parks[0]).toMatchObject({
+      featuredImage: { fullUrl: expect.stringContaining('https://memory-storage.test/') },
       previousVisitDate: '2026-05-29',
       revisitCount: 1,
-      visitedOn: '2026-06-10'
+      visitedOn: '2026-06-01'
     });
     expect(previewTripCard?.featuredImage?.fullUrl).toContain('https://memory-storage.test/');
     expect(previewTripCard?.trip.visits).toEqual([
@@ -1056,7 +1062,7 @@ describe('date range review routes', () => {
         additionalAreas: [],
         additionalTrails: [],
         trails: [],
-        visitedOn: '2026-06-10'
+        visitedOn: '2026-06-01'
       },
       {
         park: {
@@ -1068,7 +1074,7 @@ describe('date range review routes', () => {
         additionalAreas: [],
         additionalTrails: [],
         trails: [],
-        visitedOn: '2026-06-12'
+        visitedOn: '2026-06-30'
       }
     ]);
     expect(previewOtherVisitsCard?.visits).toEqual([
@@ -1086,17 +1092,19 @@ describe('date range review routes', () => {
       }
     ]);
 
-    const publishResponse = await requestAsAdmin(app, '/api/date-range-review/publish', {
-      method: 'POST',
-      body: JSON.stringify({
-        endDate: '2026-06-30',
-        name: 'Summer Vacation',
-        startDate: '2026-06-01'
-      }),
-      headers: {
-        'content-type': 'application/json'
-      }
-    });
+    const publish = () =>
+      requestAsAdmin(app, '/api/date-range-review/publish', {
+        method: 'POST',
+        body: JSON.stringify({
+          endDate: '2026-06-30',
+          name: 'Summer Vacation',
+          startDate: '2026-06-01'
+        }),
+        headers: {
+          'content-type': 'application/json'
+        }
+      });
+    const publishResponse = await publish();
     const publishBody = (await publishResponse.json()) as {
       shareId: string;
       sharePath: string;
@@ -1125,6 +1133,13 @@ describe('date range review routes', () => {
       publicUrl: `http://localhost:4300${publishBody.sharePath}`,
       publishedAt: expect.any(String),
       publishedShareId: publishBody.shareId,
+      sharePath: publishBody.sharePath
+    });
+
+    const republishResponse = await publish();
+    expect(republishResponse.status).toBe(200);
+    expect(await republishResponse.json()).toMatchObject({
+      shareId: publishBody.shareId,
       sharePath: publishBody.sharePath
     });
 
