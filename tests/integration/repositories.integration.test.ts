@@ -5,6 +5,7 @@ import {
   countTripStopImages,
   createTrip as createRepositoryTrip,
   createVisit as createRepositoryVisit,
+  createTripRouteWaypoint,
   createTripStop,
   createTripStopImage,
   createVisitImage,
@@ -1012,6 +1013,65 @@ describe('repositories', () => {
         }
       ]
     });
+  });
+
+  it('shifts only the crossed visits, stops, and waypoints when moving a trip item', async () => {
+    const { database } = testDatabase;
+    const trip = await createTrip(database, { name: 'Kesäreissu 2026' });
+    const visitedOn = '2026-04-13';
+    const addVisit = () =>
+      createVisit(database, 'akasmannyn-kansallispuisto', { tripId: trip.id, visitedOn });
+    const firstVisit = await addVisit();
+    const movingVisit = await addVisit();
+    const stop = await createTripStop(database, trip.id, {
+      location: { coordinate: { lat: 61.3167, lon: 22.1333 }, label: 'Huittinen' },
+      visitedOn
+    });
+    const waypoint = await createTripRouteWaypoint(database, trip.id, {
+      location: { coordinate: { lat: 61.4978, lon: 23.761 }, label: 'Tampere' }
+    });
+    const crossedVisit = await addVisit();
+    const lastVisit = await addVisit();
+    const visitEntry = (id: number, updatedAt: string) => ({
+      kind: 'visit',
+      visit: { id, updatedAt }
+    });
+    const firstEntry = visitEntry(firstVisit.id, firstVisit.updatedAt);
+    const lastEntry = visitEntry(lastVisit.id, lastVisit.updatedAt);
+    const crossedEntries = (updatedAt: string) => [
+      { kind: 'stop', stop: { id: stop.id, updatedAt } },
+      { kind: 'route-waypoint', routeWaypoint: { id: waypoint.id, updatedAt } },
+      visitEntry(crossedVisit.id, updatedAt)
+    ];
+
+    vi.useFakeTimers({ toFake: ['Date'] });
+    try {
+      const laterMoveAt = '2026-04-14T12:00:00.000Z';
+      vi.setSystemTime(new Date(laterMoveAt));
+      await updateVisit(database, movingVisit.id, { tripStopOrder: 5 });
+      await expect(getTripById(database, trip.id, getImagePublicUrl)).resolves.toMatchObject({
+        itinerary: [
+          firstEntry,
+          ...crossedEntries(laterMoveAt),
+          visitEntry(movingVisit.id, laterMoveAt),
+          lastEntry
+        ].map((entry, index) => ({ ...entry, tripStopOrder: index + 1 }))
+      });
+
+      const earlierMoveAt = '2026-04-14T12:01:00.000Z';
+      vi.setSystemTime(new Date(earlierMoveAt));
+      await updateVisit(database, movingVisit.id, { tripStopOrder: 2 });
+      await expect(getTripById(database, trip.id, getImagePublicUrl)).resolves.toMatchObject({
+        itinerary: [
+          firstEntry,
+          visitEntry(movingVisit.id, earlierMoveAt),
+          ...crossedEntries(earlierMoveAt),
+          lastEntry
+        ].map((entry, index) => ({ ...entry, tripStopOrder: index + 1 }))
+      });
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('requires at least one trip visit and lets new end stops extend from the latest trip place', async () => {
