@@ -807,6 +807,11 @@ describe('trip planner route', () => {
     expect(body.parks[0]?.distanceFromRouteKm).toBeGreaterThan(4);
     expect(body.parks[1]?.distanceFromRouteKm).toBe(0);
     expect(body.parks[2]?.distanceFromRouteKm).toBe(0);
+    for (const park of body.parks) {
+      expect(park).not.toHaveProperty('distanceKm');
+      expect(park).not.toHaveProperty('distanceAlongRouteMeters');
+      expect(park).not.toHaveProperty('isInStartZone');
+    }
     expect(body.parks[0]?.boundingBox).toEqual({
       maxLat: 60.06,
       maxLon: 24.16,
@@ -864,6 +869,10 @@ describe('trip planner route', () => {
     expect(body.parks[1]?.distanceFromOriginKm ?? 0).toBeLessThan(
       body.parks[2]?.distanceFromOriginKm ?? 0
     );
+    for (const park of body.parks) {
+      expect(park).not.toHaveProperty('distanceKm');
+      expect(park).not.toHaveProperty('distanceMeters');
+    }
   });
 
   it('publishes trip planner map fields in openapi.json', async () => {
@@ -967,7 +976,8 @@ describe('trip planner route', () => {
         'application/json'
       ]?.schema?.properties?.parks?.items?.properties
     ).toMatchObject({
-      boundingBox: expect.any(Object)
+      boundingBox: expect.any(Object),
+      distanceFromRouteKm: expect.any(Object)
     });
     expect(
       body.paths?.['/api/trip-planner/nearby']?.post?.responses?.['200']?.content?.[

@@ -1261,6 +1261,36 @@ describe('trip planner service', () => {
     );
   });
 
+  it('filters nearby parks by exact distance and breaks rounded ties by name', async () => {
+    listTripPlannerCandidateParks.mockResolvedValue(
+      [
+        { minLon: 24.053, name: 'Zulu', slug: 'closer' },
+        { minLon: 24.0535, name: 'Bravo', slug: 'farther' },
+        { minLon: 24.055, name: 'Alpha', slug: 'outside-cutoff' }
+      ].map(({ minLon, name, slug }) =>
+        createCandidate({
+          boundaryGeoJson: null,
+          boundingBox: { maxLat: 60.037, maxLon: minLon + 0.001, minLat: 60.036, minLon },
+          name,
+          slug
+        })
+      )
+    );
+    const service = createTripPlannerService({
+      database: {} as Database,
+      provider: createProvider()
+    });
+
+    const result = await service.searchNearby({ maxDistanceKm: 5, originQuery: 'Origin' });
+
+    expect(
+      result.parks.map(({ distanceFromOriginKm, slug }) => [slug, distanceFromOriginKm])
+    ).toEqual([
+      ['farther', 5],
+      ['closer', 5]
+    ]);
+  });
+
   it('returns matching default and max distance metadata for nearby search', async () => {
     listTripPlannerCandidateParks.mockResolvedValue([]);
     const service = createTripPlannerService({
@@ -1450,6 +1480,47 @@ describe('trip planner service', () => {
     ]);
   });
 
+  it('excludes trails just outside the exact route cutoff even if they round to the limit', async () => {
+    listTripPlannerCandidateParks.mockResolvedValue([
+      createTrailCandidate({
+        boundaryGeoJson: {
+          features: [
+            {
+              geometry: {
+                coordinates: [
+                  [24.2, 60.0451],
+                  [24.225, 60.0449]
+                ],
+                type: 'LineString'
+              },
+              type: 'Feature'
+            }
+          ],
+          type: 'FeatureCollection'
+        },
+        boundingBox: { maxLat: 60.0451, maxLon: 24.225, minLat: 60.0449, minLon: 24.2 },
+        slug: 'trail-outside-corridor'
+      })
+    ]);
+    const service = createTripPlannerService({
+      database: {} as Database,
+      provider: createProvider()
+    });
+    const input = {
+      destinationQuery: 'Destination',
+      mode: 'drive' as const,
+      originQuery: 'Origin'
+    };
+
+    const atCutoff = await service.search({ ...input, maxDistanceKm: 5 });
+    const widerCorridor = await service.search({ ...input, maxDistanceKm: 6 });
+
+    expect(atCutoff.parks).toEqual([]);
+    expect(
+      widerCorridor.parks.map(({ distanceFromRouteKm, slug }) => [slug, distanceFromRouteKm])
+    ).toEqual([['trail-outside-corridor', 5]]);
+  });
+
   it('applies stricter start-zone filtering only on long routes', async () => {
     listTripPlannerCandidateParks.mockResolvedValue([
       createCandidate({
@@ -1567,9 +1638,11 @@ describe('trip planner service', () => {
       originQuery: 'Origin'
     });
 
-    expect(result.parks.map((park) => park.slug)).toEqual([
-      'later-route-park',
-      'start-zone-close-park'
+    expect(
+      result.parks.map(({ distanceFromRouteKm, slug }) => [slug, distanceFromRouteKm])
+    ).toEqual([
+      ['later-route-park', 5.6],
+      ['start-zone-close-park', 3.3]
     ]);
   });
 

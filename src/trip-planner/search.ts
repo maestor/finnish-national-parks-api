@@ -19,7 +19,6 @@ import type {
   TripPlannerCoordinate,
   TripPlannerMode,
   TripPlannerNearbySearchInput,
-  TripPlannerNearbySearchResponse,
   TripPlannerParkCandidate,
   TripPlannerProvider,
   TripPlannerResolvedLocation,
@@ -88,14 +87,8 @@ const START_ZONE_DISTANCE_LIMIT_METERS = 10_000;
 const START_ZONE_LENGTH_METERS = 30_000;
 
 type RankedParkResult = TripPlannerSearchResponse['parks'][number] & {
-  distanceKm: number;
   distanceAlongRouteMeters: number;
   isInStartZone: boolean;
-};
-
-type RankedNearbyParkResult = TripPlannerNearbySearchResponse['parks'][number] & {
-  distanceKm: number;
-  distanceMeters: number;
 };
 
 type OrderableParkResult = {
@@ -579,14 +572,11 @@ export const createTripPlannerService = ({
 
         const parks: RankedParkResult[] = candidateParks
           .filter((park) => boundingBoxesIntersect(candidateBoundingBox, park.boundingBox))
-          .map((park) => ({
-            distanceAlongRouteMeters: getDistanceAlongRouteToPointMeters(
+          .map((park) => {
+            const distanceAlongRouteMeters = getDistanceAlongRouteToPointMeters(
               routeLineString,
               park.markerPoint
-            ),
-            park
-          }))
-          .map(({ distanceAlongRouteMeters, park }) => {
+            );
             const isInStartZone =
               applyLongRouteStartZoneLogic && distanceAlongRouteMeters <= START_ZONE_LENGTH_METERS;
             const effectiveMaxDistanceMeters = isInStartZone
@@ -604,20 +594,13 @@ export const createTripPlannerService = ({
             }
 
             return {
+              ...mapParkBaseResult(park),
               distanceAlongRouteMeters,
-              distanceFromRouteMeters,
-              isInStartZone,
-              park
+              distanceFromRouteKm: roundDistanceKm(distanceFromRouteMeters),
+              isInStartZone
             };
           })
-          .filter((park): park is NonNullable<typeof park> => park !== null)
-          .map(({ distanceAlongRouteMeters, distanceFromRouteMeters, isInStartZone, park }) => ({
-            ...mapParkBaseResult(park),
-            distanceKm: roundDistanceKm(distanceFromRouteMeters),
-            distanceAlongRouteMeters,
-            distanceFromRouteKm: roundDistanceKm(distanceFromRouteMeters),
-            isInStartZone
-          }));
+          .filter((park) => park !== null);
 
         return {
           defaultDistanceKm,
@@ -626,16 +609,12 @@ export const createTripPlannerService = ({
           origin,
           parks: orderResults(parks, {
             getDistanceAlongRouteMeters: (park) => park.distanceAlongRouteMeters,
-            getDistanceKm: (park) => park.distanceKm,
+            getDistanceKm: (park) => park.distanceFromRouteKm,
             getIsInStartZone: (park) => park.isInStartZone,
             prioritizeStartZoneLast: applyLongRouteStartZoneLogic
           }).map(
-            ({
-              distanceKm: _distanceKm,
-              distanceAlongRouteMeters: _distanceAlongRouteMeters,
-              isInStartZone: _isInStartZone,
-              ...park
-            }) => park
+            ({ distanceAlongRouteMeters: _alongRoute, isInStartZone: _inStartZone, ...park }) =>
+              park
           ),
           route: {
             boundingBox: route.boundingBox,
@@ -668,29 +647,27 @@ export const createTripPlannerService = ({
           maxDistanceKm
         );
         const maxDistanceMeters = maxDistanceKm * 1000;
-        const parks: RankedNearbyParkResult[] = candidateParks
+        const parks = candidateParks
           .filter((park) => boundingBoxesIntersect(searchAreaBoundingBox, park.boundingBox))
           .map((park) => {
             const distanceMeters = getDistanceFromOriginMeters(origin.coordinate, park);
-            const distanceFromOriginKm = roundDistanceKm(distanceMeters);
-
-            return {
-              ...mapParkBaseResult(park),
-              distanceMeters,
-              distanceFromOriginKm,
-              distanceKm: distanceFromOriginKm
-            };
+            return distanceMeters <= maxDistanceMeters
+              ? {
+                  ...mapParkBaseResult(park),
+                  distanceFromOriginKm: roundDistanceKm(distanceMeters)
+                }
+              : null;
           })
-          .filter((park) => park.distanceMeters <= maxDistanceMeters);
+          .filter((park) => park !== null);
 
         return {
           defaultDistanceKm: Math.min(maxDistanceKm, DEFAULT_TRIP_PLANNER_NEARBY_DISTANCE_KM),
           maxDistanceKm,
           origin,
           parks: orderResults(parks, {
-            getDistanceKm: (park) => park.distanceKm,
+            getDistanceKm: (park) => park.distanceFromOriginKm,
             prioritizeStartZoneLast: false
-          }).map(({ distanceKm: _distanceKm, distanceMeters: _distanceMeters, ...park }) => park),
+          }),
           searchArea: {
             boundingBox: searchAreaBoundingBox,
             center: origin.coordinate,
