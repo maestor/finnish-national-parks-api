@@ -16,7 +16,7 @@ import {
 
 export const MAX_VISIT_IMAGE_FILE_SIZE = 15 * 1024 * 1024;
 export const ACCEPTED_VISIT_IMAGE_MIME_TYPES = ['image/jpeg', 'image/png', 'image/webp'];
-export const DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS = 15 * 60;
+const DIRECT_IMAGE_UPLOAD_URL_TTL_SECONDS = 15 * 60;
 const DIRECT_IMAGE_COMPLETION_WAIT_MS = 5_000;
 const DIRECT_IMAGE_COMPLETION_POLL_MS = 50;
 
@@ -59,7 +59,7 @@ const validateStoredImageCompletionMetadata = (
   return null;
 };
 
-export const createFinalImageKeys = (parentPrefix: 'trip-stops' | 'visits', parentId: number) => {
+const createFinalImageKeys = (parentPrefix: 'trip-stops' | 'visits', parentId: number) => {
   const baseKey = `${parentPrefix}/${parentId}/final/${randomUUID()}`;
 
   return {
@@ -163,6 +163,51 @@ interface DirectImageCompletion<T> {
 const parentPrefix = (parent: ImageUploadParent) =>
   parent.type === 'visit' ? 'visits' : 'trip-stops';
 
+const getImageFileExtension = (contentType: string) => {
+  if (contentType === 'image/png') {
+    return 'png';
+  }
+
+  if (contentType === 'image/webp') {
+    return 'webp';
+  }
+
+  return 'jpg';
+};
+
+export const createDirectImageUploadPlan = async (
+  database: Database,
+  storage: StorageClient,
+  parent: ImageUploadParent,
+  contentType: string
+) => {
+  const prefix = parentPrefix(parent);
+  const key = `${prefix}/${parent.id}/staged/${randomUUID()}.${getImageFileExtension(contentType)}`;
+  const finalKeys = createFinalImageKeys(prefix, parent.id);
+  const expiresAt = new Date(Date.now() + DIRECT_IMAGE_UPLOAD_URL_TTL_SECONDS * 1000).toISOString();
+  const uploadUrl = await storage.getPresignedUploadUrl(
+    key,
+    contentType,
+    DIRECT_IMAGE_UPLOAD_URL_TTL_SECONDS
+  );
+  await createPendingMediaUpload(database, {
+    ...finalKeys,
+    expiresAt,
+    parentId: parent.id,
+    parentType: parent.type,
+    timestamp: new Date().toISOString(),
+    uploadKey: key
+  });
+
+  return {
+    expiresAt,
+    headers: { 'content-type': contentType },
+    key,
+    method: 'PUT' as const,
+    uploadUrl
+  };
+};
+
 const uploadNotPrepared = () => invalidUpload('Upload could not be prepared for completion.');
 
 export const prepareDirectImageCompletion = async <T>({
@@ -200,7 +245,7 @@ export const prepareDirectImageCompletion = async <T>({
     const timestamp = new Date().toISOString();
     await createPendingMediaUpload(database, {
       ...createFinalImageKeys(prefix, parent.id),
-      expiresAt: new Date(Date.now() + DIRECT_VISIT_UPLOAD_URL_TTL_SECONDS * 1000).toISOString(),
+      expiresAt: new Date(Date.now() + DIRECT_IMAGE_UPLOAD_URL_TTL_SECONDS * 1000).toISOString(),
       parentId: parent.id,
       parentType: parent.type,
       timestamp,
