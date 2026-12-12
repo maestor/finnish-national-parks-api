@@ -320,11 +320,13 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   },
   {
     displayTypeName: null,
+    markerPoint: { lat: 60.27441383, lon: 25.11303572 },
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1509',
     name: 'Håkansbölen kartano',
     parkTypeSlug: 'cultural-history-area',
     slug: 'hakansbolen-kartano',
     sourceName: 'Sotungin kylä ja Håkansböle',
+    sourceSnapshot: true,
     syntheticLipasId: 9_001_087
   },
   {
