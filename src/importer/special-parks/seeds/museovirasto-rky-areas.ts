@@ -2,6 +2,57 @@ import type { MuseovirastoRkyAreaSeed } from '../types.js';
 
 export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   {
+    displayTypeName: 'Linnoitus',
+    locationLabel: 'Kouvola',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1435',
+    name: 'Utin linnake',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'utin-linnake',
+    sourceFeatureName: 'linnake',
+    sourceName: 'Utin linnake ja varuskunta',
+    sourceObjectId: 184,
+    sourceSnapshot: true,
+    syntheticLipasId: 9_002_753
+  },
+  {
+    displayTypeName: 'Kirkonkylä',
+    locationLabel: 'Ristiina',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1929',
+    name: 'Ristiinan kirkonkylä',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'ristiinan-kirkonkyla',
+    sourceName: 'Ristiinan vanha kuntakeskus',
+    sourceObjectId: 587,
+    sourceSnapshot: true,
+    syntheticLipasId: 9_002_754
+  },
+  {
+    displayTypeName: 'Linnoitus',
+    locationLabel: 'Savitaipale',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1183',
+    name: 'Järvitaipaleen linnoitus',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'jarvitaipaleen-linnoitus',
+    sourceFeatureName: 'Järvitaipale',
+    sourceName: 'Partakosken, Kärnäkosken ja Järvitaipaleen linnakkeet',
+    sourceObjectId: 18,
+    sourceSnapshot: true,
+    syntheticLipasId: 9_002_755
+  },
+  {
+    displayTypeName: 'Linnoitus',
+    locationLabel: 'Liikkala',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1717',
+    name: 'Liikkalan linnake',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'liikkalan-linnake',
+    sourceFeatureName: 'Liikkala',
+    sourceName: 'Kymijoen rajalinnakkeet',
+    sourceObjectId: 970,
+    sourceSnapshot: true,
+    syntheticLipasId: 9_002_756
+  },
+  {
     displayTypeName: null,
     locationLabel: 'Ohtakarintie',
     markerPoint: { lat: 64.0913314208895, lon: 23.40476724411995 },

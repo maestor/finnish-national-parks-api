@@ -11,6 +11,49 @@ import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
+    displayTypeName: 'Linnoitus',
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Loviisa',
+    parkUrl: 'https://www.kyppi.fi/to.aspx?id=112.1000003234',
+    name: 'Ryssön linnoitus',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: null,
+    postalOffice: null,
+    responseShapeVersion: 'museovirasto-protected-sites-v1',
+    slug: 'rysson-linnoitus',
+    sourceUrl: 'special://rysson-linnoitus',
+    syntheticLipasId: 9_002_757
+  },
+  {
+    displayTypeName: 'Linnoitus',
+    extractMetadata: () => ({ areaKm2: 0.0046, establishmentYear: null }),
+    locationLabel: 'Savitaipale',
+    parkUrl: 'https://www.kyppi.fi/to.aspx?id=112.1000038884',
+    name: 'Partakosken linnoitus',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: null,
+    postalOffice: null,
+    responseShapeVersion: 'museovirasto-protected-sites-v1',
+    slug: 'partakosken-linnoitus',
+    sourceUrl: 'special://partakosken-linnoitus',
+    syntheticLipasId: 9_002_758
+  },
+  {
+    displayTypeName: null,
+    extractMetadata: () => ({ areaKm2: 0.0009, establishmentYear: null }),
+    initialParentSlug: 'ristiinan-kirkonkyla',
+    locationLabel: 'Linnantie 5, Ristiina',
+    parkUrl: 'https://saimaageopark.fi/brahelinnan-rauniot/',
+    name: 'Brahelinna',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: null,
+    postalOffice: null,
+    responseShapeVersion: 'manual-osm-ruins-boundary-v1',
+    slug: 'brahelinna',
+    sourceUrl: 'special://brahelinna',
+    syntheticLipasId: 9_002_759
+  },
+  {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
     initialParentSlug: 'repoveden-kansallispuisto',

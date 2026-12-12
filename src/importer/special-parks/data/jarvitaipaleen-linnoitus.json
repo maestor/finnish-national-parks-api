@@ -1,0 +1,41 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.18",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [27.23675463, 61.09532537],
+              [27.23494354, 61.09330024],
+              [27.239041, 61.09234033],
+              [27.24306403, 61.09295441],
+              [27.24184266, 61.09529555],
+              [27.23675463, 61.09532537]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 18,
+        "ID": 1183,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1183_A18",
+        "kohdenimi": "Partakosken, Kärnäkosken ja Järvitaipaleen linnakkeet",
+        "nimi": "Järvitaipale",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1183",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID=18",
+        "source_feature_ids": ["rky_alue.18"],
+        "source_retrieved_at": "2026-12-12",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Selected the separately published Järvitaipale feature.",
+        "area_m2": 106091.6
+      }
+    }
+  ]
+}

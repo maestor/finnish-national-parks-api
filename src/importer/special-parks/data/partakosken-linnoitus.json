@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "muinaisjaannos_alue.202288",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [27.69799, 61.27020555],
+              [27.69818659, 61.27032484],
+              [27.6983009, 61.27043378],
+              [27.69852476, 61.27060501],
+              [27.69855854, 61.2707826],
+              [27.69849881, 61.2709481],
+              [27.69825014, 61.27100324],
+              [27.69787789, 61.27099438],
+              [27.69766743, 61.27088055],
+              [27.69749647, 61.27073958],
+              [27.69723663, 61.27062779],
+              [27.69710975, 61.27045607],
+              [27.69725923, 61.27030088],
+              [27.69799, 61.27020555]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "Shape",
+      "properties": {
+        "OBJECTID": 202288,
+        "mjtunnus": 1000038884,
+        "inspireID": "http://paikkatiedot.fi/so/1000272/ps/ProtectedSite/1000038884_A202288",
+        "kohdenimi": "Partakosken redutti                                                                                 ",
+        "kunta": "Savitaipale",
+        "Laji": "kiinteä muinaisjäännös                                                                              ",
+        "tyyppi": "puolustusvarustukset",
+        "alatyyppi": "linnoitukset",
+        "ajoitus": "historiallinen",
+        "vedenalainen": "E",
+        "lähdetiedon_ajoitus": "",
+        "digipvm": null,
+        "digimk": null,
+        "Muutospvm": "",
+        "url": "https://www.kyppi.fi/to.aspx?id=112.1000038884",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:muinaisjaannos_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID=202288",
+        "source_feature_ids": ["muinaisjaannos_alue.202288"],
+        "source_retrieved_at": "2026-12-12",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Used the separate archaeological boundary of Partakosken redutti because RKY feature rky_alue.19 groups Partakoski with Kärnäkoski.",
+        "area_m2": 4608.47
+      }
+    }
+  ]
+}

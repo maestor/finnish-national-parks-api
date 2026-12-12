@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.970",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [27.00286384, 60.70515138],
+              [27.0053793, 60.70352534],
+              [27.01122558, 60.70568049],
+              [27.00900025, 60.70762556],
+              [27.00286384, 60.70515138]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 970,
+        "ID": 1717,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1717_A970",
+        "kohdenimi": "Kymijoen rajalinnakkeet",
+        "nimi": "Liikkala",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1717",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID=970",
+        "source_feature_ids": ["rky_alue.970"],
+        "source_retrieved_at": "2026-12-12",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Selected the separately published Liikkala feature.",
+        "area_m2": 98398.42
+      }
+    }
+  ]
+}
