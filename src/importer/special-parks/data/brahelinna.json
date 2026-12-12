@@ -1,0 +1,37 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/84461169",
+      "properties": {
+        "name": "Brahelinna",
+        "source": "© OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/84461169",
+        "source_feature_ids": ["way/84461169"],
+        "source_version": 4,
+        "source_retrieved_at": "2026-12-12",
+        "source_license": "ODbL 1.0",
+        "source_license_url": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "processing": "Converted the closed ruins way to a polygon using its original node order.",
+        "area_m2": 909.58
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [27.2718924, 61.4971563],
+            [27.2716342, 61.4970218],
+            [27.2721444, 61.4967964],
+            [27.2724231, 61.496719],
+            [27.2725144, 61.4967708],
+            [27.2723081, 61.4968986],
+            [27.2723805, 61.4969301],
+            [27.2718924, 61.4971563]
+          ]
+        ]
+      }
+    }
+  ]
+}

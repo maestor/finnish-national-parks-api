@@ -1399,6 +1399,50 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('imports the individual cultural history sites and links the Brahelinna ruins to Ristiina', async () => {
+    const { database } = testDatabase;
+    const fortifications = [
+      ['utin-linnake', 'Utin linnake'],
+      ['rysson-linnoitus', 'Ryssön linnoitus'],
+      ['partakosken-linnoitus', 'Partakosken linnoitus'],
+      ['jarvitaipaleen-linnoitus', 'Järvitaipaleen linnoitus'],
+      ['liikkalan-linnake', 'Liikkalan linnake']
+    ] as const;
+    const parentSlug = 'ristiinan-kirkonkyla';
+    const includeSlugs = [parentSlug, 'brahelinna', ...fortifications.map(([slug]) => slug)];
+
+    await importSpecialParks({ database, includeSlugs });
+
+    for (const [slug, name] of fortifications) {
+      await expect(getParkBySlug(database, slug)).resolves.toMatchObject({
+        name,
+        displayTypeName: 'Linnoitus',
+        type: { slug: 'cultural-history-area' },
+        boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+      });
+    }
+    const utti = await getParkBySlug(database, 'utin-linnake');
+    expect(utti!.boundingBox.maxLon).toBeLessThan(26.9049);
+    const partakoski = await getParkBySlug(database, 'partakosken-linnoitus');
+    expect(partakoski!.boundingBox.maxLon).toBeLessThan(27.7083);
+
+    const ristiina = await getParkBySlug(database, parentSlug);
+    expect(ristiina).toMatchObject({
+      name: 'Ristiinan kirkonkylä',
+      displayTypeName: 'Kirkonkylä',
+      type: { slug: 'cultural-history-area' }
+    });
+    const parent = await findParkForAreaLinks(database, parentSlug);
+    await expect(listPublicParkAreas(database, parent!.id)).resolves.toMatchObject([
+      {
+        slug: 'brahelinna',
+        name: 'Brahelinna',
+        boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+      }
+    ]);
+    await expect(getParkBySlug(database, 'brahelinna')).resolves.toBeNull();
+  });
+
   it('writes metadata and curated memberships for the full special-park catalog', async () => {
     await importSpecialParkParents(true);
     const result = await importSpecialParkCatalog({
