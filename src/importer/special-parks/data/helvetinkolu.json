@@ -7,7 +7,6 @@
     "retrieved_at": "2026-12-05",
     "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "Trace of the cleft and adjacent rock and hut grounds from MML contours and the management map. The lower edge follows the Iso Helvetinjärvi shoreline.",
     "stored_parent_overlap_pct": 100.0,
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/09/c182.pdf#page=102",
     "source_feature_ids": ["Ranta10_Jarvi.5380"],
@@ -52,13 +51,34 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "review_bbox_epsg3067": [334102.1, 6884045.0, 334582.1, 6884525.0]
+    },
+    "scope": "Extend the rock edge to the cleft and overlook. Include the day hut service path to the toilet and wood store.",
+    "base_geometry_processing": "Trace of the cleft and adjacent rock and hut grounds from MML contours and the management map. The lower edge follows the Iso Helvetinjärvi shoreline.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/node/469979737",
+        "https://www.openstreetmap.org/way/629247012",
+        "https://www.openstreetmap.org/way/1360139215",
+        "https://www.openstreetmap.org/way/295564340"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/helvetinkolu-luonnonnahtavyys-233990",
+        "https://www.luontoon.fi/fi/palvelut/helvetinkolu-kaymala-kaymala-202949",
+        "https://www.luontoon.fi/fi/palvelut/helvetinkolu-katselulava-nakoalapaikka-28104",
+        "https://www.luontoon.fi/fi/palvelut/helvetinkolu-polttopuusuoja-puuvaja-202950"
+      ]
     }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 11104.67
+        "area_m2": 13881.14
       },
       "geometry": {
         "type": "Polygon",
@@ -83,12 +103,26 @@
             [23.82976664, 62.054190411],
             [23.829881732, 62.05417485],
             [23.829980754, 62.054144488],
-            [23.830541917, 62.054070784],
-            [23.830759123, 62.054190768],
-            [23.830761697, 62.054313013],
-            [23.830474742, 62.054421423],
+            [23.83039018, 62.054090714],
+            [23.830477668, 62.054023474],
+            [23.830904337, 62.05397038],
+            [23.8310869, 62.054055429],
+            [23.830950836, 62.054258942],
+            [23.831099359, 62.054486957],
+            [23.830785397, 62.054560608],
+            [23.830474608, 62.054421631],
             [23.830383406, 62.054563074],
-            [23.830706813, 62.054692684],
+            [23.830399901, 62.054569685],
+            [23.830422551, 62.054552278],
+            [23.830781661, 62.054596459],
+            [23.831148661, 62.054748631],
+            [23.831524071, 62.054820137],
+            [23.831947436, 62.054982585],
+            [23.831854238, 62.055142162],
+            [23.831533314, 62.05509886],
+            [23.831207305, 62.054920677],
+            [23.830762044, 62.054784677],
+            [23.830674011, 62.054758811],
             [23.83062926, 62.054849026],
             [23.830315481, 62.054920883],
             [23.829599661, 62.054882884],

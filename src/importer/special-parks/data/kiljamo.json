@@ -5,8 +5,7 @@
     "display_name": "Kiljamo",
     "initial_parent_slug": "torronsuon-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "scope": "Kiljamo dry-ground island, bird tower, adjoining mire units around the short boardwalk loop, and the parking area beside Somerontie.",
-    "geometry_processing": "Dissolved the island parcels and adjacent mire parcels at the road and boardwalk junctions in the visitor and management maps. The west-slope quarry feature 258461 is contextual. Measured in EPSG:3067 and reprojected to WGS84 for import. Joined the two existing roadside vertices across the parking entrance to include the mapped parking lot.",
+    "scope": "Kiljamo dry-ground island, bird tower, adjoining mire units around the short boardwalk loop, and the parking area beside Somerontie. Complete the small eastern viewing platform at the boardwalk junction.",
     "stored_parent_overlap_pct": 100.0,
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.50",
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/torronsuofin.pdf#page=2",
@@ -48,13 +47,30 @@
       "attribution": "© OpenStreetMap contributors",
       "license": "ODbL 1.0",
       "license_url": "https://www.openstreetmap.org/copyright"
+    },
+    "measurement_crs": "EPSG:3067",
+    "base_geometry_processing": "Dissolved the island parcels and adjacent mire parcels at the road and boardwalk junctions in the visitor and management maps. The west-slope quarry feature 258461 is contextual. Measured in EPSG:3067 and reprojected to WGS84 for import. Joined the two existing roadside vertices across the parking entrance to include the mapped parking lot.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/node/364827784",
+        "https://www.openstreetmap.org/way/1066503203",
+        "https://www.openstreetmap.org/way/533561308"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/kiljamo-itainen-esteeton-katselulava-nakoalapaikka-216655"
+      ]
     }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 194929.85
+        "area_m2": 195023.34
       },
       "geometry": {
         "type": "Polygon",
@@ -151,6 +167,11 @@
             [23.575025773, 60.736899959],
             [23.57467564, 60.736835561],
             [23.575612238, 60.736216238],
+            [23.576548802, 60.735851213],
+            [23.57650109, 60.735820006],
+            [23.576600253, 60.735750647],
+            [23.576712944, 60.735726567],
+            [23.576783835, 60.735759607],
             [23.577132347, 60.73562377],
             [23.577532787, 60.735377881]
           ]

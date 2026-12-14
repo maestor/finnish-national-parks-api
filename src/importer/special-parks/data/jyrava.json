@@ -7,8 +7,7 @@
     "retrieved_at": "2026-12-05",
     "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "The Kitkajoki reach is cut above the falls and below the immediate pool. The traced landward edges follow the cliff breaks and include the south-bank viewing path. Siilastupa is shown as context.",
-    "stored_parent_overlap_pct": 66.86,
+    "stored_parent_overlap_pct": 68.5,
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/oulanka-js.pdf#page=9",
     "source_feature_ids": ["Ranta10_Aluemainen_joki.10876"],
     "source_features": [
@@ -51,13 +50,35 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "review_bbox_epsg3067": [608981.3, 7350149.3, 609591.3, 7350759.3]
+    },
+    "scope": "Add the cooking shelter, wood store and seating by the falls and the bench at the opposite viewpoint. Keep the Siilastupa building separate.",
+    "base_geometry_processing": "The Kitkajoki reach is cut above the falls and below the immediate pool. The traced landward edges follow the cliff breaks and include the south-bank viewing path. Siilastupa is shown as context.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/node/5020329735",
+        "https://www.openstreetmap.org/node/5377751549",
+        "https://www.openstreetmap.org/way/631281707",
+        "https://www.openstreetmap.org/node/4238978717",
+        "https://www.openstreetmap.org/way/1266351725"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/jyrava-taukokatos-keittokatos-190964",
+        "https://www.luontoon.fi/fi/palvelut/jyrava-polttopuukatos-puuvaja-202784",
+        "https://www.luontoon.fi/fi/palvelut/maastopenkki-jyrava-levahdyspaikka-210143",
+        "https://www.luontoon.fi/fi/palvelut/jyravan-taukokatos-poytapenkki-levahdyspaikka-215336"
+      ]
     }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 41150.05
+        "area_m2": 43291.78
       },
       "geometry": {
         "type": "Polygon",
@@ -70,7 +91,11 @@
             [29.431769884, 66.255185358],
             [29.43177179, 66.255152766],
             [29.431786976, 66.254893046],
-            [29.432177182, 66.25471353],
+            [29.431947082, 66.254819389],
+            [29.431659319, 66.254740251],
+            [29.431444511, 66.254591011],
+            [29.431725787, 66.254505813],
+            [29.432225594, 66.254704646],
             [29.432666595, 66.254623721],
             [29.433198578, 66.254505864],
             [29.433699156, 66.254297234],
@@ -82,8 +107,12 @@
             [29.43641502, 66.254053837],
             [29.436826602, 66.254330293],
             [29.437091135, 66.254458286],
-            [29.437301606, 66.25456012],
-            [29.437621022, 66.254819769],
+            [29.437298609, 66.25455867],
+            [29.437513773, 66.254486822],
+            [29.438026906, 66.254496715],
+            [29.438238285, 66.254610092],
+            [29.438223281, 66.254915539],
+            [29.43768434, 66.254935792],
             [29.437804449, 66.255155873],
             [29.437720038, 66.255134744],
             [29.437734484, 66.255353587],

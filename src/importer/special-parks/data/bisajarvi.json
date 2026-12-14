@@ -6,8 +6,7 @@
     "retrieved_at": "2026-12-08",
     "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "scope": "Full existing lake outline and a small eastern visitor extension covering the cooking shelter, stairs, woodshed and toilet.",
-    "geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 13 m margin around each group. The full Syke lake outline is retained and joined to the grounds at the nearest shoreline.",
+    "scope": "Full existing lake outline and a small eastern visitor extension covering the cooking shelter, stairs, woodshed and toilet. Complete the eastern camp by the tables and the viewing platform. Include the nearby lakeside footbridge, excluding the distant route bench.",
     "visitor_url": "https://www.luontoon.fi/fi/palvelut/bisajarvi-taukopaikka-4ce46e26-dc51-496a-b8f3-8ec3f8d12244",
     "reference_urls": [
       "https://www.matkallaluonnossa.fi/wp-content/uploads/2025/01/sipoonkorpi_kartta.pdf",
@@ -57,13 +56,33 @@
         "reference_url": "https://www.luontoon.fi/fi/palvelut/bisajarven-kuivakaymala-kaymala-193221",
         "coordinates": [25.148703209878, 60.306896487641]
       }
-    ]
+    ],
+    "base_geometry_processing": "Approximate visitor grounds based on mapped footprints and verified facility locations, with a 13 m margin around each group. The full Syke lake outline is retained and joined to the grounds at the nearest shoreline.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/759825983",
+        "https://www.openstreetmap.org/node/12012504657",
+        "https://www.openstreetmap.org/node/12012504658",
+        "https://www.openstreetmap.org/way/759532704"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/bisajarven-telttailualue-telttailupaikka-222694",
+        "https://www.luontoon.fi/fi/palvelut/bisajarven-rannan-katselutasanne-2-nakoalapaikka-222693",
+        "https://www.luontoon.fi/fi/palvelut/bisajarven-polkusilta-silta-197918"
+      ],
+      "marker_reference": "https://www.luontoon.fi/fi/palvelut/bisajarven-keittokatos-keittokatos-193219"
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 45468.26
+        "area_m2": 47127.68
       },
       "geometry": {
         "type": "Polygon",
@@ -109,8 +128,18 @@
             [25.14687815, 60.30784998],
             [25.14697248, 60.30783354],
             [25.14715578, 60.30777369],
-            [25.14727114, 60.30768824],
-            [25.14732366, 60.30763505],
+            [25.147158685, 60.307771538],
+            [25.1475307, 60.307865882],
+            [25.147686336, 60.307799546],
+            [25.147703301, 60.307796732],
+            [25.147823701, 60.307744832],
+            [25.14784225, 60.307726386],
+            [25.147829078, 60.307706836],
+            [25.147791902, 60.307697633],
+            [25.147752499, 60.307704168],
+            [25.147684353, 60.307733543],
+            [25.147562508, 60.307623832],
+            [25.147352523, 60.307612866],
             [25.14744846, 60.30753913],
             [25.1474168, 60.3074589],
             [25.14753653, 60.30739396],
@@ -129,10 +158,12 @@
             [25.148681955, 60.306751296],
             [25.148573826, 60.306751134],
             [25.148476976, 60.306774992],
-            [25.147705423, 60.307092719],
-            [25.14755279, 60.30701265],
-            [25.14727564, 60.30693158],
-            [25.14727119, 60.30693034],
+            [25.148330996, 60.306835108],
+            [25.148208151, 60.306770632],
+            [25.147827823, 60.306774313],
+            [25.147658437, 60.306888708],
+            [25.147208811, 60.306837533],
+            [25.147161864, 60.306892784],
             [25.14700876, 60.30684019],
             [25.14677985, 60.30672417],
             [25.14653211, 60.30660245],

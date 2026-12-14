@@ -11,23 +11,42 @@
     "feature_name": "Kirjakkalan ruukin rakennukset",
     "decision_reference": "VARELY/3951/2014",
     "decision_date": "2022-09-06",
-    "scope": "Heritage protection area designated by the 2022 ELY decision.",
-    "processing": "Kept both polygon parts as returned in WGS84 longitude/latitude. No clipping or simplification."
+    "scope": "Heritage protection area designated by the 2022 ELY decision. Keep both protected polygons. Extend the main grounds to the parking, reservable sauna, seating and pier. Added visitor grounds do not change the heritage designation or imply public access.",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "initial_parent_slug": "teijon-kansallispuisto",
+    "base_geometry_processing": "Kept both polygon parts as returned in WGS84 longitude/latitude. No clipping or simplification.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/node/5084626548",
+        "https://www.openstreetmap.org/way/521979239",
+        "https://www.openstreetmap.org/way/521979252"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/kirjakkalan-pysakointialue-pysakointi-57607",
+        "https://www.luontoon.fi/fi/palvelut/kirjakkalan-sauna-varaussauna-14686",
+        "https://www.luontoon.fi/fi/palvelut/kirjakkalan-saunan-laituri-vene-tai-kanoottilaituri-208316",
+        "https://www.luontoon.fi/fi/palvelut/kirjakkalan-sauna-poytapenkki-2-kpl-levahdyspaikka-208306"
+      ],
+      "marker_reference": "https://www.luontoon.fi/fi/palvelut/kirjakkalan-patruuna-vuokratupa-555"
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 18803.905355359468
+        "area_m2": 21762.66
       },
       "geometry": {
         "type": "MultiPolygon",
         "coordinates": [
           [
             [
-              [22.9924583, 60.27114757],
-              [22.99244543, 60.27103427],
-              [22.99208327, 60.27111108],
               [22.99184429, 60.2711755],
               [22.99123302, 60.27134027],
               [22.99100503, 60.27147154],
@@ -41,6 +60,12 @@
               [22.99118756, 60.27246087],
               [22.99151617, 60.27255635],
               [22.99192392, 60.27270408],
+              [22.992002744, 60.272672655],
+              [22.992055262, 60.272836485],
+              [22.992478184, 60.272930177],
+              [22.992711038, 60.272802362],
+              [22.992571779, 60.272609362],
+              [22.992401343, 60.272513739],
               [22.99242996, 60.27250233],
               [22.99241164, 60.2720509],
               [22.99258035, 60.27168168],
@@ -50,7 +75,13 @@
               [22.99319902, 60.27150169],
               [22.99276649, 60.27135528],
               [22.99254235, 60.27125358],
-              [22.9924583, 60.27114757]
+              [22.992491467, 60.271189403],
+              [22.992793856, 60.270943918],
+              [22.992395573, 60.270797031],
+              [22.991844261, 60.270717439],
+              [22.991608127, 60.270872123],
+              [22.992017602, 60.271128782],
+              [22.99184429, 60.2711755]
             ]
           ],
           [

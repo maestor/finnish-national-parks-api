@@ -31,7 +31,11 @@ import {
   setAreaTrailOverride
 } from '../../src/db/trail-areas.js';
 import { applyLipasBoundaryCorrections } from '../../src/importer/apply-lipas-boundary-corrections.js';
-import { hasAnyPointInsideArea, isFullyInsideArea } from '../../src/importer/geometry.js';
+import {
+  type GeoJsonCoordinate,
+  hasAnyPointInsideArea,
+  isFullyInsideArea
+} from '../../src/importer/geometry.js';
 import { importParks } from '../../src/importer/import-parks.js';
 import {
   assertUniqueSyntheticLipasIds,
@@ -1260,6 +1264,157 @@ describe('manual catalog imports', () => {
     await expect(getParkBySlug(database, 'vanha-porvoo')).resolves.toBeNull();
   });
 
+  it('covers both the original landmarks and their visitor facilities in linked areas', async () => {
+    const { database } = testDatabase;
+    await importSpecialParkParents(true);
+    // Each set starts inside the original feature and continues to the visitor grounds.
+    const visits: Record<string, GeoJsonCoordinate[]> = {
+      bisajarvi: [
+        [25.145157, 60.306363],
+        [25.147948, 60.306884]
+      ],
+      helvetinkolu: [
+        [23.82923, 62.054567],
+        [23.830892, 62.054051]
+      ],
+      heretty: [
+        [25.000144, 61.674605],
+        [24.999595, 61.674443],
+        [24.998226, 61.675288]
+      ],
+      isosuo: [
+        [22.589899, 61.239153],
+        [22.587908, 61.253956]
+      ],
+      'julma-olkky': [
+        [29.327868, 65.549434],
+        [29.32582, 65.537263]
+      ],
+      jyrava: [
+        [29.434733, 66.254986],
+        [29.437657, 66.254583],
+        [29.431602, 66.254603]
+      ],
+      kiljamo: [
+        [23.581722, 60.735727],
+        [23.576688, 60.735789]
+      ],
+      'kirjakkalan-ruukkialue': [
+        [22.991505, 60.27183],
+        [22.992353, 60.272774],
+        [22.992201, 60.27089]
+      ],
+      'kirkas-soljanen': [
+        [23.478141, 61.904569],
+        [23.475434, 61.903765],
+        [23.4734656, 61.9051632]
+      ],
+      kirveslampi: [
+        [26.020098, 61.888632],
+        [26.029563, 61.889642]
+      ],
+      kiutakongas: [
+        [29.329677, 66.367865],
+        [29.334541, 66.367574],
+        [29.335886, 66.369861],
+        [29.3374717, 66.3691553]
+      ],
+      kivijata: [
+        [22.098635, 62.124855],
+        [22.096386, 62.127646],
+        [22.096874, 62.12641]
+      ],
+      koirasalmi: [
+        [24.823961, 63.235645],
+        [24.82377, 63.236242],
+        [24.818545, 63.238594],
+        [24.8207421, 63.2371243]
+      ],
+      korteniemi: [
+        [23.89705, 60.653728],
+        [23.892547, 60.654371]
+      ],
+      luirojarvi: [
+        [28.030159, 68.217788],
+        [28.023245, 68.20975],
+        [28.022314, 68.209357],
+        [28.025166, 68.210657]
+      ],
+      nahkiaissalo: [
+        [28.924504, 62.209856],
+        [28.922774, 62.215352]
+      ],
+      olhavanvuori: [
+        [26.83947, 61.18766],
+        [26.835978, 61.18791],
+        [26.839475, 61.183465],
+        [26.842592, 61.183727]
+      ],
+      peukalolammi: [
+        [23.887303, 60.698236],
+        [23.884304, 60.69817],
+        [23.886872, 60.699019]
+      ],
+      ravadaskongas: [
+        [25.95935, 68.683523],
+        [25.963304, 68.68374]
+      ],
+      savojarvi: [
+        [22.403656, 60.744869],
+        [22.411631, 60.739395]
+      ],
+      simonsaari: [
+        [26.71551, 60.569538],
+        [26.705228, 60.571682]
+      ],
+      'ukko-koli': [
+        [29.808523, 63.094363],
+        [29.809449, 63.094055]
+      ],
+      ukonvuori: [
+        [28.867783, 62.243026],
+        [28.868162, 62.242385]
+      ],
+      varikallio: [
+        [29.302573, 65.514259],
+        [29.303076, 65.514087],
+        [29.30791, 65.512995]
+      ],
+      'vuori-kalaja': [
+        [26.701668, 62.582502],
+        [26.702118, 62.584184],
+        [26.702048, 62.584619]
+      ]
+    };
+    await importSpecialParks({ database, includeSlugs: Object.keys(visits) });
+    for (const [slug, coordinates] of Object.entries(visits)) {
+      const area = await getParkBySlugIncludingRemoved(database, slug);
+      if (['koirasalmi', 'kirkas-soljanen', 'isosuo', 'kiutakongas'].includes(slug)) {
+        expect(area!.boundaryGeoJson!.features, slug).toHaveLength(1);
+      }
+      const { lon, lat } = area!.markerPoint!;
+      expect(
+        isFullyInsideArea(
+          {
+            type: 'FeatureCollection',
+            features: [
+              {
+                type: 'Feature',
+                geometry: { type: 'LineString', coordinates: [...coordinates, [lon, lat]] }
+              }
+            ]
+          },
+          area!.boundaryGeoJson!
+        ),
+        slug
+      ).toBe(true);
+    }
+    const parent = await findParkForAreaLinks(database, 'repoveden-kansallispuisto');
+    expect(await listPublicParkAreas(database, parent!.id)).toContainEqual(
+      expect.objectContaining({ slug: 'olhavanvuori', name: 'Olhava', isRestStop: false })
+    );
+  });
+
   it('publishes both parts of Kirjakkalan ruukki through Teijon kansallispuisto', async () => {
     const { database } = testDatabase;
     const areaSlug = 'kirjakkalan-ruukkialue';
@@ -1374,7 +1529,7 @@ describe('manual catalog imports', () => {
       displayTypeName: 'Saari'
     });
     await expect(getParkBySlugIncludingRemoved(database, 'ukko-koli')).resolves.toMatchObject({
-      areaKm2: 0.004
+      areaKm2: 0.0042
     });
   });
 

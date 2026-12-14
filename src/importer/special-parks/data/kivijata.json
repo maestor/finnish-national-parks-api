@@ -5,10 +5,9 @@
     "display_name": "Kivijata",
     "initial_parent_slug": "lauhanvuoren-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "geometry_kind": "source feature",
+    "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "Complete source feature in the scope described in the plan.",
-    "stored_parent_overlap_pct": 88.6,
+    "stored_parent_overlap_pct": 85.89,
     "visitor_url": "https://www.luontoon.fi/fi/reitit/lauhanvuoren-polut-kivijata-lauhanvuori-isojoki-35686",
     "source_feature_ids": ["Arvokkaat_kivikot.398"],
     "source_features": [
@@ -34,13 +33,35 @@
         "title": "Metsähallitus route",
         "url": "https://www.luontoon.fi/fi/reitit/lauhanvuoren-polut-kivijata-lauhanvuori-isojoki-35686"
       }
-    ]
+    ],
+    "scope": "Keep the stone field and add the two parking points along the track plus the sign cluster at the boardwalk entrance.",
+    "base_geometry_processing": "Complete source feature.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/617084616",
+        "https://www.openstreetmap.org/way/36912879",
+        "https://www.openstreetmap.org/way/617084615",
+        "https://www.openstreetmap.org/way/36912880"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/kivijata-linja-autoparkkialue-pysakointi-202691",
+        "https://www.luontoon.fi/fi/palvelut/kivijata-opastustaulu-opastustaulu-227534",
+        "https://www.luontoon.fi/fi/palvelut/kivijata-opastustaulu-opastustaulu-227754",
+        "https://www.luontoon.fi/fi/palvelut/kivijata-pysakointialue-pysakointi-202689"
+      ],
+      "marker_reference": "https://www.luontoon.fi/fi/palvelut/kivijata-pirunpelto-luonnonnahtavyys-234016"
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 41689.77
+        "area_m2": 43920.26
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -48,6 +69,11 @@
           [
             [
               [22.09711918, 62.126672452],
+              [22.097215607, 62.126564899],
+              [22.096744692, 62.126498677],
+              [22.096713462, 62.126335659],
+              [22.097239341, 62.126291365],
+              [22.097429737, 62.126326057],
               [22.097444251, 62.126309868],
               [22.097475781, 62.126228166],
               [22.097569383, 62.126026816],
@@ -120,9 +146,12 @@
               [22.097179296, 62.12794904],
               [22.09719992, 62.1280414],
               [22.097024364, 62.128026837],
-              [22.096821226, 62.12785303],
-              [22.096834146, 62.127773263],
-              [22.096615153, 62.127587489],
+              [22.096874893, 62.127898948],
+              [22.096733447, 62.127991446],
+              [22.096345602, 62.128013655],
+              [22.096187899, 62.12780117],
+              [22.096187363, 62.127567281],
+              [22.096622892, 62.127519792],
               [22.09665783, 62.127214166],
               [22.097039284, 62.126836211],
               [22.09711918, 62.126672452]

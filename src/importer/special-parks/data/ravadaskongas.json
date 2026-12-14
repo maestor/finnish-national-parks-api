@@ -7,7 +7,6 @@
     "retrieved_at": "2026-12-05",
     "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "The river reach starts above the falls and ends at the Ravadasjärvi mouth. The rough land edges follow the gorge contours and include the signed viewpoint and footbridge. Stay on marked trails in the restricted area.",
     "stored_parent_overlap_pct": 100.0,
     "visitor_url": "https://www.luontoon.fi/fi/kohteet/lemmenjoen-kansallispuisto/ohjeet-ja-saannot",
     "source_feature_ids": ["Ranta10_Aluemainen_joki.16425", "Ranta10_Jarvi.205163"],
@@ -71,13 +70,29 @@
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "review_bbox_epsg3067": [457254.9, 7618999.3, 458204.9, 7619949.3]
     },
-    "visitor_description_fi": "Ravadaskönkään putouksia voi katsella merkityltä reitiltä. Rajoitusalueella saa liikkua vain merkityillä reiteillä."
+    "visitor_description_fi": "Ravadaskönkään putouksia voi katsella merkityltä reitiltä. Rajoitusalueella saa liikkua vain merkityillä reiteillä.",
+    "scope": "Include the falls landing and its shore end. Keep the Ravadasjärvi and Ravadasniemi facilities separate.",
+    "base_geometry_processing": "The river reach starts above the falls and ends at the Ravadasjärvi mouth. The rough land edges follow the gorge contours and include the signed viewpoint and footbridge. Stay on marked trails in the restricted area.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/417604712",
+        "https://www.openstreetmap.org/node/4181236147"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/ravadaskongas-venelaituri-vene-tai-kanoottilaituri-25779"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 59125.03
+        "area_m2": 59298.53
       },
       "geometry": {
         "type": "Polygon",
@@ -92,7 +107,6 @@
             [25.953491646, 68.683644914],
             [25.954732705, 68.683652594],
             [25.955801581, 68.683514244],
-            [25.955801581, 68.683514244],
             [25.955989368, 68.683489937],
             [25.956019192, 68.683485225],
             [25.957287019, 68.683284918],
@@ -104,7 +118,18 @@
             [25.962449737, 68.683061053],
             [25.962752598, 68.683472911],
             [25.962774263, 68.683502373],
-            [25.962963793, 68.683760105],
+            [25.962939605, 68.683727213],
+            [25.963230711, 68.683709795],
+            [25.963237208, 68.683708613],
+            [25.963260543, 68.68370801],
+            [25.963330385, 68.683703831],
+            [25.963324453, 68.683710446],
+            [25.963369489, 68.683724657],
+            [25.963374837, 68.683752045],
+            [25.963325392, 68.683772787],
+            [25.963257477, 68.683785141],
+            [25.9632264, 68.683819799],
+            [25.962945503, 68.683824883],
             [25.96282369, 68.684256314],
             [25.962036635, 68.684393502],
             [25.96142412, 68.684134104],

@@ -6,8 +6,7 @@
     "initial_parent_slug": "kurjenrahkan-kansallispuisto",
     "feature_id": "Ranta10_Jarvi.25013",
     "retrieved_at": "2026-12-05",
-    "scope": "Full lake outline.",
-    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "scope": "Full lake outline. Include the lakeside boat ramp up to the road edge, excluding the distant bridge.",
     "stored_parent_overlap_pct": 68.91,
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/kurjenrahkafinsveeng.pdf#page=1",
     "attribution": "Syke ja Maanmittauslaitos",
@@ -16,15 +15,31 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D25013",
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.30",
-    "published_parent_overlap_pct": 68.92
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "base_published_parent_overlap_pct": 68.92,
+    "base_geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/484327829",
+        "https://www.openstreetmap.org/way/178230267"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/savojarvi-veneenlaskupaikka-vesillelaskupaikka-48404"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
-      "id": "Ranta10_Jarvi.25013",
       "properties": {
         "jarvitunnus": "28.005.1.002",
-        "area_m2": 1237551.98
+        "area_m2": 1237691.25
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -436,8 +451,11 @@
               [22.41156282, 60.73954505],
               [22.41162554, 60.73950787],
               [22.41165747, 60.73945972],
-              [22.41156166, 60.73941679],
-              [22.41146849, 60.73941812],
+              [22.411647846, 60.739455408],
+              [22.411738067, 60.739417019],
+              [22.411728745, 60.739353746],
+              [22.411433701, 60.739361619],
+              [22.411380041, 60.739425229],
               [22.41137568, 60.73942558],
               [22.41130891, 60.73947286],
               [22.41123519, 60.73952092],

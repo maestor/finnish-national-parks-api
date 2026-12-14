@@ -5,11 +5,9 @@
     "display_name": "Heretty",
     "initial_parent_slug": "isojarven-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "scope": "Museum logging camp, sauna, outbuildings and common yard. The separate trailhead parking and wider path are outside the footprint.",
-    "geometry_processing": "Approximate grounds traced from MML mapped buildings, yard and woodland edge with Metsähallitus building descriptions as reference. No public protection-decision perimeter was available. Measured in EPSG:3067 and reprojected to WGS84 for import.",
-    "stored_parent_overlap_pct": 100.0,
+    "scope": "Museum logging camp, sauna, outbuildings and common yard. Include the museum well and table, parking yard and signed entrance path across the small yard bridge. Exclude crossings elsewhere on the trail.",
+    "stored_parent_overlap_pct": 99.72,
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.26",
-    "published_parent_overlap_pct": 100.0,
     "visitor_url": "https://www.luontoon.fi/fi/artikkelit/isojarvenkampat",
     "source_url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
     "attribution": "Maanmittauslaitos",
@@ -26,21 +24,42 @@
     "additional_sources": [
       "https://www.metsa.fi/wp-content/uploads/2026/09/heretty_kuvaus_ja_hakuohjeet.pdf#page=2",
       "https://www.metsa.fi/wp-content/uploads/2026/09/heretty_kuvia_ja_kokotietoja_vuokrattavista_rakennuksista.pdf"
-    ]
+    ],
+    "measurement_crs": "EPSG:3067",
+    "base_published_parent_overlap_pct": 100.0,
+    "base_geometry_processing": "Approximate grounds traced from MML mapped buildings, yard and woodland edge with Metsähallitus building descriptions as reference. No public protection-decision perimeter was available. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/43599089",
+        "https://www.openstreetmap.org/way/1446774954",
+        "https://www.openstreetmap.org/node/874542101",
+        "https://www.openstreetmap.org/node/5247285608",
+        "https://www.openstreetmap.org/node/13274562507"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/heretty-p-paikka-kohdeopaste-opastustaulu-194439",
+        "https://www.luontoon.fi/fi/palvelut/heretty-pihapiirin-silta-silta-18774",
+        "https://www.luontoon.fi/fi/palvelut/heretty-poyta-penkki-2-levahdyspaikka-194437",
+        "https://www.luontoon.fi/fi/palvelut/heretty-pysakointialue-pysakointi-15713",
+        "https://www.luontoon.fi/fi/palvelut/heretty-kaivo-kaivo-18691"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 5155.94
+        "area_m2": 9975.44
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [24.999302304, 61.674849631],
-            [24.999412366, 61.674564017],
-            [24.99967586, 61.674454718],
             [25.000010859, 61.674372575],
             [25.000506607, 61.674353705],
             [25.000936468, 61.674220722],
@@ -52,7 +71,40 @@
             [25.00036026, 61.674917308],
             [25.000028069, 61.674955975],
             [24.999627182, 61.674924007],
-            [24.999302304, 61.674849631]
+            [24.999408185, 61.674873871],
+            [24.999348994, 61.674908911],
+            [24.99911892, 61.675015488],
+            [24.999181165, 61.675038611],
+            [24.999021417, 61.675170976],
+            [24.998861719, 61.675181974],
+            [24.998854256, 61.675361631],
+            [24.998838626, 61.675379675],
+            [24.998562526, 61.675517375],
+            [24.998228441, 61.675661258],
+            [24.998196165, 61.675668088],
+            [24.998161647, 61.675664504],
+            [24.997504747, 61.675480704],
+            [24.997481053, 61.675467696],
+            [24.997478766, 61.675450527],
+            [24.997569766, 61.675289227],
+            [24.997673717, 61.675230562],
+            [24.997705668, 61.67522219],
+            [24.997741736, 61.675224808],
+            [24.997872444, 61.675257094],
+            [24.998483492, 61.674974088],
+            [24.998568091, 61.674956688],
+            [24.998605508, 61.674955421],
+            [24.998627204, 61.674962529],
+            [24.998904356, 61.674935785],
+            [24.998910474, 61.674938058],
+            [24.999157849, 61.674822002],
+            [24.99934093, 61.674713985],
+            [24.999355111, 61.674702519],
+            [24.999077457, 61.674597074],
+            [24.999356865, 61.674367677],
+            [24.999679557, 61.674345451],
+            [24.999741128, 61.674438714],
+            [25.000010859, 61.674372575]
           ]
         ]
       }
