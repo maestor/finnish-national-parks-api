@@ -7,8 +7,7 @@
     "feature_id": "Ranta10_Jarvi.52319",
     "retrieved_at": "2026-12-09",
     "base_snapshot_retrieved_at": "2026-12-05",
-    "scope": "Full Kirveslampi pond, trailhead parking and information board, and the mapped walking connection between the parking and western pond shore.",
-    "geometry_processing": "Preserved the Ranta10 pond and parking area. Joined them with a 12 m corridor around the two mapped approach paths.",
+    "scope": "Full Kirveslampi pond, trailhead parking and information board, and the mapped walking connection between the parking and western pond shore. Expand the trailhead edge to the seating. Include the Kirveslampi tower and adjacent seating as a detached boardwalk stop.",
     "visitor_url": "https://julkaisut.metsa.fi/assets/pdf/lp/Esitteet/leivonmaki-kirveslammenkierrosfin.pdf#page=2",
     "attribution": "Syke ja Maanmittauslaitos",
     "dataset": "Ranta10 – rantaviiva 1:10 000",
@@ -46,12 +45,34 @@
           "version": 2
         }
       ]
+    },
+    "geometry_kind": "derived visitor area",
+    "base_geometry_processing": "Preserved the Ranta10 pond and parking area. Joined them with a 12 m corridor around the two mapped approach paths.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/1450918497",
+        "https://www.openstreetmap.org/way/542940639",
+        "https://www.openstreetmap.org/way/1344072426",
+        "https://www.openstreetmap.org/way/1344072425"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/kirveslampi-poytapenkki-levahdyspaikka-47092",
+        "https://www.luontoon.fi/fi/palvelut/kirveslampi-luontotorni-nakotorni-142373",
+        "https://www.luontoon.fi/fi/palvelut/kirveslampi-penkki-levahdyspaikka-47098"
+      ]
     }
   },
   "features": [
     {
       "type": "Feature",
-      "properties": { "area_m2": 20238.27 },
+      "properties": {
+        "area_m2": 20709.45
+      },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -112,8 +133,11 @@
             [26.01703099, 61.88941493],
             [26.01727871, 61.8894168],
             [26.01731018, 61.88942444],
-            [26.01739894, 61.88942792],
-            [26.01748377, 61.88941511],
+            [26.017394209, 61.889427735],
+            [26.017549793, 61.889559088],
+            [26.017796199, 61.889587779],
+            [26.017933082, 61.889472049],
+            [26.017792623, 61.889334322],
             [26.01795396, 61.88929212],
             [26.0181036, 61.88930685],
             [26.01812035, 61.88930819],
@@ -140,6 +164,25 @@
             [26.02134506, 61.88865192],
             [26.02152089, 61.88855712],
             [26.02166384, 61.88845299]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 536.0
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.029701169, 61.889735057],
+            [26.029761925, 61.889618778],
+            [26.029441699, 61.889517769],
+            [26.029154115, 61.88958756],
+            [26.029358226, 61.889750594],
+            [26.029701169, 61.889735057]
           ]
         ]
       }

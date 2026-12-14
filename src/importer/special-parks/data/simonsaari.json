@@ -7,8 +7,7 @@
     "source_feature_ids": [217045927],
     "retrieved_at": "2026-12-09",
     "base_snapshot_retrieved_at": "2026-12-05",
-    "scope": "Simonsaari forest island and the separate trailhead parking area on Vastilantie with the information board.",
-    "geometry_processing": "Preserved the forest island. Added the mapped parking polygon and information board with a 3 m margin.",
+    "scope": "Simonsaari forest island and the separate trailhead parking area on Vastilantie with the information board. Extend the parking edge to the table and nearby toilet by the path. Keep the forest island separate.",
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/valkmusaeng.pdf#page=1",
     "attribution": "Metsähallitus",
     "license": "Metsähallitus open-data attribution terms",
@@ -48,12 +47,32 @@
           "version": 5
         }
       ]
+    },
+    "geometry_kind": "derived visitor area",
+    "base_geometry_processing": "Preserved the forest island. Added the mapped parking polygon and information board with a 3 m margin.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/node/3685619458",
+        "https://www.openstreetmap.org/way/53021213",
+        "https://www.openstreetmap.org/way/53021241"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/simonsaari-parkkipaikka-penkkipoyta-levahdyspaikka-220228"
+      ],
+      "marker_reference": "https://www.luontoon.fi/fi/palvelut/valkmusa-simonsaari-luontotorni-nakotorni-22927"
     }
   },
   "features": [
     {
       "type": "Feature",
-      "properties": { "area_m2": 11675.01 },
+      "properties": {
+        "area_m2": 11675.01
+      },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
@@ -79,13 +98,13 @@
     },
     {
       "type": "Feature",
-      "properties": { "area_m2": 2642.83 },
+      "properties": {
+        "area_m2": 3352.59
+      },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [26.70473689, 60.57166082],
-            [26.70471782, 60.57167092],
             [26.70441912, 60.57194632],
             [26.70441268, 60.57195854],
             [26.70441826, 60.57197086],
@@ -101,9 +120,14 @@
             [26.70571884, 60.57190776],
             [26.70571004, 60.57189459],
             [26.70568909, 60.57188531],
-            [26.70479099, 60.57165961],
-            [26.70476362, 60.57165669],
-            [26.70473689, 60.57166082]
+            [26.705303441, 60.571788394],
+            [26.705428623, 60.571727338],
+            [26.705320304, 60.571601399],
+            [26.704883028, 60.571537585],
+            [26.704645615, 60.571563996],
+            [26.704607981, 60.571689613],
+            [26.704653009, 60.571730676],
+            [26.70441912, 60.57194632]
           ]
         ]
       }

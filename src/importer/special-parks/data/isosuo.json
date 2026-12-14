@@ -5,11 +5,9 @@
     "display_name": "Isosuo",
     "initial_parent_slug": "puurijarven-ja-isosuon-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "scope": "Named raised mire southeast of Ala-Kauvatsanjoki around the boardwalk, including coherent marginal peatland. Puurijärvi, Korkeasuo, Aronsuo and Ronkansuo are separate areas.",
-    "geometry_processing": "Dissolved the connected Metsähallitus mire parcels of the Isosuo unit in the management plan habitat map, using the river, fields and dry margins to separate nearby units. Closed sub-square-metre parcel seam gaps. Measured in EPSG:3067 and reprojected to WGS84 for import.",
-    "stored_parent_overlap_pct": 99.96,
+    "scope": "The raised mire southeast of Ala-Kauvatsanjoki, with straight edges joining the mire to the roadside parking, sign and toilet. Keep Ronkansuo separate.",
+    "stored_parent_overlap_pct": 99.92,
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.40",
-    "published_parent_overlap_pct": 99.98,
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/09/puurijarvifin.pdf#page=2",
     "source_feature_ids": [
       217076863, 217076868, 217076871, 217076876, 217076877, 217076878, 217076881, 217076882,
@@ -36,13 +34,35 @@
     },
     "additional_sources": [
       "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/01/c56.pdf#page=19"
-    ]
+    ],
+    "measurement_crs": "EPSG:3067",
+    "base_published_parent_overlap_pct": 99.98,
+    "base_geometry_processing": "Dissolved the connected Metsähallitus mire parcels of the Isosuo unit in the management plan habitat map, using the river, fields and dry margins to separate nearby units. Closed sub-square-metre parcel seam gaps. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/164616213",
+        "https://www.openstreetmap.org/way/1212363015",
+        "https://www.openstreetmap.org/node/11232425809",
+        "https://www.openstreetmap.org/way/55166152",
+        "https://www.openstreetmap.org/way/235954151"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/isosuo-pysakointialue-pysakointi-11691",
+        "https://www.luontoon.fi/fi/palvelut/isosuo-opastuskatos-opastustaulu-69493",
+        "https://www.luontoon.fi/fi/palvelut/isosuo-parikaymala-kaymala-9884"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 7809061.31
+        "area_m2": 7812208.81
       },
       "geometry": {
         "type": "Polygon",
@@ -514,7 +534,26 @@
             [22.588000135, 61.252277727],
             [22.587770239, 61.25328866],
             [22.587566483, 61.253387676],
-            [22.58679312, 61.253744897],
+            [22.58750898, 61.253414238],
+            [22.587910361, 61.253673329],
+            [22.587946898, 61.253679016],
+            [22.587949185, 61.25369839],
+            [22.587961709, 61.253706474],
+            [22.58795097, 61.253713505],
+            [22.58796116, 61.253799814],
+            [22.588059462, 61.253825163],
+            [22.588084802, 61.25383586],
+            [22.588275002, 61.25396336],
+            [22.588288988, 61.253983622],
+            [22.5882766, 61.254004125],
+            [22.5880841, 61.254144025],
+            [22.588039338, 61.2541591],
+            [22.587985257, 61.254155418],
+            [22.587468556, 61.254014318],
+            [22.587433314, 61.253992346],
+            [22.587441166, 61.253964839],
+            [22.587443994, 61.253962535],
+            [22.586765217, 61.253752526],
             [22.586707312, 61.253768357],
             [22.58658834, 61.253719609],
             [22.586386626, 61.253882442],

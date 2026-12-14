@@ -7,7 +7,6 @@
     "retrieved_at": "2026-12-05",
     "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "Approximate land boundary around the signed nature-trail loop and Lohilahti facilities. The landward side follows the surrounding drainage and contour breaks. The shoreline is cut from Ranta10. The outgoing Hirviniemi route is access context.",
     "stored_parent_overlap_pct": 99.93,
     "visitor_url": "https://www.luontoon.fi/fi/reitit/nahkiaissalo-luontopolku-savonlinna-16580",
     "source_feature_ids": ["Ranta10_Jarvi.208564"],
@@ -52,13 +51,33 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "review_bbox_epsg3067": [598843.0, 6897851.3, 601193.0, 6900201.3]
+    },
+    "scope": "Include the trailhead parking, sign and toilet at the track junction. The original loop already contains the Lohilahti shelter.",
+    "base_geometry_processing": "Approximate land boundary around the signed nature-trail loop and Lohilahti facilities. The landward side follows the surrounding drainage and contour breaks. The shoreline is cut from Ranta10. The outgoing Hirviniemi route is access context.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/167698304",
+        "https://www.openstreetmap.org/node/14081437701",
+        "https://www.openstreetmap.org/node/1788416513",
+        "https://www.openstreetmap.org/way/27433353"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/nahkiaissalo-p-alue-pysakointi-38614",
+        "https://www.luontoon.fi/fi/palvelut/nahkiaissalo-esteeton-kaymala-kaymala-221311",
+        "https://www.luontoon.fi/fi/palvelut/nahkiaissalo-pysakointialue-opastustaulu-opastustaulu-90946"
+      ]
     }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 764417.82
+        "area_m2": 765182.53
       },
       "geometry": {
         "type": "Polygon",
@@ -328,6 +347,19 @@
             [28.924601266, 62.211190025],
             [28.923181074, 62.212546128],
             [28.923764586, 62.214612969],
+            [28.92263289, 62.215201766],
+            [28.922864938, 62.215269427],
+            [28.922980164, 62.215393122],
+            [28.923005041, 62.215401574],
+            [28.92303331, 62.215420812],
+            [28.923030285, 62.215444099],
+            [28.923000485, 62.215477799],
+            [28.92296669, 62.215495498],
+            [28.92291663, 62.215499502],
+            [28.922869058, 62.215495307],
+            [28.922823839, 62.215530393],
+            [28.922590947, 62.215497705],
+            [28.922355606, 62.215346025],
             [28.922306202, 62.215371728],
             [28.918454158, 62.215214062],
             [28.914444939, 62.214952953]

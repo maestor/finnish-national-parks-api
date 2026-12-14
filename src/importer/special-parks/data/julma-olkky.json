@@ -5,10 +5,9 @@
     "display_name": "Julma-Ölkky",
     "initial_parent_slug": "hossan-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "geometry_kind": "source feature",
+    "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "Complete source feature in the scope described in the plan.",
-    "stored_parent_overlap_pct": 2.69,
+    "stored_parent_overlap_pct": 7.86,
     "visitor_url": "https://www.luontoon.fi/fi/reitit/olokyn-ylitys-kuusamo-190370",
     "source_feature_ids": ["Ranta10_Jarvi.29720"],
     "source_features": [
@@ -27,11 +26,12 @@
     "review_anchors": [
       {
         "name": "Riippusilta",
-        "coordinates": [29.3257512, 65.5442355]
+        "coordinates": [29.32537124, 65.55750092],
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/julma-olkky-riippusilta-silta-190766"
       },
       {
-        "name": "Veneen lähtöranta",
-        "coordinates": [29.3244943, 65.5372306]
+        "name": "Esteetön melontalaituri",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/julma-olkyn-esteeton-melontalaituri-laituri-199404"
       }
     ],
     "visitor_references": [
@@ -39,13 +39,41 @@
         "title": "Metsähallitus Ölökyn ylitys",
         "url": "https://www.luontoon.fi/fi/reitit/olokyn-ylitys-kuusamo-190370"
       }
-    ]
+    ],
+    "scope": "Include the southern landing, café yard, toilet and both parking areas, and the lakeside rock painting. Exclude the distant Ölökynärjä and Ölökynperä sites.",
+    "base_geometry_processing": "Complete source feature.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/540737205",
+        "https://www.openstreetmap.org/way/980368999",
+        "https://www.openstreetmap.org/way/980368998",
+        "https://www.openstreetmap.org/way/1148276471",
+        "https://www.openstreetmap.org/way/540740091",
+        "https://www.openstreetmap.org/way/540740092",
+        "https://www.openstreetmap.org/way/540740093",
+        "https://www.openstreetmap.org/node/5378269110",
+        "https://www.openstreetmap.org/way/759399043"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/julma-olkky-pysakointialue-pysakointi-193248",
+        "https://www.luontoon.fi/fi/palvelut/julma-olkky-linja-autopysakointialue-pysakointi-210337",
+        "https://www.luontoon.fi/fi/palvelut/julma-olkky-kalliomaalaus-nahtavyys-82907",
+        "https://www.luontoon.fi/fi/palvelut/julmaolkyn-kaymala-kaymala-192709",
+        "https://www.luontoon.fi/fi/palvelut/julma-olkyn-esteeton-melontalaituri-laituri-199404"
+      ],
+      "marker_reference": "https://www.luontoon.fi/fi/palvelut/julma-olkky-riippusilta-silta-190766"
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 153090.93
+        "area_m2": 161790.26
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -336,10 +364,43 @@
               [29.323030079, 65.537879064],
               [29.323096036, 65.537771952],
               [29.323061609, 65.537681929],
-              [29.323440185, 65.537650425],
-              [29.32345664, 65.537660178],
-              [29.32351902, 65.537710955],
-              [29.323595823, 65.537733146],
+              [29.323099331, 65.53767879],
+              [29.322717441, 65.537435723],
+              [29.322728686, 65.53731885],
+              [29.323148386, 65.537168794],
+              [29.323907284, 65.53714056],
+              [29.323898068, 65.537117058],
+              [29.323913287, 65.537090317],
+              [29.32396967, 65.537075878],
+              [29.324176475, 65.537061999],
+              [29.324504599, 65.537023971],
+              [29.324784437, 65.536971685],
+              [29.324865352, 65.536973837],
+              [29.324906468, 65.537002809],
+              [29.324913059, 65.537064377],
+              [29.325088121, 65.537067269],
+              [29.325124604, 65.5371773],
+              [29.325203683, 65.53717894],
+              [29.325292699, 65.537054126],
+              [29.32541931, 65.53699226],
+              [29.32567491, 65.53690996],
+              [29.325755578, 65.536904287],
+              [29.326491078, 65.537006787],
+              [29.326539922, 65.537023954],
+              [29.326546937, 65.537050342],
+              [29.326159027, 65.537632959],
+              [29.326108746, 65.537656548],
+              [29.326032955, 65.537654626],
+              [29.325091855, 65.537433726],
+              [29.325054251, 65.537415945],
+              [29.325051498, 65.537392326],
+              [29.325140658, 65.537267311],
+              [29.32502541, 65.537264868],
+              [29.324917695, 65.537275311],
+              [29.324502435, 65.537343982],
+              [29.324243381, 65.537365479],
+              [29.323720925, 65.537519107],
+              [29.323667548, 65.537749798],
               [29.323724215, 65.537762954],
               [29.323885139, 65.537834314],
               [29.323872155, 65.537920343],
@@ -408,8 +469,10 @@
               [29.326500817, 65.54352546],
               [29.326578928, 65.543608666],
               [29.326548383, 65.543699927],
-              [29.326494848, 65.543817904],
-              [29.326428492, 65.543932192],
+              [29.326544706, 65.543708029],
+              [29.326677, 65.543712833],
+              [29.326723428, 65.543990409],
+              [29.326350933, 65.544050328],
               [29.326301954, 65.544124931],
               [29.326332798, 65.544286697],
               [29.326365286, 65.544416178],

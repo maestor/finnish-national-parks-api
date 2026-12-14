@@ -72,6 +72,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Kirveslampi',
     slug: 'kirveslampi',
+    markerPoint: { lat: 61.88932548, lon: 26.01703148 },
     initialParentSlug: 'leivonmaen-kansallispuisto',
     parkUrl:
       'https://julkaisut.metsa.fi/assets/pdf/lp/Esitteet/leivonmaki-kirveslammenkierrosfin.pdf#page=2',
@@ -121,6 +122,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Bisajärvi',
     slug: 'bisajarvi',
+    markerPoint: { lat: 60.30743128, lon: 25.14893744 },
     initialParentSlug: 'sipoonkorven-kansallispuisto',
     parkUrl:
       'https://www.luontoon.fi/fi/palvelut/bisajarvi-taukopaikka-4ce46e26-dc51-496a-b8f3-8ec3f8d12244',
@@ -196,6 +198,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Simonsaari',
     slug: 'simonsaari',
+    markerPoint: { lat: 60.56898199, lon: 26.71653614 },
     initialParentSlug: 'valkmusan-kansallispuisto',
     parkUrl: 'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2021/07/valkmusaeng.pdf#page=1',
     syntheticLipasId: 9002627,
@@ -320,6 +323,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Ukonvuori',
     slug: 'ukonvuori',
+    markerPoint: { lat: 62.24263134, lon: 28.86808378 },
     initialParentSlug: 'koloveden-kansallispuisto',
     parkUrl:
       'https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=46010028',
@@ -348,6 +352,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Heretty',
     slug: 'heretty',
+    markerPoint: { lat: 61.67458835, lon: 25.00032335 },
     initialParentSlug: 'isojarven-kansallispuisto',
     parkUrl: 'https://www.luontoon.fi/fi/artikkelit/isojarvenkampat',
     syntheticLipasId: 9002645,
@@ -413,7 +418,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     displayTypeName: 'Vanha metsä'
   },
   {
-    name: 'Olhavanvuori',
+    name: 'Olhava',
     slug: 'olhavanvuori',
     initialParentSlug: 'repoveden-kansallispuisto',
     parkUrl:
@@ -434,6 +439,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Koirasalmi',
     slug: 'koirasalmi',
+    markerPoint: { lat: 63.23578092, lon: 24.82313897 },
     initialParentSlug: 'salamajarven-kansallispuisto',
     parkUrl:
       'https://www.luontoon.fi/fi/kohteet/salamajarven-kansallispuisto/palvelu/koirasalmen-luontotuvan-kahvio-salamajarven-kansallispuistossa-koirasalmi-7df6ecb7-c65d-4878-95fb-6b02850ee17e',
@@ -502,6 +508,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Julma-Ölkky',
     slug: 'julma-olkky',
+    markerPoint: { lat: 65.55750092, lon: 29.32537124 },
     initialParentSlug: 'hossan-kansallispuisto',
     parkUrl: 'https://www.luontoon.fi/fi/reitit/olokyn-ylitys-kuusamo-190370',
     syntheticLipasId: 9002662,
@@ -520,6 +527,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
   {
     name: 'Kivijata',
     slug: 'kivijata',
+    markerPoint: { lat: 62.12635653, lon: 22.09797568 },
     initialParentSlug: 'lauhanvuoren-kansallispuisto',
     parkUrl:
       'https://www.luontoon.fi/fi/reitit/lauhanvuoren-polut-kivijata-lauhanvuori-isojoki-35686',

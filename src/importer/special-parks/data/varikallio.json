@@ -5,9 +5,8 @@
     "display_name": "Värikallio",
     "initial_parent_slug": "hossan-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "geometry_kind": "source feature",
+    "geometry_kind": "derived visitor area",
     "measurement_crs": "EPSG:3067",
-    "geometry_processing": "Complete source feature in the scope described in the plan.",
     "stored_parent_overlap_pct": 100.0,
     "visitor_url": "https://www.kyppi.fi/vark.aspx?id=777010100",
     "source_feature_ids": ["vark_alueet.464"],
@@ -39,13 +38,43 @@
         "title": "Metsähallitus rock-art guide",
         "url": "https://www.luontoon.fi/fi/artikkelit/kalliomaalaukset-suomessa"
       }
-    ]
+    ],
+    "scope": "Keep the archaeological site with its viewing walkway and approach bench. Include a separate patch at the Somerjoki crossing for the camp, kota, cooking shelter and services.",
+    "base_geometry_processing": "Complete source feature.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/71156539",
+        "https://www.openstreetmap.org/way/370763308",
+        "https://www.openstreetmap.org/node/5378269109",
+        "https://www.openstreetmap.org/way/540426235",
+        "https://www.openstreetmap.org/way/540426236",
+        "https://www.openstreetmap.org/way/540426237",
+        "https://www.openstreetmap.org/node/3743115389",
+        "https://www.openstreetmap.org/way/245677576"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/varikallio-penkki-levahdyspaikka-209028",
+        "https://www.luontoon.fi/fi/palvelut/varikallio-katselulava-nakoalapaikka-3655",
+        "https://www.luontoon.fi/fi/palvelut/varikallio-taukokatos-halkoliiteri-puuvaja-7207",
+        "https://www.luontoon.fi/fi/palvelut/varikallio-taukokatos-kaymala-kaymala-7208",
+        "https://www.luontoon.fi/fi/palvelut/varikallio-taukokatos-tulentekopaikka-tulentekopaikka-7205",
+        "https://www.luontoon.fi/fi/palvelut/varikallio-telttailualue-telttailupaikka-234789",
+        "https://www.luontoon.fi/fi/palvelut/varikallio-taukokatos-keittokatos-3649",
+        "https://www.luontoon.fi/fi/palvelut/somerjoki-polkusilta-varikallio-silta-8216",
+        "https://www.luontoon.fi/fi/reitit/varikallion-kaarros-suomussalmi-26546"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 746.69
+        "area_m2": 6118.87
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -58,10 +87,51 @@
               [29.302224632, 65.514285311],
               [29.302306281, 65.514193692],
               [29.302529354, 65.514139953],
-              [29.302803129, 65.514167476],
-              [29.302896373, 65.514233647],
+              [29.30277501, 65.514164649],
+              [29.3029496, 65.514106414],
+              [29.303134321, 65.51402394],
+              [29.303159332, 65.514036456],
+              [29.30357252, 65.513898632],
+              [29.303636048, 65.513890927],
+              [29.303654898, 65.51389521],
+              [29.304051373, 65.513847712],
+              [29.304355462, 65.513843955],
+              [29.304366037, 65.51376285],
+              [29.304624501, 65.513749945],
+              [29.304719477, 65.51379867],
+              [29.304738205, 65.5138002],
+              [29.304779534, 65.513811609],
+              [29.304789317, 65.513831803],
+              [29.304761822, 65.513848953],
+              [29.304713155, 65.513853012],
+              [29.304682779, 65.513850531],
+              [29.304572347, 65.513894369],
+              [29.304477671, 65.513880299],
+              [29.304400172, 65.513895137],
+              [29.304064066, 65.513902172],
+              [29.303690993, 65.513946905],
+              [29.30368088, 65.513954568],
+              [29.303269741, 65.514091708],
+              [29.30336065, 65.514137202],
+              [29.303286884, 65.514281954],
+              [29.302919391, 65.514308461],
               [29.302920642, 65.514312527],
               [29.302786308, 65.514399569]
+            ]
+          ],
+          [
+            [
+              [29.308012657, 65.513411152],
+              [29.308101243, 65.513679112],
+              [29.308467727, 65.513664557],
+              [29.308435026, 65.513539377],
+              [29.308658406, 65.513374391],
+              [29.308592211, 65.513115067],
+              [29.307899509, 65.51286528],
+              [29.307248226, 65.512839283],
+              [29.307007198, 65.51304942],
+              [29.30738455, 65.513402757],
+              [29.308012657, 65.513411152]
             ]
           ]
         ]

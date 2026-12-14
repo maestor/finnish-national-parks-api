@@ -6,9 +6,8 @@
     "initial_parent_slug": "liesjarven-kansallispuisto",
     "feature_id": "rky_alue.61",
     "retrieved_at": "2026-12-05",
-    "scope": "Full forest ranger farm landscape. The heritage boundary extends beyond the stored park.",
-    "geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
-    "stored_parent_overlap_pct": 88.81,
+    "scope": "Full forest ranger farm landscape. The heritage boundary extends beyond the stored park. Include the approach toilet by the farm parking. Retain the historic landscape in full. The added yard is outside the heritage designation.",
+    "stored_parent_overlap_pct": 88.85,
     "visitor_url": "https://www.luontoon.fi/fi/artikkelit/korteniemen-perinnetila",
     "attribution": "Museovirasto",
     "dataset": "RKY 2009",
@@ -16,14 +15,30 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=OBJECTID%3D61",
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.33",
-    "published_parent_overlap_pct": 87.75
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "base_published_parent_overlap_pct": 87.75,
+    "base_geometry_processing": "Full source geometry in WGS84. No clipping or simplification.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/1301602415",
+        "https://www.openstreetmap.org/way/1091616688"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/korteniemen-p-paikka-kaymala-kaymala-181990"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
-      "id": "rky_alue.61",
       "properties": {
-        "area_m2": 181820.95
+        "area_m2": 182364.9
       },
       "geometry": {
         "type": "MultiPolygon",
@@ -32,6 +47,11 @@
             [
               [23.89645388, 60.65619783],
               [23.89236021, 60.65557293],
+              [23.892805203, 60.654511905],
+              [23.892698815, 60.654500641],
+              [23.892411779, 60.654440062],
+              [23.892462136, 60.654297468],
+              [23.892917167, 60.65424493],
               [23.89396263, 60.65175183],
               [23.89546082, 60.65161673],
               [23.89830451, 60.65148039],

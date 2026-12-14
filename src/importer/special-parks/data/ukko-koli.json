@@ -6,8 +6,7 @@
     "initial_parent_slug": "kolin-kansallispuisto",
     "source_feature_ids": [],
     "retrieved_at": "2026-12-05",
-    "scope": "Public summit outcrop and viewpoint on Huippujen kierros.",
-    "geometry_processing": "Traced the summit crest at the exposed rock and nearby contour breaks on the topographic map. Ends at the change in slope before the next summit.",
+    "scope": "Public summit outcrop and viewpoint on Huippujen kierros. Complete the summit rock edge at the lookout. Exclude the lower parking and approach sign.",
     "stored_parent_overlap_pct": 100.0,
     "visitor_url": "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2022/12/koli-huippujenkierros.pdf#page=2",
     "attribution": "Maanmittauslaitos",
@@ -15,13 +14,30 @@
     "license_url": "https://creativecommons.org/licenses/by/4.0/",
     "source_url": "https://kartat.kapsi.fi/",
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.372",
-    "published_parent_overlap_pct": 100.0
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "base_published_parent_overlap_pct": 100.0,
+    "base_geometry_processing": "Traced the summit crest at the exposed rock and nearby contour breaks on the topographic map. Ends at the change in slope before the next summit.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/835074888",
+        "https://www.openstreetmap.org/way/627401611"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/ukko-koli-esteeton-nakoalatasanne-nakoalapaikka-232734"
+      ]
+    }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 4015.48
+        "area_m2": 4190.28
       },
       "geometry": {
         "type": "Polygon",
@@ -33,7 +49,11 @@
             [29.80866800469535, 63.094594777403586],
             [29.809086510885827, 63.0944613724512],
             [29.809324499346914, 63.094245534435004],
-            [29.809374547357294, 63.09404906139576],
+            [29.809343149, 63.094172321],
+            [29.809554041, 63.094115337],
+            [29.809565166, 63.094025301],
+            [29.809403445, 63.093992582],
+            [29.809188101, 63.0940351],
             [29.809044310943356, 63.094024332706375],
             [29.808741845933458, 63.094108521777216],
             [29.808439379163516, 63.094192710210564],

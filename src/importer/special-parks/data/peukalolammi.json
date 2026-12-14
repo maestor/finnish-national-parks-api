@@ -5,8 +5,7 @@
     "initial_parent_slug": "liesjarven-kansallispuisto",
     "retrieved_at": "2026-12-09",
     "measurement_crs": "EPSG:3067",
-    "scope": "The whole lake and the adjacent lean-to, camping ground, fire ring, woodshed, toilet, information board and picnic furniture.",
-    "geometry_processing": "Joined the full Ranta10 lake to the nearby visitor grounds. Derived the grounds from mapped features and verified facility locations with a 5 m margin. Used a narrow strip at the closest shore to connect the grounds to the lake.",
+    "scope": "The whole lake and the adjacent lean-to, camping ground, fire ring, woodshed, toilet, information board and picnic furniture. Extend the shore edge to the northwestern picnic table and the nearby crossing over the outlet.",
     "visitor_url": "https://www.luontoon.fi/fi/palvelut/peukalolampi-taukopaikka-a78cdbdc-8fd6-47dc-9959-68691de019b2",
     "reference_urls": [
       "https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/05/liesjarvifin.pdf#page=2"
@@ -84,13 +83,32 @@
       "license": "CC BY 4.0",
       "license_url": "https://creativecommons.org/licenses/by/4.0/",
       "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=CRS%3A84&cql_filter=objectid%3D17702"
+    },
+    "geometry_kind": "derived visitor area",
+    "base_geometry_processing": "Joined the full Ranta10 lake to the nearby visitor grounds. Derived the grounds from mapped features and verified facility locations with a 5 m margin. Used a narrow strip at the closest shore to connect the grounds to the lake.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/way/1551708487",
+        "https://www.openstreetmap.org/node/14114839680",
+        "https://www.openstreetmap.org/way/28746986",
+        "https://www.openstreetmap.org/way/28746987"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/peukalolammi-luoteispaa-poyta-penkki-levahdyspaikka-214214",
+        "https://www.luontoon.fi/fi/palvelut/peukalolamminoja-silta-silta-21144"
+      ]
     }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 41891.7
+        "area_m2": 42572.34
       },
       "geometry": {
         "type": "Polygon",
@@ -240,11 +258,11 @@
             [23.88445058, 60.69793603],
             [23.88443688, 60.69796595],
             [23.88440283, 60.6979932],
-            [23.88436751, 60.69802045],
-            [23.88435644, 60.69804851],
-            [23.8843849, 60.69807563],
-            [23.88444426, 60.69809484],
-            [23.88449983, 60.69811279],
+            [23.884380055, 60.698010771],
+            [23.884123818, 60.698139256],
+            [23.88418829, 60.698230609],
+            [23.884388596, 60.698244255],
+            [23.88453742, 60.698131805],
             [23.88455633, 60.69814137],
             [23.88461294, 60.69816681],
             [23.88467209, 60.69819229],
@@ -286,12 +304,16 @@
             [23.88705184, 60.69882788],
             [23.8870623, 60.69886048],
             [23.88706772, 60.69889054],
-            [23.8870681, 60.69891869],
-            [23.88706711, 60.69894996],
-            [23.88706748, 60.69897811],
-            [23.88707427, 60.69900505],
-            [23.88709508, 60.69903274],
-            [23.88712485, 60.69905986],
+            [23.887068063, 60.698915938],
+            [23.8866845, 60.698953578],
+            [23.886730531, 60.699004618],
+            [23.88671793, 60.699006496],
+            [23.886698133, 60.699024675],
+            [23.886710358, 60.699044393],
+            [23.886811258, 60.699104593],
+            [23.886823609, 60.699107824],
+            [23.886833487, 60.699118776],
+            [23.887147522, 60.699068346],
             [23.88718285, 60.69908157],
             [23.88724362, 60.69909642],
             [23.88731227, 60.69910445],

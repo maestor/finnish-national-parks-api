@@ -5,13 +5,11 @@
     "display_name": "Koirasalmi",
     "initial_parent_slug": "salamajarven-kansallispuisto",
     "retrieved_at": "2026-12-05",
-    "scope": "Maintained east-shore visitor grounds at Koirasalmen luontotupa, including public buildings, parking and the common trailhead.",
-    "geometry_processing": "Traced the grounds along the access road, mapped buildings and forest edge. Used Ranta10_Jarvi.42783 for the Pieni Koirajärvi shoreline. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "scope": "One area around the Koirasalmi narrows between Pieni Koirajärvi and Iso-Koirajärvi. Follow both shores across the Koirasalmentie bridge, joining the visitor centre and sauna to the fishing pier, kota and reserved camping grounds. The boundary conveys no booking or access rights.",
     "stored_parent_overlap_pct": 100.0,
     "published_parent_feature_id": "PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue.46",
-    "published_parent_overlap_pct": 100.0,
     "visitor_url": "https://www.luontoon.fi/fi/kohteet/salamajarven-kansallispuisto/palvelu/koirasalmen-luontotuvan-kahvio-salamajarven-kansallispuistossa-koirasalmi-7df6ecb7-c65d-4878-95fb-6b02850ee17e",
-    "source_feature_ids": ["Ranta10_Jarvi.42783"],
+    "source_feature_ids": ["Ranta10_Jarvi.42783", "Ranta10_Jarvi.42725"],
     "source_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.42783",
     "attribution": "Syke and Maanmittauslaitos",
     "dataset": "Ranta10 – rantaviiva 1:10 000",
@@ -23,26 +21,60 @@
       "url": "https://www.maanmittauslaitos.fi/kartat-ja-paikkatieto/aineistot-ja-rajapinnat/tuotekuvaukset/maastokarttasarja-rasteri",
       "license": "CC BY 4.0",
       "review_bbox_epsg3067": [390313.6, 7013337.2, 391043.6, 7014067.2]
+    },
+    "measurement_crs": "EPSG:3067",
+    "base_published_parent_overlap_pct": 100.0,
+    "base_geometry_processing": "Traced the grounds along the access road, mapped buildings and forest edge. Used Ranta10_Jarvi.42783 for the Pieni Koirajärvi shoreline. Measured in EPSG:3067 and reprojected to WGS84 for import.",
+    "geometry_processing": "Union of the retained base and approximate visitor grounds in EPSG:3067, transformed to WGS84. Mapped features guide the edges. Luontoon listings identify the facilities.",
+    "visitor_grounds": {
+      "reviewed_at": "2026-12-14",
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "map_features": [
+        "https://www.openstreetmap.org/node/309370621",
+        "https://www.openstreetmap.org/way/1300570270",
+        "https://www.openstreetmap.org/node/6054096455",
+        "https://www.openstreetmap.org/node/6054096456",
+        "https://www.openstreetmap.org/node/6054096457",
+        "https://www.openstreetmap.org/way/499385941",
+        "https://www.openstreetmap.org/way/306464000",
+        "https://www.openstreetmap.org/way/306464001",
+        "https://www.openstreetmap.org/way/656792669",
+        "https://www.openstreetmap.org/way/499385942"
+      ],
+      "visitor_references": [
+        "https://www.luontoon.fi/fi/palvelut/koirasalmen-pelastusveneen-opastekyltti-opastustaulu-208348",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-kalastuslaituri-laituri-72302",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-maastokaluste-levahdyspaikka-55804",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-polttopuusuoja-puuvaja-55801",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-opastustaulu-lantinen-opastustaulu-55803",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-telttailualue-varattava-telttailualue-59557",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-saunan-laituri-laituri-16969",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-kotalaavu-kota-55802",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-venerannan-maastokaluste-levahdyspaikka-81261",
+        "https://www.luontoon.fi/fi/palvelut/koirasalmi-tulentekopaikka-veneranta-tulentekopaikka-81262"
+      ],
+      "marker_reference": "https://www.luontoon.fi/fi/palvelut/koirasalmi-luontotupa-luontotupa-4941",
+      "shoreline_url": "https://paikkatiedot.ymparisto.fi/geoserver/syke_rantaviiva/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=syke_rantaviiva%3ARanta10_Jarvi&outputFormat=application%2Fjson&srsName=EPSG%3A3067&featureID=Ranta10_Jarvi.42725"
     }
   },
   "features": [
     {
       "type": "Feature",
       "properties": {
-        "area_m2": 14426.71
+        "area_m2": 42597.67
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [24.822361773, 63.236391859],
-            [24.821949088, 63.236526715],
-            [24.821800958, 63.236389474],
-            [24.821991152, 63.236272461],
-            [24.82211305, 63.236170898],
             [24.822175045, 63.236062889],
             [24.822193096, 63.235989266],
-            [24.822431886, 63.235757645],
+            [24.822309808, 63.235876059],
+            [24.822103517, 63.235807664],
+            [24.822349609, 63.235712664],
+            [24.822447247, 63.235749742],
             [24.822850623, 63.235542209],
             [24.822865578, 63.23553232],
             [24.823056417, 63.235481902],
@@ -63,9 +95,29 @@
             [24.825205773, 63.236042099],
             [24.824827564, 63.236016148],
             [24.824183588, 63.235955878],
-            [24.823620624, 63.236007769],
-            [24.82300692, 63.236139553],
-            [24.822361773, 63.236391859]
+            [24.823757183, 63.235995182],
+            [24.824048883, 63.236151697],
+            [24.823952458, 63.236374692],
+            [24.823860426, 63.236379809],
+            [24.823887392, 63.236445527],
+            [24.822678825, 63.236893932],
+            [24.820601446, 63.237508595],
+            [24.819763935, 63.238052448],
+            [24.819176178, 63.238716852],
+            [24.818603896, 63.238782344],
+            [24.8182972, 63.239017633],
+            [24.817915891, 63.239056679],
+            [24.817686676, 63.238927459],
+            [24.818089637, 63.238601423],
+            [24.818189615, 63.238539435],
+            [24.818136861, 63.23850338],
+            [24.817987621, 63.238106021],
+            [24.818725717, 63.237560653],
+            [24.819857519, 63.237075189],
+            [24.820661595, 63.236710399],
+            [24.82174207, 63.236376775],
+            [24.822122859, 63.236153809],
+            [24.822175045, 63.236062889]
           ]
         ]
       }

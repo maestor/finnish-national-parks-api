@@ -103,6 +103,7 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     extractMetadata: extractGeoJsonAreaM2Metadata,
     initialParentSlug: 'teijon-kansallispuisto',
     locationLabel: 'Kirjakkala',
+    markerPoint: { lat: 60.27175781, lon: 22.99123933 },
     parkUrl: 'https://www.luontoon.fi/fi/artikkelit/teijon-ruukkikylat',
     name: 'Kirjakkalan ruukki',
     parkTypeSlug: 'cultural-history-area',
