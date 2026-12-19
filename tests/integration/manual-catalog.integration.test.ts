@@ -33,6 +33,7 @@ import {
 import { applyLipasBoundaryCorrections } from '../../src/importer/apply-lipas-boundary-corrections.js';
 import {
   type GeoJsonCoordinate,
+  type GeoJsonFeatureCollection,
   hasAnyPointInsideArea,
   isFullyInsideArea
 } from '../../src/importer/geometry.js';
@@ -65,6 +66,11 @@ const merenkurkkuSourceUrl =
 
 const kevoSourceUrl =
   "https://paikkatiedot.ymparisto.fi/geoserver/inspire_ps/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=inspire_ps:PS.ProtectedSitesValtionOmistamaLuonnonsuojelualue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=nimi='Kevon luonnonpuisto'";
+
+const areaCheckPoints = (coordinates: GeoJsonCoordinate[]): GeoJsonFeatureCollection => ({
+  type: 'FeatureCollection',
+  features: [{ type: 'Feature', geometry: { type: 'LineString', coordinates } }]
+});
 
 describe('manual catalog imports', () => {
   let testDatabase: Awaited<ReturnType<typeof createTestDatabase>>;
@@ -3399,7 +3405,58 @@ describe('manual catalog imports', () => {
     expect(boundaryFeatures).toHaveLength(2);
   });
 
-  it('derives area from GeoJSON shapefile features for hiking areas', async () => {
+  it('links Pielpajärvi, Tuulijärvi and the Otsamo fell to Inari', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'inarin-retkeilyalue';
+    await importSpecialParks({
+      database,
+      includeSlugs: [parentSlug, 'pielpajarvi', 'tuulijarvi', 'otsamo']
+    });
+
+    const parent = await findParkForAreaLinks(database, parentSlug);
+    const areas = await listPublicParkAreas(database, parent!.id);
+    const church = areas.find(({ slug }) => slug === 'pielpajarvi');
+    const lake = areas.find(({ slug }) => slug === 'tuulijarvi');
+    const fell = areas.find(({ slug }) => slug === 'otsamo');
+    expect(fell).toMatchObject({ name: 'Otsamo', isRestStop: false });
+    expect(
+      isFullyInsideArea(
+        areaCheckPoints([
+          [26.81441, 68.88885], // Western spur
+          [26.8379254, 68.8837611], // Summit
+          [26.8382695, 68.8837606], // Day hut
+          [26.8391701, 68.8837123], // Toilet
+          [26.83789, 68.8756] // Southern slope
+        ]),
+        fell!.boundaryGeoJson
+      )
+    ).toBe(true);
+    expect(
+      hasAnyPointInsideArea(
+        areaCheckPoints([
+          [26.84323, 68.89444],
+          [26.83921, 68.89973]
+        ]), // Otsamonhäntä and Koppelolampumanulkki
+        fell!.boundaryGeoJson
+      )
+    ).toBe(false);
+    expect(church).toMatchObject({ name: 'Pielpajärvi', isRestStop: false });
+    expect(church?.boundaryGeoJson.features).toHaveLength(1);
+    expect(lake).toMatchObject({ name: 'Tuulijärvi', isRestStop: false });
+    expect(
+      isFullyInsideArea(
+        areaCheckPoints([
+          [27.135, 68.838], // Lake
+          [27.1282459, 68.8446643], // Fire site
+          [27.12858, 68.84483], // Shelter
+          [27.1287831, 68.8448738] // Toilet
+        ]),
+        lake!.boundaryGeoJson
+      )
+    ).toBe(true);
+  });
+
+  it('imports Napapiiri and covers both the western hiking routes and lake in Inari', async () => {
     await importSpecialParks({
       database: testDatabase.database,
       includeSlugs: ['napapiirin-retkeilyalue', 'inarin-retkeilyalue'],
@@ -3414,10 +3471,18 @@ describe('manual catalog imports', () => {
     expect(napapiiri?.areaKm2).toBe(26.16);
     expect(napapiiri?.establishmentYear).toBeNull();
 
-    const inari = await testDatabase.database.query.parks.findFirst({
-      where: eq(parks.slug, 'inarin-retkeilyalue')
-    });
-
+    const inari = await getParkBySlug(testDatabase.database, 'inarin-retkeilyalue');
+    expect(
+      isFullyInsideArea(
+        areaCheckPoints([
+          [26.8379391, 68.8837152], // Otsamo
+          [27.128, 68.847], // Tuulijärvi trail
+          [27.1160236, 68.9511638], // Pielpajärvi church
+          [27.7, 68.97] // Inarijärvi
+        ]),
+        inari!.boundaryGeoJson!
+      )
+    ).toBe(true);
     expect(inari?.areaKm2).toBeNull();
     expect(inari?.establishmentYear).toBeNull();
   });

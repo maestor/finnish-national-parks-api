@@ -1431,6 +1431,28 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     locationLabel: 'Länsitie 152',
     postalCode: '04130',
     postalOffice: 'Sipoo'
+  },
+  {
+    name: 'Otsamo',
+    slug: 'otsamo',
+    initialParentSlug: 'inarin-retkeilyalue',
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/ocomas-otsamo-paivatupa-paivatupa-1609',
+    syntheticLipasId: 9002763,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Tunturi',
+    locationLabel: 'Inari',
+    markerPoint: { lon: 26.8379254, lat: 68.8837611 }
+  },
+  {
+    name: 'Tuulijärvi',
+    slug: 'tuulijarvi',
+    initialParentSlug: 'inarin-retkeilyalue',
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/tuulijarvi-tulipaikka-tulentekopaikka-221833',
+    syntheticLipasId: 9002762,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Järvi',
+    locationLabel: 'Inari',
+    markerPoint: { lon: 27.1282459, lat: 68.8446643 }
   }
 ];
 
