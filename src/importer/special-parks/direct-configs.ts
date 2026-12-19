@@ -13,6 +13,21 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Myllyrinne 3',
+    markerPoint: { lat: 60.8033991, lon: 21.4166316 },
+    parkUrl: 'https://uusikaupunki.fi/fi/kohteet/myllymaki',
+    name: 'Myllymäki',
+    parkTypeSlug: 'outdoor-recreation-area',
+    postalCode: '23500',
+    postalOffice: 'Uusikaupunki',
+    responseShapeVersion: 'manual-osm-myllymaki-boundary-v1',
+    slug: 'myllymaki',
+    sourceUrl: 'special://myllymaki',
+    syntheticLipasId: 9_002_766
+  },
+  {
+    displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Kuutostie 611',
     markerPoint: { lat: 61.4836278, lon: 29.48218 },
     parkUrl: 'https://www.patsaspuisto.net/',
