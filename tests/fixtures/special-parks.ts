@@ -143,7 +143,8 @@ const generatedMuseovirastoSources = [
   'Kärnäkosken linnoitus',
   'Jyrkkäkosken ruukki',
   'Haapakosken ruukki',
-  'Hvits'
+  'Hvits',
+  'Karhulinna'
 ];
 
 const createPolygonFeature = (

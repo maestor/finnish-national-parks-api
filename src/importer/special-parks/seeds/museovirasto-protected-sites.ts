@@ -73,6 +73,18 @@ export const sourceReadyHistoryAreaSeeds: SykeSpecialParkSeed[] = [
     slug: 'finbyn-jatulintarha',
     sourceName: 'Hvits',
     syntheticLipasId: 9_001_096
+  },
+  {
+    displayTypeName: 'Linnoitus',
+    locationLabel: 'Meriraumantie 5',
+    parkUrl: 'https://www.kyppi.fi/palveluikkuna/VARKL/asp/v_kohde_det.aspx?KOHDE_ID=1000023377',
+    name: 'Karhulinna',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '26200',
+    postalOffice: 'Rauma',
+    slug: 'karhulinna',
+    sourceName: 'Karhulinna',
+    syntheticLipasId: 9_002_765
   }
 ];
 

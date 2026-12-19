@@ -2426,6 +2426,18 @@ describe('manual catalog imports', () => {
       type: { slug: 'cultural-history-area' }
     });
 
+    expect(await readImportedPark('karhulinna')).toMatchObject({
+      lipasId: 9002765,
+      name: 'Karhulinna',
+      displayTypeName: 'Linnoitus',
+      locationLabel: 'Meriraumantie 5',
+      postalCode: '26200',
+      postalOffice: 'Rauma',
+      parkUrl: 'https://www.kyppi.fi/palveluikkuna/VARKL/asp/v_kohde_det.aspx?KOHDE_ID=1000023377',
+      type: { slug: 'cultural-history-area' },
+      boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+    });
+
     const finbynJatulintarha = await readImportedPark('finbyn-jatulintarha');
     expect(finbynJatulintarha).toMatchObject({
       lipasId: 9001096,
