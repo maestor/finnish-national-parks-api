@@ -553,6 +553,45 @@ describe('manual catalog imports', () => {
     await expect(getParkBySlug(database, slug)).resolves.toBeNull();
   });
 
+  it('imports Parikkalan patsaspuisto with its pond and rest area in one outline', async () => {
+    const slug = 'parikkalan-patsaspuisto';
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: [slug] });
+
+    const park = await getParkBySlug(database, slug);
+    expect(park).toMatchObject({
+      name: 'Parikkalan patsaspuisto',
+      address: 'Kuutostie 611, 59130 Koitsanlahti',
+      parkUrl: 'https://www.patsaspuisto.net/',
+      type: { slug: 'outdoor-recreation-area' },
+      boundaryGeoJson: {
+        features: [{ geometry: { type: 'Polygon', coordinates: [expect.any(Array)] } }]
+      }
+    });
+    const pondAndRestArea = areaCheckPoints([
+      [29.48285, 61.48369],
+      [29.4822, 61.48415],
+      [29.48303, 61.4851],
+      [29.48277, 61.48522]
+    ]);
+    expect(isFullyInsideArea(pondAndRestArea, park!.boundaryGeoJson)).toBe(true);
+    const kuutostieRoadway = areaCheckPoints([
+      [29.48108, 61.48352],
+      [29.4816, 61.48418],
+      [29.48201, 61.48472],
+      [29.4824, 61.48524]
+    ]);
+    const kuutostieVerge = areaCheckPoints([
+      [29.48115, 61.48352],
+      [29.48167, 61.48418],
+      [29.48209, 61.48472],
+      [29.48249, 61.48524]
+    ]);
+    expect(hasAnyPointInsideArea(kuutostieRoadway, park!.boundaryGeoJson)).toBe(false);
+    expect(isFullyInsideArea(kuutostieVerge, park!.boundaryGeoJson)).toBe(true);
+    expect(park?.boundingBox).toMatchObject({ minLat: 61.483055, maxLat: 61.4852619 });
+  });
+
   it('draws one public Orinoro outline around the gorge and Orkorinne', async () => {
     const slug = 'orinoro';
     const { database } = testDatabase;

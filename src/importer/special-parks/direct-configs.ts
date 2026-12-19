@@ -11,6 +11,21 @@ import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
+    displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Kuutostie 611',
+    markerPoint: { lat: 61.4836278, lon: 29.48218 },
+    parkUrl: 'https://www.patsaspuisto.net/',
+    name: 'Parikkalan patsaspuisto',
+    parkTypeSlug: 'outdoor-recreation-area',
+    postalCode: '59130',
+    postalOffice: 'Koitsanlahti',
+    responseShapeVersion: 'manual-osm-parikkalan-patsaspuisto-boundary-v1',
+    slug: 'parikkalan-patsaspuisto',
+    sourceUrl: 'special://parikkalan-patsaspuisto',
+    syntheticLipasId: 9_002_764
+  },
+  {
     displayTypeName: 'Tehdaskylä',
     extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Kuninkaantie 28',
