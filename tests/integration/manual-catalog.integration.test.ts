@@ -553,6 +553,26 @@ describe('manual catalog imports', () => {
     await expect(getParkBySlug(database, slug)).resolves.toBeNull();
   });
 
+  it('imports Myllymäki as an outdoor recreation area in Uusikaupunki', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: ['myllymaki'] });
+
+    await expect(getParkBySlug(database, 'myllymaki')).resolves.toMatchObject({
+      name: 'Myllymäki',
+      address: 'Myllyrinne 3, 23500 Uusikaupunki',
+      parkUrl: 'https://uusikaupunki.fi/fi/kohteet/myllymaki',
+      type: { slug: 'outdoor-recreation-area' },
+      areaKm2: 0.05,
+      boundingBox: {
+        minLon: 21.4147744,
+        maxLon: 21.4190934,
+        minLat: 60.8020861,
+        maxLat: 60.8054261
+      },
+      boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+    });
+  });
+
   it('imports Parikkalan patsaspuisto with its pond and rest area in one outline', async () => {
     const slug = 'parikkalan-patsaspuisto';
     const { database } = testDatabase;
