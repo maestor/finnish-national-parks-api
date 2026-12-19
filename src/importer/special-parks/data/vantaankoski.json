@@ -1,0 +1,200 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_retrieved_at": "2026-12-19",
+        "source_crs": "EPSG:4326",
+        "source_url": "https://www.openstreetmap.org/relation/33446",
+        "source_ways": [
+          {
+            "id": 1122699155,
+            "version": 3,
+            "label": "Vantaankoski (outer)"
+          },
+          {
+            "id": 4899269,
+            "version": 21,
+            "label": "Mustakoski"
+          },
+          {
+            "id": 366157338,
+            "version": 3,
+            "label": "Mustakoskenranta"
+          },
+          {
+            "id": 366158023,
+            "version": 5,
+            "label": "Ruukinranta"
+          },
+          {
+            "id": 366176473,
+            "version": 7,
+            "label": "Viinikkalanranta"
+          },
+          {
+            "id": 366176549,
+            "version": 4,
+            "label": "Viilatehtaanniemi"
+          },
+          {
+            "id": 44610906,
+            "version": 3,
+            "label": "Vantaankosken mylly"
+          },
+          {
+            "id": 44610908,
+            "version": 5,
+            "label": "Kuninkaan kartano"
+          },
+          {
+            "id": 44610911,
+            "version": 8,
+            "label": "Dahlforsin viilatehdas"
+          },
+          {
+            "id": 1362680717,
+            "version": 1,
+            "label": "Vantaankosken myllyn sähkölaitos"
+          },
+          {
+            "id": 1092266642,
+            "version": 2,
+            "label": "retail"
+          },
+          {
+            "id": 366866591,
+            "version": 2,
+            "label": "retail"
+          },
+          {
+            "id": 1362680721,
+            "version": 1,
+            "label": "meadow"
+          },
+          {
+            "id": 982723176,
+            "version": 3,
+            "label": "industrial"
+          },
+          {
+            "id": 366175882,
+            "version": 5,
+            "label": "Viilatehdas parking"
+          },
+          {
+            "id": 30413025,
+            "version": 8,
+            "label": "parking"
+          },
+          {
+            "id": 30413026,
+            "version": 6,
+            "label": "parking"
+          },
+          {
+            "id": 1190528516,
+            "version": 3,
+            "label": "Vantaankosken silta"
+          },
+          {
+            "id": 128207186,
+            "version": 3,
+            "label": "parking"
+          }
+        ],
+        "reference_map": "Vantaa visitor sign, photographed 2026-12-19. Used to check the extent from Kehä III to the southern boardwalk and Mustakosken silta, without georeferencing.",
+        "processing": "Approximate cultural landscape, not a designated boundary. Include the islands within the outer ring of relation 33446. Clip Mustakoski at the eastern ends of the riverside parks. Join the mill yard, factory, parking and manor grounds with hand-drawn edges along Kuninkaantie, Voudintie and the riverside path. Union in EPSG:3067, fill two small seams, close gaps at 0.25 m, simplify at 0.05 m and transform to WGS84.",
+        "area_m2": 97934
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.8668523, 60.2917807],
+            [24.8673446, 60.2915313],
+            [24.8683102, 60.2910541],
+            [24.86805, 60.2909225],
+            [24.8683892, 60.290854],
+            [24.8687835, 60.2907232],
+            [24.8689646, 60.2908216],
+            [24.8689165, 60.2909491],
+            [24.8688679, 60.2910179],
+            [24.8686776, 60.2913022],
+            [24.8688834, 60.2914167],
+            [24.8689956, 60.291493],
+            [24.869214, 60.2916621],
+            [24.8688787, 60.2917814],
+            [24.8685327, 60.2922294],
+            [24.8690343, 60.2927022],
+            [24.8693254, 60.2928378],
+            [24.8701281, 60.2932546],
+            [24.8700276, 60.2937722],
+            [24.8700344, 60.29377227],
+            [24.87002172, 60.29396719],
+            [24.8700278, 60.293968],
+            [24.8699399, 60.2942855],
+            [24.8695161, 60.2942483],
+            [24.8692544, 60.2942215],
+            [24.8690226, 60.2942084],
+            [24.8687544, 60.294211],
+            [24.8684475, 60.2941897],
+            [24.86827886, 60.2941846],
+            [24.86826808, 60.29422015],
+            [24.86790304, 60.29426818],
+            [24.86799163, 60.294575],
+            [24.86823027, 60.29463909],
+            [24.8688305, 60.2947183],
+            [24.8691502, 60.2947516],
+            [24.8690392, 60.2953999],
+            [24.86801121, 60.29527534],
+            [24.86763931, 60.29526096],
+            [24.86781895, 60.29500336],
+            [24.86770064, 60.29459727],
+            [24.86757883, 60.29424502],
+            [24.86687326, 60.29424267],
+            [24.86628018, 60.2944577],
+            [24.86612328, 60.2946438],
+            [24.86615814, 60.29521921],
+            [24.86590524, 60.29525072],
+            [24.8658387, 60.295293],
+            [24.8657509, 60.2953351],
+            [24.8655212, 60.2958967],
+            [24.8653807, 60.2958295],
+            [24.8651574, 60.2957717],
+            [24.8652274, 60.29568],
+            [24.8654466, 60.2952837],
+            [24.8654214, 60.2952146],
+            [24.8654152, 60.2951408],
+            [24.86539605, 60.29506626],
+            [24.86530281, 60.29501688],
+            [24.8652181, 60.2949924],
+            [24.86516238, 60.29494252],
+            [24.86512781, 60.29492421],
+            [24.86444682, 60.294545],
+            [24.86409055, 60.29445843],
+            [24.86392442, 60.29423121],
+            [24.86391345, 60.29384481],
+            [24.86388792, 60.29340428],
+            [24.86436141, 60.293358],
+            [24.86506346, 60.29341419],
+            [24.8651064, 60.29342026],
+            [24.8651496, 60.2932426],
+            [24.8650365, 60.2931336],
+            [24.8644719, 60.2928807],
+            [24.8642189, 60.2925923],
+            [24.8644612, 60.2924886],
+            [24.8651049, 60.2922257],
+            [24.8657486, 60.2919332],
+            [24.8659873, 60.2917841],
+            [24.8660477, 60.2916345],
+            [24.8668523, 60.2917807]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -2059,6 +2059,20 @@ describe('manual catalog imports', () => {
     expect(tullisaari?.boundaryGeoJson?.features).toHaveLength(7);
     expect(tullisaari?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
+    const vantaankoski = await readImportedPark('vantaankoski');
+    expect(vantaankoski).toMatchObject({
+      address: 'Kuninkaantie 28, 01740 Vantaa',
+      displayTypeName: 'Tehdaskylä',
+      lipasId: 9002760,
+      name: 'Vantaankoski',
+      type: { slug: 'cultural-history-area' }
+    });
+    expect(vantaankoski?.boundaryGeoJson?.features).toHaveLength(1);
+    expect(vantaankoski?.boundingBox.minLon).toBeLessThan(24.8645);
+    expect(vantaankoski?.boundingBox.maxLon).toBeGreaterThan(24.8699);
+    expect(vantaankoski?.boundingBox.minLat).toBeLessThan(60.291);
+    expect(vantaankoski?.boundingBox.maxLat).toBeGreaterThan(60.2958);
+
     const vernissa = await readImportedPark('vernissa');
     expect(vernissa).toMatchObject({
       address: 'Tikkurilantie 36, 01300 Vantaa',
