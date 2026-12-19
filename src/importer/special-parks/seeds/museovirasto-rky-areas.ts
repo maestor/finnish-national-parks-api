@@ -2,6 +2,21 @@ import type { MuseovirastoRkyAreaSeed } from '../types.js';
 
 export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   {
+    displayTypeName: 'Kirkko',
+    initialParentSlug: 'inarin-retkeilyalue',
+    locationLabel: 'Inari',
+    markerPoint: { lon: 27.1160236, lat: 68.9511638 },
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5216',
+    name: 'Pielpajärvi',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'pielpajarvi',
+    sourceFeatureName: 'Pielpajärvi',
+    sourceName: 'Inarinsaamelaisten vuotuismuuton talvi- ja kesäpaikat',
+    sourceObjectId: 751,
+    sourceSnapshot: true,
+    syntheticLipasId: 9_002_761
+  },
+  {
     displayTypeName: 'Linnoitus',
     locationLabel: 'Kouvola',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1435',

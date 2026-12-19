@@ -555,7 +555,7 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     parkTypeSlug: 'hiking-area',
     postalCode: '99870',
     postalOffice: 'Inari',
-    responseShapeVersion: 'lipas-hiking-area-v1',
+    responseShapeVersion: 'inari-hiking-area-composite-v1',
     slug: 'inarin-retkeilyalue',
     sourceUrl: 'special://inarin-retkeilyalue',
     syntheticLipasId: 606_689

@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.751",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [27.1128401, 68.94686967],
+              [27.12127961, 68.94695884],
+              [27.12426546, 68.95037008],
+              [27.12104597, 68.95248227],
+              [27.11194824, 68.9530809],
+              [27.10554186, 68.95109382],
+              [27.1128401, 68.94686967]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 751,
+        "ID": 5216,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/5216_A751",
+        "kohdenimi": "Inarinsaamelaisten vuotuismuuton talvi- ja kesäpaikat",
+        "nimi": "Pielpajärvi",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5216",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=OBJECTID%3D751",
+        "source_feature_ids": ["rky_alue.751"],
+        "source_retrieved_at": "2026-12-19",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Complete Pielpajärvi polygon from RKY 5216, without clipping to the parent hiking area. Area measured in EPSG:3067.",
+        "area_m2": 360836.34
+      }
+    }
+  ]
+}
