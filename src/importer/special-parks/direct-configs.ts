@@ -11,6 +11,22 @@ import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
+    displayTypeName: 'Tehdaskylä',
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: 'Kuninkaantie 28',
+    markerPoint: { lat: 60.29365451, lon: 24.86660397 },
+    parkUrl:
+      'https://www.vantaa.fi/fi/ajankohtaista/artikkeli/vantaan-luontoalueet-kutsuvat-ulkoilemaan',
+    name: 'Vantaankoski',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '01740',
+    postalOffice: 'Vantaa',
+    responseShapeVersion: 'manual-osm-vantaankoski-boundary-v1',
+    slug: 'vantaankoski',
+    sourceUrl: 'special://vantaankoski',
+    syntheticLipasId: 9_002_760
+  },
+  {
     displayTypeName: 'Linnoitus',
     extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Loviisa',
