@@ -1,0 +1,60 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_retrieved_at": "2026-12-19",
+        "source_crs": "EPSG:4326",
+        "source_url": "https://www.openstreetmap.org/relation/2149996",
+        "source_relation_version": 20,
+        "source_ways": [
+          {
+            "id": 160742731,
+            "version": 3,
+            "label": "Parikkalan patsaspuisto (outer)"
+          },
+          {
+            "id": 160742709,
+            "version": 2,
+            "label": "Pond (inner)"
+          },
+          {
+            "id": 771083014,
+            "version": 1,
+            "label": "Rest area"
+          },
+          {
+            "id": 160742712,
+            "version": 6,
+            "label": "Kuutostie"
+          }
+        ],
+        "processing": "Keep the pond (water relation 2149995) inside the park and include the full northern rest area. Join the southeast rest area corner due south to the park edge across the gap by path 364476370. Extend the northwest rest area corner and southwest park corner due west to a line 6 m east of the Kuutostie centreline in EPSG:3067. This approximates the outer shoulder edge because OSM gives no road width. Measure the single outline in EPSG:3067.",
+        "area_m2": 14002
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [29.4811504, 61.4834876],
+            [29.4829126, 61.483055],
+            [29.4833402, 61.4837619],
+            [29.4824928, 61.48390511],
+            [29.4824928, 61.4841171],
+            [29.483158, 61.4851185],
+            [29.4827664, 61.4852619],
+            [29.482472399, 61.4852619],
+            [29.482447461, 61.485227465],
+            [29.481627102, 61.484164676],
+            [29.481265657, 61.483700863],
+            [29.48109473, 61.4834876],
+            [29.4811504, 61.4834876]
+          ]
+        ]
+      }
+    }
+  ]
+}
