@@ -109,6 +109,8 @@ describe('manual catalog imports', () => {
           [606252, 'Hossan kansallispuisto'],
           [606196, 'Lauhanvuoren kansallispuisto'],
           [606197, 'Lemmenjoen kansallispuisto'],
+          [606615, 'Hammastunturin erämaa-alue'],
+          [606643, 'Pöyrisjärven erämaa-alue'],
           [606200, 'Linnansaaren kansallispuisto'],
           [606201, 'Patvinsuon kansallispuisto'],
           [606242, 'Pyhä-Luoston kansallispuisto'],
@@ -1781,7 +1783,7 @@ describe('manual catalog imports', () => {
     const parentSlug = 'ristiinan-kirkonkyla';
     const includeSlugs = [parentSlug, 'brahelinna', ...fortifications.map(([slug]) => slug)];
 
-    await importSpecialParks({ database, includeSlugs });
+    await importSpecialParks({ database, fetchSource: createSpecialParksSource(), includeSlugs });
 
     for (const [slug, name] of fortifications) {
       await expect(getParkBySlug(database, slug)).resolves.toMatchObject({
@@ -2257,6 +2259,8 @@ describe('manual catalog imports', () => {
       postalOffice: 'Helsinki',
       type: { slug: 'outdoor-recreation-area' }
     });
+    // biome-ignore lint/suspicious/noApproximativeNumericConstant: This is the reviewed area value for the RKY part.
+    expect(seurasaari?.areaKm2).toBeCloseTo(0.7071, 4);
     expect(seurasaari?.boundaryGeoJson?.features).toHaveLength(1);
     expect(seurasaari?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
@@ -2286,8 +2290,8 @@ describe('manual catalog imports', () => {
       postalOffice: 'Helsinki',
       type: { slug: 'outdoor-recreation-area' }
     });
-    expect(tullisaari?.areaKm2).toBeCloseTo(0.35, 2);
-    expect(tullisaari?.boundaryGeoJson?.features).toHaveLength(7);
+    expect(tullisaari?.areaKm2).toBeCloseTo(0.4463, 4);
+    expect(tullisaari?.boundaryGeoJson?.features).toHaveLength(1);
     expect(tullisaari?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
     const vantaankoski = await readImportedPark('vantaankoski');

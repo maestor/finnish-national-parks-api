@@ -357,9 +357,15 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     postalCode: '00830',
     postalOffice: 'Helsinki',
-    responseShapeVersion: 'lipas-area-boundary-v1',
+    extractMetadata: () => ({ areaKm2: 1.4174, establishmentYear: null }),
+    responseShapeVersion: 'museovirasto-rky-areas-v1',
+    sourceParser: 'geojson',
     slug: 'vartiosaari',
-    sourceUrl: 'special://vartiosaari',
+    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
+      sourceFeatureName: 'Vartiosaari',
+      sourceObjectId: 937,
+      sourceName: 'Helsingin höyrylaivareittien kesähuvila-asutus'
+    }),
     syntheticLipasId: 9_002_106
   },
   {
@@ -843,9 +849,16 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     postalCode: '00250',
     postalOffice: 'Helsinki',
-    responseShapeVersion: 'manual-osm-island-boundary-v1',
+    // biome-ignore lint/suspicious/noApproximativeNumericConstant: This is the reviewed area value for the RKY part.
+    extractMetadata: () => ({ areaKm2: 0.7071, establishmentYear: null }),
+    responseShapeVersion: 'museovirasto-rky-areas-v1',
+    sourceParser: 'geojson',
     slug: 'seurasaari',
-    sourceUrl: 'special://seurasaari',
+    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
+      sourceFeatureName: 'Seurasaari',
+      sourceObjectId: 961,
+      sourceName: 'Kansanpuistot Korkeasaari ja Seurasaari'
+    }),
     syntheticLipasId: 9_001_072
   },
   {
@@ -864,16 +877,21 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
-    extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Henrik Borgströmin polku',
     parkUrl: 'https://vihreatsylit.fi/tullisaaren-kartanopuisto/',
     name: 'Tullisaaren kartanopuisto',
     parkTypeSlug: 'outdoor-recreation-area',
     postalCode: null,
     postalOffice: 'Helsinki',
-    responseShapeVersion: 'manual-helsinki-ylre-viheralue-v1',
+    extractMetadata: () => ({ areaKm2: 0.4463, establishmentYear: null }),
+    responseShapeVersion: 'museovirasto-rky-areas-v1',
+    sourceParser: 'geojson',
     slug: 'tullisaaren-kartanopuisto',
-    sourceUrl: 'special://tullisaaren-kartanopuisto',
+    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
+      sourceFeatureName: 'Tullisaari',
+      sourceObjectId: 1291,
+      sourceName: 'Helsingin höyrylaivareittien kesähuvila-asutus'
+    }),
     syntheticLipasId: 9_001_084
   },
   {
