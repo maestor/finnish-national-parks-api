@@ -20,6 +20,7 @@ export type SpecialParkConfig = {
   initialDescription?: string;
   initialIsRestStop?: boolean;
   initialParentSlug?: string;
+  linkedAreaSlugs?: string[];
   locationLabel: string;
   markerPoint?: {
     lat: number;
@@ -75,6 +76,7 @@ export type MuseovirastoRkyAreaSeed = {
   displayTypeName: string | null;
   excludedSourceNames?: string[];
   initialParentSlug?: string;
+  linkedAreaSlugs?: string[];
   initialIsRestStop?: boolean;
   locationLabel?: string;
   markerPoint?: {

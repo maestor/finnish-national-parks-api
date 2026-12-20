@@ -3,6 +3,79 @@ import type { MuseovirastoRkyAreaSeed } from '../types.js';
 // Area values were measured from the reviewed RKY polygons in EPSG:3067 and rounded to 0.01 km².
 export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
   {
+    displayTypeName: null,
+    locationLabel: 'Ahvenkoski',
+    linkedAreaSlugs: ['ahvenkosken-linnake'],
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1163',
+    name: 'Ahvenkoski',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'ahvenkoski',
+    sourceName: 'Ahvenkosken historiallinen ympäristö',
+    sourceObjectIds: [182, 1107],
+    syntheticLipasId: 9_002_832
+  },
+  {
+    displayTypeName: 'Kirkonkylä',
+    locationLabel: 'Valkeakoski',
+    linkedAreaSlugs: ['rapolan-linnavuori'],
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2271',
+    name: 'Sääksmäki',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'saaksmaki',
+    sourceName: 'Historiallinen Sääksmäki',
+    sourceObjectId: 566,
+    syntheticLipasId: 9_002_833
+  },
+  {
+    displayTypeName: null,
+    locationLabel: 'Valkeakoski',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2271',
+    name: 'Jutikkalan kartano',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'jutikkalan-kartano',
+    sourceFeatureName: 'Jutikkalan kartano',
+    sourceObjectId: 1076,
+    sourceName: 'Historiallinen Sääksmäki',
+    syntheticLipasId: 9_002_834
+  },
+  {
+    displayTypeName: null,
+    locationLabel: 'Imatra',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1175',
+    name: 'Imatrankoski',
+    parkTypeSlug: 'cultural-history-area',
+    replacesExistingSlug: 'imatrankoski',
+    slug: 'imatrankoski',
+    sourceName: 'Imatrankosken kulttuuriympäristö',
+    sourceObjectId: 2,
+    syntheticLipasId: 614_770
+  },
+  {
+    displayTypeName: null,
+    locationLabel: 'Iisalmi',
+    linkedAreaSlugs: ['mansikkaniemen-ulkoilualue', 'koljonvirran-historiapolku'],
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=929',
+    name: 'Koljonvirta',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'koljonvirta',
+    sourceName: 'Koljonvirran historiallinen maisema',
+    sourceObjectId: 480,
+    syntheticLipasId: 9_002_835
+  },
+  {
+    displayTypeName: null,
+    locationLabel: 'Punkaharju',
+    markerPoint: { lat: 61.79384823, lon: 29.333305375 },
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/punkaharjun-luonnonsuojelualue',
+    name: 'Punkaharju',
+    parkTypeSlug: 'nature-reserve-area',
+    replacesExistingSlug: 'punkaharjun-luonnonsuojelualue',
+    slug: 'punkaharju',
+    sourceName: 'Punkaharju',
+    sourceObjectId: 586,
+    syntheticLipasId: 9_001_013
+  },
+  {
     areaKm2: 1.55,
     displayTypeName: 'Kirkonkylä',
     locationLabel: 'Pori',
@@ -1305,6 +1378,30 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
 ];
 
 export const sourceReadyFactoryVillageSeeds: MuseovirastoRkyAreaSeed[] = [
+  {
+    displayTypeName: 'Tehdaskylä',
+    locationLabel: 'Korkeakoski',
+    linkedAreaSlugs: ['juupajoen-rotkon-luonnonsuojelualue'],
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1888',
+    name: 'Korkeakoski (Juupajoki)',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'korkeakoski-juupajoki',
+    sourceName: 'Korkeakosken tehdasyhdyskunta',
+    sourceObjectId: 318,
+    syntheticLipasId: 9_002_836
+  },
+  {
+    displayTypeName: 'Tehdaskylä',
+    locationLabel: 'Lohja',
+    linkedAreaSlugs: ['lahokallio'],
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1350',
+    name: 'Ojamon rautakaivos',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'ojamon-rautakaivos',
+    sourceName: 'Ojamon rautakaivos ja kartano',
+    sourceObjectId: 188,
+    syntheticLipasId: 9_002_837
+  },
   {
     displayTypeName: 'Tehdaskylä',
     locationLabel: 'Antskogintie 259',

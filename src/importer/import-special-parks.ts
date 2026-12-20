@@ -16,6 +16,7 @@ import {
   curatedTrailSources,
   parkAreaLinks,
   parks,
+  parkVisits,
   visitAreas
 } from '../db/schema.js';
 import { applyAreaTrailOverride } from '../db/trail-areas.js';
@@ -578,6 +579,57 @@ export const importSpecialParkCatalog = async ({
       results.push({ featureCount, importRunId, name: config.name, slug: config.slug });
     }
     await parkBatch.flush();
+
+    const declaredAreaLinks = selectedConfigs.flatMap(({ linkedAreaSlugs, slug: parentSlug }) =>
+      (linkedAreaSlugs ?? []).map((areaSlug) => ({ areaSlug, parentSlug }))
+    );
+    if (declaredAreaLinks.length) {
+      const requiredSlugs = [
+        ...new Set(declaredAreaLinks.flatMap(({ areaSlug, parentSlug }) => [areaSlug, parentSlug]))
+      ];
+      const linkedParks = await tx
+        .select({
+          catalogStatus: parks.catalogStatus,
+          id: parks.id,
+          removed: parks.removed,
+          slug: parks.slug
+        })
+        .from(parks)
+        .where(inArray(parks.slug, requiredSlugs));
+      const parkBySlug = new Map(linkedParks.map((park) => [park.slug, park]));
+      const memberships = declaredAreaLinks.map(({ areaSlug, parentSlug }) => {
+        const area = parkBySlug.get(areaSlug);
+        const parent = parkBySlug.get(parentSlug)!;
+        if (area?.catalogStatus !== 'active' || area.removed) {
+          throw new Error(
+            `Active linked area ${areaSlug} must exist before linking it to ${parentSlug}.`
+          );
+        }
+        return { areaId: area.id, isRestStop: false, mainParkId: parent.id };
+      });
+      const linkedAreaIds = memberships.map(({ areaId }) => areaId);
+      const areaVisits = await tx
+        .select({ parkId: parkVisits.parkId })
+        .from(parkVisits)
+        .where(inArray(parkVisits.parkId, linkedAreaIds));
+      const linkedVisits = await tx
+        .select({ areaId: visitAreas.areaId })
+        .from(visitAreas)
+        .where(inArray(visitAreas.areaId, linkedAreaIds));
+      if (areaVisits.length || linkedVisits.length) {
+        throw new Error(
+          'Configured linked areas must not have visits before their parent links change.'
+        );
+      }
+      await tx.delete(parkAreaLinks).where(inArray(parkAreaLinks.areaId, linkedAreaIds));
+      await tx.insert(parkAreaLinks).values(memberships);
+      newParkAreaLinks.push(
+        ...declaredAreaLinks.map(({ areaSlug, parentSlug }) => ({
+          mainParkSlug: parentSlug,
+          areaSlug
+        }))
+      );
+    }
 
     if (newAreaLinks.length) {
       const matchingParks = await tx.query.parks.findMany({

@@ -1818,16 +1818,143 @@ describe('manual catalog imports', () => {
     await expect(getParkBySlug(database, 'brahelinna')).resolves.toBeNull();
   });
 
+  it('requires configured linked areas to exist before importing their RKY parent', async () => {
+    const { database } = testDatabase;
+
+    await expect(
+      importSpecialParks({
+        database,
+        fetchSource: createSpecialParksSource(),
+        includeSlugs: ['ahvenkoski']
+      })
+    ).rejects.toThrow(
+      'Active linked area ahvenkosken-linnake must exist before linking it to ahvenkoski.'
+    );
+    await expect(getParkBySlug(database, 'ahvenkoski')).resolves.toBeNull();
+  });
+
+  it('refuses to change a linked area parent when the area has visits', async () => {
+    const { database } = testDatabase;
+    const importedAt = '2026-05-27T07:59:00.000Z';
+    await syncParkTypes(database);
+    const importRunId = await createImportRun(database, {
+      activeCount: 1,
+      importedAt,
+      responseShapeVersion: 'linked-area-fixture-v1',
+      sourceUrl: 'https://example.test/linked-area-fixture'
+    });
+    await upsertCatalogParks(database, [
+      {
+        lipasId: 9_002_999,
+        slug: 'ahvenkosken-linnake',
+        name: 'Ahvenkosken linnake',
+        typeId: parkTypeFixtures.outdoorRecreationArea.typeCode,
+        areaKm2: 1,
+        establishmentYear: null,
+        locationLabel: 'Ahvenkoski',
+        postalCode: null,
+        postalOffice: 'Ahvenkoski',
+        parkUrl: null,
+        sourceEventDate: null,
+        boundaryGeojson:
+          '{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[24,60],[24.1,60],[24.1,60.1],[24,60.1],[24,60]]]}}]}',
+        bboxMinLon: 24,
+        bboxMinLat: 60,
+        bboxMaxLon: 24.1,
+        bboxMaxLat: 60.1,
+        markerLon: 24.05,
+        markerLat: 60.05,
+        catalogStatus: 'active',
+        lastImportRunId: importRunId,
+        createdAt: importedAt,
+        updatedAt: importedAt,
+        managedByLipasImport: false
+      }
+    ]);
+    const [area] = await database
+      .select({ id: parks.id })
+      .from(parks)
+      .where(eq(parks.slug, 'ahvenkosken-linnake'));
+    await database.insert(parkVisits).values({
+      parkId: area!.id,
+      visitedOn: '2026-05-27',
+      status: 'published',
+      createdAt: importedAt,
+      updatedAt: importedAt
+    });
+
+    await expect(
+      importSpecialParks({
+        database,
+        fetchSource: createSpecialParksSource(),
+        includeSlugs: ['ahvenkoski']
+      })
+    ).rejects.toThrow(
+      'Configured linked areas must not have visits before their parent links change.'
+    );
+    await expect(getParkBySlug(database, 'ahvenkoski')).resolves.toBeNull();
+  });
+
   it('writes metadata and curated memberships for the full special-park catalog', async () => {
     await importSpecialParkParents(true);
+    const database = testDatabase.database;
+    const linkedAreaSlugs = [
+      ...new Set(specialParkConfigs.flatMap(({ linkedAreaSlugs }) => linkedAreaSlugs ?? []))
+    ];
+    const catalogLinkedAreaSlugs = linkedAreaSlugs.filter(
+      (slug) => !specialParkSlugs.includes(slug)
+    );
+    const fixtureImportedAt = '2026-05-27T07:59:00.000Z';
+    const fixtureImportRunId = await createImportRun(database, {
+      activeCount: catalogLinkedAreaSlugs.length,
+      importedAt: fixtureImportedAt,
+      responseShapeVersion: 'linked-area-fixtures-v1',
+      sourceUrl: 'https://example.test/linked-area-fixtures'
+    });
+    await upsertCatalogParks(
+      database,
+      catalogLinkedAreaSlugs.map((slug, index) => ({
+        lipasId: 9_002_900 + index,
+        slug,
+        name: slug,
+        typeId: parkTypeFixtures.outdoorRecreationArea.typeCode,
+        areaKm2: 1,
+        establishmentYear: null,
+        locationLabel: 'Testikunta',
+        postalCode: null,
+        postalOffice: 'Testikunta',
+        parkUrl: null,
+        sourceEventDate: null,
+        boundaryGeojson:
+          '{"type":"FeatureCollection","features":[{"type":"Feature","geometry":{"type":"Polygon","coordinates":[[[24,60],[24.1,60],[24.1,60.1],[24,60.1],[24,60]]]}}]}',
+        bboxMinLon: 24,
+        bboxMinLat: 60,
+        bboxMaxLon: 24.1,
+        bboxMaxLat: 60.1,
+        markerLon: 24.05,
+        markerLat: 60.05,
+        catalogStatus: 'active',
+        lastImportRunId: fixtureImportRunId,
+        createdAt: fixtureImportedAt,
+        updatedAt: fixtureImportedAt,
+        managedByLipasImport: false
+      }))
+    );
+    const existingLinkedAreas = await database
+      .select({ boundaryGeojson: parks.boundaryGeojson, id: parks.id, slug: parks.slug })
+      .from(parks);
+    const linkedAreaBySlug = new Map(
+      existingLinkedAreas
+        .filter(({ slug }) => catalogLinkedAreaSlugs.includes(slug))
+        .map((area) => [area.slug, area])
+    );
     const result = await importSpecialParkCatalog({
-      database: testDatabase.database,
+      database,
       fetchSource: createSpecialParksSource(),
       now: () => '2026-05-27T08:00:00.000Z'
     });
 
     expect(result.results.map(({ slug }) => slug).sort()).toEqual(specialParkSlugs);
-    const database = testDatabase.database;
     const storedParks = await database.select().from(parks);
     const storedLinks = await database.select().from(parkAreaLinks);
     const parkByLipasId = new Map(storedParks.map((park) => [park.lipasId, park]));
@@ -1858,6 +1985,17 @@ describe('manual catalog imports', () => {
           areaId: park!.id,
           mainParkId: parent!.id,
           isRestStop: config.initialIsRestStop ?? false
+        });
+      }
+      for (const areaSlug of config.linkedAreaSlugs ?? []) {
+        const area = parkBySlug.get(areaSlug);
+        expect(area, areaSlug).toBeDefined();
+        const existingArea = linkedAreaBySlug.get(areaSlug);
+        if (existingArea) expect(area!.boundaryGeojson).toBe(existingArea.boundaryGeojson);
+        expect(storedLinks).toContainEqual({
+          areaId: area!.id,
+          mainParkId: park!.id,
+          isRestStop: false
         });
       }
     }
