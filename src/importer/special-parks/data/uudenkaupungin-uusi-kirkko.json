@@ -1,0 +1,30 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_retrieved_at": "2026-12-20",
+        "source_crs": "EPSG:4326",
+        "source_url": "https://www.openstreetmap.org/way/336955248",
+        "source_way_version": 3,
+        "processing": "Keep the full park outline including the new church, Veteraanikivi and Vapauden ja itsenäisyyden muistomerkki. Measure area in EPSG:3067.",
+        "area_m2": 9641
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.4084907, 60.8009504],
+            [21.4104692, 60.8011119],
+            [21.4102014, 60.8018922],
+            [21.408223, 60.8017306],
+            [21.4084907, 60.8009504]
+          ]
+        ]
+      }
+    }
+  ]
+}

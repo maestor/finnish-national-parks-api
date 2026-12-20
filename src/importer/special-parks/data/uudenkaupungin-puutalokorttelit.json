@@ -1,0 +1,64 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.422",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [21.42254725, 60.80015654],
+              [21.42181627, 60.80208779],
+              [21.42189027, 60.80250807],
+              [21.42233515, 60.8029959],
+              [21.41966442, 60.80278914],
+              [21.41950552, 60.80333821],
+              [21.41931808, 60.80351389],
+              [21.41880202, 60.8036837],
+              [21.41806989, 60.80386763],
+              [21.41472674, 60.80371662],
+              [21.41357544, 60.80365122],
+              [21.41336932, 60.80426905],
+              [21.40159481, 60.80326945],
+              [21.40171501, 60.80250855],
+              [21.40076273, 60.80242689],
+              [21.40089369, 60.80218048],
+              [21.39660424, 60.80182654],
+              [21.39689425, 60.80081159],
+              [21.39968988, 60.79959901],
+              [21.40113425, 60.79790934],
+              [21.40403889, 60.79774019],
+              [21.40701542, 60.79801243],
+              [21.40772953, 60.79802228],
+              [21.40799189, 60.79813142],
+              [21.40905779, 60.79814111],
+              [21.41046993, 60.79820592],
+              [21.41368366, 60.79845803],
+              [21.41720139, 60.79966935],
+              [21.42254725, 60.80015654]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 422,
+        "ID": 1835,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1835_A422",
+        "kohdenimi": "Uudenkaupungin puutalokorttelit",
+        "nimi": "",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1835",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:rky_alue&outputFormat=application/json&srsName=EPSG:4326&cql_filter=kohdenimi%3D%27Uudenkaupungin%20puutalokorttelit%27",
+        "source_feature_ids": ["rky_alue.422"],
+        "source_retrieved_at": "2026-12-20",
+        "source_license": "CC BY 4.0",
+        "source_crs": "EPSG:4326",
+        "processing": "Retain the official RKY boundary unchanged. Measure area in EPSG:3067.",
+        "area_m2": 695052
+      }
+    }
+  ]
+}

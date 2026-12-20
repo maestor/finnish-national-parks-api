@@ -10,9 +10,27 @@ import {
 import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
+  // Rename the original row before reusing its slug so existing visits stay on the district.
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
+    locationLabel: '',
+    markerPoint: { lat: 60.8010558, lon: 21.4096723 },
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1835',
+    name: 'Uudenkaupungin puutalokorttelit',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: null,
+    postalOffice: null,
+    replacesExistingSlug: 'myllymaki',
+    responseShapeVersion: 'museovirasto-rky-areas-v1',
+    slug: 'uudenkaupungin-puutalokorttelit',
+    sourceUrl: 'special://uudenkaupungin-puutalokorttelit',
+    syntheticLipasId: 9_002_766
+  },
+  {
+    displayTypeName: null,
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    initialParentSlug: 'uudenkaupungin-puutalokorttelit',
     locationLabel: 'Myllyrinne 3',
     markerPoint: { lat: 60.8033991, lon: 21.4166316 },
     parkUrl: 'https://uusikaupunki.fi/fi/kohteet/myllymaki',
@@ -23,7 +41,41 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     responseShapeVersion: 'manual-osm-myllymaki-boundary-v1',
     slug: 'myllymaki',
     sourceUrl: 'special://myllymaki',
-    syntheticLipasId: 9_002_766
+    syntheticLipasId: 9_002_767
+  },
+  {
+    displayTypeName: 'Kirkko',
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    initialParentSlug: 'uudenkaupungin-puutalokorttelit',
+    locationLabel: 'Alinenkatu 44',
+    markerPoint: { lat: 60.7992043, lon: 21.4045821 },
+    parkUrl:
+      'https://uudenkaupunginseurakunta.fi/tietoa-meista/kirkot-tilat-ja-hautausmaat/kirkot-ja-kappelit/uudenkaupungin-vanha-kirkko/',
+    name: 'Vanha kirkko',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '23500',
+    postalOffice: 'Uusikaupunki',
+    responseShapeVersion: 'manual-osm-uudenkaupungin-vanha-kirkko-boundary-v1',
+    slug: 'uudenkaupungin-vanha-kirkko',
+    sourceUrl: 'special://uudenkaupungin-vanha-kirkko',
+    syntheticLipasId: 9_002_768
+  },
+  {
+    displayTypeName: 'Kirkko',
+    extractMetadata: extractGeoJsonAreaM2Metadata,
+    initialParentSlug: 'uudenkaupungin-puutalokorttelit',
+    locationLabel: 'Rauhankatu 3',
+    markerPoint: { lat: 60.8014123, lon: 21.40942 },
+    parkUrl:
+      'https://uudenkaupunginseurakunta.fi/tietoa-meista/kirkot-tilat-ja-hautausmaat/kirkot-ja-kappelit/uudenkaupungin-uusi-kirkko/',
+    name: 'Uusi kirkko',
+    parkTypeSlug: 'cultural-history-area',
+    postalCode: '23500',
+    postalOffice: 'Uusikaupunki',
+    responseShapeVersion: 'manual-osm-uudenkaupungin-uusi-kirkko-boundary-v1',
+    slug: 'uudenkaupungin-uusi-kirkko',
+    sourceUrl: 'special://uudenkaupungin-uusi-kirkko',
+    syntheticLipasId: 9_002_769
   },
   {
     displayTypeName: null,
