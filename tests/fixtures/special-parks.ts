@@ -120,6 +120,11 @@ const generatedSykeSources: GeneratedSykeSource[] = [
     sourceName: 'Liimanninkosken lehtojensuojelualue'
   },
   {
+    name: 'Ramsholmenin luonnonsuojelualue',
+    sourceName: 'RAMSHOLMENIN LEHDOT (LUON',
+    sourceType: 'private'
+  },
+  {
     name: 'Lapakisto',
     sourceName: 'Lapakiston luonnonsuojelualue',
     sourceType: 'private'

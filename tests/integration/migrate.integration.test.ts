@@ -106,7 +106,8 @@ describe('migrateDatabase', () => {
       '0055_park_area_auto_link_exclusions.sql',
       '0056_catalog_link_revision.sql',
       '0057_visit_additional_locations.sql',
-      '0058_linked_area_rest_stops.sql'
+      '0058_linked_area_rest_stops.sql',
+      '0059_retire_tammisaari_marine_area.sql'
     ]);
     expect(parkTypes.rows.map((row) => String(row.slug))).toEqual([
       'outdoor-recreation-area',
@@ -307,6 +308,45 @@ describe('migrateDatabase', () => {
     ]);
   });
 
+  it('publishes the former marine subareas and only trails without another parent', async () => {
+    await migrateDatabase(client);
+    await client.executeMultiple(`
+      DELETE FROM schema_migrations WHERE name = '0059_retire_tammisaari_marine_area.sql';
+      INSERT INTO import_runs VALUES (1, 'fixture', 4, 'now', 'fixture');
+      WITH fixtures(id, lipas_id, type_id, removed) AS (
+        VALUES (1,9002301,112,0),(2,123,112,1),(3,124,4404,1),(4,125,4404,0)
+      )
+      INSERT INTO parks (id,lipas_id,type_id,slug,name,location_label,boundary_geojson,
+        bbox_min_lon,bbox_min_lat,bbox_max_lon,bbox_max_lat,marker_lon,marker_lat,
+        catalog_status,last_import_run_id,created_at,updated_at,removed,trail_publication_role)
+      SELECT id,lipas_id,type_id,'custom-'||id,'park','place','{}',23,59,24,60,23,59,
+        'active',1,'now','now',removed,IIF(type_id=4404,'area_member','independent') FROM fixtures;
+      INSERT INTO park_area_links(area_id,main_park_id) VALUES (2,1);
+      INSERT INTO trail_area_links(trail_id,area_id,automatic_match,created_at,updated_at)
+        VALUES (3,1,1,'now','now'),(4,1,1,'now','now'),(4,2,1,'now','now');
+    `);
+    await migrateDatabase(client);
+    expect(
+      (
+        await client.execute(
+          'SELECT catalog_status,removed,trail_publication_role FROM parks ORDER BY id'
+        )
+      ).rows.map((row) => Array.from(row))
+    ).toEqual([
+      ['inactive', 1, 'independent'],
+      ['active', 0, 'independent'],
+      ['active', 0, 'independent'],
+      ['active', 0, 'area_member']
+    ]);
+    expect((await client.execute('SELECT * FROM park_area_links')).rows).toHaveLength(0);
+    expect(
+      (await client.execute('SELECT area_id FROM park_area_auto_link_exclusions')).rows
+    ).toEqual([{ area_id: 2 }]);
+    expect((await client.execute('SELECT trail_id,area_id FROM trail_area_links')).rows).toEqual([
+      { trail_id: 4, area_id: 2 }
+    ]);
+  });
+
   it('reports pending migrations without mutating a fresh database', async () => {
     const pendingBeforeApply = await getPendingMigrationNames(client);
     const schemaMigrationTableBeforeApply = await client.execute(`
@@ -378,7 +418,8 @@ describe('migrateDatabase', () => {
       '0055_park_area_auto_link_exclusions.sql',
       '0056_catalog_link_revision.sql',
       '0057_visit_additional_locations.sql',
-      '0058_linked_area_rest_stops.sql'
+      '0058_linked_area_rest_stops.sql',
+      '0059_retire_tammisaari_marine_area.sql'
     ]);
     expect(schemaMigrationTableBeforeApply.rows).toEqual([]);
     expect(pendingAfterApply).toEqual([]);

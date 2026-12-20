@@ -241,6 +241,18 @@ export const sourceReadyDestinationAreaSeeds: SykeSpecialParkSeed[] = [
     syntheticLipasId: 9_001_027
   },
   {
+    // SYKE YSA012959 in Raasepori. The registered name is truncated.
+    displayTypeName: null,
+    locationLabel: 'Tammisaari, Raasepori',
+    parkUrl: 'https://www.raseborg.fi/fi/liikunta-ja-ulkoilu/retkeily-ja-ulkoilu/',
+    parkTypeSlug: 'nature-reserve-area',
+    slug: 'ramsholmenin-luonnonsuojelualue',
+    syntheticLipasId: 9_002_792,
+    name: 'Ramsholmenin luonnonsuojelualue',
+    sourceName: 'RAMSHOLMENIN LEHDOT (LUON',
+    sourceType: 'private'
+  },
+  {
     displayTypeName: null,
     parkUrl: null,
     name: 'Lapakisto',

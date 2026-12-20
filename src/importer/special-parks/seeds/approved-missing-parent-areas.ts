@@ -1391,22 +1391,6 @@ export const approvedMissingParentAreaConfigs: SpecialParkConfig[] = [
     markerPoint: { lat: 62.60644517, lon: 26.32053584 }
   },
   {
-    displayTypeName: null,
-    locationLabel: 'Tammisaaren ja Hangon saariston ja Pohjanpitäjänlahden merensuojelualue',
-    parkUrl:
-      'https://www.ymparisto.fi/fi/luonto-vesistot-ja-meri/luonnon-monimuotoisuus/suojelu-ennallistaminen-ja-luonnonhoito/natura-2000-alueet/tammisaaren-ja-hangon-saariston-ja-pohjanpitajanlahden-merensuojelualue',
-    name: 'Tammisaaren ja Hangon saariston ja Pohjanpitäjänlahden merensuojelualue',
-    parkTypeSlug: 'nature-reserve-area',
-    postalCode: null,
-    postalOffice: null,
-    extractMetadata: extractGeoJsonAreaM2Metadata,
-    responseShapeVersion: 'geojson-v1',
-    slug: 'tammisaaren-ja-hangon-saariston-ja-pohjanpitajanlahden-merensuojelualue',
-    sourceUrl: 'special://tammisaaren-ja-hangon-saariston-ja-pohjanpitajanlahden-merensuojelualue',
-    syntheticLipasId: 9002301,
-    markerPoint: { lat: 59.90287947, lon: 23.54455745 }
-  },
-  {
     displayTypeName: 'Harjujensuojelualue',
     locationLabel: 'Tarinaharju',
     parkUrl: 'https://www.luontoon.fi/fi/reitit/patakukkulan-luontopolku-siilinjarvi-508699',
