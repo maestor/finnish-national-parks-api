@@ -153,6 +153,7 @@ export const createMuseovirastoRkyAreaConfig = ({
   parkTypeSlug,
   postalCode,
   postalOffice,
+  retiredSyntheticLipasId,
   slug,
   sourceFeatureName,
   sourceObjectId,
@@ -176,6 +177,7 @@ export const createMuseovirastoRkyAreaConfig = ({
   postalCode: postalCode ?? null,
   postalOffice: postalOffice ?? null,
   responseShapeVersion: 'museovirasto-rky-areas-v1',
+  ...(retiredSyntheticLipasId !== undefined ? { retiredSyntheticLipasId } : {}),
   slug,
   sourceParser: 'geojson',
   sourceUrl: sourceSnapshot

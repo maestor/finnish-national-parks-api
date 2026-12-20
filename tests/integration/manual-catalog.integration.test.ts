@@ -1890,6 +1890,21 @@ describe('manual catalog imports', () => {
       boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
     });
 
+    const huuhkajanpaistamaBridge = await readImportedPark('huuhkajanpaanpaistaman-silta');
+    expect(huuhkajanpaistamaBridge).toMatchObject({
+      name: 'Huuhkajanpäänpaistaman silta',
+      parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5176',
+      type: { slug: 'cultural-history-area' },
+      boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+    });
+    const storedHuuhkajanpaistamaBridge = parkBySlug.get('huuhkajanpaanpaistaman-silta');
+    const urhoKekkonen = parkBySlug.get('urho-kekkosen-kansallispuisto');
+    expect(storedLinks).toContainEqual({
+      areaId: storedHuuhkajanpaistamaBridge!.id,
+      mainParkId: urhoKekkonen!.id,
+      isRestStop: false
+    });
+
     const merenkurkku = await readImportedPark('merenkurkun-maailmanperintoalue');
     expect(merenkurkku).toMatchObject({
       displayTypeName: 'Maailmanperintökohde',
@@ -2894,8 +2909,9 @@ describe('manual catalog imports', () => {
     await expect(
       importSpecialParks({
         database: testDatabase.database,
+        includeSlugs: ['seili'],
         fetchSource: async (sourceUrl) => {
-          if (sourceUrl === 'special://seili') {
+          if (sourceUrl.includes(encodeURIComponent("kohdenimi='Seilin hospitaali'"))) {
             return {
               type: 'FeatureCollection',
               features: [

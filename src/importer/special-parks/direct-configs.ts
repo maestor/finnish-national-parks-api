@@ -1175,19 +1175,6 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
-    locationLabel: 'Seili',
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/seili',
-    name: 'Seili',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: null,
-    postalOffice: null,
-    responseShapeVersion: 'manual-mml-landwaterboundary-v1',
-    slug: 'seili',
-    sourceUrl: 'special://seili',
-    syntheticLipasId: 9_001_034
-  },
-  {
-    displayTypeName: null,
     locationLabel: 'Valkjärventie 604',
     parkUrl:
       'https://www.suomenvesiputoukset.fi/vesiputoukset/suomen-vesiputoukset-luettelossa/kuhakoski/',

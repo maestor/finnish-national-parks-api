@@ -778,6 +778,37 @@ export const createSpecialParksSource = () => {
     if (
       sourceUrl.includes(encodeURIComponent("kohdenimi='Jatkosodan tapahtuma- ja muistopaikat'"))
     ) {
+      if (sourceUrl.includes(encodeURIComponent("nimi='Huuhkajanpäänpaistaman silta'"))) {
+        return {
+          type: 'FeatureCollection',
+          features: [
+            {
+              type: 'Feature',
+              geometry: {
+                type: 'MultiPolygon',
+                coordinates: [
+                  [
+                    [
+                      [27.27531385, 68.21002214],
+                      [27.27575499, 68.21058601],
+                      [27.27351379, 68.21077795],
+                      [27.27226804, 68.20948937],
+                      [27.27472662, 68.209324],
+                      [27.27531385, 68.21002214]
+                    ]
+                  ]
+                ]
+              },
+              properties: {
+                ID: 5176,
+                OBJECTID: 1682,
+                nimi: 'Huuhkajanpäänpaistaman silta'
+              }
+            }
+          ]
+        };
+      }
+
       if (!sourceUrl.includes(encodeURIComponent("nimi='Norvajärven kappeli'"))) {
         throw new Error('The cemetery import must select the Norvajärven kappeli feature.');
       }

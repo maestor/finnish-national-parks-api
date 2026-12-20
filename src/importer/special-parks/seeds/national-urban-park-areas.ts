@@ -88,20 +88,6 @@ export const nationalUrbanParkAreaConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
-    initialParentSlug: 'kotkan-kansallinen-kaupunkipuisto',
-    locationLabel: 'Kyminlinna',
-    parkUrl: null,
-    name: 'Kyminlinna',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: null,
-    postalOffice: 'Kotka',
-    responseShapeVersion: 'osm-national-urban-park-area-v1',
-    slug: 'kyminlinna',
-    sourceUrl: 'special://kyminlinna',
-    syntheticLipasId: 9002506
-  },
-  {
-    displayTypeName: null,
     initialParentSlug: 'porin-kansallinen-kaupunkipuisto',
     locationLabel: 'Kirjurinluoto',
     parkUrl: null,
@@ -187,21 +173,6 @@ export const nationalUrbanParkAreaConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
     initialParentSlug: 'turun-kansallinen-kaupunkipuisto',
-    locationLabel: 'Turun linna',
-    parkUrl: null,
-    name: 'Turun linna',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: null,
-    postalOffice: 'Turku',
-    responseShapeVersion: 'osm-national-urban-park-area-v2',
-    retiredSyntheticLipasId: 9002513,
-    slug: 'turun-linna',
-    sourceUrl: 'special://turun-linna',
-    syntheticLipasId: 9002514
-  },
-  {
-    displayTypeName: null,
-    initialParentSlug: 'turun-kansallinen-kaupunkipuisto',
     locationLabel: 'Kuuvannokka',
     parkUrl: null,
     name: 'Kuuvannokka',
@@ -255,35 +226,6 @@ export const nationalUrbanParkAreaConfigs: SpecialParkConfig[] = [
     slug: 'haikon-kartanon-puisto',
     sourceUrl: 'special://haikon-kartanon-puisto',
     syntheticLipasId: 9002517
-  },
-  {
-    displayTypeName: null,
-    initialParentSlug: 'kuopion-kansallinen-kaupunkipuisto',
-    locationLabel: 'Mualiman napa',
-    parkUrl: null,
-    name: 'Mualiman napa',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: null,
-    postalOffice: 'Kuopio',
-    responseShapeVersion: 'osm-national-urban-park-area-v1',
-    slug: 'kuopion-tori',
-    sourceUrl: 'special://kuopion-tori',
-    syntheticLipasId: 9002518
-  },
-  {
-    displayTypeName: null,
-    initialParentSlug: 'hameenlinnan-kansallinen-kaupunkipuisto',
-    locationLabel: 'Hämeen linna',
-    parkUrl: null,
-    name: 'Hämeen linna',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: null,
-    postalOffice: 'Hämeenlinna',
-    responseShapeVersion: 'osm-national-urban-park-area-v2',
-    retiredSyntheticLipasId: 9002519,
-    slug: 'hameenlinna',
-    sourceUrl: 'special://hameenlinna',
-    syntheticLipasId: 9002520
   },
   {
     displayTypeName: null,
@@ -433,21 +375,6 @@ export const nationalUrbanParkAreaConfigs: SpecialParkConfig[] = [
     slug: 'viksberginsuo',
     sourceUrl: 'special://viksberginsuo',
     syntheticLipasId: 9002531
-  },
-  {
-    displayTypeName: null,
-    extractMetadata: extractGeoJsonAreaM2Metadata,
-    initialParentSlug: 'hameenlinnan-kansallinen-kaupunkipuisto',
-    locationLabel: 'Paasikiventie 2',
-    parkUrl: null,
-    name: 'Verkatehdas',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: '13200',
-    postalOffice: 'Hämeenlinna',
-    responseShapeVersion: 'osm-national-urban-park-area-v1',
-    slug: 'verkatehdas',
-    sourceUrl: 'special://verkatehdas',
-    syntheticLipasId: 9002532
   },
   {
     displayTypeName: null,
