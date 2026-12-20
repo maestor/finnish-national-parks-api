@@ -112,15 +112,6 @@ export const sourceReadyReserveParkSeeds: SykeSpecialParkSeed[] = [
   },
   {
     displayTypeName: null,
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/punkaharjun-luonnonsuojelualue',
-    name: 'Punkaharjun luonnonsuojelualue',
-    parkTypeSlug: 'nature-reserve-area',
-    slug: 'punkaharjun-luonnonsuojelualue',
-    sourceName: 'Punkaharjun luonnonsuojelualue',
-    syntheticLipasId: 9_001_013
-  },
-  {
-    displayTypeName: null,
     parkUrl: 'https://www.luontoon.fi/fi/kohteet/saltfjardenin-luonnonsuojelualue',
     name: 'Saltfjärdenin luonnonsuojelualue',
     parkTypeSlug: 'nature-reserve-area',

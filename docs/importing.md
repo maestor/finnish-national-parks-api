@@ -587,6 +587,8 @@ This workflow already supports the common edge cases:
   - preserves an established year when measured area is supplied with `areaKm2`
 - `replacesExistingSlug`
   - preserves an existing catalog destination’s identity during a reviewed RKY replacement
+- `linkedAreaSlugs`
+  - assigns existing, visit-free areas to the new parent while preserving each linked area’s current geometry
 
 Keep RKY seeds in the existing collections that describe their domain:
 
@@ -595,6 +597,8 @@ Keep RKY seeds in the existing collections that describe their domain:
 - `sourceReadyFactoryVillageSeeds` and `sourceReadyHistoryRkyAreaSeeds` in `seeds/museovirasto-rky-areas.ts` for other RKY areas
 
 Check those collections before adding a seed and put it with the closest existing domain. Use these RKY collections for both live WFS imports and reviewed `special://` snapshots. Keep related feature selections in one seed when they represent one stored place; use separate seeds when they are separate catalog places. Do not create a new file or array for an import or review batch. Use a direct config only when its behavior is not represented by the RKY seed type. Add another collection only when it represents a distinct source or domain that merits an independent lifecycle, and map it through the existing RKY builder in `special-parks/index.ts`.
+
+Use `linkedAreaSlugs` on the parent seed when a reviewed RKY area should own existing child areas. The importer replaces their current parent links and preserves their stored boundaries. It refuses to reparent an area with visits.
 
 The history RKY collection is registered before base direct configs so entries with `replacesExistingSlug` run before the legacy catalog entry whose slug they replace. Keep that ordering when changing the registration list.
 
