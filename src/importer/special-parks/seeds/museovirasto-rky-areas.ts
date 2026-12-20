@@ -971,6 +971,35 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     slug: 'isohaaran-voimalaitos',
     sourceName: 'Isohaaran voimalaitos ja Vallitunsaaren voimalaitosyhdyskunta',
     syntheticLipasId: 9_001_090
+  },
+  {
+    areaKm2: 0.0183,
+    displayTypeName: null,
+    initialParentSlug: 'raahen-saariston-luonnonsuojelualue',
+    locationLabel: 'Raahe',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2920',
+    name: 'Iso-Kraaseli',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'iso-kraaseli',
+    sourceFeatureName: 'Iso-Kraaseli',
+    sourceObjectId: 632,
+    sourceName: 'Iso-Kraaselin ja Taskun tunnusmajakat',
+    retiredSyntheticLipasId: 9_002_819,
+    syntheticLipasId: 9_002_824
+  },
+  {
+    areaKm2: 0.0174,
+    displayTypeName: null,
+    initialParentSlug: 'raahen-saariston-luonnonsuojelualue',
+    locationLabel: 'Raahe',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=2920',
+    name: 'Tasku',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'tasku',
+    sourceFeatureName: 'tasku',
+    sourceObjectId: 1175,
+    sourceName: 'Iso-Kraaselin ja Taskun  tunnusmajakat',
+    syntheticLipasId: 9_002_823
   }
 ];
 
@@ -1392,5 +1421,46 @@ export const nationalParkRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceSnapshot: true,
     parkTypeSlug: 'cultural-history-area',
     displayTypeName: null
+  },
+  {
+    areaKm2: 83.7157,
+    displayTypeName: null,
+    initialParentSlug: 'hammastunturin-eramaa-alue',
+    locationLabel: 'Inari',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5225',
+    name: 'Ivalojoen kulta-alue',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'ivalojoen-kulta-alue',
+    sourceObjectId: 1769,
+    sourceName: 'Ivalojoen kulta-alue',
+    syntheticLipasId: 9_002_820
+  },
+  {
+    areaKm2: 0.6886,
+    displayTypeName: null,
+    initialParentSlug: 'poyrisjarven-eramaa-alue',
+    locationLabel: 'Enontekiö',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5213',
+    name: 'Kalkujärvi',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'kalkujarvi',
+    sourceFeatureName: 'Kalkujärvi',
+    sourceObjectId: 731,
+    sourceName: 'Enontekiön saamelaisasutuksen talvi- ja kesäkylät',
+    syntheticLipasId: 9_002_821
+  },
+  {
+    areaKm2: 0.8076,
+    displayTypeName: null,
+    initialParentSlug: 'poyrisjarven-eramaa-alue',
+    locationLabel: 'Enontekiö',
+    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=5213',
+    name: 'Pöyrisjärvi',
+    parkTypeSlug: 'cultural-history-area',
+    slug: 'poyrisjarvi',
+    sourceFeatureName: 'Pöyrisjärvi',
+    sourceObjectId: 827,
+    sourceName: 'Enontekiön saamelaisasutuksen talvi- ja kesäkylät',
+    syntheticLipasId: 9_002_822
   }
 ];
