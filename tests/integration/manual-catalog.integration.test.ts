@@ -1326,6 +1326,64 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('keeps both RKY polygons in each multi-part church village on reimport', async () => {
+    const { database } = testDatabase;
+    const villages = [
+      { slug: 'nummen-kirkonkyla', name: 'Nummen kirkonkylä', id: 4828, area: 0.7692 },
+      { slug: 'sulkavan-kirkonkyla', name: 'Sulkavan kirkonkylä', id: 1930, area: 0.6006 }
+    ];
+    const options = {
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: villages.map(({ slug }) => slug)
+    };
+    await importSpecialParkCatalog(options);
+    await importSpecialParkCatalog(options);
+    for (const { slug, name, id, area } of villages) {
+      const source = new URL(specialParkConfigs.find((park) => park.slug === slug)!.sourceUrl);
+      expect(source.searchParams.get('typeNames')).toBe('rajapinta_suojellut:rky_alue');
+      expect(source.searchParams.get('cql_filter')).toBe(`kohdenimi='${name}'`);
+      const village = await getParkBySlug(database, slug);
+      expect(village).toMatchObject({
+        name,
+        type: { slug: 'cultural-history-area' },
+        parkUrl: `https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=${id}`
+      });
+      expect(village?.boundaryGeoJson?.features).toHaveLength(2);
+      expect(village?.areaKm2).toBeCloseTo(area, 2);
+    }
+  });
+
+  it('keeps existing place identities and memberships when sourcing their boundaries from RKY', async () => {
+    const { database } = testDatabase;
+    await importSpecialParkParents(true);
+    const places = [
+      ['dagmarin-puisto', 9001028, 'Dagmarin puisto', 0.2458],
+      ['kaupunginpuisto', 9002533, 'Kaupunginpuisto', 0.1626],
+      ['isokari', 9002619, 'Isokari', 3.0147],
+      ['arboretum-mustila', 9002222, 'Arboretum Mustila', 1.5479],
+      ['sappi', 9002670, 'Säppi', 2.4626],
+      ['uto', 9002622, 'Utö', 1.4826]
+    ] as const;
+    const options = {
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: places.map(([slug]) => slug)
+    };
+    await importSpecialParkCatalog(options);
+    const links = await database.select().from(parkAreaLinks);
+    expect(links).toHaveLength(4);
+    await importSpecialParkCatalog(options);
+    expect(await database.select().from(parkAreaLinks)).toEqual(links);
+    for (const [slug, lipasId, name, area] of places) {
+      const source = new URL(specialParkConfigs.find((park) => park.slug === slug)!.sourceUrl);
+      expect(source.searchParams.get('typeNames')).toBe('rajapinta_suojellut:rky_alue');
+      const place = await getParkBySlugIncludingRemoved(database, slug);
+      expect(place).toMatchObject({ name, lipasId });
+      expect(place?.areaKm2).toBeCloseTo(area, 2);
+    }
+  });
+
   it('imports each planned RKY feature and keeps a manual unlink on reimport', async () => {
     const { database } = testDatabase;
     await importSpecialParkParents();
@@ -2057,6 +2115,7 @@ describe('manual catalog imports', () => {
 
     const dagmarinPuisto = await readImportedPark('dagmarin-puisto');
     expect(dagmarinPuisto).toMatchObject({
+      establishmentYear: 2016,
       lipasId: 9001028,
       name: 'Dagmarin puisto',
       type: { slug: 'nature-reserve-area' }

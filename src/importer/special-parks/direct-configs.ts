@@ -10,6 +10,23 @@ import {
 import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
+  {
+    // Retain the reserve's 2016 establishment year from its prior curated record.
+    displayTypeName: null,
+    extractMetadata: () => ({ areaKm2: 0.25, establishmentYear: 2016 }),
+    locationLabel: 'Dagmarin puisto',
+    markerPoint: { lat: 59.942012770000005, lon: 23.377817385 },
+    parkUrl: 'https://www.luontoon.fi/fi/kohteet/dagmarin-puisto',
+    name: 'Dagmarin puisto',
+    parkTypeSlug: 'nature-reserve-area',
+    postalCode: null,
+    postalOffice: null,
+    responseShapeVersion: 'museovirasto-rky-areas-v1',
+    sourceParser: 'geojson',
+    slug: 'dagmarin-puisto',
+    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({ sourceName: 'Dagmarkällanin lähde' }),
+    syntheticLipasId: 9_001_028
+  },
   // Rename the original row before reusing its slug so existing visits stay on the district.
   {
     displayTypeName: null,
@@ -269,21 +286,7 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     sourceUrl: 'special://korouoma',
     syntheticLipasId: 9_001_037
   },
-  {
-    displayTypeName: null,
-    extractMetadata: extractGeoJsonAreaM2Metadata,
-    locationLabel: 'Mustilantie 57',
-    markerPoint: { lat: 60.7329443322227, lon: 26.4179181154634 },
-    parkUrl: 'https://mustila.fi/',
-    name: 'Arboretum Mustila',
-    parkTypeSlug: 'nature-reserve-area',
-    postalCode: '47200',
-    postalOffice: 'Elimäki',
-    responseShapeVersion: 'syke-protected-sites-boundary-v1',
-    slug: 'arboretum-mustila',
-    sourceUrl: 'special://arboretum-mustila',
-    syntheticLipasId: 9_002_222
-  },
+
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
