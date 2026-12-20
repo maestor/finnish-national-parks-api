@@ -2689,6 +2689,15 @@ describe('manual catalog imports', () => {
       { type: 'Polygon', coordinates: [expect.any(Array), expect.any(Array), expect.any(Array)] }
     ]);
 
+    expect(await readImportedPark('ramsholmenin-luonnonsuojelualue')).toMatchObject({
+      lipasId: 9002792,
+      name: 'Ramsholmenin luonnonsuojelualue',
+      type: { slug: 'nature-reserve-area' }
+    });
+    expect(specialParkConfigs.some(({ syntheticLipasId }) => syntheticLipasId === 9002301)).toBe(
+      false
+    );
+
     const lapakisto = await readImportedPark('lapakisto');
     expect(lapakisto).toMatchObject({
       lipasId: 9001038,
