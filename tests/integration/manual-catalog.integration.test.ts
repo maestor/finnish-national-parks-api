@@ -14,14 +14,16 @@ import {
   listParks,
   reassignParkVisits,
   syncParkTypes,
-  updateParkRemoved
+  updateParkRemoved,
+  upsertCatalogParks
 } from '../../src/db/repositories.js';
 import {
   parkAreaLinks,
   parks,
   parkTypes,
   parkVisits,
-  trailAreaLinks
+  trailAreaLinks,
+  visitAreas
 } from '../../src/db/schema.js';
 import {
   listAreaTrailCandidates,
@@ -553,11 +555,73 @@ describe('manual catalog imports', () => {
     await expect(getParkBySlug(database, slug)).resolves.toBeNull();
   });
 
-  it('imports Myllymäki as an outdoor recreation area in Uusikaupunki', async () => {
+  it('keeps the existing visit on the historic district and links Myllymäki with its address', async () => {
     const { database } = testDatabase;
-    await importSpecialParks({ database, includeSlugs: ['myllymaki'] });
+    const timestamp = '2026-12-19T10:00:00.000Z';
+    await syncParkTypes(database);
+    const lastImportRunId = await createImportRun(database, {
+      activeCount: 1,
+      importedAt: timestamp,
+      responseShapeVersion: 'manual-osm-myllymaki-boundary-v1',
+      sourceUrl: 'special://myllymaki'
+    });
+    await upsertCatalogParks(database, [
+      {
+        lipasId: 9002766,
+        slug: 'myllymaki',
+        name: 'Myllymäki',
+        typeId: parkTypeFixtures.outdoorRecreationArea.typeCode,
+        managedByLipasImport: false,
+        locationLabel: 'Myllyrinne 3',
+        postalCode: '23500',
+        postalOffice: 'Uusikaupunki',
+        parkUrl: 'https://uusikaupunki.fi/fi/kohteet/myllymaki',
+        bboxMinLon: 21.4147744,
+        bboxMaxLon: 21.4190934,
+        bboxMinLat: 60.8020861,
+        bboxMaxLat: 60.8054261,
+        markerLon: 21.4166316,
+        markerLat: 60.8033991,
+        boundaryGeojson: '{"type":"FeatureCollection","features":[]}',
+        lastImportRunId,
+        catalogStatus: 'active',
+        createdAt: timestamp,
+        updatedAt: timestamp
+      }
+    ]);
+    const original = (await findParkForAreaLinks(database, 'myllymaki'))!;
+    await database.insert(parkVisits).values({
+      parkId: original.id,
+      visitedOn: '2026-12-19',
+      note: 'Tuulimyllyt',
+      status: 'published',
+      createdAt: timestamp,
+      updatedAt: timestamp
+    });
 
-    await expect(getParkBySlug(database, 'myllymaki')).resolves.toMatchObject({
+    const parentSlug = 'uudenkaupungin-puutalokorttelit';
+    const options = { database, includeSlugs: ['myllymaki', parentSlug] };
+    await importSpecialParks(options);
+    await importSpecialParks(options);
+
+    await expect(getParkBySlug(database, parentSlug)).resolves.toMatchObject({
+      lipasId: 9002766,
+      name: 'Uudenkaupungin puutalokorttelit',
+      address: '',
+      parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1835',
+      type: { slug: 'cultural-history-area' },
+      areaKm2: 0.7
+    });
+    expect(await findParkForAreaLinks(database, parentSlug)).toMatchObject({ id: original.id });
+    expect(await database.select().from(parkVisits)).toMatchObject([
+      { parkId: original.id, note: 'Tuulimyllyt' }
+    ]);
+    expect(await database.select().from(visitAreas)).toEqual([]);
+    await expect(listPublicParkAreas(database, original.id)).resolves.toMatchObject([
+      { slug: 'myllymaki', address: 'Myllyrinne 3, 23500 Uusikaupunki' }
+    ]);
+    await expect(getParkBySlug(database, 'myllymaki')).resolves.toBeNull();
+    await expect(getParkBySlugIncludingRemoved(database, 'myllymaki')).resolves.toMatchObject({
       name: 'Myllymäki',
       address: 'Myllyrinne 3, 23500 Uusikaupunki',
       parkUrl: 'https://uusikaupunki.fi/fi/kohteet/myllymaki',
@@ -571,6 +635,34 @@ describe('manual catalog imports', () => {
       },
       boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
     });
+  });
+
+  it('links both church grounds with their memorials to Uudenkaupungin puutalokorttelit', async () => {
+    const { database } = testDatabase;
+    const district = 'uudenkaupungin-puutalokorttelit';
+    await importSpecialParks({
+      database,
+      includeSlugs: [district, 'uudenkaupungin-vanha-kirkko', 'uudenkaupungin-uusi-kirkko']
+    });
+    const parent = (await findParkForAreaLinks(database, district))!;
+    const areas = await listPublicParkAreas(database, parent.id);
+    expect(areas).toMatchObject([
+      { name: 'Uusi kirkko', address: 'Rauhankatu 3, 23500 Uusikaupunki' },
+      { name: 'Vanha kirkko', address: 'Alinenkatu 44, 23500 Uusikaupunki' }
+    ]);
+    const newChurchAndMemorials = areaCheckPoints([
+      [21.40942, 60.801412],
+      [21.4084919, 60.8014045],
+      [21.409461, 60.8011038]
+    ]);
+    const oldChurchAndWarCemetery = areaCheckPoints([
+      [21.4045821, 60.7992043],
+      [21.4047582, 60.7989658],
+      [21.4045681, 60.7987359],
+      [21.4051061, 60.7987841]
+    ]);
+    expect(isFullyInsideArea(newChurchAndMemorials, areas[0]!.boundaryGeoJson)).toBe(true);
+    expect(isFullyInsideArea(oldChurchAndWarCemetery, areas[1]!.boundaryGeoJson)).toBe(true);
   });
 
   it('imports Parikkalan patsaspuisto with its pond and rest area in one outline', async () => {

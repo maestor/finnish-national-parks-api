@@ -1,0 +1,32 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "source": "© OpenStreetMap contributors",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_retrieved_at": "2026-12-20",
+        "source_crs": "EPSG:4326",
+        "source_url": "https://www.openstreetmap.org/way/424681696",
+        "source_way_version": 1,
+        "processing": "Keep the full park outline including the old church, Sankarihautausmaa and Sankaripatsas. Measure area in EPSG:3067.",
+        "area_m2": 7047
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [21.4050056, 60.7995497],
+            [21.4031495, 60.7993874],
+            [21.4031173, 60.7991937],
+            [21.4037503, 60.7992408],
+            [21.4041366, 60.7986651],
+            [21.4053704, 60.7987854],
+            [21.4050056, 60.7995497]
+          ]
+        ]
+      }
+    }
+  ]
+}
