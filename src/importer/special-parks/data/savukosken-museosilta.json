@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-20",
+    "attribution": "Maanmittauslaitos via Kapsi",
+    "license": "CC BY 4.0",
+    "source_url": "https://tiles.kartat.kapsi.fi/ortokuva?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ortokuva&STYLES=&SRS=EPSG:3067&BBOX=470200,6706600,470600,6707000&WIDTH=800&HEIGHT=800&FORMAT=image/png",
+    "geometry_processing": "Approximate site extent traced in EPSG:3067. Included both bridgeheads, the adjoining Savukoski channel and the roadside parking and turning space on the south approach. Excluded the separate highway rest area. Measured before conversion to WGS84."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 38198
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.45911195, 60.49655901],
+            [26.45891199, 60.49599702],
+            [26.45907433, 60.49553976],
+            [26.4595148, 60.49532157],
+            [26.46013637, 60.49515797],
+            [26.46030569, 60.49482644],
+            [26.46106062, 60.49485194],
+            [26.46112939, 60.49509465],
+            [26.46160835, 60.4952986],
+            [26.46241685, 60.49538716],
+            [26.46298504, 60.49569922],
+            [26.46315799, 60.49624762],
+            [26.46295953, 60.49669127],
+            [26.46252935, 60.49683769],
+            [26.46182137, 60.4967226],
+            [26.46080263, 60.49668706],
+            [26.46040609, 60.49699972],
+            [26.46011345, 60.49708383],
+            [26.45984252, 60.49695703],
+            [26.45958249, 60.49672253],
+            [26.45911195, 60.49655901]
+          ]
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-20",
+    "attribution": "Maanmittauslaitos via Kapsi",
+    "license": "CC BY 4.0",
+    "source_url": "https://tiles.kartat.kapsi.fi/ortokuva?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ortokuva&STYLES=&SRS=EPSG:3067&BBOX=469500,6706200,470100,6706800&WIDTH=600&HEIGHT=600&FORMAT=image/png",
+    "geometry_processing": "Approximate site extent traced in EPSG:3067. Followed the dam to both banks and the powerhouse forecourt and outflow to the road bridge. Measured before conversion to WGS84."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 16110
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.4475548, 60.49541625],
+            [26.44781403, 60.49515694],
+            [26.44957494, 60.49435612],
+            [26.44994547, 60.49397156],
+            [26.44960607, 60.49359305],
+            [26.450028, 60.49339726],
+            [26.45072275, 60.49321157],
+            [26.45170945, 60.49298217],
+            [26.45164878, 60.49334108],
+            [26.45177194, 60.49359299],
+            [26.45193073, 60.49388994],
+            [26.45233006, 60.49395443],
+            [26.45223679, 60.49408873],
+            [26.45143828, 60.49395077],
+            [26.45114664, 60.49397651],
+            [26.45107126, 60.49412884],
+            [26.44808596, 60.49522092],
+            [26.44780914, 60.49544424],
+            [26.4475548, 60.49541625]
+          ]
+        ]
+      }
+    }
+  ]
+}

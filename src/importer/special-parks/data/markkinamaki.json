@@ -1,0 +1,40 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-20",
+    "attribution": "Maanmittauslaitos via Kapsi, Museovirasto",
+    "license": "CC BY 4.0",
+    "source_url": "https://tiles.kartat.kapsi.fi/peruskartta?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=peruskartta&STYLES=&SRS=EPSG:3067&BBOX=468900,6705600,469900,6706600&WIDTH=800&HEIGHT=800&FORMAT=image/png",
+    "heritage_source": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rajapinta_suojellut:rky_alue&featureID=rky_alue.1107&srsName=EPSG:3067&outputFormat=application/json",
+    "geometry_processing": "Approximate site extent traced in EPSG:3067. Followed the named rocky hill south of the motorway to the eastern slope above the houses and the southern track. Clipped to the Loviisa RKY polygon. This describes the hill within Ahvenkoski, not a surveyed medieval market boundary. Measured before conversion to WGS84."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 79666
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.44109863, 60.49193028],
+            [26.43954302, 60.49177769],
+            [26.43985575, 60.48936279],
+            [26.44096281, 60.48924729],
+            [26.44232526, 60.48938768],
+            [26.44357207, 60.4896398],
+            [26.44413515, 60.48996763],
+            [26.44451321, 60.49047426],
+            [26.44539018, 60.49107276],
+            [26.44587856, 60.49178187],
+            [26.44544137, 60.49207186],
+            [26.44448576, 60.49207911],
+            [26.4430108, 60.49185971],
+            [26.44109863, 60.49193028]
+          ]
+        ]
+      }
+    }
+  ]
+}

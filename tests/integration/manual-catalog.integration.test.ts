@@ -642,6 +642,39 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('offers the fort and four other Ahvenkoski sites with the bridge parking inside Savukoski', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: [
+        'ahvenkosken-linnake',
+        'ahvenkoski',
+        'ahvenkosken-kartano',
+        'ahvenkosken-vesivoimalaitos',
+        'markkinamaki',
+        'savukosken-museosilta'
+      ]
+    });
+    const parent = (await findParkForAreaLinks(database, 'ahvenkoski'))!;
+    const areas = await listPublicParkAreas(database, parent.id);
+    expect(areas.map(({ name }) => name).sort()).toEqual([
+      'Ahvenkosken kartano',
+      'Ahvenkosken linnake',
+      'Ahvenkosken vesivoimalaitos',
+      'Markkinamäki',
+      'Savukosken museosilta'
+    ]);
+    const bridge = areas.find(({ slug }) => slug === 'savukosken-museosilta')!;
+    const parkingBridgeAndRapids = areaCheckPoints([
+      [26.4606349, 60.4955931],
+      [26.4604581, 60.4959321],
+      [26.4604096, 60.4964488],
+      [26.4623064, 60.4960581]
+    ]);
+    expect(isFullyInsideArea(parkingBridgeAndRapids, bridge.boundaryGeoJson)).toBe(true);
+  });
+
   it('links both church grounds with their memorials to Uudenkaupungin puutalokorttelit', async () => {
     const { database } = testDatabase;
     const district = 'uudenkaupungin-puutalokorttelit';

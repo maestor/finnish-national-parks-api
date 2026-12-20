@@ -1,0 +1,42 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-20",
+    "attribution": "Maanmittauslaitos via Kapsi, Museovirasto",
+    "license": "CC BY 4.0",
+    "source_url": "https://tiles.kartat.kapsi.fi/ortokuva?SERVICE=WMS&VERSION=1.1.1&REQUEST=GetMap&LAYERS=ortokuva&STYLES=&SRS=EPSG:3067&BBOX=471500,6706900,472100,6707500&WIDTH=600&HEIGHT=600&FORMAT=image/png",
+    "heritage_source": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&version=2.0.0&request=GetFeature&typeNames=rajapinta_suojellut:muinaisjaannos_alue&featureID=muinaisjaannos_alue.8528&srsName=EPSG:3067&outputFormat=application/json",
+    "geometry_processing": "Approximate site extent traced in EPSG:3067. Combined the manor garden and farm court up to the field edges with the complete registered manor site (1000009768). Measured before conversion to WGS84."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 42548
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [26.4862394, 60.50191878],
+            [26.48550427, 60.50120662],
+            [26.48526138, 60.50045147],
+            [26.48483134, 60.50001883],
+            [26.4850232, 60.49940003],
+            [26.48538981, 60.49923983],
+            [26.48679226, 60.49919136],
+            [26.4869784, 60.49893169],
+            [26.48747028, 60.49890664],
+            [26.48763998, 60.49968845],
+            [26.48786869, 60.50019214],
+            [26.48820549, 60.50076807],
+            [26.48807099, 60.50121649],
+            [26.48760839, 60.50169059],
+            [26.48683843, 60.50202883],
+            [26.4862394, 60.50191878]
+          ]
+        ]
+      }
+    }
+  ]
+}
