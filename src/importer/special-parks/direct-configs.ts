@@ -1,7 +1,6 @@
 import { z } from 'zod';
 
 import {
-  buildMuseovirastoRkyAreaSourceUrl,
   buildSykeGeologicalRockAreaSourceUrl,
   buildSykePrivateProtectedSitesCompositeSourceUrl,
   extractGeoJsonAreaM2Metadata,
@@ -10,40 +9,6 @@ import {
 import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
-  {
-    // Retain the reserve's 2016 establishment year from its prior curated record.
-    displayTypeName: null,
-    extractMetadata: () => ({ areaKm2: 0.25, establishmentYear: 2016 }),
-    locationLabel: 'Dagmarin puisto',
-    markerPoint: { lat: 59.942012770000005, lon: 23.377817385 },
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/dagmarin-puisto',
-    name: 'Dagmarin puisto',
-    parkTypeSlug: 'nature-reserve-area',
-    postalCode: null,
-    postalOffice: null,
-    responseShapeVersion: 'museovirasto-rky-areas-v1',
-    sourceParser: 'geojson',
-    slug: 'dagmarin-puisto',
-    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({ sourceName: 'Dagmarkällanin lähde' }),
-    syntheticLipasId: 9_001_028
-  },
-  // Rename the original row before reusing its slug so existing visits stay on the district.
-  {
-    displayTypeName: null,
-    extractMetadata: extractGeoJsonAreaM2Metadata,
-    locationLabel: '',
-    markerPoint: { lat: 60.8010558, lon: 21.4096723 },
-    parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1835',
-    name: 'Uudenkaupungin puutalokorttelit',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: null,
-    postalOffice: null,
-    replacesExistingSlug: 'myllymaki',
-    responseShapeVersion: 'museovirasto-rky-areas-v1',
-    slug: 'uudenkaupungin-puutalokorttelit',
-    sourceUrl: 'special://uudenkaupungin-puutalokorttelit',
-    syntheticLipasId: 9_002_766
-  },
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
@@ -346,27 +311,6 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     slug: 'mustasaari-helsinki',
     sourceUrl: 'special://mustasaari-helsinki',
     syntheticLipasId: 9_002_105
-  },
-  {
-    displayTypeName: null,
-    locationLabel: 'Vartiosaari',
-    markerPoint: { lat: 60.1843955750643, lon: 25.0771587129158 },
-    parkUrl:
-      'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/saaret/vartiosaari',
-    name: 'Vartiosaari',
-    parkTypeSlug: 'outdoor-recreation-area',
-    postalCode: '00830',
-    postalOffice: 'Helsinki',
-    extractMetadata: () => ({ areaKm2: 1.4174, establishmentYear: null }),
-    responseShapeVersion: 'museovirasto-rky-areas-v1',
-    sourceParser: 'geojson',
-    slug: 'vartiosaari',
-    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
-      sourceFeatureName: 'Vartiosaari',
-      sourceObjectId: 937,
-      sourceName: 'Helsingin höyrylaivareittien kesähuvila-asutus'
-    }),
-    syntheticLipasId: 9_002_106
   },
   {
     displayTypeName: null,
@@ -842,27 +786,6 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   },
   {
     displayTypeName: null,
-    locationLabel: 'Seurasaarentie 15',
-    parkUrl:
-      'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/seurasaari',
-    name: 'Seurasaari',
-    parkTypeSlug: 'outdoor-recreation-area',
-    postalCode: '00250',
-    postalOffice: 'Helsinki',
-    // biome-ignore lint/suspicious/noApproximativeNumericConstant: This is the reviewed area value for the RKY part.
-    extractMetadata: () => ({ areaKm2: 0.7071, establishmentYear: null }),
-    responseShapeVersion: 'museovirasto-rky-areas-v1',
-    sourceParser: 'geojson',
-    slug: 'seurasaari',
-    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
-      sourceFeatureName: 'Seurasaari',
-      sourceObjectId: 961,
-      sourceName: 'Kansanpuistot Korkeasaari ja Seurasaari'
-    }),
-    syntheticLipasId: 9_001_072
-  },
-  {
-    displayTypeName: null,
     locationLabel: 'Mustikkamaantie 10',
     parkUrl:
       'https://www.hel.fi/fi/kulttuuri-ja-vapaa-aika/ulkoilu-puistot-ja-luontokohteet/ulkoilualueet/mustikkamaa',
@@ -874,25 +797,6 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     slug: 'mustikkamaa',
     sourceUrl: 'special://mustikkamaa',
     syntheticLipasId: 9_001_073
-  },
-  {
-    displayTypeName: null,
-    locationLabel: 'Henrik Borgströmin polku',
-    parkUrl: 'https://vihreatsylit.fi/tullisaaren-kartanopuisto/',
-    name: 'Tullisaaren kartanopuisto',
-    parkTypeSlug: 'outdoor-recreation-area',
-    postalCode: null,
-    postalOffice: 'Helsinki',
-    extractMetadata: () => ({ areaKm2: 0.4463, establishmentYear: null }),
-    responseShapeVersion: 'museovirasto-rky-areas-v1',
-    sourceParser: 'geojson',
-    slug: 'tullisaaren-kartanopuisto',
-    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
-      sourceFeatureName: 'Tullisaari',
-      sourceObjectId: 1291,
-      sourceName: 'Helsingin höyrylaivareittien kesähuvila-asutus'
-    }),
-    syntheticLipasId: 9_001_084
   },
   {
     displayTypeName: null,
@@ -1288,22 +1192,6 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     slug: 'vallisaari',
     sourceUrl: 'special://vallisaari',
     syntheticLipasId: 9_001_035
-  },
-  {
-    displayTypeName: null,
-    locationLabel: 'Hailuoto',
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/hailuoto',
-    name: 'Hailuoto',
-    parkTypeSlug: 'outdoor-recreation-area',
-    postalCode: null,
-    postalOffice: null,
-    responseShapeVersion: 'museovirasto-rky-areas-v1',
-    slug: 'hailuoto',
-    sourceParser: 'geojson',
-    sourceUrl: buildMuseovirastoRkyAreaSourceUrl({
-      sourceName: 'Hailuoto'
-    }),
-    syntheticLipasId: 9_001_036
   },
   {
     displayTypeName: null,

@@ -65,11 +65,13 @@ export const buildMuseovirastoRkyAreaSourceUrl = ({
   excludedSourceNames = [],
   sourceFeatureName,
   sourceObjectId,
+  sourceObjectIds,
   sourceName
 }: {
   excludedSourceNames?: string[];
   sourceFeatureName?: string;
   sourceObjectId?: number;
+  sourceObjectIds?: number[];
   sourceName: string;
 }) => {
   const filters = [`kohdenimi='${sourceName}'`];
@@ -79,6 +81,9 @@ export const buildMuseovirastoRkyAreaSourceUrl = ({
   }
   if (sourceObjectId !== undefined) {
     filters.push(`OBJECTID=${sourceObjectId}`);
+  }
+  if (sourceObjectIds !== undefined) {
+    filters.push(`OBJECTID IN (${sourceObjectIds.join(',')})`);
   }
 
   for (const excludedSourceName of excludedSourceNames) {
@@ -142,6 +147,7 @@ export const createMuseovirastoSpecialParkConfig = ({
 
 export const createMuseovirastoRkyAreaConfig = ({
   areaKm2,
+  establishmentYear,
   displayTypeName,
   excludedSourceNames,
   initialParentSlug,
@@ -153,17 +159,19 @@ export const createMuseovirastoRkyAreaConfig = ({
   parkTypeSlug,
   postalCode,
   postalOffice,
+  replacesExistingSlug,
   retiredSyntheticLipasId,
   slug,
   sourceFeatureName,
   sourceObjectId,
+  sourceObjectIds,
   sourceSnapshot,
   sourceName,
   syntheticLipasId
 }: MuseovirastoRkyAreaSeed): SpecialParkConfig => ({
   displayTypeName: normalizeSpecialParkDisplayTypeName(name, displayTypeName),
   ...(areaKm2 !== undefined
-    ? { extractMetadata: () => ({ areaKm2, establishmentYear: null }) }
+    ? { extractMetadata: () => ({ areaKm2, establishmentYear: establishmentYear ?? null }) }
     : sourceSnapshot
       ? { extractMetadata: extractGeoJsonAreaM2Metadata }
       : {}),
@@ -177,6 +185,7 @@ export const createMuseovirastoRkyAreaConfig = ({
   postalCode: postalCode ?? null,
   postalOffice: postalOffice ?? null,
   responseShapeVersion: 'museovirasto-rky-areas-v1',
+  ...(replacesExistingSlug ? { replacesExistingSlug } : {}),
   ...(retiredSyntheticLipasId !== undefined ? { retiredSyntheticLipasId } : {}),
   slug,
   sourceParser: 'geojson',
@@ -186,6 +195,7 @@ export const createMuseovirastoRkyAreaConfig = ({
         ...(excludedSourceNames ? { excludedSourceNames } : {}),
         ...(sourceFeatureName ? { sourceFeatureName } : {}),
         ...(sourceObjectId !== undefined ? { sourceObjectId } : {}),
+        ...(sourceObjectIds !== undefined ? { sourceObjectIds } : {}),
         sourceName
       }),
   syntheticLipasId

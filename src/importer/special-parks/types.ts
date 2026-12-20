@@ -71,6 +71,7 @@ export type DestinationAreaSeed = {
 
 export type MuseovirastoRkyAreaSeed = {
   areaKm2?: number;
+  establishmentYear?: number | null;
   displayTypeName: string | null;
   excludedSourceNames?: string[];
   initialParentSlug?: string;
@@ -85,9 +86,11 @@ export type MuseovirastoRkyAreaSeed = {
   parkTypeSlug: SupportedParkTypeSlug;
   postalCode?: string | null;
   postalOffice?: string | null;
+  replacesExistingSlug?: string;
   slug: string;
   sourceFeatureName?: string;
   sourceObjectId?: number;
+  sourceObjectIds?: number[];
   sourceSnapshot?: boolean;
   sourceName: string;
   retiredSyntheticLipasId?: number;
