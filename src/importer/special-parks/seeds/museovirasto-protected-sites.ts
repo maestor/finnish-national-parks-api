@@ -21,33 +21,6 @@ export const sourceReadyHistoryAreaSeeds: SykeSpecialParkSeed[] = [
   },
   {
     displayTypeName: null,
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/raaseporin-linna',
-    name: 'Raaseporin linna',
-    parkTypeSlug: 'cultural-history-area',
-    slug: 'raaseporin-linna',
-    sourceName: 'Raaseporin linna',
-    syntheticLipasId: 9_001_032
-  },
-  {
-    displayTypeName: null,
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/svartholma',
-    name: 'Svartholma',
-    parkTypeSlug: 'cultural-history-area',
-    slug: 'svartholma',
-    sourceName: 'Svartholma',
-    syntheticLipasId: 9_001_033
-  },
-  {
-    displayTypeName: null,
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/kuusiston-linna',
-    name: 'Kuusiston linna',
-    parkTypeSlug: 'cultural-history-area',
-    slug: 'kuusiston-linna',
-    sourceName: 'Kuusiston piispanlinna',
-    syntheticLipasId: 9_001_039
-  },
-  {
-    displayTypeName: null,
     parkUrl: 'https://www.luontoon.fi/fi/kohteet/latokartanonkoski',
     name: 'Latokartanonkoski',
     parkTypeSlug: 'cultural-history-area',
@@ -88,29 +61,4 @@ export const sourceReadyHistoryAreaSeeds: SykeSpecialParkSeed[] = [
   }
 ];
 
-export const sourceReadyFactoryVillageProtectedSiteSeeds: SykeSpecialParkSeed[] = [
-  {
-    displayTypeName: 'Tehdaskylä',
-    locationLabel: 'Jyrkänjoentie 217',
-    parkUrl: null,
-    name: 'Jyrkkäkosken ruukki',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: '74360',
-    postalOffice: 'Jyrkkäkoski',
-    slug: 'jyrkkakosken-ruukki',
-    sourceName: 'Jyrkkäkosken ruukki',
-    syntheticLipasId: 9_002_026
-  },
-  {
-    displayTypeName: 'Tehdaskylä',
-    locationLabel: 'Haapakoskentie 506',
-    parkUrl: null,
-    name: 'Haapakosken ruukki',
-    parkTypeSlug: 'cultural-history-area',
-    postalCode: '77520',
-    postalOffice: 'Haapakoski',
-    slug: 'haapakosken-ruukki',
-    sourceName: 'Haapakosken ruukki',
-    syntheticLipasId: 9_002_027
-  }
-];
+export const sourceReadyFactoryVillageProtectedSiteSeeds: SykeSpecialParkSeed[] = [];

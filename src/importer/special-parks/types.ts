@@ -90,5 +90,6 @@ export type MuseovirastoRkyAreaSeed = {
   sourceObjectId?: number;
   sourceSnapshot?: boolean;
   sourceName: string;
+  retiredSyntheticLipasId?: number;
   syntheticLipasId: number;
 };
