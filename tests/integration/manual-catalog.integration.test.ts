@@ -110,12 +110,15 @@ describe('manual catalog imports', () => {
           [606196, 'Lauhanvuoren kansallispuisto'],
           [606197, 'Lemmenjoen kansallispuisto'],
           [606615, 'Hammastunturin erämaa-alue'],
+          [606616, 'Kaldoaivin erämaa-alue'],
           [606643, 'Pöyrisjärven erämaa-alue'],
           [606200, 'Linnansaaren kansallispuisto'],
           [606201, 'Patvinsuon kansallispuisto'],
+          [606245, 'Pallas-Yllästunturin kansallispuisto'],
           [606242, 'Pyhä-Luoston kansallispuisto'],
           [606215, 'Urho Kekkosen kansallispuisto'],
-          [606253, 'Helvetinjärven kansallispuisto']
+          [606253, 'Helvetinjärven kansallispuisto'],
+          [602104, 'Sälgrund']
         ] as const)
       : [];
     const names = [

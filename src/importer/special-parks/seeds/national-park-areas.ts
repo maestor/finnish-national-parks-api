@@ -935,35 +935,6 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     displayTypeName: 'Taukopaikka'
   },
   {
-    name: 'Jurmo',
-    slug: 'jurmo',
-    initialParentSlug: 'saaristomeren-kansallispuisto',
-    parkUrl:
-      'https://www.luontoon.fi/fi/palvelut/jurmo-retkisatama-retkisatama-2ce5d321-32db-46ee-9735-535b5350d02e',
-    syntheticLipasId: 9002710,
-    parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Saari'
-  },
-  {
-    name: 'Berghamn',
-    slug: 'berghamn',
-    initialParentSlug: 'saaristomeren-kansallispuisto',
-    parkUrl:
-      'https://www.luontoon.fi/fi/palvelut/berghamn-nauvo-retkisatama-retkisatama-ee61ff95-178a-4c8b-bc90-e2cb0ef422cd',
-    syntheticLipasId: 9002711,
-    parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Saari'
-  },
-  {
-    name: 'Nötö',
-    slug: 'noto',
-    initialParentSlug: 'saaristomeren-kansallispuisto',
-    parkUrl: 'https://www.visitsaaristo.net/fi/kohde/noto-noto-parainen-7758',
-    syntheticLipasId: 9002712,
-    parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Saari'
-  },
-  {
     name: 'Onnelannummi',
     slug: 'onnelannummi',
     initialParentSlug: 'teijon-kansallispuisto',

@@ -25,6 +25,7 @@ import {
 } from './seeds/syke-protected-sites.js';
 
 export const specialParkConfigs = [
+  ...sourceReadyHistoryRkyAreaSeeds.map(createMuseovirastoRkyAreaConfig),
   ...baseSpecialParkConfigs,
   ...nationalParkAreaConfigs,
   ...nationalParkRkyAreaSeeds.map(createMuseovirastoRkyAreaConfig),
@@ -36,7 +37,6 @@ export const specialParkConfigs = [
   ...sourceReadyDestinationAreaSeeds.map(createSykeSpecialParkConfig),
   ...openDestinationAreaConfigs,
   ...sourceReadyHistoryAreaSeeds.map(createMuseovirastoSpecialParkConfig),
-  ...sourceReadyHistoryRkyAreaSeeds.map(createMuseovirastoRkyAreaConfig),
   ...sourceReadyFactoryVillageProtectedSiteSeeds.map(createMuseovirastoSpecialParkConfig),
   ...sourceReadyFactoryVillageSeeds.map(createMuseovirastoRkyAreaConfig)
 ];
