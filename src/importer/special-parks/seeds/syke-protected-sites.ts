@@ -259,16 +259,7 @@ export const sourceReadyDestinationAreaSeeds: SykeSpecialParkSeed[] = [
     sourceType: 'private',
     syntheticLipasId: 9_001_038
   },
-  {
-    displayTypeName: null,
-    parkUrl: 'https://www.luontoon.fi/fi/kohteet/dagmarin-puisto',
-    name: 'Dagmarin puisto',
-    parkTypeSlug: 'nature-reserve-area',
-    slug: 'dagmarin-puisto',
-    sourceName: 'Dagmarin puisto',
-    sourceType: 'private',
-    syntheticLipasId: 9_001_028
-  },
+
   {
     displayTypeName: 'Luonnonpuisto',
     parkUrl: 'https://www.luontoon.fi/fi/kohteet/olvassuo',

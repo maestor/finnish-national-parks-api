@@ -124,11 +124,6 @@ const generatedSykeSources: GeneratedSykeSource[] = [
     sourceName: 'Lapakiston luonnonsuojelualue',
     sourceType: 'private'
   },
-  {
-    name: 'Dagmarin puisto',
-    sourceName: 'Dagmarin puisto',
-    sourceType: 'private'
-  },
   { name: 'Olvassuon luonnonpuisto', sourceName: 'Olvassuon luonnonpuisto' },
   { name: 'Koivusuon luonnonpuisto', sourceName: 'Koivusuon luonnonpuisto' }
 ];
@@ -826,9 +821,27 @@ export const createSpecialParksSource = () => {
     }
 
     if (sourceUrl.includes('typeNames=rajapinta_suojellut:rky_alue')) {
-      const objectId = new URL(sourceUrl).searchParams
-        .get('cql_filter')
-        ?.match(/OBJECTID=(\d+)/)?.[1];
+      const filter = new URL(sourceUrl).searchParams.get('cql_filter') ?? '';
+      if (
+        filter === "kohdenimi='Nummen kirkonkylä'" ||
+        filter === "kohdenimi='Sulkavan kirkonkylä'"
+      ) {
+        return {
+          type: 'FeatureCollection',
+          features: [24.5, 24.52].map((lon) =>
+            createPolygonFeature([
+              [
+                [lon, 60.5],
+                [lon, 60.51],
+                [lon + 0.01, 60.51],
+                [lon + 0.01, 60.5],
+                [lon, 60.5]
+              ]
+            ])
+          )
+        };
+      }
+      const objectId = filter.match(/OBJECTID=(\d+)/)?.[1];
       const rkySnapshots: Record<string, string> = {
         '233': 'heinolan-kirkonkyla',
         '460': 'neristan',

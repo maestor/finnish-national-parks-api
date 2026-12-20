@@ -130,15 +130,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Järvi'
   },
-  {
-    name: 'Isokari',
-    slug: 'isokari',
-    initialParentSlug: 'selkameren-kansallispuisto',
-    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/selkameren-kansallispuiston-saaret',
-    syntheticLipasId: 9002619,
-    parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Saari'
-  },
+
   {
     name: 'Pensaskari',
     slug: 'pensaskari',
@@ -157,16 +149,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Saari'
   },
-  {
-    name: 'Utö',
-    slug: 'uto',
-    initialParentSlug: 'saaristomeren-kansallispuisto',
-    parkUrl:
-      'https://www.metsa.fi/wp-content/uploads/2025/05/saaristomeri_hks_vahvistettu.pdf#page=57',
-    syntheticLipasId: 9002622,
-    parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Saari'
-  },
+
   {
     name: 'Pulkkilanharju',
     slug: 'pulkkilanharju',
@@ -585,15 +568,7 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     displayTypeName: 'Kuru'
   },
-  {
-    name: 'Säppi',
-    slug: 'sappi',
-    initialParentSlug: 'selkameren-kansallispuisto',
-    parkUrl: 'https://www.luontoon.fi/fi/artikkelit/selkameren-kansallispuiston-saaret#sappi',
-    syntheticLipasId: 9002670,
-    parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Saari'
-  },
+
   {
     name: 'Luirojärvi',
     slug: 'luirojarvi',

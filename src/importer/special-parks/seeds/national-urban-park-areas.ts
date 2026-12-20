@@ -465,21 +465,7 @@ export const nationalUrbanParkAreaConfigs: SpecialParkConfig[] = [
     sourceUrl: 'special://varikonniemi',
     syntheticLipasId: 9002543
   },
-  {
-    displayTypeName: null,
-    extractMetadata: extractGeoJsonAreaM2Metadata,
-    initialParentSlug: 'hameenlinnan-kansallinen-kaupunkipuisto',
-    locationLabel: 'Kaupunginpuisto',
-    parkUrl: null,
-    name: 'Kaupunginpuisto',
-    parkTypeSlug: 'outdoor-recreation-area',
-    postalCode: null,
-    postalOffice: 'Hämeenlinna',
-    responseShapeVersion: 'osm-national-urban-park-area-v1',
-    slug: 'kaupunginpuisto',
-    sourceUrl: 'special://kaupunginpuisto',
-    syntheticLipasId: 9002533
-  },
+
   {
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
