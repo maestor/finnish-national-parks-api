@@ -1,0 +1,58 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/428703271",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.8065477, 60.2225662],
+            [24.806424, 60.2225409],
+            [24.8063876, 60.2224117],
+            [24.8064095, 60.2223313],
+            [24.8064659, 60.22225],
+            [24.8065623, 60.2221623],
+            [24.8067206, 60.222053],
+            [24.8067497, 60.2219301],
+            [24.8068525, 60.2218556],
+            [24.8070349, 60.221896],
+            [24.8072591, 60.2218714],
+            [24.807446, 60.2217758],
+            [24.8076614, 60.2217551],
+            [24.8077276, 60.2218483],
+            [24.8077592, 60.2219722],
+            [24.8076058, 60.222158],
+            [24.8076292, 60.2222554],
+            [24.8075543, 60.2223256],
+            [24.8075004, 60.2225327],
+            [24.807357, 60.2225286],
+            [24.8070761, 60.2224643],
+            [24.8067864, 60.2224863],
+            [24.8065477, 60.2225662]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Nupukivenkallio",
+        "area_m2": 4399,
+        "source": "OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/428703271",
+        "source_feature_ids": ["way/428703271"],
+        "source_feature_version": 4,
+        "source_feature_timestamp": "2025-07-04T09:27:21Z",
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "source_tags": {
+          "natural": "bare_rock"
+        },
+        "heritage_source_url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000007796",
+        "heritage_reference": "RKY 1570, component A1375; archaeological register 1000007796",
+        "marker_source_url": "https://www.openstreetmap.org/node/8949687571",
+        "processing": "Selected the complete exposed rock polygon containing the mapped fortification point, as requested. It represents the visible rock outcrop within Nupukivenpuisto; the archaeological and RKY boundaries cover a wider area. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}

@@ -1,0 +1,51 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1626",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [24.91592472, 60.25008213],
+              [24.91130404, 60.24955543],
+              [24.90943915, 60.24844509],
+              [24.90875761, 60.24685614],
+              [24.90880858, 60.24605697],
+              [24.90858486, 60.24570302],
+              [24.90975678, 60.24584237],
+              [24.91078976, 60.24557378],
+              [24.91195294, 60.24544104],
+              [24.91320436, 60.24583189],
+              [24.91436224, 60.24660921],
+              [24.9153996, 60.24671199],
+              [24.91592241, 60.24669856],
+              [24.91605859, 60.24797627],
+              [24.91674287, 60.24817255],
+              [24.91592472, 60.25008213]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 1626,
+        "ID": 1570,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1570_A1626",
+        "kohdenimi": "Pääkaupunkiseudun I maailmansodan linnoitteet",
+        "nimi": "Maununneva",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570",
+        "area_m2": 157637,
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=rky_alue.1626",
+        "source_feature_ids": ["rky_alue.1626"],
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Retained the complete published Maununneva RKY component, including the portion outside the Pakilanmetsä reserve. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}

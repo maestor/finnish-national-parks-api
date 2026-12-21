@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/1096441624",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.0673403, 60.2540886],
+            [25.0661182, 60.2524197],
+            [25.0670459, 60.2524429],
+            [25.0680421, 60.2524833],
+            [25.0690955, 60.2525181],
+            [25.06918, 60.2526439],
+            [25.0692138, 60.2526943],
+            [25.0695343, 60.252899],
+            [25.0703692, 60.2534325],
+            [25.0706369, 60.2535798],
+            [25.0710445, 60.2537929],
+            [25.0709243, 60.2538259],
+            [25.0703951, 60.2539689],
+            [25.0702458, 60.2539788],
+            [25.0691387, 60.2538727],
+            [25.0688402, 60.2538566],
+            [25.0685039, 60.2538903],
+            [25.0677213, 60.2540166],
+            [25.0673403, 60.2540886]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Kaivantopuisto",
+        "area_m2": 30207,
+        "source": "OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/1096441624",
+        "source_feature_ids": ["way/1096441624"],
+        "source_feature_version": 4,
+        "source_feature_timestamp": "2024-10-23T08:32:22Z",
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "source_tags": {
+          "leisure": "park",
+          "name": "Kaivantopuisto",
+          "name:fi": "Kaivantopuisto",
+          "name:sv": "Grävparken",
+          "wikidata": "Q113373386",
+          "wikimedia_commons": "Category:Kaivantopuisto"
+        },
+        "processing": "Retained the complete user-selected OSM polygon. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}

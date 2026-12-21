@@ -1,0 +1,70 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/96809419",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.0658813, 60.2195453],
+            [25.0659657, 60.2195787],
+            [25.0661042, 60.2196076],
+            [25.0662549, 60.2196152],
+            [25.0664191, 60.2195746],
+            [25.0665625, 60.2195282],
+            [25.0668288, 60.2193981],
+            [25.0671293, 60.2192414],
+            [25.0673294, 60.2191423],
+            [25.0674959, 60.2190642],
+            [25.0676836, 60.2189918],
+            [25.067016, 60.2187834],
+            [25.0667176, 60.2185375],
+            [25.0663729, 60.2185271],
+            [25.0664535, 60.2186249],
+            [25.0665023, 60.2187115],
+            [25.0665093, 60.218776],
+            [25.0664855, 60.2188133],
+            [25.0663172, 60.2189235],
+            [25.0661155, 60.2190494],
+            [25.0660775, 60.2191455],
+            [25.0660826, 60.2192422],
+            [25.0660883, 60.2193282],
+            [25.0660747, 60.2193763],
+            [25.0659973, 60.2194074],
+            [25.0658258, 60.2193888],
+            [25.0656558, 60.2193434],
+            [25.0656362, 60.2194934],
+            [25.0656774, 60.2194959],
+            [25.0657544, 60.2195005],
+            [25.0658813, 60.2195453]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Sääskenvalkku",
+        "area_m2": 5828,
+        "source": "OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/96809419",
+        "source_feature_ids": ["way/96809419"],
+        "source_feature_version": 2,
+        "source_feature_timestamp": "2025-03-10T18:22:59Z",
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "source_tags": {
+          "boundary": "protected_area",
+          "leisure": "nature_reserve",
+          "name": "Myllypuron sääskenvalkku",
+          "protect_id": "19",
+          "protection_title": "Erityisesti suojeltavien lajien esiintymisaluiden rauhoituspäätökset"
+        },
+        "processing": "Retained the complete user-selected OSM polygon. Area measured in ETRS-TM35FIN (EPSG:3067).",
+        "source_designation": "Erityisesti suojeltavan lajin esiintymispaikka (ERA202307)",
+        "designation_source_url": "https://dev.hel.fi/paatokset/media/att/dc/dcf7c05b37b062cc0b652b6c8a10ce5e3c866de7.pdf",
+        "protection_date": "2003-07-29"
+      }
+    }
+  ]
+}
