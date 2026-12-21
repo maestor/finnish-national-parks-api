@@ -1734,6 +1734,95 @@ describe('manual catalog imports', () => {
     }
   });
 
+  it('publishes the Uutela subareas and cooking shelters under Uutela', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'uutelan-ulkoilualue';
+    const places = [
+      ['uutelan-metsa', 'Uutelan metsä', false],
+      ['rudtrask', 'Rudträsk', false],
+      ['sarkkaniemi', 'Särkkäniemi', false],
+      ['uutelan-viljelypalstat', 'Uutelan viljelypalstat', false],
+      ['nuottasaari', 'Nuottasaari', false],
+      ['hallkullanniemi', 'Hallkullanniemi', false],
+      ['niemenapaja', 'Niemenapaja', true],
+      ['nuottaniemi', 'Nuottaniemi', true]
+    ] as const;
+    await importSpecialParks({ database, includeSlugs: [parentSlug] });
+    await importSpecialParks({ database, includeSlugs: places.map(([slug]) => slug) });
+
+    const parentPark = await getParkBySlug(database, parentSlug);
+    expect(parentPark).not.toBeNull();
+    const parentBoundary = parentPark!.boundaryGeoJson;
+    expect(
+      isFullyInsideArea(
+        areaCheckPoints([
+          [25.16259648, 60.20386197], // Uutelanneva
+          [25.165, 60.2085], // northwest Uutela recreation parcels
+          [25.16226, 60.20358], // main Uutelantie parking area
+          [25.16286, 60.2032], // southern end of the parking area
+          [25.16263, 60.209], // northwest path entrance
+          [25.16307, 60.20855], // northwest path corridor
+          [25.1646, 60.20749], // northwest path corridor end
+          [25.1625, 60.2009], // forest reserve west of the former district boundary
+          [25.184, 60.201], // Särkkäniemi reserve
+          [25.16793209, 60.19289633] // Nuottasaari
+        ]),
+        parentBoundary
+      )
+    ).toBe(true);
+    expect(
+      hasAnyPointInsideArea(
+        areaCheckPoints([
+          [25.177, 60.188],
+          [25.192, 60.197]
+        ]),
+        parentBoundary
+      )
+    ).toBe(false);
+
+    const parent = await findParkForAreaLinks(database, parentSlug);
+    const areas = await listPublicParkAreas(database, parent!.id);
+    expect(areas).toHaveLength(places.length);
+    for (const [slug, name, isRestStop] of places) {
+      const area = areas.find((entry) => entry.slug === slug);
+      expect(area).toMatchObject({ name, isRestStop });
+      expect(area?.boundaryGeoJson.features.length).toBeGreaterThan(0);
+      await expect(getParkBySlug(database, slug)).resolves.toBeNull();
+    }
+
+    const allotments = areas.find((area) => area.slug === 'uutelan-viljelypalstat')!;
+    expect(
+      isFullyInsideArea(
+        areaCheckPoints([
+          [25.1744, 60.2002], // northern allotments
+          [25.1726, 60.1985], // central allotments
+          [25.1731, 60.197] // southern allotments
+        ]),
+        allotments.boundaryGeoJson
+      )
+    ).toBe(true);
+    expect(allotments.boundaryGeoJson.features).toHaveLength(1);
+
+    const peninsulaCheckPoints: Record<string, GeoJsonCoordinate[]> = {
+      niemenapaja: [
+        [25.167349, 60.195354], // cooking shelter
+        [25.1675664, 60.19541889], // peninsula name point
+        [25.1674, 60.19496] // southern tip
+      ],
+      nuottaniemi: [
+        [25.162823, 60.19855], // cooking shelter
+        [25.16085101, 60.19724024], // peninsula name point
+        [25.1607, 60.197] // southwest tip
+      ]
+    };
+    for (const [slug, coordinates] of Object.entries(peninsulaCheckPoints)) {
+      const area = areas.find((entry) => entry.slug === slug)!;
+      expect(isFullyInsideArea(areaCheckPoints(coordinates), area.boundaryGeoJson), slug).toBe(
+        true
+      );
+    }
+  });
+
   it('publishes the Sipoonkorpi parking areas as three linked rest stops', async () => {
     const { database } = testDatabase;
     const parentSlug = 'sipoonkorven-kansallispuisto';
@@ -2412,8 +2501,11 @@ describe('manual catalog imports', () => {
       postalOffice: 'Helsinki',
       type: { slug: 'outdoor-recreation-area' }
     });
-    expect(uutela?.boundaryGeoJson?.features).toHaveLength(1);
-    expect(uutela?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
+    expect(uutela?.boundaryGeoJson?.features).toHaveLength(2);
+    expect(uutela?.boundaryGeoJson?.features.map(({ geometry }) => geometry.type)).toEqual([
+      'Polygon',
+      'Polygon'
+    ]);
 
     const kallahti = await readImportedPark('kallahden-ulkoilualue');
     expect(kallahti).toMatchObject({

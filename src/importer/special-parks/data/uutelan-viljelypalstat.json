@@ -1,0 +1,74 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/36888255",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [25.1721211, 60.1958329],
+            [25.1728049, 60.1958154],
+            [25.1728274, 60.1959029],
+            [25.1731619, 60.1959307],
+            [25.1731885, 60.1962246],
+            [25.1735817, 60.1962861],
+            [25.1734526, 60.1970678],
+            [25.1732351, 60.1976126],
+            [25.1731705, 60.1979288],
+            [25.1735473, 60.1986885],
+            [25.1743123, 60.1994641],
+            [25.1744987, 60.1995729],
+            [25.1756589, 60.1997244],
+            [25.1756436, 60.1998995],
+            [25.1753754, 60.200011],
+            [25.1758239, 60.2004258],
+            [25.1755439, 60.2005642],
+            [25.1750129, 60.2006026],
+            [25.174084, 60.2007847],
+            [25.1738763, 60.2004032],
+            [25.1737803, 60.2002486],
+            [25.1734353, 60.1996839],
+            [25.1722724, 60.1998637],
+            [25.1719989, 60.199306],
+            [25.1719224, 60.1991499],
+            [25.1717071, 60.1987109],
+            [25.1717428, 60.1987013],
+            [25.1717291, 60.1986704],
+            [25.171722, 60.1986545],
+            [25.1716807, 60.1986572],
+            [25.1715815, 60.1984549],
+            [25.1715555, 60.1983286],
+            [25.171625, 60.1982564],
+            [25.1717915, 60.1981959],
+            [25.172008, 60.1981048],
+            [25.1721095, 60.1978964],
+            [25.1724785, 60.1977966],
+            [25.172387, 60.1974929],
+            [25.1723606, 60.1962471],
+            [25.1721054, 60.1962276],
+            [25.1721211, 60.1958329]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Uutelan viljelypalstat",
+        "area_m2": 45903,
+        "source": "OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/36888255",
+        "source_feature_ids": ["way/36888255"],
+        "source_feature_version": 12,
+        "source_feature_timestamp": "2024-01-12T16:33:37Z",
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "source_tags": {
+          "landuse": "allotments",
+          "name": "Uutelan viljelypalstat"
+        },
+        "processing": "Complete named allotment polygon using all way nodes in their original order. Includes the northern, central and southern allotments in a single boundary. Replaces disconnected municipal green-area polygons. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}
