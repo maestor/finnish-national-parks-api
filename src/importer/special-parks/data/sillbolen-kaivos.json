@@ -1,0 +1,55 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "vark_alueet.744",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [24.86537914, 60.2696135, 0],
+              [24.86569712, 60.26954794, 0],
+              [24.86598676, 60.26944393, 0],
+              [24.86656063, 60.26920647, 0],
+              [24.86685351, 60.26905249, 0],
+              [24.86700839, 60.26886315, 0],
+              [24.86707736, 60.26870378, 0],
+              [24.86726029, 60.26853923, 0],
+              [24.86757075, 60.26836021, 0],
+              [24.86755513, 60.26794506, 0],
+              [24.86745416, 60.26759741, 0],
+              [24.86744116, 60.26743744, 0],
+              [24.86726636, 60.2672139, 0],
+              [24.86712176, 60.26710596, 0],
+              [24.86667382, 60.26709301, 0],
+              [24.86546162, 60.26685808, 0],
+              [24.86503553, 60.26684162, 0],
+              [24.86437216, 60.26754437, 0],
+              [24.8639691, 60.26821519, 0],
+              [24.86421445, 60.26878572, 0],
+              [24.86460106, 60.26946979, 0],
+              [24.86502172, 60.26969594, 0],
+              [24.86537914, 60.2696135, 0]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "geom",
+      "properties": {
+        "name": "Silvolan - Sillbölen kaivos",
+        "area_m2": 44920,
+        "vark_id": 101156,
+        "source_designation": "Valtakunnallisesti merkittävä arkeologinen kohde (VARK)",
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Avark_alueet&outputFormat=application%2Fjson&srsName=EPSG%3A4326&cql_filter=VARK_ID%3D101156",
+        "source_feature_ids": ["vark_alueet.744"],
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Selected VARK_ID 101156 and retained the full published geometry. Converted the published area of 4.492 hectares to square metres."
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1623",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [25.06587205, 60.21967697],
+              [25.06520591, 60.21939551],
+              [25.06468419, 60.2189803],
+              [25.06483959, 60.21865983],
+              [25.06571825, 60.21765359],
+              [25.06648461, 60.21739303],
+              [25.06783567, 60.21754473],
+              [25.06809002, 60.21793027],
+              [25.06883016, 60.21875778],
+              [25.06730575, 60.2196809],
+              [25.06587205, 60.21967697]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 1623,
+        "ID": 1570,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1570_A1623",
+        "kohdenimi": "Pääkaupunkiseudun I maailmansodan linnoitteet",
+        "nimi": "Myllypuro",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570",
+        "area_m2": 40363,
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=rky_alue.1623",
+        "source_feature_ids": ["rky_alue.1623"],
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Retained the entire published Myllypuro RKY component, including the portion outside Korkeakallionpuisto. Area measured in ETRS-TM35FIN (EPSG:3067).",
+        "visitor_url": "https://www.kyppi.fi/palveluikkuna/mjreki/read/asp/r_kohde_det.aspx?KOHDE_ID=1000011940"
+      }
+    }
+  ]
+}

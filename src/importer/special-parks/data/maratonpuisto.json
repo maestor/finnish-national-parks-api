@@ -1,0 +1,56 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1377",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [25.10034159, 60.24684755],
+              [25.1007322, 60.24691798],
+              [25.10153344, 60.24725074],
+              [25.1023399, 60.24770723],
+              [25.10316589, 60.24825667],
+              [25.10350221, 60.24860918],
+              [25.10575211, 60.24956615],
+              [25.10521818, 60.25036878],
+              [25.10365849, 60.25022976],
+              [25.1021859, 60.24977821],
+              [25.10179339, 60.24968612],
+              [25.10086226, 60.24832259],
+              [25.10076761, 60.24824086],
+              [25.10063452, 60.24817718],
+              [25.1003432, 60.24810817],
+              [25.09999713, 60.24801979],
+              [25.09980885, 60.24789039],
+              [25.09974923, 60.24767734],
+              [25.09978202, 60.24749453],
+              [25.10009939, 60.24716539],
+              [25.10034159, 60.24684755]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 1377,
+        "ID": 1570,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1570_A1377",
+        "kohdenimi": "Pääkaupunkiseudun I maailmansodan linnoitteet",
+        "nimi": "Maratonpuisto",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570",
+        "area_m2": 54140,
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=rky_alue.1377",
+        "source_feature_ids": ["rky_alue.1377"],
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Retained the complete published RKY component. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}

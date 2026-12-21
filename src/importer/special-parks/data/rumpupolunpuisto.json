@@ -1,0 +1,57 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1628",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [24.87355495, 60.23848295],
+              [24.87179576, 60.23817374],
+              [24.87003004, 60.2372249],
+              [24.86931581, 60.23674725],
+              [24.86869459, 60.23594824],
+              [24.86928534, 60.23536591],
+              [24.87119781, 60.23534875],
+              [24.87121017, 60.23571365],
+              [24.87142119, 60.23579472],
+              [24.87123677, 60.23604285],
+              [24.8718047, 60.23618344],
+              [24.87169927, 60.23632526],
+              [24.87248032, 60.23651704],
+              [24.87227567, 60.23670504],
+              [24.87416543, 60.2372255],
+              [24.87481083, 60.2372837],
+              [24.87509365, 60.23737193],
+              [24.87530044, 60.23751866],
+              [24.87516101, 60.2378153],
+              [24.87492234, 60.23815822],
+              [24.87423285, 60.23841012],
+              [24.87355495, 60.23848295]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 1628,
+        "ID": 1570,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1570_A1628",
+        "kohdenimi": "Pääkaupunkiseudun I maailmansodan linnoitteet",
+        "nimi": "Kannelmäki",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570",
+        "area_m2": 60966,
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=rky_alue.1628",
+        "source_feature_ids": ["rky_alue.1628"],
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Retained the complete published RKY component. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}

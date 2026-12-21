@@ -1,0 +1,63 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "way/183413918",
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.7838384, 60.2712447],
+            [24.7831828, 60.2702755],
+            [24.7843298, 60.2695845],
+            [24.7848189, 60.2694236],
+            [24.7851123, 60.2693312],
+            [24.7852732, 60.2693261],
+            [24.7854429, 60.2693463],
+            [24.7858266, 60.2695173],
+            [24.7862654, 60.2696869],
+            [24.7867609, 60.2698261],
+            [24.7881744, 60.2702468],
+            [24.788504, 60.27089],
+            [24.7884536, 60.2709023],
+            [24.7877373, 60.2711332],
+            [24.7878841, 60.2712025],
+            [24.7880168, 60.2712251],
+            [24.7881724, 60.2713069],
+            [24.7883883, 60.2714933],
+            [24.7884755, 60.2716618],
+            [24.7866462, 60.2720215],
+            [24.7863899, 60.2718017],
+            [24.7860751, 60.2718742],
+            [24.7859676, 60.2718245],
+            [24.7856651, 60.2719138],
+            [24.7856282, 60.2719294],
+            [24.7852634, 60.2718043],
+            [24.784797, 60.2715941],
+            [24.7846951, 60.271642],
+            [24.7838384, 60.2712447]
+          ]
+        ]
+      },
+      "properties": {
+        "name": "Hämeenkylän kartano",
+        "area_m2": 58253,
+        "source": "OpenStreetMap contributors",
+        "source_url": "https://www.openstreetmap.org/way/183413918",
+        "source_feature_ids": ["way/183413918"],
+        "source_feature_version": 6,
+        "source_feature_timestamp": "2025-08-13T09:40:29Z",
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://www.openstreetmap.org/copyright",
+        "source_crs": "EPSG:4326",
+        "source_tags": {
+          "landuse": "residential"
+        },
+        "visitor_url": "https://www.hameenkylankartano.fi/",
+        "marker_source_url": "https://www.openstreetmap.org/node/1935514655",
+        "processing": "Retained the closed landuse polygon enclosing the manor buildings, gardens and grounds as a practical mapped boundary. Area measured in ETRS-TM35FIN (EPSG:3067)."
+      }
+    }
+  ]
+}

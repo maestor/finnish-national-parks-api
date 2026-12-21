@@ -1,0 +1,70 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "id": "rky_alue.1627",
+      "geometry": {
+        "type": "MultiPolygon",
+        "coordinates": [
+          [
+            [
+              [24.90310305, 60.23665933],
+              [24.90368362, 60.23710091],
+              [24.90431302, 60.23745678],
+              [24.90437508, 60.23784688],
+              [24.90572444, 60.23850607],
+              [24.90636492, 60.23868915],
+              [24.90713853, 60.23883103],
+              [24.90791436, 60.23894052],
+              [24.90892301, 60.23880511],
+              [24.90992491, 60.2387777],
+              [24.91107778, 60.23910936],
+              [24.91099994, 60.23964858],
+              [24.91044918, 60.24010473],
+              [24.91025884, 60.24036118],
+              [24.9097086, 60.24080656],
+              [24.90903363, 60.24116349],
+              [24.90815376, 60.24132258],
+              [24.90689325, 60.24131348],
+              [24.90578158, 60.24101494],
+              [24.90579882, 60.2407449],
+              [24.906103, 60.24006872],
+              [24.90568238, 60.23984583],
+              [24.90479081, 60.23950747],
+              [24.9041157, 60.2391833],
+              [24.90316828, 60.23903856],
+              [24.90239882, 60.23883188],
+              [24.90215483, 60.23856857],
+              [24.90191068, 60.23830527],
+              [24.90142824, 60.23769227],
+              [24.90144759, 60.23738984],
+              [24.90173885, 60.23696761],
+              [24.90227364, 60.23671105],
+              [24.90310305, 60.23665933]
+            ]
+          ]
+        ]
+      },
+      "geometry_name": "SHAPE",
+      "properties": {
+        "OBJECTID": 1627,
+        "ID": 1570,
+        "inspireID": "http://paikkatiedot.fi/so/1000034/ps/ProtectedSite/1570_A1627",
+        "kohdenimi": "Pääkaupunkiseudun I maailmansodan linnoitteet",
+        "nimi": "Maununneva",
+        "url": "http://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570",
+        "area_m2": 113991,
+        "source": "Museovirasto",
+        "source_url": "https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut%3Arky_alue&outputFormat=application%2Fjson&srsName=EPSG%3A4326&featureID=rky_alue.1627",
+        "source_feature_ids": ["rky_alue.1627"],
+        "source_retrieved_at": "2026-12-21",
+        "source_license": "https://creativecommons.org/licenses/by/4.0/",
+        "source_crs": "EPSG:4326",
+        "processing": "Retained the complete published RKY component. Area measured in ETRS-TM35FIN (EPSG:3067).",
+        "access_note": "The full heritage boundary includes the edge of the municipal snow reception site (OSM way 146783766, approximately 6% overlap). Access to the operational site is restricted; use the surrounding public recreation area.",
+        "access_source_url": "https://www.hel.fi/fi/kaupunkiymparisto-ja-liikenne/kunnossapito/katujen-kunnossapito/kiinteistonomistajien-vastuut-ja-ohjeet-katujen-hoidosta/lumenvastaanottopaikat"
+      }
+    }
+  ]
+}

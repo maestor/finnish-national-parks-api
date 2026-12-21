@@ -50,6 +50,15 @@ import jussaro from '../../src/importer/special-parks/data/jussaro.json' with { 
 import langinkoski from '../../src/importer/special-parks/data/langinkoski.json' with {
   type: 'json'
 };
+import nupukivenkallio from '../../src/importer/special-parks/data/nupukivenkallio.json' with {
+  type: 'json'
+};
+import pakilanmetsanLinnoitus from '../../src/importer/special-parks/data/pakilanmetsan-linnoitus.json' with {
+  type: 'json'
+};
+import tykkipatteri65 from '../../src/importer/special-parks/data/tykkipatteri-65.json' with {
+  type: 'json'
+};
 import vanhaPorvoo from '../../src/importer/special-parks/data/vanha-porvoo.json' with {
   type: 'json'
 };
@@ -3361,6 +3370,251 @@ describe('manual catalog imports', () => {
         park?.boundaryGeoJson ?? { type: 'FeatureCollection', features: [] }
       )
     ).toBe(true);
+  });
+
+  it('links the existing Sääskenvalkku and the full Tykkipatteri 65 boundary to Korkeakallionpuisto', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: ['saaskenvalkku'] });
+    const existing = await findParkForAreaLinks(database, 'saaskenvalkku');
+    await importSpecialParks({
+      database,
+      includeSlugs: ['korkeakallionpuisto', 'tykkipatteri-65']
+    });
+
+    await expect(getParkBySlug(database, 'korkeakallionpuisto')).resolves.toMatchObject({
+      name: 'Korkeakallionpuisto',
+      displayTypeName: 'Linnoitus',
+      parkUrl: 'https://vihreatsylit.fi/korkeakallionpuisto/',
+      type: { slug: 'outdoor-recreation-area' },
+      areaKm2: 0.09
+    });
+    const parent = await findParkForAreaLinks(database, 'korkeakallionpuisto');
+    const areas = await listPublicParkAreas(database, parent!.id);
+    expect(areas).toContainEqual(
+      expect.objectContaining({ id: existing!.id, slug: 'saaskenvalkku', name: 'Sääskenvalkku' })
+    );
+    const fortification = areas.find(({ slug }) => slug === 'tykkipatteri-65');
+    expect(fortification).toMatchObject({ name: 'Tykkipatteri 65' });
+    expect(fortification?.boundaryGeoJson.features.map(({ geometry }) => geometry)).toEqual(
+      tykkipatteri65.features[0]!.geometry.coordinates.map((coordinates) => ({
+        type: 'Polygon',
+        coordinates
+      }))
+    );
+    await expect(getParkBySlug(database, 'saaskenvalkku')).resolves.toBeNull();
+    await expect(getParkBySlug(database, 'tykkipatteri-65')).resolves.toBeNull();
+  });
+
+  it('links the mapped Nupukivenkallio rock outcrop to Nupukivenpuisto', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: ['nupukivenpuisto', 'nupukivenkallio'] });
+
+    const parent = await findParkForAreaLinks(database, 'nupukivenpuisto');
+    const areas = await listPublicParkAreas(database, parent!.id);
+    const fortification = areas.find(({ slug }) => slug === 'nupukivenkallio');
+    expect(fortification).toMatchObject({ name: 'Nupukivenkallio', areaKm2: 0.0044 });
+    expect(fortification?.boundaryGeoJson.features.map(({ geometry }) => geometry)).toEqual([
+      nupukivenkallio.features[0]!.geometry
+    ]);
+    await expect(getParkBySlug(database, 'nupukivenkallio')).resolves.toBeNull();
+  });
+
+  it('links the full Pakilanmetsän linnoitus boundary to the Pakilanmetsä reserve', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({
+      database,
+      includeSlugs: ['pakilanmetsa', 'pakilanmetsan-linnoitus']
+    });
+
+    const parent = await getParkBySlug(database, 'pakilanmetsa');
+    expect(parent).toMatchObject({
+      name: 'Pakilanmetsä',
+      areaKm2: 0.28,
+      type: { slug: 'nature-reserve-area' }
+    });
+    const parentForLinks = await findParkForAreaLinks(database, 'pakilanmetsa');
+    const areas = await listPublicParkAreas(database, parentForLinks!.id);
+    const fortification = areas.find(({ slug }) => slug === 'pakilanmetsan-linnoitus');
+    expect(fortification).toMatchObject({ name: 'Pakilanmetsän linnoitus' });
+    expect(fortification?.boundaryGeoJson.features.map(({ geometry }) => geometry)).toEqual(
+      pakilanmetsanLinnoitus.features[0]!.geometry.coordinates.map((coordinates) => ({
+        type: 'Polygon',
+        coordinates
+      }))
+    );
+    await expect(getParkBySlug(database, 'pakilanmetsan-linnoitus')).resolves.toBeNull();
+  });
+
+  it('imports the remaining selected mainland fortification destinations', async () => {
+    const { database } = testDatabase;
+    const expected = [
+      {
+        slug: 'westendin-linnoitus',
+        name: 'Westendin linnoitus',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Espoo',
+        type: { slug: 'cultural-history-area' },
+        areaKm2: 0.03
+      },
+      {
+        slug: 'maununnevan-linnoitus',
+        name: 'Maununnevan linnoitus',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Helsinki',
+        type: { slug: 'cultural-history-area' },
+        areaKm2: 0.11
+      },
+      {
+        slug: 'saaskenvalkku',
+        name: 'Sääskenvalkku',
+        postalOffice: 'Helsinki',
+        type: { slug: 'nature-reserve-area' },
+        areaKm2: 0.01
+      },
+      {
+        slug: 'nupukivenpuisto',
+        name: 'Nupukivenpuisto',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Espoo',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.04
+      }
+    ];
+    await importSpecialParks({ database, includeSlugs: expected.map(({ slug }) => slug) });
+    for (const park of expected) {
+      await expect(getParkBySlug(database, park.slug)).resolves.toMatchObject(park);
+    }
+  });
+
+  it('imports the selected metropolitan fortification areas with their reviewed categories and sizes', async () => {
+    const { database } = testDatabase;
+    const expected = [
+      {
+        slug: 'maratonpuisto',
+        name: 'Maratonpuisto',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Vantaa',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.05
+      },
+      {
+        slug: 'ormusmaki',
+        name: 'Ormusmäki',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Helsinki',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.01
+      },
+      {
+        slug: 'lupauksenvuori',
+        name: 'Lupauksenvuori',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Espoo',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.07
+      },
+      {
+        slug: 'vahvialankallio',
+        name: 'Vahvialankallio',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Espoo',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.07
+      },
+      {
+        slug: 'rajakallion-redutti',
+        name: 'Rajakallion redutti',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Helsinki',
+        type: { slug: 'cultural-history-area' },
+        areaKm2: 0.06
+      },
+      {
+        slug: 'vallikallion-linnoitus',
+        name: 'Vallikallion linnoitus',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Espoo',
+        type: { slug: 'cultural-history-area' },
+        areaKm2: 0.03
+      },
+      {
+        slug: 'rumpupolunpuisto',
+        name: 'Rumpupolunpuisto',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Helsinki',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.06
+      },
+      {
+        slug: 'makkylanmetsa',
+        name: 'Mäkkylänmetsä',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Espoo',
+        type: { slug: 'outdoor-recreation-area' },
+        areaKm2: 0.15
+      },
+      {
+        slug: 'kaivantopuisto',
+        name: 'Kaivantopuisto',
+        displayTypeName: 'Linnoitus',
+        postalOffice: 'Helsinki',
+        type: { slug: 'cultural-history-area' },
+        areaKm2: 0.03
+      },
+      {
+        slug: 'patterimaen-luonnonsuojelualue',
+        name: 'Patterimäen luonnonsuojelualue',
+        postalOffice: 'Helsinki',
+        type: { slug: 'nature-reserve-area' },
+        areaKm2: 0.04
+      }
+    ];
+    await importSpecialParks({ database, includeSlugs: expected.map(({ slug }) => slug) });
+    for (const park of expected) {
+      await expect(getParkBySlug(database, park.slug)).resolves.toMatchObject(park);
+    }
+  });
+
+  it('imports Hämeenkylän kartano with the mapped manor grounds', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: ['hameenkylan-kartano'] });
+
+    await expect(getParkBySlug(database, 'hameenkylan-kartano')).resolves.toMatchObject({
+      name: 'Hämeenkylän kartano',
+      displayTypeName: 'Kartano',
+      address: 'Tavastkullantie 9, 01630 Vantaa',
+      parkUrl: 'https://www.hameenkylankartano.fi/',
+      areaKm2: 0.06,
+      type: { slug: 'cultural-history-area' },
+      boundingBox: {
+        minLon: 24.7831828,
+        maxLon: 24.788504,
+        minLat: 60.2693261,
+        maxLat: 60.2720215
+      },
+      boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+    });
+  });
+
+  it('imports Sillbölen kaivos with the published VARK boundary', async () => {
+    const { database } = testDatabase;
+    await importSpecialParks({ database, includeSlugs: ['sillbolen-kaivos'] });
+
+    await expect(getParkBySlug(database, 'sillbolen-kaivos')).resolves.toMatchObject({
+      name: 'Sillbölen kaivos',
+      displayTypeName: 'Kaivos',
+      areaKm2: 0.04,
+      postalOffice: 'Vantaa',
+      parkUrl: 'https://www.kyppi.fi/palveluikkuna/VARKL/asp/v_kohde_det.aspx?KOHDE_ID=1000001640',
+      type: { slug: 'cultural-history-area' },
+      boundingBox: {
+        minLon: 24.8639691,
+        maxLon: 24.86757075,
+        minLat: 60.26684162,
+        maxLat: 60.26969594
+      },
+      boundaryGeoJson: { features: [{ geometry: { type: 'Polygon' } }] }
+    });
   });
 
   it('imports Nissbacka as a public cultural-history area covering the manor landscape', async () => {
