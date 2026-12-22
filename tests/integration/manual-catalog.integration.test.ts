@@ -651,6 +651,56 @@ describe('manual catalog imports', () => {
     });
   });
 
+  it('offers three Riihimäen lasitehdas areas with Lasitehtaanpuisto inside Lasitehdas', async () => {
+    const { database } = testDatabase;
+    const parentSlug = 'riihimaen-lasitehdas';
+    await importSpecialParks({
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: [parentSlug]
+    });
+    const parent = (await findParkForAreaLinks(database, parentSlug))!;
+    const originalParent = await database.query.parks.findFirst({ where: eq(parks.id, parent.id) });
+    await importSpecialParks({
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: ['hyttikortteli', 'lasitehdas', 'suomen-lasimuseo']
+    });
+    const updatedParent = await database.query.parks.findFirst({ where: eq(parks.id, parent.id) });
+    expect(updatedParent?.boundaryGeojson).toEqual(originalParent?.boundaryGeojson);
+    const areas = await listPublicParkAreas(database, parent.id);
+    expect(areas.map(({ name }) => name).sort()).toEqual([
+      'Hyttikortteli',
+      'Lasitehdas',
+      'Suomen lasimuseo'
+    ]);
+    expect(areas.every(({ isRestStop }) => !isRestStop)).toBe(true);
+    const factory = areas.find(({ slug }) => slug === 'lasitehdas')!;
+    expect(factory.boundaryGeoJson.features.map(({ geometry }) => geometry.type)).toEqual([
+      'Polygon'
+    ]);
+    const factoryAndPark = areaCheckPoints([
+      [24.74371, 60.73573],
+      [24.7471, 60.7362],
+      [24.7421, 60.73685],
+      [24.739, 60.7371]
+    ]);
+    expect(isFullyInsideArea(factoryAndPark, factory.boundaryGeoJson)).toBe(true);
+    const museum = areas.find(({ slug }) => slug === 'suomen-lasimuseo')!;
+    expect(
+      isFullyInsideArea(
+        areaCheckPoints([
+          [24.73663, 60.73216],
+          [24.7357, 60.732]
+        ]),
+        museum.boundaryGeoJson
+      )
+    ).toBe(true);
+    expect(
+      hasAnyPointInsideArea(areaCheckPoints([[24.7372, 60.7311]]), museum.boundaryGeoJson)
+    ).toBe(false);
+  });
+
   it('offers the fort and four other Ahvenkoski sites with the bridge parking inside Savukoski', async () => {
     const { database } = testDatabase;
     await importSpecialParks({

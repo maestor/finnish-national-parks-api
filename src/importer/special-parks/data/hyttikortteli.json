@@ -1,0 +1,43 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-22",
+    "attribution": "© OpenStreetMap contributors (ODbL)",
+    "license": "https://www.openstreetmap.org/copyright",
+    "source_url": "https://www.openstreetmap.org/way/490516947",
+    "source_ways": [
+      {
+        "id": 490516947,
+        "version": 1,
+        "name": "Hyttikortteli"
+      }
+    ],
+    "heritage_reference": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1884",
+    "geometry_processing": "Use the complete mapped historic residential block. Area measured in EPSG:3067.",
+    "cadastral_map_reference": "https://inspire-wms.maanmittauslaitos.fi/inspire-wms/CP/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=CP.CadastralParcel&STYLES=CP.CadastralParcel.LabelOnReferencePoint&CRS=CRS:84&BBOX=24.734,60.730,24.749,60.739&WIDTH=1400&HEIGHT=1600&FORMAT=image/png"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 15390
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.7412119, 60.7350253],
+            [24.7423211, 60.7348657],
+            [24.7431437, 60.7347473],
+            [24.7426141, 60.7338065],
+            [24.7424377, 60.733532],
+            [24.7416004, 60.7336381],
+            [24.7405445, 60.7338087],
+            [24.7406922, 60.7340507],
+            [24.7412119, 60.7350253]
+          ]
+        ]
+      }
+    }
+  ]
+}

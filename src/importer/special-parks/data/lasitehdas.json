@@ -1,0 +1,71 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-22",
+    "attribution": "© OpenStreetMap contributors (ODbL)",
+    "license": "https://www.openstreetmap.org/copyright",
+    "source_url": "https://www.openstreetmap.org/way/474762841",
+    "source_ways": [
+      {
+        "id": 474762841,
+        "version": 2,
+        "name": "Lasitehdas"
+      },
+      {
+        "id": 370174038,
+        "version": 2,
+        "name": "Lasitehtaanpuisto"
+      }
+    ],
+    "heritage_reference": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1884",
+    "planning_reference": "https://www.riihimaki.fi/asu-ja-rakenna/kaavoitus/asemakaavoitus/hirsimaki-lasitehtaantie-12-20/",
+    "geometry_processing": "Union the complete industrial area and Lasitehtaanpuisto along their shared boundary into one polygon. Area measured in EPSG:3067.",
+    "cadastral_map_reference": "https://inspire-wms.maanmittauslaitos.fi/inspire-wms/CP/ows?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=CP.CadastralParcel&STYLES=CP.CadastralParcel.LabelOnReferencePoint&CRS=CRS:84&BBOX=24.734,60.730,24.749,60.739&WIDTH=1400&HEIGHT=1600&FORMAT=image/png"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 102500
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.7394137, 60.7368898],
+            [24.7389281, 60.7360159],
+            [24.7395177, 60.7359629],
+            [24.7393086, 60.7356014],
+            [24.7396405, 60.7355775],
+            [24.7403968, 60.7354848],
+            [24.7413109, 60.7353728],
+            [24.7414025, 60.7353616],
+            [24.7412119, 60.7350253],
+            [24.7423211, 60.7348657],
+            [24.7431437, 60.7347473],
+            [24.7448152, 60.7345349],
+            [24.744904, 60.7346814],
+            [24.7449685, 60.7347638],
+            [24.7450475, 60.7348148],
+            [24.7451347, 60.7348489],
+            [24.7452291, 60.7348644],
+            [24.7457458, 60.7349557],
+            [24.7464149, 60.7350739],
+            [24.7466138, 60.735109],
+            [24.7471636, 60.7352016],
+            [24.747226, 60.7354352],
+            [24.748493, 60.7362138],
+            [24.748408, 60.7363937],
+            [24.7460368, 60.7368954],
+            [24.7453631, 60.7369335],
+            [24.7439576, 60.7369561],
+            [24.7419638, 60.7370103],
+            [24.7387722, 60.7373687],
+            [24.7385574, 60.7369867],
+            [24.7394137, 60.7368898]
+          ]
+        ]
+      }
+    }
+  ]
+}
