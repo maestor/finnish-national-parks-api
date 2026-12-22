@@ -1,21 +1,163 @@
 {
   "type": "FeatureCollection",
+  "source": {
+    "source_name": "Kuhakoski",
+    "retrieved_at": "2026-12-22",
+    "source_url": "https://www.openstreetmap.org/way/837521937",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "scope": "Visitor parking, information board, rapids, exposed rocks, viewpoints, paths, and adjacent meadow, woodland and Luhtajoki south of the access road. Excludes woodland north of the parking area, Valkjärventie and neighbouring residential plots.",
+    "geometry_processing": "Manually traced an approximate visitor-area outline using the referenced mapped features. Includes the full mapped downstream visitor path and a short river reach, with a small margin around facilities. This is a curated visitor area, not an official land boundary.",
+    "osm_sources": {
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/node/2621544799",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/7816773853",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/7816773867",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/7833074619",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/14271061327",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/14271089420",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/38626750",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/51048959",
+          "version": 14
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/112174430",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/112174444",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/112174447",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521937",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521938",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521939",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521940",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521941",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521942",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521943",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837521946",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/837528375",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/839409089",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/924520694",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/924520695",
+          "version": 6
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/924520698",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/924520704",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1545570572",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1567113402",
+          "version": 1
+        }
+      ]
+    }
+  },
   "features": [
     {
       "type": "Feature",
       "properties": {
         "name": "Kuhakoski",
-        "source": "Official Nurmijärvi map indexed point proxy polygon"
+        "source": "© OpenStreetMap contributors"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [24.71195, 60.43215],
-            [24.71195, 60.434],
-            [24.71435, 60.434],
-            [24.71435, 60.43215],
-            [24.71195, 60.43215]
+            [24.7128182, 60.4332603],
+            [24.7127091, 60.4331257],
+            [24.7125818, 60.433018],
+            [24.7123636, 60.4329102],
+            [24.7122, 60.4328025],
+            [24.7119636, 60.4326499],
+            [24.7118, 60.4324794],
+            [24.7117818, 60.4323447],
+            [24.7119818, 60.432228],
+            [24.7121091, 60.4320036],
+            [24.7123273, 60.431833],
+            [24.7126909, 60.4317343],
+            [24.7131636, 60.4317702],
+            [24.7135818, 60.4318779],
+            [24.7138364, 60.4320126],
+            [24.7138909, 60.4321831],
+            [24.7138545, 60.4324165],
+            [24.7137091, 60.4326858],
+            [24.7134909, 60.4328205],
+            [24.7136182, 60.4330539],
+            [24.7134727, 60.4331436],
+            [24.7133091, 60.4331706],
+            [24.7131091, 60.4332065],
+            [24.7129636, 60.4332603],
+            [24.7128182, 60.4332603]
           ]
         ]
       }

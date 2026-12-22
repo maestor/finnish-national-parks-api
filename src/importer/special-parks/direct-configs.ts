@@ -1349,12 +1349,13 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     displayTypeName: null,
     extractMetadata: extractGeoJsonAreaM2Metadata,
     locationLabel: 'Kaivoshuvilankuja 10',
+    markerPoint: { lat: 60.170678675, lon: 25.026663455 },
     parkUrl: null,
     name: 'Stansvikin lehto- ja kaivosalue',
     parkTypeSlug: 'nature-reserve-area',
     postalCode: '00590',
     postalOffice: 'Helsinki',
-    responseShapeVersion: 'manual-helsinki-ltj-luonnonsuojelualue-v1',
+    responseShapeVersion: 'manual-osm-stansvik-protected-area-v1',
     slug: 'stansvikin-lehto-ja-kaivosalue',
     sourceUrl: 'special://stansvikin-lehto-ja-kaivosalue',
     syntheticLipasId: 9_002_042
@@ -1422,7 +1423,7 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
     parkTypeSlug: 'outdoor-recreation-area',
     postalCode: '00790',
     postalOffice: 'Helsinki',
-    responseShapeVersion: 'manual-helsinki-viikkikartta-visitor-area-v2',
+    responseShapeVersion: 'manual-osm-viikki-visitor-area-v1',
     slug: 'viikin-luontoalue',
     sourceUrl: 'special://viikin-luontoalue',
     syntheticLipasId: 9_002_046
@@ -1474,13 +1475,14 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
     locationLabel: 'Valkjärventie 604',
+    markerPoint: { lat: 60.433075, lon: 24.71315 },
     parkUrl:
       'https://www.suomenvesiputoukset.fi/vesiputoukset/suomen-vesiputoukset-luettelossa/kuhakoski/',
     name: 'Kuhakoski',
     parkTypeSlug: 'cultural-history-area',
     postalCode: null,
     postalOffice: 'Nurmijärvi',
-    responseShapeVersion: 'manual-nurmijarvi-map-point-proxy-v1',
+    responseShapeVersion: 'manual-osm-kuhakoski-visitor-area-v1',
     slug: 'kuhakoski',
     sourceUrl: 'special://kuhakoski',
     syntheticLipasId: 9_001_076
@@ -1546,12 +1548,13 @@ export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
     displayTypeName: null,
     locationLabel: 'Hiidenkirnujentie',
+    markerPoint: { lat: 60.578, lon: 25.59275 },
     parkUrl: null,
     name: 'Askolan hiidenkirnut',
     parkTypeSlug: 'outdoor-recreation-area',
     postalCode: '07530',
     postalOffice: 'Askola',
-    responseShapeVersion: 'manual-askola-user-guided-proxy-v1',
+    responseShapeVersion: 'manual-osm-askola-hiidenkirnut-visitor-area-v1',
     slug: 'askolan-hiidenkirnut',
     sourceUrl: 'special://askolan-hiidenkirnut',
     syntheticLipasId: 9_002_039

@@ -1,6 +1,9 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import forssanRkyArea from './museovirasto-forssan-teollisuusyhdyskunta.json' with { type: 'json' };
+import reviewedRkyAreas from './museovirasto-reviewed-fortifications-and-towns.json' with {
+  type: 'json'
+};
 
 const merenkurkkuSourceUrl =
   'https://geoserver.museovirasto.fi/geoserver/rajapinta_suojellut/wfs?service=WFS&request=GetFeature&version=2.0.0&typeNames=rajapinta_suojellut:maailmanperinto_alue&outputFormat=application/json&srsName=EPSG:4326';
@@ -878,20 +881,20 @@ export const createSpecialParksSource = () => {
         };
       }
       const objectId = filter.match(/OBJECTID=(\d+)/)?.[1];
-      const rkySnapshots: Record<string, string> = {
-        '233': 'heinolan-kirkonkyla',
-        '460': 'neristan',
-        '707': 'varissaari',
-        '715': 'kukouri'
-      };
-      const snapshotSlug = objectId ? rkySnapshots[objectId] : undefined;
-      if (snapshotSlug) {
-        return JSON.parse(
-          await readFile(
-            new URL(`../../src/importer/special-parks/data/${snapshotSlug}.json`, import.meta.url),
-            'utf8'
-          )
-        );
+      const reviewedFeature = reviewedRkyAreas.features.find(
+        ({ properties }) => properties.OBJECTID.toString() === objectId
+      );
+      if (reviewedFeature) {
+        const { kohdenimi, nimi, OBJECTID } = reviewedFeature.properties;
+        const expectedFilter = [
+          `kohdenimi='${kohdenimi}'`,
+          ...(nimi ? [`nimi='${nimi}'`] : []),
+          `OBJECTID=${OBJECTID}`
+        ].join(' AND ');
+        if (filter !== expectedFilter) {
+          throw new Error(`The reviewed RKY import must select the exact feature ${OBJECTID}.`);
+        }
+        return { type: 'FeatureCollection', features: [reviewedFeature] };
       }
 
       return {

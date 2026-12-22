@@ -614,7 +614,11 @@ describe('manual catalog imports', () => {
     });
 
     const parentSlug = 'uudenkaupungin-puutalokorttelit';
-    const options = { database, includeSlugs: ['myllymaki', parentSlug] };
+    const options = {
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: ['myllymaki', parentSlug]
+    };
     await importSpecialParks(options);
     await importSpecialParks(options);
 
@@ -739,6 +743,7 @@ describe('manual catalog imports', () => {
     const district = 'uudenkaupungin-puutalokorttelit';
     await importSpecialParks({
       database,
+      fetchSource: createSpecialParksSource(),
       includeSlugs: [district, 'uudenkaupungin-vanha-kirkko', 'uudenkaupungin-uusi-kirkko']
     });
     const parent = (await findParkForAreaLinks(database, district))!;
@@ -2719,7 +2724,7 @@ describe('manual catalog imports', () => {
       postalOffice: 'Helsinki',
       type: { slug: 'nature-reserve-area' }
     });
-    expect(stansviki?.areaKm2).toBeCloseTo(0.05, 2);
+    expect(stansviki?.areaKm2).toBeCloseTo(0.06, 2);
     expect(stansviki?.boundaryGeoJson?.features).toHaveLength(1);
     expect(stansviki?.boundaryGeoJson?.features[0]?.geometry.type).toBe('Polygon');
 
@@ -2794,7 +2799,7 @@ describe('manual catalog imports', () => {
     const viikki = await readImportedPark('viikin-luontoalue');
     expect(viikki).toMatchObject({
       address: 'Hakalantie 1, 00790 Helsinki',
-      areaKm2: 0.5,
+      areaKm2: 0.3,
       lipasId: 9002046,
       locationLabel: 'Hakalantie 1',
       parkUrl:
@@ -3622,7 +3627,11 @@ describe('manual catalog imports', () => {
         areaKm2: 0.04
       }
     ];
-    await importSpecialParks({ database, includeSlugs: expected.map(({ slug }) => slug) });
+    await importSpecialParks({
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: expected.map(({ slug }) => slug)
+    });
     for (const park of expected) {
       await expect(getParkBySlug(database, park.slug)).resolves.toMatchObject(park);
     }
@@ -3711,7 +3720,11 @@ describe('manual catalog imports', () => {
         areaKm2: 0.04
       }
     ];
-    await importSpecialParks({ database, includeSlugs: expected.map(({ slug }) => slug) });
+    await importSpecialParks({
+      database,
+      fetchSource: createSpecialParksSource(),
+      includeSlugs: expected.map(({ slug }) => slug)
+    });
     for (const park of expected) {
       await expect(getParkBySlug(database, park.slug)).resolves.toMatchObject(park);
     }
