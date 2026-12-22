@@ -4805,7 +4805,11 @@ export const listVisitsTimeline = async (
   const [rows, images] = await Promise.all([
     listVisitTimelineRows(database),
     database
-      .select({ visitId: parkVisits.id, thumbKey: visitImages.thumbKey })
+      .select({
+        visitId: parkVisits.id,
+        thumbKey: visitImages.thumbKey,
+        fullKey: visitImages.fullKey
+      })
       .from(parkVisits)
       .innerJoin(parks, eq(parks.id, parkVisits.parkId))
       .innerJoin(
@@ -4822,7 +4826,8 @@ export const listVisitsTimeline = async (
     await Promise.all(
       images.map(async (image) => {
         const url = await getImagePublicUrl(image.thumbKey);
-        return [image.visitId, url ? { url } : null] as const;
+        const cover = url ? { url, fullUrl: await getImagePublicUrl(image.fullKey) } : null;
+        return [image.visitId, cover] as const;
       })
     )
   );

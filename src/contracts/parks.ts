@@ -621,7 +621,9 @@ export const visitTimelineParkSchema = visitParkSchema.extend({
 export const visitTimelineEntrySchema = z.object({
   ...additionalVisitLocationsSchema.shape,
   areas: z.array(visitAreaReferenceSchema).optional(),
-  featuredImage: z.object({ url: z.string().url() }).nullable(),
+  featuredImage: z
+    .object({ url: z.string().url(), fullUrl: z.string().url().optional() })
+    .nullable(),
   createdAt: z.string().datetime(),
   id: z.number().int(),
   imageCount: z.number().int(),

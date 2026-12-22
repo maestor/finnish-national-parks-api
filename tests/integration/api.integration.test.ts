@@ -2294,7 +2294,10 @@ describe('API routes', () => {
       expect.objectContaining({
         id: secondVisit.id,
         imageCount: 2,
-        featuredImage: { url: 'https://api.example.test/assets/media/visits/second/thumb-1.jpg' },
+        featuredImage: {
+          url: 'https://api.example.test/assets/media/visits/second/thumb-1.jpg',
+          fullUrl: 'https://api.example.test/assets/media/visits/second/full-1.jpg'
+        },
         park: {
           name: 'Seitsemisen kansallispuisto',
           slug: 'seitsemisen-kansallispuisto',
@@ -2438,9 +2441,9 @@ describe('API routes', () => {
       }
     });
 
-    expect(firstEtag).toContain('public-summary:v6:timeline:');
+    expect(firstEtag).toContain('public-summary:v7:timeline:');
     const legacyResponse = await app.request('/api/visits-timeline', {
-      headers: { 'if-none-match': firstEtag?.replace(':v6:', ':v5:') ?? '' }
+      headers: { 'if-none-match': firstEtag?.replace(':v7:', ':v6:') ?? '' }
     });
     expect(legacyResponse.status).toBe(200);
     expect(firstEtag).toBeTruthy();
