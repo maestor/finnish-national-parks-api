@@ -2178,7 +2178,7 @@ export const createApp = ({
       const etag = createPublicSummaryEtag({
         activeCount: catalogSeed.activeCount,
         kind: 'timeline',
-        responseVersion: 'v6',
+        responseVersion: 'v7',
         latestCatalogImportRunId: catalogSeed.latestImportRunId,
         latestCatalogUpdatedAt: catalogSeed.latestUpdatedAt,
         publicUpdatedAt: version.updatedAt,
