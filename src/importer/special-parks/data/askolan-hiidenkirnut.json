@@ -1,23 +1,147 @@
 {
   "type": "FeatureCollection",
+  "source": {
+    "source_name": "Askolan hiidenkirnut",
+    "source_url": "https://www.openstreetmap.org/node/441565426",
+    "retrieved_at": "2026-12-22",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "scope": "Hiidenkirnujentie to the west, southern mapped track, eastern farmland edge, and a northern cutoff above the parking and visitor paths.",
+    "geometry_processing": "Traced existing road, track and farmland vertices; northern edge is an approximate visitor-area cutoff.",
+    "osm_sources": {
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/node/441565426",
+          "version": 6
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/8907875251",
+          "version": 4
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/11180618405",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/13236560186",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/37665405",
+          "version": 5
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/107034781",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/119893791",
+          "version": 8
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/541590277",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/541590278",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/541590728",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/541590729",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/962988869",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/969546160",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/969546161",
+          "version": 2
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595221",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595222",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595223",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595224",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595225",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595226",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595227",
+          "version": 1
+        },
+        {
+          "url": "https://www.openstreetmap.org/way/1442595229",
+          "version": 1
+        }
+      ]
+    }
+  },
   "features": [
     {
       "type": "Feature",
       "properties": {
         "name": "Askolan hiidenkirnut",
-        "source": "Manual bounding zone wrapping parking lot, trail, and kettles; anchored by official OSM points and user-provided corners"
+        "source": "© OpenStreetMap contributors"
       },
       "geometry": {
         "type": "Polygon",
         "coordinates": [
           [
-            [25.5865, 60.5802],
-            [25.5925, 60.5815],
-            [25.596, 60.5805],
-            [25.599, 60.5755],
-            [25.5935, 60.5745],
-            [25.5895, 60.5752],
-            [25.5865, 60.5802]
+            [25.5893403, 60.581028],
+            [25.5891838, 60.5806062],
+            [25.589118, 60.5804288],
+            [25.5890952, 60.5803738],
+            [25.588899, 60.5799009],
+            [25.5885215, 60.5780208],
+            [25.5882337, 60.5770754],
+            [25.5889732, 60.5768704],
+            [25.5898917, 60.5765207],
+            [25.5912053, 60.5761123],
+            [25.5921024, 60.5760069],
+            [25.593701, 60.5759647],
+            [25.5941409, 60.5758171],
+            [25.594731, 60.5757908],
+            [25.5952782, 60.5760227],
+            [25.5953533, 60.576223],
+            [25.5958468, 60.5765234],
+            [25.5964476, 60.5768133],
+            [25.5973274, 60.5772297],
+            [25.5976385, 60.5777462],
+            [25.5980355, 60.578152],
+            [25.5979497, 60.5783786],
+            [25.5976493, 60.5785051],
+            [25.5975488, 60.5787428],
+            [25.5974132, 60.5790638],
+            [25.5970312, 60.5799664],
+            [25.596732, 60.5804044],
+            [25.597094869903483, 60.581028],
+            [25.5893403, 60.581028]
           ]
         ]
       }

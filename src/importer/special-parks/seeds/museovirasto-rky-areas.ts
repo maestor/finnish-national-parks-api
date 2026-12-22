@@ -33,6 +33,7 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     syntheticLipasId: 9_002_859
   },
   {
+    areaKm2: 0.03,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Westend',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -43,10 +44,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Westend',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1372,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_854
   },
   {
+    areaKm2: 0.11,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Maununneva',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -57,10 +58,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Maununneva',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1627,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_855
   },
   {
+    areaKm2: 0.05,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Vantaa',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -71,10 +72,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Maratonpuisto',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1377,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_844
   },
   {
+    areaKm2: 0.01,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Helsinki',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -85,10 +86,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Ala-Malmi, Ormusmäki',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1625,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_845
   },
   {
+    areaKm2: 0.07,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Espoo',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -99,10 +100,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Lupauksenvuori',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1373,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_846
   },
   {
+    areaKm2: 0.07,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Espoo',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -113,10 +114,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Vahvialankallio',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1374,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_847
   },
   {
+    areaKm2: 0.06,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Helsinki',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -127,10 +128,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Länsi-Herttoniemi',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1624,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_848
   },
   {
+    areaKm2: 0.03,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Espoo',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -141,10 +142,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Vallikallio',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1376,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_849
   },
   {
+    areaKm2: 0.06,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Helsinki',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -155,10 +156,10 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Kannelmäki',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1628,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_850
   },
   {
+    areaKm2: 0.15,
     displayTypeName: 'Linnoitus',
     locationLabel: 'Espoo',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1570',
@@ -169,7 +170,6 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     sourceFeatureName: 'Mäkkylä',
     sourceName: 'Pääkaupunkiseudun I maailmansodan linnoitteet',
     sourceObjectId: 1630,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_851
   },
   {
@@ -606,6 +606,7 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     syntheticLipasId: 9_002_753
   },
   {
+    areaKm2: 0.42,
     displayTypeName: 'Kirkonkylä',
     locationLabel: 'Ristiina',
     parkUrl: 'https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1929',
@@ -614,7 +615,6 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     slug: 'ristiinan-kirkonkyla',
     sourceName: 'Ristiinan vanha kuntakeskus',
     sourceObjectId: 587,
-    sourceSnapshot: true,
     syntheticLipasId: 9_002_754
   },
   {
@@ -1475,6 +1475,7 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     syntheticLipasId: 9_001_028
   },
   {
+    areaKm2: 0.7,
     displayTypeName: null,
     locationLabel: '',
     markerPoint: { lat: 60.8010558, lon: 21.4096723 },
@@ -1483,8 +1484,8 @@ export const sourceReadyHistoryRkyAreaSeeds: MuseovirastoRkyAreaSeed[] = [
     parkTypeSlug: 'cultural-history-area',
     replacesExistingSlug: 'myllymaki',
     slug: 'uudenkaupungin-puutalokorttelit',
-    sourceSnapshot: true,
     sourceName: 'Uudenkaupungin puutalokorttelit',
+    sourceObjectId: 422,
     syntheticLipasId: 9_002_766
   },
   {
