@@ -1,0 +1,95 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "display_name": "Valklammentie",
+    "initial_parent_slug": "nuuksion-kansallispuisto",
+    "retrieved_at": "2026-12-22",
+    "geometry_kind": "derived visitor area",
+    "measurement_crs": "EPSG:3067",
+    "scope": "Valklammentie trailhead parking and information board.",
+    "geometry_processing": "Convex hull of the mapped parking polygon and official service points, buffered by 5 m in EPSG:3067.",
+    "visitor_url": "https://www.luontoon.fi/fi/palvelut/valklammentien-pysakointialue-pysakointi-2401",
+    "review_anchors": [
+      {
+        "name": "Valklammentien pysäköintialue",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/valklammentien-pysakointialue-pysakointi-2401",
+        "coordinates": [24.446037847915, 60.311951162075]
+      },
+      {
+        "name": "Valklammentie opastustaulu",
+        "reference_url": "https://www.luontoon.fi/fi/palvelut/valklammentie-opastustaulu-opastustaulu-2403",
+        "coordinates": [24.446404846305, 60.311916026121]
+      }
+    ],
+    "osm_sources": {
+      "attribution": "© OpenStreetMap contributors",
+      "license": "ODbL 1.0",
+      "license_url": "https://www.openstreetmap.org/copyright",
+      "features": [
+        {
+          "url": "https://www.openstreetmap.org/way/953276431",
+          "version": 3
+        },
+        {
+          "url": "https://www.openstreetmap.org/node/9725473089",
+          "version": 2
+        }
+      ]
+    }
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 1452.01
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.446491532, 60.311903176],
+            [24.446484474, 60.311894719],
+            [24.446474105, 60.311887148],
+            [24.446460856, 60.311880778],
+            [24.446445278, 60.311875874],
+            [24.446428018, 60.31187264],
+            [24.446409794, 60.31187121],
+            [24.446391365, 60.311871644],
+            [24.44529882, 60.311953318],
+            [24.445281938, 60.31195542],
+            [24.445266179, 60.311959087],
+            [24.445252128, 60.311964183],
+            [24.445240304, 60.311970519],
+            [24.445231144, 60.311977862],
+            [24.445224989, 60.311985939],
+            [24.445222064, 60.311994451],
+            [24.44522248, 60.312003083],
+            [24.44523658, 60.312060983],
+            [24.445240805, 60.312070138],
+            [24.445248777, 60.312078657],
+            [24.445260148, 60.312086166],
+            [24.44527442, 60.312092336],
+            [24.445290968, 60.312096898],
+            [24.445309068, 60.312099652],
+            [24.445327926, 60.312100477],
+            [24.446259627, 60.312092677],
+            [24.446263559, 60.312092601],
+            [24.446456959, 60.312086801],
+            [24.446474827, 60.312085366],
+            [24.44649176, 60.312082194],
+            [24.446507083, 60.312077414],
+            [24.44652018, 60.312071217],
+            [24.446530529, 60.31206385],
+            [24.446537714, 60.312055608],
+            [24.446541449, 60.312046822],
+            [24.446541584, 60.312037843],
+            [24.446535584, 60.312005843],
+            [24.446528277, 60.311967207],
+            [24.446524885, 60.31195855],
+            [24.446491532, 60.311903176]
+          ]
+        ]
+      }
+    }
+  ]
+}

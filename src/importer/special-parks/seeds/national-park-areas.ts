@@ -63,11 +63,23 @@ export const nationalParkAreaSeeds: NationalParkAreaSeed[] = [
     name: 'Kurjolampi',
     slug: 'kurjolampi',
     initialParentSlug: 'nuuksion-kansallispuisto',
-    parkUrl:
-      'https://julkaisut.metsa.fi/wp-content/uploads/sites/2/2023/09/nuuksio_vastuullisen_matkailun_kehitysohjelma_2023_2030.pdf#page=17',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/kurjolammentien-pysakointialue-pysakointi-203447',
     syntheticLipasId: 9002612,
     parkTypeSlug: 'outdoor-recreation-area',
-    displayTypeName: 'Lampi'
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 24.443915278318, lat: 60.312317926294 }
+  },
+  {
+    name: 'Valklammentie',
+    slug: 'valklammentie',
+    initialParentSlug: 'nuuksion-kansallispuisto',
+    initialIsRestStop: true,
+    parkUrl: 'https://www.luontoon.fi/fi/palvelut/valklammentien-pysakointialue-pysakointi-2401',
+    syntheticLipasId: 9002871,
+    parkTypeSlug: 'outdoor-recreation-area',
+    displayTypeName: 'Taukopaikka',
+    markerPoint: { lon: 24.446037847915, lat: 60.311951162075 }
   },
   {
     name: 'Kirveslampi',
