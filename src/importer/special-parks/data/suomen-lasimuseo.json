@@ -1,0 +1,47 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "retrieved_at": "2026-12-22",
+    "attribution": "Maanmittauslaitos, Kiinteistötietojärjestelmä (CC BY 4.0). Location reference © OpenStreetMap contributors (ODbL).",
+    "license": "https://creativecommons.org/licenses/by/4.0/",
+    "source_url": "https://inspire-wfs.maanmittauslaitos.fi/inspire-wfs/cp/ows?service=WFS&version=2.0.0&request=GetFeature&typeNames=cp:CadastralParcel&bbox=376300,6734800,376800,6735350&srsName=EPSG:3067",
+    "source_ways": [
+      {
+        "id": 121941539,
+        "version": 6,
+        "name": "Suomen lasimuseo"
+      }
+    ],
+    "heritage_reference": "https://www.rky.fi/read/asp/r_kohde_det.aspx?KOHDE_ID=1884",
+    "geometry_processing": "Selected cadastral parcel 694-11-1101-5 from the MML INSPIRE WFS. OSM way 121941539 identifies the museum building within the parcel. The complete museum parcel includes the surrounding grounds and excludes the adjacent Hunting Museum parcel 694-11-1101-4. Measured in EPSG:3067 and reprojected to WGS84.",
+    "cadastral_parcel": "694-11-1101-5",
+    "location_reference": "https://www.openstreetmap.org/way/121941539",
+    "source_feature_id": "FI_CP_CADASTRALPARCEL_148932159",
+    "national_cadastral_reference": "69401111010005",
+    "source_crs": "EPSG:3067"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 21430
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.73501622, 60.73234712],
+            [24.73526477, 60.73138023],
+            [24.73661116, 60.73151762],
+            [24.73782613, 60.73179299],
+            [24.7379955, 60.73241781],
+            [24.7379989, 60.73251341],
+            [24.73792551, 60.73286807],
+            [24.73777125, 60.73320671],
+            [24.73501622, 60.73234712]
+          ]
+        ]
+      }
+    }
+  ]
+}
