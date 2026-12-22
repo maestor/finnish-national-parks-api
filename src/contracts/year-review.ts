@@ -150,6 +150,21 @@ export const yearReviewCardSchema = z.discriminatedUnion('kind', [
 ]);
 
 export const yearReviewStorySchema = z.object({
+  visitMap: z.object({
+    destinations: z.array(
+      z.object({
+        name: z.string(),
+        point: z.object({ lat: z.number(), lon: z.number() }).nullable()
+      })
+    ),
+    events: z.array(
+      z.object({
+        destination: z.number().int().nonnegative(),
+        month: z.number().int().min(1).max(12),
+        day: z.number().int().min(1).max(31)
+      })
+    )
+  }),
   cards: z.array(yearReviewCardSchema),
   summary: yearReviewSummarySchema,
   year: z.number().int()

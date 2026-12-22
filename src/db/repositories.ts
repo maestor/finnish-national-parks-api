@@ -651,6 +651,8 @@ type PublicVisitRow = {
 };
 
 type VisitTimelineRow = VisitLocationRow & {
+  markerLat: number;
+  markerLon: number;
   createdAt: string;
   displayTypeName: string | null;
   id: number;
@@ -2451,6 +2453,8 @@ const listVisitTimelineRows = async (database: Database): Promise<VisitTimelineR
       displayTypeName: parks.displayTypeName,
       id: parkVisits.id,
       imageCount: sql<number>`COUNT(${visitImages.id})`,
+      markerLat: parks.markerLat,
+      markerLon: parks.markerLon,
       parkHasMagnet: parks.hasMagnet,
       parkName: parks.name,
       parkSlug: parks.slug,
@@ -2484,6 +2488,8 @@ const listVisitTimelineRows = async (database: Database): Promise<VisitTimelineR
       parkVisits.visitedOn,
       parks.displayTypeName,
       parks.hasMagnet,
+      parks.markerLat,
+      parks.markerLon,
       parks.name,
       parks.slug,
       trips.id,
@@ -4882,6 +4888,7 @@ export const listYearReviewTimelineVisits = async (database: Database) => {
     createdAt: visit.createdAt,
     id: visit.id,
     imageCount: visit.imageCount,
+    markerPoint: { lat: visit.markerLat, lon: visit.markerLon },
     park: {
       hasMagnet: visit.parkHasMagnet,
       name: visit.parkName,
