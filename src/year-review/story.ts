@@ -96,7 +96,13 @@ export type YearReviewCard =
       kind: 'summary';
     };
 
+type VisitMap = {
+  destinations: { name: string; point: { lat: number; lon: number } | null }[];
+  events: { destination: number; month: number; day: number }[];
+};
+
 export type YearReviewStory = {
+  visitMap: VisitMap;
   cards: YearReviewCard[];
   summary: YearReviewSummary;
   year: number;
@@ -221,6 +227,8 @@ export const buildYearReviewStory = ({
   const yearVisits = visits
     .filter((visit) => getVisitYear(visit.visitedOn) === year)
     .sort(compareVisitsByNarrativeOrder);
+  const visitMap: VisitMap = { destinations: [], events: [] };
+  const destinationBySlug = new Map<string, number>();
   const activeMonths = new Set<number>();
   const visitsByPark = new Map<string, { name: string; slug: string; visitCount: number }>();
   const visitsByRoute = new Map<string, number>();
@@ -243,6 +251,13 @@ export const buildYearReviewStory = ({
 
   for (const visit of yearVisits) {
     const month = getVisitMonth(visit.visitedOn);
+    let destination = destinationBySlug.get(visit.park.slug);
+    if (destination === undefined) {
+      destination = visitMap.destinations.length;
+      destinationBySlug.set(visit.park.slug, destination);
+      visitMap.destinations.push({ name: visit.park.name, point: visit.markerPoint ?? null });
+    }
+    visitMap.events.push({ destination, month, day: Number(visit.visitedOn.slice(8, 10)) });
     const weekday = getVisitWeekday(visit.visitedOn);
     const season = getSeason(month);
     const parkEntry = visitsByPark.get(visit.park.slug) ?? {
@@ -471,6 +486,7 @@ export const buildYearReviewStory = ({
 
   return {
     cards,
+    visitMap,
     summary,
     year
   };

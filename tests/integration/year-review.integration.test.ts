@@ -222,11 +222,14 @@ describe('year review routes', () => {
       tripId: tripIds[2]!,
       visitedOn: '2026-10-01'
     });
-    expect((await readPreview(2026)).story.summary).toMatchObject({ tripCount: 3 });
+    const updated = await readPreview(2026);
+    expect(updated.story.summary).toMatchObject({ tripCount: 3 });
+    expect(updated.story.visitMap.events).toHaveLength(6);
     const share = yearReviewShareResponseSchema.parse(
       await (await app.request(`/api/year-review/shares/${shareId}`)).json()
     );
     expect(share.story.summary).toMatchObject({ tripCount: 2 });
+    expect(share.story.visitMap.events).toHaveLength(5);
   });
 
   it('builds an admin-only preview from existing visits and trips', async () => {
@@ -329,6 +332,10 @@ describe('year review routes', () => {
 
     expect(previewResponse.status).toBe(200);
     expect(previewBody.year).toBe(2027);
+    expect(yearReviewPreviewSchema.parse(previewBody).story.visitMap).toEqual({
+      destinations: [],
+      events: []
+    });
     expect(previewBody.story.summary).toMatchObject({
       distinctParkCount: 0,
       imageCount: 0,
@@ -549,6 +556,20 @@ describe('year review routes', () => {
         cards: StoryCard[];
       };
     };
+    const map = yearReviewPreviewSchema.parse(previewBody).story.visitMap;
+    expect(map.events).toEqual([
+      { destination: 0, month: 3, day: 10 },
+      { destination: 1, month: 4, day: 12 },
+      { destination: 2, month: 6, day: 18 },
+      { destination: 0, month: 10, day: 2 }
+    ]);
+    expect(map.destinations).toHaveLength(3);
+    expect(map.destinations[0]).toEqual({
+      name: expect.any(String),
+      point: { lat: expect.any(Number), lon: expect.any(Number) }
+    });
+    expect(yearReviewShareResponseSchema.parse(shareBody).story.visitMap).toEqual(map);
+
     const shareFirstVisitCard = shareBody.story.cards.find(
       (card): card is Extract<(typeof shareBody.story.cards)[number], { kind: 'milestone' }> =>
         card.kind === 'milestone' && 'milestone' in card && card.milestone === 'first-visit'

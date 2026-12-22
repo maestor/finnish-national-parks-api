@@ -1,6 +1,7 @@
 export type ReviewTrail = { id: number; name: string; slug: string };
 
 export type ReviewTimelineVisit = {
+  markerPoint?: { lat: number; lon: number };
   createdAt: string;
   id: number;
   imageCount: number;
