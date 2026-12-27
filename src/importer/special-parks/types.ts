@@ -20,6 +20,7 @@ export type SpecialParkConfig = {
   initialDescription?: string;
   initialIsRestStop?: boolean;
   initialParentSlug?: string;
+  lengthKm?: number;
   linkedAreaSlugs?: string[];
   locationLabel: string;
   markerPoint?: {

@@ -10,6 +10,22 @@ import type { SpecialParkConfig } from './types.js';
 
 export const baseSpecialParkConfigs: SpecialParkConfig[] = [
   {
+    displayTypeName: null,
+    initialParentSlug: 'kuusijarven-luonto-ja-virkistysalue',
+    lengthKm: 1.8,
+    locationLabel: 'Kuusijärventie 3',
+    markerPoint: { lat: 60.314511, lon: 25.113887 },
+    parkUrl: 'https://www.vantaa.fi/fi/palveluhakemisto/palvelu/kuusijarven-hiihto-ja-kuntoradat',
+    name: 'Kalliolenkki',
+    parkTypeSlug: 'walking-trail',
+    postalCode: '01260',
+    postalOffice: 'Vantaa',
+    responseShapeVersion: 'lipas-route-snapshot-v1',
+    slug: 'kuusijarven-kalliolenkki',
+    sourceUrl: 'special://kuusijarven-kalliolenkki',
+    syntheticLipasId: 9_004_411
+  },
+  {
     displayTypeName: 'Linnoitus',
     extractMetadata: () => ({ areaKm2: 0.0044, establishmentYear: null }),
     initialParentSlug: 'nupukivenpuisto',

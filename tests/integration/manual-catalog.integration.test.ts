@@ -162,6 +162,11 @@ describe('manual catalog imports', () => {
           ...(includeAllParents
             ? [
                 createLipasPark({
+                  'lipas-id': 616062,
+                  name: 'Kuusijärven luonto- ja virkistysalue',
+                  type: { 'type-code': parkTypeFixtures.outdoorRecreationArea.typeCode }
+                }),
+                createLipasPark({
                   'lipas-id': 514911,
                   name: 'Evon retkeilyalue',
                   type: { 'type-code': parkTypeFixtures.stateHikingArea.typeCode }
@@ -2148,6 +2153,16 @@ describe('manual catalog imports', () => {
     const typeById = new Map(
       (await database.select().from(parkTypes)).map(({ id, slug }) => [id, slug])
     );
+
+    const kuusijarvi = parkByLipasId.get(616062)!;
+    const [kalliolenkki] = await listPublicAreaTrails(database, kuusijarvi.id);
+    expect(kalliolenkki).toMatchObject({ name: 'Kalliolenkki', lengthKm: 1.8 });
+    const [loop] = kalliolenkki!.boundaryGeoJson.features;
+    expect(loop!.geometry.type).toBe('LineString');
+    const points = loop!.geometry.coordinates;
+    expect(points.at(-1)).toEqual(points[0]);
+    expect(points).toContainEqual([25.11648777, 60.31575704]);
+    expect(points).toContainEqual([25.118189, 60.312037]);
 
     for (const config of specialParkConfigs) {
       const park = parkByLipasId.get(config.syntheticLipasId);

@@ -506,6 +506,7 @@ export const importSpecialParkCatalog = async ({
         establishmentYear: metadata.establishmentYear,
         hasMagnet: hasMagnetByDefaultForTypeSlug(parkType.slug),
         lastImportRunId: importRunId,
+        lengthKm: config.lengthKm,
         lipasId: config.syntheticLipasId,
         locationLabel: config.locationLabel,
         parkUrl: config.parkUrl,
