@@ -1,0 +1,46 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "initial_parent_slug": "rokokallio",
+    "retrieved_at": "2026-12-27",
+    "measurement_crs": "EPSG:3067",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "features": [
+      {
+        "url": "https://www.openstreetmap.org/way/429089029",
+        "version": 3
+      }
+    ],
+    "scope": "The water surface of Pieni Penikkalammi inside its mapped shoreline.",
+    "geometry_processing": "Preserved the complete mapped shoreline."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 4051.23
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.4830107, 60.4890449],
+            [24.482853, 60.4888864],
+            [24.4828551, 60.4887175],
+            [24.4831105, 60.4885587],
+            [24.4834774, 60.4885378],
+            [24.4839044, 60.4886115],
+            [24.4841909, 60.4887384],
+            [24.484164, 60.4888866],
+            [24.4840069, 60.4890663],
+            [24.483692, 60.4891826],
+            [24.4833701, 60.4891931],
+            [24.4830107, 60.4890449]
+          ]
+        ]
+      }
+    }
+  ]
+}
