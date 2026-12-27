@@ -1,0 +1,62 @@
+{
+  "type": "FeatureCollection",
+  "source": {
+    "initial_parent_slug": "rokokallio",
+    "retrieved_at": "2026-12-27",
+    "measurement_crs": "EPSG:3067",
+    "attribution": "© OpenStreetMap contributors",
+    "license": "ODbL 1.0",
+    "license_url": "https://www.openstreetmap.org/copyright",
+    "features": [
+      {
+        "url": "https://www.openstreetmap.org/node/308985171",
+        "version": 6
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/6092375942",
+        "version": 2
+      },
+      {
+        "url": "https://www.openstreetmap.org/node/6092375943",
+        "version": 1
+      }
+    ],
+    "reference_url": "https://vihtijarvi.fi/rokokallio-3/",
+    "scope": "The summit hut, adjacent information board and fire pit.",
+    "geometry_processing": "Approximate visitor grounds drawn with an 8 m buffer in EPSG:3067 around the line from the hut to the adjacent fire pit. The information board is inside the buffer. The separate fire pit below the cliffs is outside the site."
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "properties": {
+        "area_m2": 360.69
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [24.47861522, 60.48980527],
+            [24.47865641, 60.48978597],
+            [24.47870942, 60.48977593],
+            [24.47876619, 60.48977666],
+            [24.47881808, 60.48978805],
+            [24.47885718, 60.48980837],
+            [24.47887754, 60.48983452],
+            [24.47887607, 60.48986253],
+            [24.47885298, 60.48988813],
+            [24.47874488, 60.48996363],
+            [24.47870369, 60.48998293],
+            [24.47865068, 60.48999297],
+            [24.47859391, 60.48999224],
+            [24.47854202, 60.48998085],
+            [24.47850292, 60.48996053],
+            [24.47848256, 60.48993438],
+            [24.47848403, 60.48990637],
+            [24.47850712, 60.48988077],
+            [24.47861522, 60.48980527]
+          ]
+        ]
+      }
+    }
+  ]
+}
