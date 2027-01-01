@@ -517,8 +517,8 @@ This is intentionally a narrow contract: `src/index.ts` is the one place that sh
    - `R2_SECRET_ACCESS_KEY`
 9. Frontends deployed against Vercel should call the direct upload endpoints instead of posting image bytes to `POST /api/visits/:id/images`.
 10. Add the deployed Google OAuth callback URL to Google OAuth credentials if auth is enabled:
-   - Direct API callback: `https://<your-api-domain>/auth/google/callback`
-   - Frontend proxy/rewrite callback: `https://<your-frontend-domain>/auth/google/callback`
+   - For direct API deployments only: `https://<your-api-domain>/auth/google/callback`
+   - Reissuvihko production via the frontend proxy: `https://www.reissuvihko.net/auth/google/callback`
    - If you use `GOOGLE_REDIRECT_URI`, it must exactly match the URI registered in Google Cloud.
 11. Start the login flow through the same public domain that owns the callback URI so the OAuth state/session cookies stay on the correct host.
 12. In Vercel project settings, add a Deployment Check that requires the GitHub check `Migrate production database` before promoting production deployments.
@@ -547,7 +547,7 @@ Use `node --import tsx src/cli/performance.ts check FILE` for local validation. 
 
 ### Trusted workflow rollout
 
-Keep the schedule off until a manual dry run succeeds. Review fixed targets in both scripts and configure repository variable `PERFORMANCE_UI_SHA` with the reviewed 40-character UI commit on main. Use a contents-read token scoped to that repository in `PERFORMANCE_UI_READ` only if checkout needs it. Configure the production environment with the backend `API_KEY` and existing database secrets. Keep production approvals and main-only environment restrictions in place. The browser job has no API or database credentials. Probe output and browser output pass through fixed job outputs to the validating writer. The 15-minute browser ceiling, 160-request navigation limit and throttle stop bound load. Inspect the manual summary before enabling persistence and setting `PERFORMANCE_DAILY=true` for 04:17 UTC. Deployment revisions are unknown unless measured directly. Do not equate the runner revision with either deployment.
+Keep the schedule off until a manual dry run succeeds. Confirm the browser targets `https://www.reissuvihko.net` and the API probe targets `https://reissuvihko-api.vercel.app`, and configure repository variable `PERFORMANCE_UI_SHA` with the reviewed 40-character UI commit on main. Use a contents-read token scoped to that repository in `PERFORMANCE_UI_READ` only if checkout needs it. Configure the production environment with the backend `API_KEY` and existing database secrets. Keep production approvals and main-only environment restrictions in place. The browser job has no API or database credentials. Probe output and browser output pass through fixed job outputs to the validating writer. The 15-minute browser ceiling, 160-request navigation limit and throttle stop bound load. Inspect the manual summary before enabling persistence and setting `PERFORMANCE_DAILY=true` for 04:17 UTC. Deployment revisions are unknown unless measured directly. Do not equate the runner revision with either deployment.
 
 Optional reruns require a dedicated API runtime `PERFORMANCE_DISPATCH_TOKEN` scoped to Actions write on this repository only. Review permissions before enabling. The fixed main workflow accepts a queue timestamp. Database writes for starting and finishing the run serialize with production operations. A pending attempt expires after 20 minutes and the cooldown is 30 minutes. Disable dispatch by removing the token, disable the schedule by clearing the variable, and disable the workflow for incident response. Inspect stale results and retry through the protected workflow. Never replay a different payload over an existing run key.
 
