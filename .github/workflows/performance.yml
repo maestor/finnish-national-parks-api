@@ -1,0 +1,123 @@
+name: Synthetic performance
+on:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+    inputs:
+      ticket:
+        description: Optional fixed-suite queue timestamp
+        type: string
+      persist:
+        description: Save a manual measurement after a successful dry run
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+concurrency:
+  group: synthetic-performance
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.PERFORMANCE_DAILY == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    concurrency:
+      group: production-database
+      queue: max
+    steps:
+      - name: Require reviewed UI commit
+        env:
+          SHA: ${{ vars.PERFORMANCE_UI_SHA }}
+        run: '[[ "$SHA" =~ ^[0-9a-f]{40}$ ]]'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        if: inputs.ticket
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        if: inputs.ticket
+        with:
+          node-version-file: .nvmrc
+      - if: inputs.ticket
+        run: npm ci
+      - name: Mark dispatched suite running
+        if: inputs.ticket
+        env:
+          TICKET: ${{ inputs.ticket }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+        run: node --import tsx src/cli/performance.ts running "$TICKET"
+  browser:
+    needs: prepare
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      result: ${{ steps.run.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          repository: maestor/finnish-national-parks-ui
+          ref: ${{ vars.PERFORMANCE_UI_SHA }}
+          token: ${{ secrets.PERFORMANCE_UI_READ || github.token }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium --only-shell
+      - id: run
+        run: |
+          node scripts/performance.mjs 2>/dev/null
+          echo "result=$(cat browser.json)" >> "$GITHUB_OUTPUT"
+  probes:
+    needs: prepare
+    runs-on: ubuntu-latest
+    environment: production
+    timeout-minutes: 5
+    outputs:
+      result: ${{ steps.run.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - id: run
+        env:
+          API_KEY: ${{ secrets.API_KEY }}
+        run: |
+          node --import tsx src/cli/performance.ts probe http > result.json
+          echo "result=$(cat result.json)" >> "$GITHUB_OUTPUT"
+  writer:
+    needs: [prepare, browser, probes]
+    if: always() && needs.prepare.result == 'success' && !cancelled()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: production
+    concurrency:
+      group: production-database
+      queue: max
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci
+      - name: Validate and summarize
+        env:
+          BROWSER_RESULT: ${{ needs.browser.outputs.result }}
+          HTTP_RESULT: ${{ needs.probes.outputs.result }}
+        run: node --import tsx src/cli/performance.ts combine report.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Store immutable measurement
+        if: github.event_name == 'schedule' || inputs.persist || inputs.ticket
+        env:
+          TICKET: ${{ inputs.ticket }}
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          DATABASE_AUTH_TOKEN: ${{ secrets.DATABASE_AUTH_TOKEN }}
+        run: node --import tsx src/cli/performance.ts write report.json

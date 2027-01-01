@@ -166,6 +166,8 @@ export const tripPlannerBudget = createTripPlannerBudget({
 });
 export const tripPlanner = createTripPlanner(env, database, tripPlannerBudget);
 export const app = createApp({
+  performanceScoring: env.PERFORMANCE_SCORING_ENABLED === 'true',
+  dispatchToken: env.PERFORMANCE_DISPATCH_TOKEN,
   apiKey: env.API_KEY,
   allowServerImageUploads: !isVercelDeployment(),
   auth: createAuthConfig(env),

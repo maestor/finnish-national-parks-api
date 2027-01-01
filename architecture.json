@@ -1,0 +1,88 @@
+{
+  "nodes": [
+    {
+      "id": "api.hono",
+      "kind": "server",
+      "technology": "Hono",
+      "version": null
+    },
+    {
+      "id": "db.libsql",
+      "kind": "database",
+      "technology": "libSQL",
+      "version": null
+    },
+    {
+      "id": "media.r2",
+      "kind": "storage",
+      "technology": "R2",
+      "version": null
+    },
+    {
+      "id": "auth.session",
+      "kind": "access",
+      "technology": "OAuth",
+      "version": null
+    },
+    {
+      "id": "import.local",
+      "kind": "job",
+      "technology": "LIPAS",
+      "version": null
+    }
+  ],
+  "edges": [
+    {
+      "id": "read",
+      "from": "api.hono",
+      "to": "db.libsql",
+      "mode": "read"
+    },
+    {
+      "id": "media",
+      "from": "api.hono",
+      "to": "media.r2",
+      "mode": "redirect"
+    },
+    {
+      "id": "session",
+      "from": "api.hono",
+      "to": "auth.session",
+      "mode": "private"
+    },
+    {
+      "id": "role",
+      "from": "auth.session",
+      "to": "db.libsql",
+      "mode": "read"
+    },
+    {
+      "id": "import",
+      "from": "import.local",
+      "to": "db.libsql",
+      "mode": "scheduled"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "local",
+      "status": "active",
+      "revision": 1,
+      "nodes": ["import.local", "db.libsql"],
+      "evidence": ["importing"],
+      "date": null,
+      "reviewed": null,
+      "successor": null
+    },
+    {
+      "id": "storage",
+      "status": "active",
+      "revision": 1,
+      "nodes": ["media.r2", "api.hono"],
+      "evidence": ["security"],
+      "date": null,
+      "reviewed": null,
+      "successor": null
+    }
+  ]
+}
