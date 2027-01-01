@@ -101,8 +101,7 @@ class BudgetExceededError extends Error {
 }
 
 export type TripPlannerBudgetErrorCode =
-  | 'trip_planner_budget_exceeded'
-  | 'trip_planner_budget_unavailable';
+  'trip_planner_budget_exceeded' | 'trip_planner_budget_unavailable';
 
 export class TripPlannerBudgetError extends Error {
   constructor(

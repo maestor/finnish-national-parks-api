@@ -253,6 +253,7 @@ describe('year review routes', () => {
       visitedOn: '2026-07-20'
     });
 
+    const requestedAt = Date.now();
     const previewResponse = await requestAsAdmin(app, '/api/year-review/2026/preview');
     const previewBody = (await previewResponse.json()) as {
       generatedAt: string;
@@ -279,7 +280,9 @@ describe('year review routes', () => {
     expect(previewResponse.status).toBe(200);
     expect(previewResponse.headers.get('cache-control')).toBe('private, no-store');
     expect(previewBody.year).toBe(2026);
-    expect(previewBody.generatedAt).toMatch(/^2026-\d{2}-\d{2}T/);
+    const generatedAt = Date.parse(previewBody.generatedAt);
+    expect(generatedAt).toBeGreaterThanOrEqual(requestedAt);
+    expect(generatedAt).toBeLessThanOrEqual(Date.now());
     expect(previewBody.status).toBe('draft');
     expect(previewBody.publishInfo).toEqual({
       publicUrl: null,
@@ -864,6 +867,7 @@ describe('year review routes', () => {
       visitedOn: '2026-06-07'
     });
 
+    const requestedAt = Date.now();
     const publishResponse = await requestAsAdmin(app, '/api/year-review/2026/publish', {
       method: 'POST'
     });
@@ -881,7 +885,9 @@ describe('year review routes', () => {
     expect(publishBody.publicUrl).toBe(
       `http://localhost:4300/vuosikatsaus/jako/${publishBody.shareId}`
     );
-    expect(publishBody.publishedAt).toMatch(/^2026-\d{2}-\d{2}T/);
+    const publishedAt = Date.parse(publishBody.publishedAt);
+    expect(publishedAt).toBeGreaterThanOrEqual(requestedAt);
+    expect(publishedAt).toBeLessThanOrEqual(Date.now());
 
     const shareResponse = await app.request(`/api/year-review/shares/${publishBody.shareId}`, {
       headers: {
