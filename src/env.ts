@@ -4,6 +4,8 @@ import { z } from 'zod';
 config();
 
 const envSchema = z.object({
+  PERFORMANCE_SCORING_ENABLED: z.enum(['true', 'false']).optional(),
+  PERFORMANCE_DISPATCH_TOKEN: z.string().min(1).optional(),
   API_KEY: z.string().min(1).optional(),
   AUTH_COOKIE_NAME: z.string().default('__session'),
   AUTH_JWT_SECRET: z.string().min(32).optional(),

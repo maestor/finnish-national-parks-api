@@ -634,3 +634,24 @@ export const trailMergeEvents = sqliteTable('trail_merge_events', {
   requestedName: text('requested_name'),
   createdAt: text('created_at').notNull()
 });
+
+export const performanceRuns = sqliteTable(
+  'performance_runs',
+  {
+    id: text('id').primaryKey(),
+    at: text('at').notNull(),
+    source: text('source').notNull(),
+    status: text('status').notNull(),
+    digest: text('digest').notNull(),
+    summary: text('summary').notNull(),
+    samples: text('samples'),
+    desktop: integer('desktop'),
+    mobile: integer('mobile')
+  },
+  (t) => [index('performance_recent').on(t.source, t.at), index('performance_time').on(t.at)]
+);
+export const performanceDispatch = sqliteTable('performance_dispatch', {
+  id: integer('id').primaryKey(),
+  started: integer('started').notNull(),
+  state: text('state').notNull()
+});

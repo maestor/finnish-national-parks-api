@@ -166,3 +166,7 @@ For changes to auth, routes, uploads, caching, storage, or external integrations
 3. Keep Zod/OpenAPI, runtime behavior, generated UI types, and documentation aligned.
 4. Keep secrets, tokens, personal data, and upstream request details out of logs.
 5. Record remaining risks as current rules or tracked follow-up work, not as implementation diaries.
+
+### System report boundary
+
+`GET /api/admin/architecture`, `GET /api/admin/performance`, `GET /api/admin/performance/runs/{id}` and the fixed-suite `POST /api/admin/performance` require application access and the current database super-admin role. Responses including errors are private and no-store. There is no HTTP ingestion route. The writer rejects extra fields, raw text, invalid ranges, oversized reports and duplicate sample identities. Keep traces, screenshots, payloads, signed targets, account information and credentials out of reports, logs and artifacts. Never expose the dispatch token to the UI. The browser cannot supply a URL, branch, command or workflow. See [trusted workflow rollout](development.md#trusted-workflow-rollout).

@@ -57,6 +57,113 @@ describe('admin users', () => {
     await testDatabase.dispose();
   });
 
+  it.each(['/api/admin/performance', '/api/admin/performance/runs/123', '/api/admin/architecture'])(
+    'requires the current role and app key on %s',
+    async (path) => {
+      const database = testDatabase.database;
+      const app = createApp({ database, auth: authConfig, apiKey: 'key' });
+      const authorization = 'Bearer key';
+      const cookie = await createAdminSessionCookie('super-admin-sub');
+      for (const [headers, status] of [
+        [{ cookie }, 401],
+        [{ authorization }, 401],
+        [{ authorization, cookie: await createAdminSessionCookie('normal-admin-sub') }, 403],
+        [{ authorization, cookie }, path.endsWith('123') ? 404 : 200]
+      ] as const) {
+        const response = await app.request(path, { headers });
+        expect(response.status).toBe(status);
+        expect(response.headers.get('cache-control')).toBe('private, no-store');
+      }
+      await database.update(admins).set({ superAdmin: false });
+      expect((await app.request(path, { headers: { authorization, cookie } })).status).toBe(403);
+    }
+  );
+  it('rejects invalid filters, dispatch inputs and unavailable identities', async () => {
+    const database = testDatabase.database;
+    const app = createApp({ database, auth: authConfig });
+    const headers = { cookie: await createAdminSessionCookie('super-admin-sub') };
+    const path = '/api/admin/performance';
+    for (const suffix of [
+      '?days=10',
+      '?phase=probe&profile=desktop',
+      '?phase=first&profile=http',
+      '/runs/no'
+    ]) {
+      const response = await app.request(path + suffix, { headers });
+      expect(response.status).toBe(400);
+      expect(response.headers.get('cache-control')).toBe('private, no-store');
+    }
+    const post = { headers, method: 'POST' };
+    expect((await app.request(path, post)).status).toBe(503);
+    expect((await app.request(path, { ...post, body: '{}' })).status).toBe(400);
+    expect((await app.request(`${path}?url=x`, post)).status).toBe(400);
+    vi.spyOn(repositories, 'findAdminByGoogleSub').mockRejectedValueOnce(Error());
+    expect((await app.request(path, { headers })).status).toBe(503);
+    vi.restoreAllMocks();
+  });
+  it('reads stored samples and fails safely on invalid snapshot metadata', async () => {
+    const database = testDatabase.database;
+    const app = createApp({ database, auth: authConfig });
+    const headers = { cookie: await createAdminSessionCookie('super-admin-sub') };
+    const { storeReport } = await import('../../src/system/performance.js');
+    const { report, snapshot } = await import('../../src/contracts/system.js');
+    const run = {
+      id: '123',
+      at: new Date().toISOString(),
+      version: 1,
+      durationMs: 0,
+      source: 'manual',
+      environment: 'production',
+      runner: 'ubuntu',
+      browser: null,
+      bucket: 'unknown',
+      uiRevision: null,
+      apiRevision: null,
+      budget: 1,
+      status: 'failed',
+      samples: []
+    };
+    await storeReport(database, JSON.stringify(run));
+    const detail = await app.request('/api/admin/performance/runs/123', { headers });
+    expect(report.parse(await detail.json())).toEqual(run);
+    const path = '/api/admin/architecture';
+    expect(
+      snapshot.parse(await (await app.request(path, { headers })).json()).nodes.length
+    ).toBeGreaterThan(0);
+    vi.stubEnv('VERCEL_GIT_COMMIT_SHA', 'bad');
+    try {
+      expect((await app.request(path, { headers })).status).toBe(503);
+    } finally {
+      vi.unstubAllEnvs();
+    }
+  });
+  it('queues only the fixed suite and limits retries', async () => {
+    const database = testDatabase.database;
+    const app = createApp({ database, auth: authConfig, dispatchToken: 'test-token' });
+    const headers = { cookie: await createAdminSessionCookie('super-admin-sub') };
+    const path = '/api/admin/performance';
+    const post = { headers, method: 'POST' };
+    const send = vi
+      .spyOn(globalThis, 'fetch')
+      .mockRejectedValueOnce(Error())
+      .mockResolvedValue(new Response(null, { status: 204 }));
+    try {
+      expect((await app.request(path, post)).status).toBe(503);
+      await testDatabase.client.execute('DELETE FROM performance_dispatch');
+      expect((await app.request(path, post)).status).toBe(202);
+      expect((await app.request(path, post)).status).toBe(409);
+      expect(send).toHaveBeenCalledTimes(2);
+      expect(await (await app.request(path, { headers })).json()).toMatchObject({
+        dispatch: 'queued'
+      });
+      await testDatabase.client.execute('UPDATE performance_dispatch SET started=1');
+      expect(await (await app.request(path, { headers })).json()).toMatchObject({
+        dispatch: 'expired'
+      });
+    } finally {
+      send.mockRestore();
+    }
+  });
   it('lists all admins for a super admin and hides the list from normal admins', async () => {
     const app = createApp({ auth: authConfig, database: testDatabase.database });
 

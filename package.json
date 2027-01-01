@@ -7,6 +7,8 @@
     "node": "26.x"
   },
   "scripts": {
+    "architecture:check": "node --import tsx scripts/architecture.mts",
+    "architecture:refresh": "node --import tsx scripts/architecture.mts --refresh",
     "dev": "tsx watch src/local-server.ts",
     "start": "tsx src/local-server.ts",
     "db:backup": "tsx src/cli/backup-turso.ts",
@@ -33,7 +35,7 @@
     "test:coverage": "vitest run --coverage",
     "lint": "node scripts/run-biome-check.mjs .",
     "lint:fix": "node scripts/run-biome-check.mjs --write .",
-    "verify": "node scripts/verify.mjs",
+    "verify": "npm run architecture:check && node scripts/verify.mjs",
     "import:park-areas": "tsx src/cli/import-park-areas.ts",
     "import:osm-trails": "tsx src/cli/import-osm-trails.ts",
     "import:osm-linked-trails": "tsx src/cli/import-selected-trails.ts"

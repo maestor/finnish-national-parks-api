@@ -108,7 +108,8 @@ describe('migrateDatabase', () => {
       '0057_visit_additional_locations.sql',
       '0058_linked_area_rest_stops.sql',
       '0059_retire_tammisaari_marine_area.sql',
-      '0060_kurjolampi_rest_stop.sql'
+      '0060_kurjolampi_rest_stop.sql',
+      '0061_performance.sql'
     ]);
     expect(parkTypes.rows.map((row) => String(row.slug))).toEqual([
       'outdoor-recreation-area',
@@ -421,7 +422,8 @@ describe('migrateDatabase', () => {
       '0057_visit_additional_locations.sql',
       '0058_linked_area_rest_stops.sql',
       '0059_retire_tammisaari_marine_area.sql',
-      '0060_kurjolampi_rest_stop.sql'
+      '0060_kurjolampi_rest_stop.sql',
+      '0061_performance.sql'
     ]);
     expect(schemaMigrationTableBeforeApply.rows).toEqual([]);
     expect(pendingAfterApply).toEqual([]);

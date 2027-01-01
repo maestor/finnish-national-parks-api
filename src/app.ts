@@ -249,6 +249,7 @@ import {
   updateVisitRoute,
   uploadVisitImagesRoute
 } from './routes/parks.js';
+import { architectureRoute, dispatchRoute, performanceRoute, runRoute } from './routes/system.js';
 import {
   addAreaTrailRoute,
   listAreaTrailCandidatesRoute,
@@ -301,6 +302,8 @@ import {
   unpublishYearReviewRoute
 } from './routes/year-review.js';
 import type { StorageClient } from './storage/types.js';
+import { apiSnapshot } from './system/architecture.js';
+import { dispatchSuite, readHistory, readRun } from './system/performance.js';
 import {
   createTripPlannerBudget,
   getTripPlannerClientId,
@@ -328,6 +331,8 @@ type AuthConfig = {
 };
 
 type AppDependencies = {
+  performanceScoring?: boolean;
+  dispatchToken?: string | undefined;
   apiKey?: string | undefined;
   allowServerImageUploads?: boolean | undefined;
   auth?: AuthConfig | undefined;
@@ -1121,6 +1126,8 @@ const uploadMultipartImages = async (
 };
 
 export const createApp = ({
+  performanceScoring = false,
+  dispatchToken,
   apiKey,
   allowServerImageUploads = true,
   auth,
@@ -1205,6 +1212,16 @@ export const createApp = ({
     await next();
   });
 
+  const systemPaths = [
+    '/api/admin/performance',
+    '/api/admin/performance/runs/:id',
+    '/api/admin/architecture'
+  ];
+  for (const path of systemPaths)
+    app.use(path, async (c, next) => {
+      c.header('Cache-Control', PRIVATE_CACHE_CONTROL);
+      await next();
+    });
   app.use(createAuthMiddleware(apiKey));
 
   app.use('/api/trip-planner/*', async (context, next) => {
@@ -1481,6 +1498,53 @@ export const createApp = ({
       }
     });
 
+    for (const path of systemPaths)
+      app.use(path, async (c, next) => {
+        const access = await requireSuperAdminSession(c, auth, database).catch(() => null);
+        if (!access) return c.json({ error: 'Identity unavailable' }, 503);
+        if (access instanceof Response) return access;
+        await next();
+      });
+    app.openapi(
+      performanceRoute,
+      async (c) => {
+        const q = c.req.valid('query');
+        if (
+          (q.phase === 'probe' && q.profile && q.profile !== 'http') ||
+          (q.profile === 'http' && q.phase && q.phase !== 'probe')
+        )
+          return c.json({ error: 'Invalid phase' }, 400);
+        return c.json(
+          await readHistory(database, q, Boolean(dispatchToken), Date.now(), performanceScoring),
+          200
+        );
+      },
+      (result, c) => {
+        if (!result.success) return c.json({ error: 'Invalid request' }, 400);
+      }
+    );
+    app.openapi(
+      runRoute,
+      async (c) => {
+        const run = await readRun(database, c.req.valid('param').id);
+        return run ? c.json(run, 200) : c.json({ error: 'Run unavailable' }, 404);
+      },
+      (result, c) => {
+        if (!result.success) return c.json({ error: 'Invalid request' }, 400);
+      }
+    );
+    app.openapi(dispatchRoute, async (c) => {
+      if (new URL(c.req.url).search || (await c.req.text()))
+        return c.json({ error: 'Unexpected input' }, 400);
+      if (!dispatchToken) return c.json({ error: 'Unavailable' }, 503);
+      const queued = await dispatchSuite(database, dispatchToken).catch(() => null);
+      if (queued === null) return c.json({ error: 'Unavailable' }, 503);
+      return queued ? c.json({ queued: true as const }, 202) : c.json({ error: 'Busy' }, 409);
+    });
+    app.openapi(architectureRoute, (c) => {
+      const data = apiSnapshot();
+      return data ? c.json(data, 200) : c.json({ error: 'Snapshot unavailable' }, 503);
+    });
     app.openapi(createAdminInvitationRoute, async (c) => {
       if (!auth) {
         return c.json({ error: 'OAuth not configured.' }, 503);
